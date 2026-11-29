@@ -19,7 +19,7 @@
 - Name: `teaching_repo`
 - Path: 현재 체크아웃에서 `git rev-parse --show-toplevel`로 확인한다. 다른 머신의 과거 경로를 가정하지 않는다.
 - Summary: 대학·학기와 무관하게 재사용하는 공개 수업교재(모바일·웹·오픈소스 AI)의 단일 기준. Markdown 원고를 Marp로 렌더해 GitHub Pages 슬라이드 도서관으로 배포한다.
-- 기준: 2026-11-28 커밋 `d0ad054`(`origin/main`과 같다). `8cc49ea` 뒤 다른 세션의 커밋 7개(2026-11-24~25)를 반영했다.
+- 기준: 2026-11-30 커밋 `6872119`의 교재 내용이다. `d0ad054` 뒤의 `9202f5d`·`3ccf38d`(2026-11-29 웹 과목 페이지 목차와 12주 예제)와 `6872119`(홈 IoT 시뮬레이터 경로 비교, 문구 검사기 사본)를 반영했다.
 
 ## Top-level structure
 
@@ -46,7 +46,7 @@ teaching_repo/
 │  ├─ shared/README.md                W3.CSS CDN 연결과 정규 REST 예제 설정(13주 config.json, 그 밖의 config.example.js·공개 키) 안내
 │  ├─ tools/guestbook-api/            공용 API SQL·학생 안내·로컬 모의 API와 시험
 │  ├─ tools/static-server/            로컬 미리보기 서버와 시험
-│  └─ reviews/                        로컬 개편 기록(Git 제외, 116c8e8). 이 PC에는 없다
+│  └─ reviews/                        로컬 개편 기록(Git 제외, 116c8e8). 만든 PC에만 있다(2026-11-30 14주 개편 설계안)
 ├─ open_source_ai/                    오픈소스 AI 응용
 │  ├─ AGENTS.md · CLAUDE.md           과목 작업 지침
 │  ├─ README.md · materials_plan.md · ta_setup_guide.md · uv_guide.md · github_distribution.md
@@ -73,7 +73,7 @@ teaching_repo/
 - 에이전트 진입점: 루트 `AGENTS.md` → 과목 `AGENTS.md` → `_forAI/README.md`
 - 빌드 진입점: `scripts/render-site.mjs`. `site/catalog.json`의 `courses[].chapters[]`를 순회하며 `sourcePath(course, chapter)`로 원고 위치를 정한다. 매핑은 `android`→`android_programming/{weeks,specials}`, `web`→`web_programming/{weeks,specials}`, `open-source-ai`→`open_source_ai/{weeks,specials}`이고 `chapter.type`(`week`·`special`)이 폴더를 고른다. 같은 폴더에 `slides_en.md`가 있으면 영문판을 함께 만든다.
 - 웹 예제 복사: 웹 슬라이드가 예제 HTML을 연결하면 `render-site.mjs`가 그 단원 `examples/`의 공개 파일과 `web_programming/shared/`를 함께 복사한다. 파일 목록은 `git ls-files --cached --others --exclude-standard`에서 고르고 숨김 파일, `reviews/`, `localfiles/`, `config.js`·`config.json`은 뺀다. 그래서 빌드에는 Git 체크아웃이 필요하다.
-- 검증 진입점: `scripts/check-site.mjs`. 같은 `sourcePath` 매핑과 `EXPECTED` 상수(과목별 덱·장 수)로 `dist/`를 대조하고, 로컬 링크·`#앵커`·옛 주소 리다이렉트(`formerIds`)·로컬 설정 유출(`.git`, `.local`, `localfiles`, `config.js`·`config.json`, `.env`)을 검사한다. `config.example.js`는 공개 설정 파일이라 사이트에 복사된다(공개 키 값은 담지 않는다).
+- 검증 진입점: `scripts/check-site.mjs`. 같은 `sourcePath` 매핑과 `EXPECTED` 상수(과목별 덱·장 수)로 `dist/`를 대조하고, 로컬 링크·`#앵커`·옛 주소 리다이렉트(`formerIds`)·로컬 설정 유출(`.git`, `.local`, `localfiles`, `config.js`·`config.json`, `.env`)을 검사한다. 웹 과목은 `checkCourseCatalog`가 목차의 주차 15개·특강 6개와 주차 라벨(`N주차`·`Week N`)도 검사한다(`9202f5d`). `config.example.js`는 공개 설정 파일이라 사이트에 복사된다(공개 키 값은 담지 않는다).
 - 도서관 UI: `site/index.html` + `site/assets/library.{css,js}`가 전체 도서관, `site/course.html` + `site/assets/course.{css,js}`가 교재별 표지·목차, `site/assets/deck.{css,js}`와 `marp-theme.css`가 덱 화면이다. 교재별 배포 폴더는 `dist/android/`, `dist/webprg/`, `dist/open_source_ai/`이다.
 - 비공개 짝 저장소: `univ_scoring_works/teaching_materials_private/`. 같은 주차 폴더 구조로 `lecture_script.md`, `lab_solution.md`, `_shared/practice_operation.md`(실습 운영 대본)를 둔다. 2026-11-12 기록으로는 비공개 `android_programming/`에 `tools/android_verify/`(`check_week.py`·`verify_rubric15_perm.py` 등), `tools/iot_sim/`(옛 `sim.py`용 `test_sim.py`), `iot_sim/lab_solution.md`가 있다. 새 11~15주 구조에 맞췄는지는 확인하지 않았다.
 
@@ -89,14 +89,14 @@ npm test           # check + scripts/deck-fit.test.mjs + test:labs
 ```
 
 - Node.js 24 이상이 필요하다(스크립트가 검사). 빌드는 Git 체크아웃에서 실행한다.
-- 커밋 `d0ad054`의 기대값: 60개 덱, 한글·영문 각 1,219장(Android 20개·378장, 웹 21개·376장, 오픈소스 AI 19개·465장). 2026-11-25 Pages 워크플로의 빌드·`npm test`가 통과했다. 로컬 빌드 출력의 마지막 기록은 `8cc49ea`의 "59개 덱, 1185장, 상대 Markdown 링크 657개 변환, 자산 698개 복사"다. 과목별 기대값은 `scripts/check-site.mjs`의 `EXPECTED`에 있다.
+- 커밋 `6872119`의 기대값: 60개 덱, 한글·영문 각 1,219장(Android 20개·378장, 웹 21개·376장, 오픈소스 AI 19개·465장). 2026-11-30 `6872119`에서 로컬 `npm run build`·`npm test`와 Pages 워크플로가 통과했다. 로컬 빌드 출력은 "교재 도서관 빌드 완료: 60개 덱, 1219장 (영문판 60개 덱, 1219장), 상대 Markdown 링크 651개 변환, 자산 744개 복사"다. 과목별 기대값은 `scripts/check-site.mjs`의 `EXPECTED`에 있다.
 - `render-site.mjs`의 `EXPECTED_DECKS`·`EXPECTED_SLIDES`와 `check-site.mjs`의 같은 상수, `EXPECTED[course]`는 정확한 수를 고정 검사한다. 장 수를 바꾸면 두 파일을 함께 갱신해야 빌드가 통과한다.
 - 원고 검사 규칙: `theme: default`는 파일당 정확히 1회, raw HTML은 줄 끝 `<br>`·`<code>`·HTML 주석만 허용, 상대 `.md` 링크는 GitHub blob URL로, 상대 자산은 `dist/<교재>/decks/<단원>/assets/`로 복사된다.
 - 영문판 장 수가 한국어판과 다르면 `경고: 영문판 장수가 한국어판과 다릅니다`만 출력하고 빌드는 계속된다.
 
 ## Tests
 
-`npm test`와 `npm run test:labs`의 대상은 위 절에 있다. `test:labs`의 node 시험 파일은 `web_programming/tools/static-server/server.test.mjs`, `web_programming/tools/guestbook-api/server.test.mjs`, `web_programming/specials/home_iot_http/examples/simulator/server.test.mjs`, `web_programming/specials/supabase_guestbook/examples/06_http_lab/request.test.mjs`다. 2026-11-23 결과는 26개와 지도 시험 25개 통과다. 셸의 현재 경로가 소문자 드라이브(`c:\…`)이면 홈 IoT 시험 1개가 404로 실패한다. `C:` 경로에서 실행한다(plan 참고).
+`npm test`와 `npm run test:labs`의 대상은 위 절에 있다. `test:labs`의 node 시험 파일은 `web_programming/tools/static-server/server.test.mjs`, `web_programming/tools/guestbook-api/server.test.mjs`, `web_programming/specials/home_iot_http/examples/simulator/server.test.mjs`, `web_programming/specials/supabase_guestbook/examples/06_http_lab/request.test.mjs`다. 2026-11-30 `6872119` 결과는 27개(홈 IoT 16개)와 지도 시험 25개 통과다(Windows, 셸 현재 폴더의 드라이브 문자가 `C:`·`c:`인 두 경우). 홈 IoT 시험 'Windows 터미널의 드라이브 문자가 소문자여도 화면 파일을 제공한다'는 Windows에서만 돌고 Pages 워크플로(`ubuntu-latest`)에서는 건너뛴다. `server.mjs`의 경로 처리를 바꾸면 Windows에서 `npm run test:labs`를 돌린다.
 
 사이트 밖의 시험은 저장소 루트에서 실행한다. 모델·Ollama·실행 중인 시뮬레이터가 필요 없다.
 
@@ -120,7 +120,7 @@ npm test           # check + scripts/deck-fit.test.mjs + test:labs
 - 수업 시간 구조는 과목마다 다르다. 값은 [memo의 수업 시간 구조](memo.md#기본-설정값)에 있다.
 - 오픈소스 AI 예제의 `uv.lock`은 3·4주차 일부 교시와 5·6·7·9~14주차, 특강 4개(`huggingface_hub` 교시 3개, `pytorch_basics`, `reasoning_tips`, `chatbot_rag_finetune`의 `examples/`·`finetune/`), `tools/bleuno-control`에 커밋되어 있다. 10주차 lock은 PyPI의 `wleno==0.1.0`을 고정한다. `tools/wleno/uv.lock`은 `543ab2e`에서 삭제됐다.
 - `dist/`는 빌드 산출물로 추적하지 않는다. `site/`가 원본이다.
-- 2026-11-28 `d0ad054`의 CRLF 파일은 0개다. 새 파일도 LF로 저장한다. 비교 방법은 [memo의 저장소 공통 교훈](memo.md#저장소-공통-교훈)에 있다.
+- 2026-11-30 `6872119`의 작업 트리에 CRLF 파일은 0개다. 새 파일도 LF로 저장한다. 비교 방법은 [memo의 저장소 공통 교훈](memo.md#저장소-공통-교훈)에 있다.
 
 ## 웹 REST 교재와 연구 특강
 
@@ -136,7 +136,7 @@ npm test           # check + scripts/deck-fit.test.mjs + test:labs
 | 강의자 서버 준비 | `web_programming/tools/guestbook-api/`. 새 프로젝트는 `schema.sql` → `about-help.sql`, 이미 쓰는 프로젝트는 `enable-public-crud.sql`(공개 키로 모든 태그 PATCH·DELETE 허용, 옛 `edit_key_hash` 열을 null 허용으로 바꿈). `provision.mjs`는 `bd02eaa`에서 지웠다 |
 | 학생 요청 안내 | `web_programming/tools/guestbook-api/student-guide.md` |
 | Supabase 구축 연구 | `web_programming/specials/supabase_guestbook/` |
-| Node HTTP 홈 IoT 연구 | `web_programming/specials/home_iot_http/` |
+| Node HTTP 홈 IoT 연구 | `web_programming/specials/home_iot_http/`. 제공 서버와 시험은 `examples/simulator/`의 `server.mjs`·`server.test.mjs`다. 같은 폴더의 `check_ui_copy.mjs`는 `myAISkills`의 `korean-copy-style` 검사기에서 순수 검사 부분만 옮긴 사본이고 Supabase 06 `request.test.mjs`도 불러 쓴다(함께 볼 곳은 memo의 HTTP 홈 IoT 연구 기준) |
 | hash SPA | `web_programming/specials/hash_spa/`. 14주 뒤 선택 특강이며 정규 시험에 내지 않는다 |
 | 배열 심화 | `web_programming/specials/array_advanced/`. 정규 시험에 넣지 않는다 |
 

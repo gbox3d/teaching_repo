@@ -59,7 +59,7 @@
 
 ## 런타임 구조 메모
 
-- `site/catalog.json`이 덱 목록의 단일 기준이다. 새 주차·특강을 공개하려면 `catalog.json`에 chapter를 추가하고 두 스크립트의 `EXPECTED_*` 상수를 빌드 결과로 갱신한다. `sourcePath`는 세 과목 모두 `weeks/`·`specials/`를 매핑하므로 새 폴더 종류가 아니면 고치지 않는다.
+- `site/catalog.json`이 덱 목록의 단일 기준이다. 새 주차·특강을 공개하려면 `catalog.json`에 chapter를 추가하고 두 스크립트의 `EXPECTED_*` 상수를 빌드 결과로 갱신한다. 웹 주차·특강의 수를 바꾸면 `check-site.mjs` `checkCourseCatalog`의 목차 기대값(주차 15개, 특강 6개)도 고친다(`9202f5d`). `sourcePath`는 세 과목 모두 `weeks/`·`specials/`를 매핑하므로 새 폴더 종류가 아니면 고치지 않는다.
 - 슬라이드 수는 렌더된 HTML의 `<svg data-marpit-svg>` 개수로 센다. 원고의 `---` 줄 수와 다를 수 있으니(frontmatter 구분자 포함) 최종 값은 `npm run build` 출력으로 확정한다.
 - `render-site.mjs`는 원고의 `<br>`(줄 끝)을 Markdown 줄바꿈 `\`로, `<code>`를 백틱으로 바꾼 뒤 남은 raw HTML이 있으면 빌드를 실패시킨다. `slides_en.md`에도 같은 규칙이 적용된다.
 - 상대 `.md` 링크는 GitHub blob URL로 바뀌므로 원고에서 `lab.md#앵커` 링크를 써도 된다. 빌드는 대상 파일이 있는지 보지 않는다. 앵커 규칙은 GitHub 스타일(공백→`-`, 특수문자 제거, `—`가 빠지면 `--`가 남는다)이다.
@@ -116,7 +116,7 @@
 - `_forAI`의 과목 서술은 커밋보다 늦을 수 있다(2026-11-18 Android 개편 뒤에도 12~15주 BLE 서술이 남아 있었다). 작업을 시작할 때 dev_log 최신 날짜 이후의 `git log`와 `git status`를 본다.
 - Claude Code는 `CLAUDE.md`를 읽는다. 그래서 `AGENTS.md`가 있는 폴더에 `@AGENTS.md` 한 줄짜리 `CLAUDE.md`를 둔다(2026-11-18 루트와 세 과목에 적용).
 - 저장소 밖 전역 에이전트 지침에도 "REST API 예제에는 `.http`와 `.env.example`을 함께 제공한다"는 규칙이 있다. 그 파일의 경로는 기록하지 않는다.
-- 셸의 현재 경로가 소문자 드라이브(`c:\…`)이면 홈 IoT 시뮬레이터 시험 하나가 `/` 404로 실패한다. 서버가 `realpath` 결과(`C:\…`)와 대소문자를 구분해 비교하기 때문이다(2026-11-23 확인). VS Code 터미널이 소문자로 시작하므로 `npm test`는 `cd "C:/…/teaching_repo"` 뒤에 돌린다.
+- Windows에서는 경로를 얻는 방법에 따라 드라이브 문자의 대소문자가 다르다. 셸의 현재 폴더가 `c:\…`이면 `process.cwd()`와 `fs.realpathSync`, 상대 경로로 실행한 모듈의 `import.meta.url`은 `c:`를 그대로 두고, `fs.promises.realpath`와 `fs.realpathSync.native`는 `C:`로 바꾼다(Node.js 24.18.0, 2026-11-30 확인). 홈 IoT 시뮬레이터 `server.mjs`는 `realpath` 결과를 `import.meta.url`로 만든 기준 폴더와 `startsWith`로 비교해, `03f4c7c`부터 이 조건에서 API는 정상이고 화면 파일은 모두 404였다(2026-11-23 시험 실패로 확인, 범위는 2026-11-30 확인). `6872119`에서 기준 폴더도 `realpath`로 맞췄으므로 `npm test`를 `C:` 경로로 옮겨 돌릴 필요가 없다. 경로를 비교하는 코드는 두 쪽을 같은 함수로 정규화하고, Windows에서는 `c:` 현재 폴더에서도 시험한다. 소문자 현재 폴더는 cmd의 `cd /d c:\…`로 만든다. PowerShell은 `C:`로 바꾸므로(7.6.5 확인) `node -p "process.cwd()"`로 확인하고 시험한다.
 - chrome-devtools MCP로 `prompt()`를 띄우는 화면을 열면 창이 떠 있는 동안 다음 호출이 `Network.enable timed out`으로 멈출 수 있다. 창 흐름은 처음 한 번만 실제 창으로 보고(`handle_dialog`), 나머지 화면은 `navigate_page`의 `initScript`로 `window.prompt`를 바꿔 끼워 확인한다. 원격 디버깅 Chrome은 저장소 밖 임시 프로필(`--user-data-dir`)로 띄운다(2026-11-23).
 
 ## 웹 REST와 Supabase 운영
@@ -149,6 +149,8 @@ REST Client의 `{{$dotenv ...}}`는 `.http`와 같은 폴더의 `.env`를 읽는
 `web_programming/specials/home_iot_http`는 Node.js 서버와 웹 UI로 가상 장치를 제어한다. 학생 PC의 `http://localhost:8014/`에서 GET·PATCH, 주기 조회, 단일 기준·26/29°C 히스테리시스, 통신 실패·복구를 비교한다.
 온도는 수동으로 정하는 모의 값이고 팬이 실내 온도를 낮추는 물리 모델은 없다. 실제 냉각 성능이나 센서 정밀도를 측정한 것으로 기록하지 않는다.
 상태와 제어 기록은 메모리에서 관리하며 서버 재시작 시 초기화된다. Android·오픈소스 AI가 쓰는 Python 시뮬레이터 WlEno와 코드를 섞지 않는다.
+
+이 특강의 `examples/simulator/check_ui_copy.mjs`는 `myAISkills`의 `korean-copy-style` 검사기(`claude/korean-copy-style/scripts/check_ui_copy.mjs`)에서 순수 검사 부분(규칙, 문자열 추출, 파일 고르기)만 옮긴 사본이다. 원본을 고쳐도 사본은 바뀌지 않으므로, 원본의 `SKIP_DIR`·`isUiFile`·`walk`·`checkText`가 바뀌면 사본과 이 사본을 쓰는 두 시험(홈 IoT `server.test.mjs`, Supabase 06 `request.test.mjs`)을 함께 본다. `6872119`에서 원본 0.2.3의 판정까지 맞췄고 엄격한 UTF-8 읽기는 옮기지 않았다(이력은 dev_log 2026-11-30).
 
 ## 공용 시뮬레이터 WlEno
 
