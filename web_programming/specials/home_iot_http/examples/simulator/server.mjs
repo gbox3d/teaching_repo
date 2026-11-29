@@ -113,8 +113,10 @@ export function createSimulator() {
     const candidate = path.resolve(root, relative);
     if (!candidate.startsWith(root + path.sep) || !types[path.extname(candidate)]) return reply(res, 404, { error: '화면 파일을 찾을 수 없습니다.' });
     try {
+      // realpath는 Windows 드라이브 문자를 실제 표기(C:)로 바꾼다. 기준 폴더도 realpath로 맞춰 비교한다.
       const actual = await realpath(candidate);
-      if (!actual.startsWith(root + path.sep)) return reply(res, 404, { error: '화면 파일을 찾을 수 없습니다.' });
+      const realRoot = await realpath(root);
+      if (!actual.startsWith(realRoot + path.sep)) return reply(res, 404, { error: '화면 파일을 찾을 수 없습니다.' });
       const data = await readFile(actual);
       reply(res, 200, req.method === 'HEAD' ? '' : data, types[path.extname(candidate)]);
     } catch { reply(res, 404, { error: '화면 파일을 찾을 수 없습니다.' }); }

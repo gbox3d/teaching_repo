@@ -1,7 +1,7 @@
 // 화면 문구 검사: korean-copy-style 스킬의 check_ui_copy.mjs에서 순수 검사 부분을 재사용한다.
 // 훅·git·사용자 홈 경로는 필요하지 않으므로 포함하지 않는다.
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, extname, join, relative, sep } from "node:path";
 
 // ── 규칙 ───────────────────────────────────────────────────────────────────────
 // 구어·비표준 어휘 → 표준 UI 용어. 왼쪽은 정규식(부분 일치), 오른쪽은 제안.
@@ -150,12 +150,13 @@ export function extractPy(src, acc = [], { all = true } = {}) {
 
 // ── 파일 ───────────────────────────────────────────────────────────────────────
 const KIND = { ".html": "html", ".htm": "html", ".vue": "html", ".svelte": "html", ".js": "js", ".mjs": "js", ".cjs": "js", ".ts": "js", ".tsx": "js", ".jsx": "js", ".py": "py" };
-const SKIP_DIR = /(^|\/)(node_modules|\.venv|venv|vendor|third_party|dist|build|\.git|__pycache__|test|tests|fixtures|_attic[^/]*)(\/|$)/;
+const SKIP_DIR = /(^|[\\/])(node_modules|\.venv|venv|vendor|third_party|dist|build|\.git|__pycache__|test|tests|fixtures|_attic[^\\/]*)([\\/]|$)/; // Windows 경로는 \ 로 나뉜다
 const SKIP_FILE = /(\.min\.|\.test\.|\.spec\.|^test_|_test\.py$|\.d\.ts$|^check_ui_copy\.mjs$)/;
 // Python 은 페이지를 만드는 파일(이름에 html·template·management·demo·report·page·site·web·ui)만 문자열 전부를 보고,
 // 그 밖(개발자용 CLI·점검 도구)은 HTML 을 담은 문자열만 본다 — CLI 메시지는 저장소 관례(해라체)대로 둔다.
 const PY_PAGE_RE = /(html|template|management|demo|report|page|site|web|ui)/i;
-export const isUiFile = (p) => Boolean(KIND[extname(p).toLowerCase()]) && !SKIP_DIR.test(p) && !SKIP_FILE.test(basename(p));
+// base 를 주면 건너뛸 폴더는 base 아래 경로에서만 찾는다(검사 대상이 build·test 같은 이름의 폴더 안에 있어도 검사한다).
+export const isUiFile = (p, base = null) => Boolean(KIND[extname(p).toLowerCase()]) && !SKIP_DIR.test(base ? relative(base, p) : p) && !SKIP_FILE.test(basename(p));
 
 export function extract(path, src) {
   const kind = KIND[extname(path).toLowerCase()];
@@ -167,6 +168,7 @@ export function extract(path, src) {
 
 const lineOf = (src, n) => src.split("\n")[n - 1] ?? "";
 export function checkText(path, src, onlyLines = null) {
+  src = src.normalize("NFC"); // NFD(macOS 파일 이름에서 옮긴 글 등)의 한글은 [가-힣] 에 걸리지 않는다. 줄바꿈은 그대로라 줄 번호가 같다
   const findings = [];
   const seen = new Set();
   for (const seg of extract(path, src)) {
@@ -188,10 +190,10 @@ export function checkFile(path, onlyLines = null) {
   return checkText(path, src, onlyLines);
 }
 
-export function walk(p, out = []) {
+export function walk(p, out = [], root = p) {
   let st;
   try { st = statSync(p); } catch { return out; }
-  if (st.isDirectory()) { if (!SKIP_DIR.test(p + "/")) for (const e of readdirSync(p)) walk(join(p, e), out); }
-  else if (isUiFile(p)) out.push(p);
+  if (st.isDirectory()) { if (!SKIP_DIR.test(relative(root, p) + sep)) for (const e of readdirSync(p)) walk(join(p, e), out, root); }
+  else if (isUiFile(p, root)) out.push(p);
   return out;
 }

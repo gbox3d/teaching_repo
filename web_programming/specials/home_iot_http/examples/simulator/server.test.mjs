@@ -7,8 +7,8 @@ import vm from 'node:vm';
 import { createSimulator } from './server.mjs';
 import { walk, checkFile } from './check_ui_copy.mjs';
 
-async function start(t) {
-  const server = createSimulator();
+async function start(t, create = createSimulator) {
+  const server = create();
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise((resolve) => { server.closeAllConnections(); server.close(resolve); }));
@@ -107,6 +107,16 @@ test('대시보드와 모든 실습 화면·코드를 제공한다', async (t) =
     const response = await api.get(url);
     assert.equal(response.status, 200, url);
     assert.equal(response.headers.get('cache-control'), 'no-store');
+  }
+});
+
+test('Windows 터미널의 드라이브 문자가 소문자여도 화면 파일을 제공한다', { skip: process.platform !== 'win32' }, async (t) => {
+  // 현재 폴더가 c:\…이면 import.meta.url도 c:로 시작하지만 realpath는 C:\…를 돌려준다.
+  const lower = new URL('./server.mjs', import.meta.url).href.replace(/^file:\/\/\/([A-Z]):/, (_, drive) => `file:///${drive.toLowerCase()}:`);
+  const { createSimulator: createFromLower } = await import(lower);
+  const api = await start(t, createFromLower);
+  for (const url of ['/', '/app.js', '/examples/ex01/', '/examples/student/app.js']) {
+    assert.equal((await api.get(url)).status, 200, url);
   }
 });
 
