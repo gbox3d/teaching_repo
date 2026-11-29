@@ -19,6 +19,8 @@ async function readCard(path) {
     cardName.textContent = data.cards[0].name;
     cardMeaning.textContent = data.cards[0].meaning_up;
     card.hidden = false;
+
+    console.log(data);
   } catch (error) {
     output.textContent = `요청 실패 · ${error.message}`;
   } finally {
