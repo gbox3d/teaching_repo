@@ -74,7 +74,7 @@
 | 고친 것 | 함께 고칠 곳 |
 |---|---|
 | `slides.md` | `slides_en.md`의 같은 장. 장 수를 바꾸면 `site/catalog.json`의 `web` 요약에 적힌 장 수, 두 빌드 스크립트의 `EXPECTED_SLIDES`, `check-site.mjs`의 `EXPECTED.web` |
-| 덱 추가·삭제 | 위 항목과 `EXPECTED_DECKS`, `catalog.json`의 `chapters`, [specials/README.md](specials/README.md) 또는 [weeks/README.md](weeks/README.md) 목록 |
+| 덱 추가·삭제 | 위 항목과 `EXPECTED_DECKS`, `catalog.json`의 `chapters`, [specials/README.md](specials/README.md) 또는 [weeks/README.md](weeks/README.md) 목록. 주차나 특강의 수가 바뀌면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 6개) |
 | 완성 파일(`web-weekNN/`, 3주까지 `dayN/`) | `walkthrough.md`가 인용한 코드(전문을 싣는 주는 전문, 구역만 싣는 주는 그 구역을 글자 단위로 같게), `examples/README.md`의 조립표, `lab.md`의 수정 구역, 다음 주차의 같은 파일 |
 | 주차의 시간표·필수 범위 | 그 주 `README.md`·`lab.md`·`walkthrough.md`·`slides.md`·`slides_en.md`·`examples/README.md` 여섯 곳 |
 | 홈 파일(`index.html`·`about.html`·`app.js`·`styles.css`·`images/profile.png`) | 이후 주차 완성본에 같은 파일을 넘길 때 함께 확인한다. 12·13주 홈과 내 정보는 W3.CSS CDN을 사용한다. 12주 홈은 도시별 날씨를 조회한다 |

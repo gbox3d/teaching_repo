@@ -44,17 +44,17 @@
 
 ## 현재 스냅샷
 
-기준일은 2026-11-28이고 커밋 `d0ad054`(main, `origin/main`과 같다) 기준이다. `8cc49ea` 뒤에 다른 세션이 2026-11-24~25에 커밋 7개를 올렸다(웹 12·13주 개편, 오픈소스 AI 특강 `chatbot_rag_finetune`, `wleno` PyPI 배포). 목록은 `dev_log.md`에 있다.
+기준일은 2026-11-29이고 교재 내용은 커밋 `3ccf38d` 기준이다. `8cc49ea` 뒤에 다른 세션이 2026-11-24~25에 커밋 7개를 올렸다(웹 12·13주 개편, 오픈소스 AI 특강 `chatbot_rag_finetune`, `wleno` PyPI 배포). 2026-11-29에는 웹 과목 페이지 목차와 12주 예제를 고친 커밋 2개가 더해졌다. 목록은 `dev_log.md`에 있다.
 
 - 대상 플랫폼: 공개 수업교재 저장소(GitHub `gbox3d/teaching_repo`) + GitHub Pages 슬라이드 도서관
-- 사이트: 60개 덱, 한글·영문 각 1,219장(Android 20개·378장, 웹 21개·376장, 오픈소스 AI 19개·465장). `d0ad054`의 Pages 워크플로(`npm ci` → 빌드 → `npm test` → 배포)가 성공했다. 이 HEAD에서 로컬 빌드는 다시 돌리지 않았다. `f246e24`에서 특강 `chatbot_rag_finetune`(33장)이 더해졌고, 웹은 `e513180`에서 12주 덱이 1장 늘었다.
+- 사이트: 60개 덱, 한글·영문 각 1,219장(Android 20개·378장, 웹 21개·376장, 오픈소스 AI 19개·465장). `3ccf38d`의 Pages 워크플로(`npm ci` → 빌드 → `npm test` → 배포)가 성공했다(2026-11-29). 이 HEAD에서 로컬 빌드는 다시 돌리지 않았다. `f246e24`에서 특강 `chatbot_rag_finetune`(33장)이 더해졌고, 웹은 `e513180`에서 12주 덱이 1장 늘었다.
 - 메인 엔트리포인트: `README.md`(교재 색인), `scripts/render-site.mjs`(빌드), `scripts/check-site.mjs`(검증), `site/catalog.json`(덱 목록)
 - 비공개 짝 저장소: `univ_scoring_works/teaching_materials_private/`(강의 대본·실습 해답·평가 자료)
 
 | 과목 | 지금 구조 | 2026-11-19 이후 변경 |
 |---|---|---|
 | 모바일프로그래밍(Android) | 1~3주 `StudentCard`, 4~10주 SmartIO, 11~15주 새 앱 RoomControl을 PC 시뮬레이터 WlEno와 AAR(`wleno-android-0.1.0.aar`)로 수업한다(커밋 `738c81f`). 옛 11~15주(연락처·BLE 보드)는 `specials/legacy_week11~15`의 보존 특강 1~5다 | WlEno 2.0.0에 맞춘 문서(`python main.py`, 연결·해제 때 상태 유지)와 11~15주 예제의 주소 오류 표시 지우기(`543ab2e`) |
-| 웹프로그래밍 | 15주 방명록 확장(10주 배열, 11주 객체·JSON 저장, 12주 타이머와 공개 API GET, 13주 방명록 CRUD, 14주 수정·삭제 결과 확인, 15주 기말 실기). 특강은 배열 심화, 지도, Supabase 방명록, 신시사이저, HTTP 홈 IoT, hash SPA 여섯 개다. 13주는 Git 제외 `config.json`에서 주소·공개 키·`BOOK_ID`를 읽는다. 12주 선택 방명록·14·15주·hash SPA 04·Supabase 특강은 `config.example.js`(주소·`BOOK_ID`)를 읽고 공개 키를 처음 열 때 묻는 창으로 받아 localStorage에 둔다. 편집 키는 없어졌고 공용 공개 키로 모든 태그의 글을 수정·삭제할 수 있다 | C01 개편(`393c757`), W3.CSS 예제와 12·13주 실습 정리(`b1d2aa4`), 검토 기록 Git 제외(`116c8e8`). 설정 패널 삭제와 공개 키 localStorage·**공개 키 지우기**, 12주 타이머 예제 `ex01b`~`ex01d`(`8cc49ea`). 12주 공개 API(환율·타로·공휴일)와 13주 `week13_guestbook_crud`, 편집 키 폐지(`bd02eaa`). 12주 선택 예제 `ex07` 도시별 기온과 슬라이드의 전체 요청 주소(`e513180`) |
+| 웹프로그래밍 | 15주 방명록 확장(10주 배열, 11주 객체·JSON 저장, 12주 타이머와 공개 API GET, 13주 방명록 CRUD, 14주 수정·삭제 결과 확인, 15주 기말 실기). 특강은 배열 심화, 지도, Supabase 방명록, 신시사이저, HTTP 홈 IoT, hash SPA 여섯 개다. 13주는 Git 제외 `config.json`에서 주소·공개 키·`BOOK_ID`를 읽는다. 12주 선택 방명록·14·15주·hash SPA 04·Supabase 특강은 `config.example.js`(주소·`BOOK_ID`)를 읽고 공개 키를 처음 열 때 묻는 창으로 받아 localStorage에 둔다. 편집 키는 없어졌고 공용 공개 키로 모든 태그의 글을 수정·삭제할 수 있다 | C01 개편(`393c757`), W3.CSS 예제와 12·13주 실습 정리(`b1d2aa4`), 검토 기록 Git 제외(`116c8e8`). 설정 패널 삭제와 공개 키 localStorage·**공개 키 지우기**, 12주 타이머 예제 `ex01b`~`ex01d`(`8cc49ea`). 12주 공개 API(환율·타로·공휴일)와 13주 `week13_guestbook_crud`, 편집 키 폐지(`bd02eaa`). 12주 선택 예제 `ex07` 도시별 기온과 슬라이드의 전체 요청 주소(`e513180`). 과목 페이지 목차를 주차별 수업과 특강 두 묶음으로 나눔(`9202f5d`), 12주 `ex05`·`ex06` 보완(`3ccf38d`) |
 | 오픈소스 AI 응용 | 15주. 10~15주는 시뮬레이터 제어, 초소형 툴 호출 모델, 제어 LoRA, Streamlit 제어 화면, 챗봇 과제와 AI 성능 평가로 바뀌었다(커밋 `0b2048c`, `29a667a`). 사이트 특강은 `huggingface_hub`·`pytorch_basics`·`chatbot_rag_finetune`·`reasoning_tips`이고, 옛 10~13주 원고는 `specials/project_delivery/`(사이트 미등록)에 보존했다 | 10~13주 문서를 WlEno 2.0.0에 맞춤(`543ab2e`). 7주 GGUF 확인(`da9403b`), 기말 챗봇 평가셋 v1.1(`3b61866`), 9주 Streamlit 실행·빈 답변 처리(`9d42398`, `97aa3cd`), 추론 원문 관찰 복습 특강(`f5d0dc1`). 기말 챗봇 개선 특강(평가·RAG·LoRA·추론 버그, `f246e24`). 10주는 PyPI의 `wleno`를 `uv sync --locked`로 설치하고 학생용 ZIP을 릴리스에 올림(`378745a`, `b821770`, `d0ad054`) |
 | 공용 도구 | `tools/wleno`(LAN 시뮬레이터 2.0.0, Android AAR 프로젝트), `tools/bleuno-control`(제어·평가 패키지), `tools/pyproject.toml`(두 폴더를 묶은 PyPI 패키지 `wleno` 0.1.0), `tools/github-classroom-pc-reset` | `tools/wleno`를 모듈 7개·시험 35개·REST Client 예제로 다시 작성(`sim.py`·uv 설정 삭제), `tools/bleuno-control`의 프롬프트·설명 수정(`543ab2e`). `wleno` 패키지와 PyPI 게시 워크플로(`b3f25da`). 릴리스 `wleno-v0.1.0`과 PyPI 게시 성공(2026-11-25) |
 
