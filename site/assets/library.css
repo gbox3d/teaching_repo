@@ -987,7 +987,7 @@ svg {
   font-size: 0.57rem;
 }
 
-.chapter-card h3 {
+.chapter-card :is(h3, h4) {
   margin: 0;
   font-size: 1rem;
   letter-spacing: -0.035em;

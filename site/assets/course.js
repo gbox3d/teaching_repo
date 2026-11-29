@@ -5,7 +5,12 @@
   const catalogUrl = new URL("catalog.json", courseRoot);
   const LANGUAGE_KEY = "teaching-language";
   const LANGUAGES = ["ko", "en"];
+  const WEB_GROUPS = [
+    { id: "weeks", type: "week" },
+    { id: "specials", type: "special" },
+  ];
   const elements = {
+    contentsLinks: document.querySelector("#contents-links"),
     searchForm: document.querySelector("#search-form"),
     searchInput: document.querySelector("#chapter-search"),
     clearSearch: document.querySelector("#clear-search"),
@@ -49,6 +54,8 @@
     ko: {
       pageTitle: (title) => `${title} · 강의 교재`,
       chapter: "단원",
+      weeks: "주차별 수업",
+      specials: "특강",
       untitled: "제목 없는 단원",
       special: "특별 자료",
       defaultDescription: "해당 단원의 강의 슬라이드입니다.",
@@ -77,6 +84,8 @@
     en: {
       pageTitle: (title) => `${title} · Lecture Notes`,
       chapter: "Chapter",
+      weeks: "Weekly classes",
+      specials: "Special lectures",
       untitled: "Untitled chapter",
       special: "Special",
       defaultDescription: "Lecture slides for this chapter.",
@@ -188,10 +197,10 @@
     const card = createElement("article", `chapter-card${href ? "" : " chapter-card--planned"}`);
     const topLine = createElement("div", "chapter-topline");
     topLine.append(createElement("span", "chapter-label", label));
-    if (chapter.type === "special") topLine.append(createElement("span", "chapter-type", text("special")));
+    if (chapter.type === "special" && state.course.id !== "web") topLine.append(createElement("span", "chapter-type", text("special")));
     if (version.koreanOnly && href) topLine.append(createElement("span", "chapter-type", text("koreanOnly")));
 
-    const heading = createElement("h3");
+    const heading = createElement(state.course.id === "web" ? "h4" : "h3");
     heading.append(href ? newTabLink("chapter-link", title, href, text("openSlides", label, title)) : createElement("span", "", title));
     const description = createElement("p", "", textValue(localized(chapter, "description"), text("defaultDescription")));
     const footer = createElement("div", "chapter-footer");
@@ -220,8 +229,31 @@
   }
 
   function requestedWeek(query) {
-    const match = query.match(/^0*(\d+)\s*주차$/) || query.match(/^week\s*0*(\d+)$/);
+    const match = query.match(/^0*(\d+)\s*주(?:차)?$/) || query.match(/^week\s*0*(\d+)$/);
     return match ? Number(match[1]) : null;
+  }
+
+  function chapterGrid(chapters) {
+    const grid = createElement("div", "chapter-grid");
+    chapters.forEach((chapter) => grid.append(createChapterCard(chapter)));
+    return grid;
+  }
+
+  function webContents(chapters) {
+    const contents = document.createDocumentFragment();
+    for (const { id, type } of WEB_GROUPS) {
+      const items = chapters.filter((chapter) => chapter.type === type);
+      if (!items.length) continue;
+      const section = createElement("section", "chapter-group");
+      section.id = id;
+      section.tabIndex = -1;
+      const heading = createElement("h3", "", text(id));
+      heading.id = id + "-title";
+      section.setAttribute("aria-labelledby", heading.id);
+      section.append(heading, chapterGrid(items));
+      contents.append(section);
+    }
+    return contents;
   }
 
   function renderChapters() {
@@ -239,9 +271,8 @@
       const haystack = normaliseText(searchable.filter(Boolean).join(" "));
       return terms.every((term) => haystack.includes(term));
     });
-    const grid = createElement("div", "chapter-grid");
-    chapters.forEach((chapter) => grid.append(createChapterCard(chapter)));
-    elements.chapterList.replaceChildren(chapters.length ? grid : createEmptyState());
+    const renderContents = state.course.id === "web" ? webContents : chapterGrid;
+    elements.chapterList.replaceChildren(chapters.length ? renderContents(chapters) : createEmptyState());
     elements.chapterList.setAttribute("aria-busy", "false");
     elements.clearSearch.hidden = !state.query;
     elements.resetSearch.hidden = !state.query;
@@ -274,6 +305,18 @@
       node.textContent = textValue(localized(state.course, node.dataset.courseField), node.textContent);
     });
     document.title = text("pageTitle", textValue(localized(state.course, "title"), state.course.title));
+    if (state.course.id === "web") {
+      const links = WEB_GROUPS.map(({ id, type }) => {
+        const count = state.course.chapters.filter((chapter) => chapter.type === type).length;
+        const link = createElement("a", type === "week" ? "button button--primary" : "button button--quiet", `${text(id)} (${count})`);
+        link.href = "#" + id;
+        link.addEventListener("click", () => {
+          if (state.query) resetSearch();
+        });
+        return link;
+      });
+      elements.contentsLinks.replaceChildren(...links);
+    }
   }
 
   function applyLanguage() {
@@ -335,6 +378,9 @@
       state.course = course;
       state.query = elements.searchInput.value;
       applyLanguage();
+      if (course.id === "web" && WEB_GROUPS.some(({ id }) => window.location.hash === "#" + id)) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+      }
     } catch (error) {
       showError(error);
     }

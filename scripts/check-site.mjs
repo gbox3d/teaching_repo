@@ -276,6 +276,18 @@ async function checkCourseCatalog(course, updated) {
     isDeepStrictEqual(catalog, expected),
     `${relative}: standalone catalog must contain only this course with local chapter links`,
   );
+  if (course.id === "web" && Array.isArray(catalog.chapters)) {
+    const weeks = catalog.chapters.filter((chapter) => chapter.type === "week");
+    const specials = catalog.chapters.filter((chapter) => chapter.type === "special");
+    check(weeks.length === 15 && specials.length === 6, `${relative}: expected 15 weeks and 6 special lectures`);
+    for (const [index, week] of weeks.entries()) {
+      const number = index + 1;
+      check(
+        week.label === `${number}주차` && week.en?.label === `Week ${number}`,
+        `${relative}: ${week.id} must be listed as week ${number} in both languages`,
+      );
+    }
+  }
   for (const chapter of catalog.chapters ?? []) {
     await localTarget(filename, chapter.href, "href");
     if (chapter.hrefEn) await localTarget(filename, chapter.hrefEn, "href");

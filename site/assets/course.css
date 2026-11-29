@@ -61,6 +61,12 @@
   box-shadow: -6px 6px 0 var(--surface-raised);
 }
 
+.course-contents-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .course-facts-label {
   margin-bottom: 20px;
   padding-bottom: 15px;
@@ -146,6 +152,23 @@
 .course-page .chapter-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.chapter-group {
+  scroll-margin-top: 20px;
+}
+
+.chapter-group + .chapter-group {
+  margin-top: 40px;
+}
+
+.chapter-group > h3 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.chapter-group .chapter-card p {
+  display: block;
 }
 
 .course-page .chapter-card {
