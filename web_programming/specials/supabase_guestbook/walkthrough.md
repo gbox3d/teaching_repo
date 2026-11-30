@@ -265,7 +265,7 @@ POST를 student02로 보내고 GET의 방명록 조건도 student02로 바꾸어
 07은 방명록 사용 흐름을 확인하는 화면이다. HTTP 메서드·JSON 본문을 직접 바꾸는 실험은 06을 사용한다.
 
 실험 화면에서 API가 동작하면 정규 교재의 UI를 자신의 서버에 연결한다.
-13주 완성본에서는 `guestbook.html` 옆의 `config.example.json`을 `config.json`으로 복사하고 7단계의 주소·공개 키·태그를 넣는다. 12주 선택 예제와 14주 완성본은 `config.example.js`의 `API_BASE_URL`과 `BOOK_ID`를 사용한다. 같은 `http://localhost:8000`에서 열면 이 두 예제는 7단계에서 브라우저에 저장한 공개 키를 함께 쓴다.
+13주 완성본에서는 `guestbook.html` 옆의 `config.example.json`을 `config.json`으로 복사하고 7단계의 주소·공개 키·태그를 넣는다. 12주 선택 예제는 `config.example.js`의 `API_BASE_URL`과 `BOOK_ID`를 사용한다. 같은 `http://localhost:8000`에서 열면 이 예제는 7단계에서 브라우저에 저장한 공개 키를 그대로 쓴다.
 
 13주 화면을 확인할 때, 실행 중인 정적 서버를 Ctrl+C로 중지한 뒤 다음 명령을 실행한다.
 현재 폴더: 교재 저장소 최상위.
@@ -276,13 +276,6 @@ node web_programming/tools/static-server/server.mjs web_programming/weeks/week13
 
 `http://localhost:8000/guestbook.html`에서 글 한 건을 저장하고 목록에서 글 번호를 찾는다. 그 글의 내용을 수정하고 같은 글 번호로 삭제한다.
 
-14주 화면은 다음과 같이 실행한다.
-
-```powershell
-node web_programming/tools/static-server/server.mjs web_programming/weeks/week14_project_presentation/examples/day2/web-week14 8000
-```
-
-같은 태그에서 실험용 글 하나를 수정하고 그 행의 삭제 버튼으로 지운다.
 서버 id로 지정한 글만 바뀌는지 새로고침 후 확인한다.
 실험 도구와 방명록 UI가 같은 API 계약을 사용한다는 것을 비교한다.
 

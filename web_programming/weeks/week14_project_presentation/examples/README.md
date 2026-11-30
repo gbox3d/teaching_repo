@@ -1,19 +1,52 @@
-# 14주차 예제 안내
+# 14주차 예제 · Todo 앱으로 배우는 SPA 기법과 React 소개
 
-1일차 DELETE, 2일차 PATCH를 다룬다. 양일 강의·시연 60분+학생 실습 30분이다. 비교 예제는 폴더째 배부하며 전체 재입력은 필수가 아니다.
+서버 없이 할 일 목록 한 페이지를 만든다. 1차시는 배열 상태를 바꾸고 `showList()`로 다시 그리며 localStorage에 저장한다. 2차시는 주소의 `#` 뒤 값으로 화면을 고르고, 같은 목록을 React로 만든다. `fetch`와 방명록 API는 쓰지 않는다.
 
-| 예제 | 구분 | 확인·학생 수정 |
+| 예제 | 차시·구간 | 구분 | 열면 보이는 것 | 학생 빈칸 |
+|---|---|---|---|---|
+| [day1/ex01_todo_list](day1/ex01_todo_list/README.md) · [화면](day1/ex01_todo_list/index.html) | 1차시 5–30분 | 강의자 시연 | 예시 두 줄, 추가하면 목록 끝에 한 줄 | 빈칸 1 참고 |
+| [day1/ex02_todo_done](day1/ex02_todo_done/README.md) · [화면](day1/ex02_todo_done/index.html) | 1차시 30–45분 | 강의자 시연 | 체크 상자로 완료(흐림), 줄마다 삭제 | 빈칸 2·3 참고 |
+| [day1/ex03_todo_save](day1/ex03_todo_save/README.md) · [화면](day1/ex03_todo_save/index.html) | 1차시 45–55분, 실습 | 시연·필수 실습 시작점 | 새로고침해도 남는 목록 | `app.start.js`의 빈칸 1·2·3 |
+| [day2/ex04_hash](day2/ex04_hash/README.md) · [화면](day2/ex04_hash/index.html) | 2차시 5–15분 | 강의자 시연 | 버튼으로 바뀌는 `location.hash`와 `hashchange` 횟수 | 없음 |
+| [day2/ex05_todo_filter](day2/ex05_todo_filter/README.md) · [화면](day2/ex05_todo_filter/index.html) | 2차시 15–30분 | 강의자 시연 | 전체·할 일·완료 메뉴와 남은 개수(고정 예시 배열) | 빈칸 4·5 참고 |
+| [day2/ex06_react_hello](day2/ex06_react_hello/README.md) · [화면](day2/ex06_react_hello/index.html) | 2차시 30–40분 | 강의자 시연 | React가 그린 상자 하나 | 없음 |
+| [day2/ex07_react_todo](day2/ex07_react_todo/README.md) · [화면](day2/ex07_react_todo/index.html) | 2차시 40–50분, 실습 | 시연·필수 실습 | React로 만든 할 일 목록 | `index.start.html`의 빈칸 6 |
+| [day2/web-week14](day2/web-week14/README.md) · [화면](day2/web-week14/index.html) | 2차시 15–30분, 실습 | 완성본·필수 실습 시작점 | 저장하는 할 일 목록과 hash 필터, React판 링크 | `app.start.js`의 빈칸 4·5 |
+
+ex01·ex02·ex05는 저장하지 않아 새로고침하면 예시 배열로 돌아간다. 저장 키는 ex03이 `week14-ex03-todos`, `web-week14`가 `week14-todos`라 같은 localhost에서 열어도 섞이지 않는다.
+
+## 외부 파일
+
+모든 화면은 [W3.CSS 4.1.0](https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css)을 CDN에서 읽는다. 완료한 줄은 `w3-opacity`로 흐리게, 지금 메뉴는 `w3-blue`로 표시한다. 별도 CSS는 없다.
+
+React 예제(ex06·ex07·`web-week14/react`)는 다음 세 주소를 CDN에서 읽는다. 설치·빌드는 하지 않는다. 배치와 Console에 보이는 줄은 [ex06 README](day2/ex06_react_hello/README.md)에 있다.
+
+- [React 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js)
+- [ReactDOM 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js)
+- [Babel 7.29.13](https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js)
+
+## 조립표
+
+`web-week14/app.js`의 각 부분이 어느 예제에서 왔는지 보여 준다.
+
+| `web-week14/app.js`의 부분 | 처음 나오는 예제 | 학생이 쓰는 줄 |
 |---|---|---|
-| [day1/ex01](day1/ex01/index.html) | 강의자 시연 | 배열 순서를 바꿔 인덱스와 서버 ID 비교 |
-| [day1/ex02](day1/ex02/index.html) | DELETE 비교·필수 수정 참고 | 대상 URL·method·헤더 3곳 |
-| [day2/ex03](day2/ex03/index.html) | PATCH 비교·필수 수정 참고 | 대상 URL·JSON 본문·같은 ID 재조회 3곳 |
-| [day2/ex04](day2/ex04/index.html) | 시연·선택 | 같은 ID의 변경 전·후 GET |
-| [web-week14](day2/web-week14/guestbook.html) | 제공 조립본·실습 결과 | guestbook.js에서 양일 지정한 3곳씩 수정 |
+| 할 일 객체 `{ id: Date.now(), text: text, done: false }`, 폼 제출 | ex01 | 없음 |
+| `showList()`의 줄 만들기(체크 상자, 글자, `w3-opacity`, `list.append`) | ex01 | 빈칸 1 |
+| `findTodoIndex(id)`, 완료 `change`, 삭제 `splice` | ex02 | 빈칸 2·3 |
+| `loadList()`·`saveList()`와 저장 값 검사 | ex03 | 없음(빈칸 2·3 안의 `saveList();`) |
+| 메뉴 버튼의 `location.hash = …`, `window.addEventListener('hashchange', showList)` | ex04(`hashchange`), ex05(`showList` 연결) | 없음 |
+| `getFilter()`·`showMenu(filter)` | ex05 | 없음 |
+| `isVisible(todo, filter)` | ex05 | 빈칸 4 |
+| 남은 개수 `left`와 `count.textContent` | ex05 | 빈칸 5 |
 
-각 REST 폴더에는 `README.md`, `requests.http`, `.env.example`이 있다. 예제만 새 Git 저장소에 복사했다면 그 저장소 최상위의 `.gitignore`에 `.env` 한 줄을 추가한다. REST Client humao.rest-client에서 .env를 준비하고 **Send Request**로 about → help → GET → 변경 → 같은 ID GET을 진행한다. 브라우저가 읽는 config.example.js와 .env는 별개다. 공개 키는 예제를 여는 주소마다 처음 한 번 묻는 창에 넣으며 새로고침해도 남는다. 잘못 넣었으면 제목 아래 [공개 키 지우기]를 누르고 다시 넣는다.
+`web-week14/react/index.html`은 `ex07_react_todo/index.html`과 같은 파일이다. 저장소 루트에서 `git hash-object`로 두 해시가 같은지 본다.
 
-## 제공 코드와 배포
+## 13주와 달라진 것
 
-config.example.js는 API 주소·방명록 번호를 정하고, 공개 키를 처음 한 번 물어 localStorage에 저장하며 [공개 키 지우기] 버튼 동작을 붙이는 설정 파일, guestbook.js는 GET·POST·PATCH·DELETE 전체 동작이다. 키·초기화·실패 복구·늦은 응답 보호는 제공 코드이며 평가 대상이 아니다. REST 예제는 [W3.CSS 4.1.0](https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css)을 CDN에서 읽는다. 홈·내 정보는 styles.css를 쓴다.
-
-완성본 기본 배포 파일은 [완성본 README](day2/web-week14/README.md#기본-배포-파일)에 명시했다. 옛 다중 동작 JS는 이동 안내만 남겼고 HTML에서 읽지 않는다. 이전 projects.html·projects.js·about.js와 프로젝트 데이터·그림·옛 캡처는 배포하지 않는다. day1/ex03 저장 예제는 11주 이동 안내로 남겼으며 현재 14주 실습이 아니다. day1/ex02/message.json도 이전 부속 파일로 배포에서 제외한다.
+| 13주 `web-week13` | 14주 `web-week14` |
+|---|---|
+| 방명록 세 페이지(`index.html`·`about.html`·`guestbook.html`), 메뉴마다 HTML을 다시 받는다 | 할 일 목록 한 페이지, 메뉴는 주소의 `#` 뒤만 바꾼다 |
+| 서버(방명록 API)에 저장, `fetch`·`await` | 브라우저 localStorage에 저장, `fetch` 없음 |
+| 글 번호 `id`는 서버가 만든다 | 할 일 `id`는 `Date.now()`로 브라우저가 만든다 |
+| `config.json`의 주소·공개 키·방명록 번호 | 설정 파일 없음 |

@@ -1,41 +1,39 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>my-web</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <header>
-      <h1>student01의 웹 연습장</h1>
-      <nav>
-        <a href="index.html">홈</a>
-        <a href="about.html">내 정보</a>
-        <a href="guestbook.html">방명록</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>web-week14 · 할 일 목록</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="w3-light-grey">
+  <header class="w3-container w3-teal w3-padding-16">
+    <h1>할 일 목록</h1>
+  </header>
+  <main class="w3-content w3-padding">
+    <section class="w3-container w3-card w3-white w3-margin-top">
+      <form id="todo-form">
+        <p>
+          <label for="todo-text">할 일</label>
+          <input id="todo-text" class="w3-input w3-border" type="text" maxlength="50">
+        </p>
+        <p><button class="w3-button w3-teal" type="submit">추가</button></p>
+      </form>
+      <p id="notice" class="w3-text-red" aria-live="polite"></p>
+    </section>
+    <section class="w3-container w3-card w3-white w3-margin-top">
+      <nav class="w3-bar w3-margin-top" aria-label="목록 보기">
+        <button class="w3-bar-item w3-button" id="all-button" type="button">전체</button>
+        <button class="w3-bar-item w3-button" id="active-button" type="button">할 일</button>
+        <button class="w3-bar-item w3-button" id="done-button" type="button">완료</button>
       </nav>
-    </header>
-    <main>
-      <div class="card" id="greeting">인사말을 준비 중입니다.</div>
-      <div>
-        <button id="hello-button" type="button">인사 바꾸기</button>
-        <button id="dark-button" type="button">다크 모드</button>
-      </div>
-      <div class="card" id="count">클릭 0회</div>
-      <h2>소개</h2>
-      <img src="images/profile.png" alt="student01의 프로필 그림" width="160">
-      <p class="card">웹프로그래밍을 배우는 <strong>student01</strong>입니다.</p>
-      <p class="card">이 페이지는 수업 시간에 한 주씩 늘려 갑니다.</p>
-      <h2>취미</h2>
-      <ul class="card">
-        <li>사진 찍기</li>
-        <li>보드게임</li>
-        <li>저녁 산책</li>
-      </ul>
-    </main>
-    <footer>
-      <p>수업용 연습 페이지 · student01</p>
-    </footer>
-  </body>
+      <ul id="list" class="w3-ul"></ul>
+      <p id="count" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="w3-container w3-center w3-text-grey w3-padding-16">
+    <p><a href="react/index.html">React로 만든 할 일 목록</a> · student01</p>
+  </footer>
+</body>
 </html>

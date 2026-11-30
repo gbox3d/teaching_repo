@@ -217,4 +217,4 @@ button.addEventListener('click', function () {
 
 [완성 방명록](examples/day2/web-week13/guestbook.html) · [완성본 requests.http](examples/day2/web-week13/requests.http)
 
-14주에는 글 세 개 중 가운데 하나를 지우고, 남은 두 글의 번호도 확인한다.
+14주에는 서버 없이 할 일 목록 앱을 만들며 한 페이지 안에서 화면을 바꾼다.

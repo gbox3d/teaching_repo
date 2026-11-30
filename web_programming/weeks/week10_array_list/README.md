@@ -49,7 +49,7 @@ node web_programming/tools/static-server/server.mjs web_programming/weeks/week10
 
 ## 다음 수업 연결
 
-11주에는 객체 필드를 읽고 문자열→JSON→폼 저장·불러오기를 실습한다. 전체 저장 방명록은 제공 시연본이다. 이번 문자열 배열 방명록을 학생이 모두 저장 기능으로 재작성하는 과제로 넘기지 않는다. 12~14주는 강의자가 준비한 공용 API를 호출하고, Supabase 서버 구축과 SPA 전환은 별도 특강이다.
+11주에는 객체 필드를 읽고 문자열→JSON→폼 저장·불러오기를 실습한다. 전체 저장 방명록은 제공 시연본이다. 이번 문자열 배열 방명록을 학생이 모두 저장 기능으로 재작성하는 과제로 넘기지 않는다. 12·13주는 강의자가 준비한 공용 API를 호출하고, Supabase 서버 구축과 방명록 SPA 전환은 별도 특강이다.
 
 [실습지](lab.md) · [따라하기](walkthrough.md) · [한글 슬라이드](slides.md) · [영문 슬라이드](slides_en.md)
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ex06 React 첫 화면</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+</head>
+<body class="w3-content w3-padding">
+  <h1>ex06 React 첫 화면</h1>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js"></script>
+  <script type="text/babel">
+    function App() {
+      const owner = 'student01';
+      const count = 3;
+      return (
+        <div className="w3-panel w3-pale-blue">
+          <p>{owner} · 할 일 {count}개</p>
+          <p>이 상자는 React가 그렸습니다.</p>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

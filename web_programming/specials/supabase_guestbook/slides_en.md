@@ -231,4 +231,4 @@ Record the local rehearsal separately from observations on the shared Supabase p
 
 [07 Complete guestbook](examples/07_guestbook_complete/index.html) · [requests.http](examples/07_guestbook_complete/requests.http) · [Walkthrough](walkthrough.md) · [Research lab](lab.md)
 
-[Week 12 GET](../../weeks/week12_fetch_json/README.md) · [Week 13 CRUD](../../weeks/week13_guestbook_crud/README.md) · [Week 14 edit/delete](../../weeks/week14_project_presentation/README.md)
+[Week 12 GET](../../weeks/week12_fetch_json/README.md) · [Week 13 CRUD](../../weeks/week13_guestbook_crud/README.md)

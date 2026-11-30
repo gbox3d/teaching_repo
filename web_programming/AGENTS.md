@@ -20,7 +20,7 @@
 
 15주, 주 2회, 회당 90분이다. 일반 27차시는 강의·시연 60분과 학생 실습 30분이고, 8·15주 2차시는 안내 30분과 실기 60분, 9주 2차시는 안내 5분·발표 75분·피드백 10분이다. 1~6주는 자체 CSS를 쓰고 7주부터 W3.CSS 4.1.0을 cdnjs CDN으로 읽는다.
 
-방명록 하나를 주차마다 넓힌다. 3주 폼에서 시작해 7주에 W3.CSS로 바꾸고 최신 글이 위에 오는 피드를 붙인다. 10주 배열 목록, 11주 객체·JSON·폼 저장, 12주 공개 API GET·Promise, 13주 방명록 CRUD, 14주 수정·삭제 결과 확인을 거쳐 15주 기말 실기로 끝난다. 4주부터 매주 새 저장소 `web-weekNN`을 쓰며, 방명록을 이어 가는 주에는 `examples/day2/web-weekNN/`을 다음 주 시작점으로 쓴다. 12주 필수 결과물은 나라별 공휴일 조회 화면이다. `web-week12`는 홈의 기온 조회와 브라우저 방명록을 담은 통합 예제이며, 서버 방명록 조회도 선택 실습으로 제공한다.
+방명록 하나를 주차마다 넓힌다. 3주 폼에서 시작해 7주에 W3.CSS로 바꾸고 최신 글이 위에 오는 피드를 붙인다. 10주 배열 목록, 11주 객체·JSON·폼 저장, 12주 공개 API GET·Promise, 13주 방명록 CRUD를 거쳐 15주 기말 실기로 끝난다. 14주는 방명록 대신 서버 없는 할 일 목록 한 페이지로 SPA 기법(상태로 다시 그리기, hash로 화면 고르기)과 React를 소개한다. 4주부터 매주 새 저장소 `web-weekNN`을 쓰며, 방명록을 이어 가는 주에는 `examples/day2/web-weekNN/`을 다음 주 시작점으로 쓴다. 12주 필수 결과물은 나라별 공휴일 조회 화면이다. `web-week12`는 홈의 기온 조회와 브라우저 방명록을 담은 통합 예제이며, 서버 방명록 조회도 선택 실습으로 제공한다.
 
 ## 폴더와 파일의 역할
 
@@ -31,15 +31,14 @@
 | `walkthrough.md` | 처음부터 따라 하는 단계. 4~6·11·14주는 그 주에 바뀐 완성 파일을 전문으로 인용한다. 12주는 타이머 예제(ex01b~ex01d)에서 `.then()`과 `await`를, 같은 GET에서 Promise 체인과 `async`/`await` 코드를 대조한다. 7·9·10·13주는 고칠 구역을 보여 준다 |
 | `lab.md` | 30분 시간표, 학생 수정 구역, 막혔을 때 표, 제출물. 평가 차시는 별도 시간표 |
 | `examples/README.md` | 비교 예제 표(필수·시연·선택), 조립표, 주차 간 변경표 |
-| `examples/dayN/exNN/` | 개념 하나의 예제. `index.html`·`app.js`, 5주부터는 예제별 `README.md`(기대 결과와 조작) |
+| `examples/dayN/exNN/` | 개념 하나의 예제. `index.html`·`app.js`, 5주부터는 예제별 `README.md`(기대 결과와 조작). 14주 React 예제(`day2/ex06_react_hello`·`day2/ex07_react_todo`)는 `app.js` 없이 `index.html` 안의 `<script type="text/babel">`에 JSX를 둔다 |
 | `examples/day2/web-weekNN/` | 그 주 완성본(4주부터). 3주까지는 `examples/dayN/`이 그날의 `my-web` 전체다 |
 | `*.start.js`, `*.start.html`, `README.start.md` | 학생 시작 틀. 완성 파일과 따로 둔다 |
 | `before.html`, `guestbook.before.html` | 7주 W3.CSS 변환 전 비교본(7주 `day1/ex01`, 7·9주 완성본) |
 | `exam_structure.md`, `rubric.md`, `project_brief.md`, `demo_outline.md` | 평가 문서. 8주(`exam_structure`·`rubric`), 9주(`project_brief`·`rubric`), 14주(`project_brief`·`rubric`·`demo_outline`, 별도 과제 안내), 15주(`rubric`) |
 | `weeks/week08_midterm/examples/w01_*`~`w07_*` | 1~7주 문제은행. 15주도 이 폴더를 다시 쓴다 |
 | `weeks/week15_final_exam/examples/w09_*`~`w14_*` | 9~14주 문제은행. `w12_fetch_cards`·`w13_text_safe`·`w14_readme_images`는 옛 주소를 위한 이동 안내만 남은 폴더다 |
-| REST 예제 폴더 | API를 호출하는 폴더에는 `requests.http`와 `README.md`를 둔다. 12주 필수 예제는 키 없는 URL을 요청 파일에 적는다. 13주는 `config.example.json`·`load-config.js`·`.env.example`을 둔다. 12주 선택 방명록, 14·15주와 hash SPA 특강 04는 `config.example.js`와 `.env.example`을 쓴다. Git 제외 규칙은 저장소 루트 `.gitignore`에서 관리한다 |
-| 주석만 남은 `submit.js`·`edit.js` 등 | 13·14주에서 동작을 옮긴 뒤 옛 경로에 남긴 이동 안내. HTML에서 읽지 않는다. 14주 `day1/ex01`의 `config.example.js`도 서버를 부르지 않는 예제라 주석만 남긴 안내다 |
+| REST 예제 폴더 | API를 호출하는 폴더에는 `requests.http`와 `README.md`를 둔다. 12주 필수 예제는 키 없는 URL을 요청 파일에 적는다. 13주는 `config.example.json`·`load-config.js`·`.env.example`을 둔다. 12주 선택 방명록, 15주와 hash SPA 특강 04는 `config.example.js`와 `.env.example`을 쓴다. 14주는 서버를 부르지 않아 설정 파일이 없다. Git 제외 규칙은 저장소 루트 `.gitignore`에서 관리한다 |
 | `specials/NAME/` | README·slides·slides_en·walkthrough·lab·examples(`kakao_aerial_map`에는 walkthrough가 없다) |
 | `shared/` | `README.md`(W3.CSS CDN 연결, 정규 REST 예제의 설정 안내) |
 | `tools/static-server/` | 수업용 정적 서버 `server.mjs`와 시험 `server.test.mjs` |
@@ -48,7 +47,7 @@
 
 이름 규칙은 다음과 같다.
 
-- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 7주 CSS 응용과 14주 PATCH·DELETE는 기존 폴더 `week07_form_input`, `week14_project_presentation`을 사용한다.
+- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 7주 CSS 응용과 14주 할 일 목록·SPA·React는 기존 폴더 `week07_form_input`, `week14_project_presentation`을 사용한다.
 - 예제 번호는 한 주 안에서 이어 센다(1일차 `ex01`~, 2일차는 그다음 번호부터). 문제 폴더는 `wNN_주제`이고 NN은 출처 주차다.
 - 예시 계정은 `student01`, 이메일은 `student01@example.com`, 저장소는 3주까지 `my-web`, 4주부터 `web-weekNN`이다.
 
@@ -59,13 +58,13 @@
 - 기본 예제는 학생이 입력하고 버튼을 눌러 결과를 화면에서 확인할 수 있게 만든다. 콘솔 출력만으로 사용자 동작을 대신하지 않는다.
 - 예제를 기본 동작부터 단계별 폴더로 나누고, 확장 기능은 기본 예제와 구분한다. 필수 수정, 강의자 시연, 선택 연습을 README·lab에 구분해 적는다.
 - W3.CSS는 cdnjs의 버전 고정 주소 `https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css`로 연결한다. 입력창·버튼·목록은 HTML과 W3.CSS 클래스로 작성한다. 이교수님이 해당 실습에 별도 CSS를 쓰라고 직접 지시한 경우에만 추가한다. 그 지시가 없으면 별도 스타일시트, HTML의 `<style>`·`style` 속성, JavaScript로 추가하는 스타일을 사용하지 않는다. 스타일을 정리할 때는 예제 개수와 실습 내용을 유지한다. 주차 예제 색인에 CDN 주소를 한 번 안내한다.
-- JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 쓴다. 문법·API를 처음 쓰는 주와 학기 범위 밖 문법은 [weeks/README.md](weeks/README.md#자료-작성-원칙)를 따른다.
+- JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 쓴다. 문법·API를 처음 쓰는 주와 학기 범위 밖 문법은 [weeks/README.md](weeks/README.md#자료-작성-원칙)를 따른다. 예외는 14주 React 예제 하나다. React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13을 cdnjs에서 `defer` 없이 `body` 끝에 읽고, JSX는 그 뒤의 인라인 `<script type="text/babel">`에 학기 문법으로 쓴다(아래 결정 사항).
 - 차시 시간은 위 수업 구성을 따른다(일반 차시 60+30, 평가 차시 예외). 파일 준비·저장소 준비는 수업 전에, 3주 이후 공개 업로드는 수업 뒤에 한다. Git 자체를 배우는 1~2주는 Git 작업을 수업 안에 둔다.
 - 7주차 CSS 응용에서는 W3.CSS로 반응형 메뉴와 카드, 최신 글이 위에 오는 피드를 구성해 방명록에 적용한다. 7주의 최신순 피드와 제공 JS를 9주까지 이어 쓴다. 10주부터는 같은 W3.CSS CDN·폼 ID를 쓰고, 배열 인덱스와 화면의 줄을 비교하도록 등록순으로 그리는 문자열 목록 틀을 제공한다.
 - 11주차는 문자열 저장 → JSON → 폼 저장 순서다. 11주 전체 저장 방명록은 제공 시연본이며 기말 필수 저장 문항은 폼 한 객체 저장 수준이다.
 - 동작 JavaScript는 페이지당 하나로 조립하고, 설정 파일 같은 제공 기능은 별도 파일로 표시한다. 초기 데이터 조회는 필요한 함수·이벤트·설정의 초기화 뒤에 실행한다.
 - REST API 예제에는 VS Code REST Client용 `.http` 요청을 함께 제공한다. 슬라이드에는 예제에 쓰는 API의 전체 요청 주소(프로토콜·호스트·경로·쿼리)를 표시한다. 키 없이 조회하는 GET은 그 주소로 바로 연결한다. 첫 호출은 서비스의 공개 문서와 간단한 GET으로 확인한다. 수업용 방명록은 about·help로 접속·사용법을 확인하는 요청을 제공한다. 실제 인증 정보는 추적 파일에 넣지 않는다.
-- 12주 필수 실습은 API 키 없이 Promise 실행 순서, `.then()` 체인, `async`/`await`, 오류 처리를 다룬다. 할 일·환율·타로 카드·공휴일·날씨 조회는 공개 GET API를 사용한다. 13주는 같은 폴더의 `config.json`에서 주소·공개 키·방명록 번호를 읽고 생성(Create·POST) → 조회(Read·GET) → 수정(Update·PATCH) → 삭제(Delete·DELETE) 순서로 실습한다. 생성 응답에서 받은 글 번호를 마지막 요청까지 사용한다. 목록의 각 글 옆에 삭제 버튼을 두고, 누른 글의 `book_id`와 `id`로 DELETE를 보낸다. 12주 선택 방명록, 14·15주와 hash SPA 특강 04는 `config.example.js`의 방명록 번호를 바꾸고 처음 열 때 묻는 창에 공개 키를 넣는다. 로컬 모의 API는 강의자 리허설용이다. [공용 설정 안내](shared/README.md)
+- 12주 필수 실습은 API 키 없이 Promise 실행 순서, `.then()` 체인, `async`/`await`, 오류 처리를 다룬다. 할 일·환율·타로 카드·공휴일·날씨 조회는 공개 GET API를 사용한다. 13주는 같은 폴더의 `config.json`에서 주소·공개 키·방명록 번호를 읽고 생성(Create·POST) → 조회(Read·GET) → 수정(Update·PATCH) → 삭제(Delete·DELETE) 순서로 실습한다. 생성 응답에서 받은 글 번호를 마지막 요청까지 사용한다. 목록의 각 글 옆에 삭제 버튼을 두고, 누른 글의 `book_id`와 `id`로 DELETE를 보낸다. 12주 선택 방명록, 15주와 hash SPA 특강 04는 `config.example.js`의 방명록 번호를 바꾸고 처음 열 때 묻는 창에 공개 키를 넣는다. 로컬 모의 API는 강의자 리허설용이다. [공용 설정 안내](shared/README.md)
 
 ## 함께 고칠 곳
 
@@ -76,6 +75,9 @@
 | `slides.md` | `slides_en.md`의 같은 장. 장 수를 바꾸면 `site/catalog.json`의 `web` 요약에 적힌 장 수, 두 빌드 스크립트의 `EXPECTED_SLIDES`, `check-site.mjs`의 `EXPECTED.web` |
 | 덱 추가·삭제 | 위 항목과 `EXPECTED_DECKS`, `catalog.json`의 `chapters`, [specials/README.md](specials/README.md) 또는 [weeks/README.md](weeks/README.md) 목록. 주차나 특강의 수가 바뀌면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 6개) |
 | 완성 파일(`web-weekNN/`, 3주까지 `dayN/`) | `walkthrough.md`가 인용한 코드(전문을 싣는 주는 전문, 구역만 싣는 주는 그 구역을 글자 단위로 같게), `examples/README.md`의 조립표, `lab.md`의 수정 구역, 다음 주차의 같은 파일 |
+| 14주 시작 틀(`day1/ex03_todo_save/app.start.js`, `day2/web-week14/app.start.js`, `day2/ex07_react_todo/index.start.html`) | 같은 폴더의 완성 파일(`app.js`·`index.html`). 빈칸 자리 밖의 줄은 같게 둔다. 빈칸의 자리나 줄 수를 바꾸면 14주 `README.md`·`lab.md`·`walkthrough.md`의 빈칸 표, 두 덱의 빈칸을 싣는 구간 장(1차시 15–30분·30–45분, 2차시 15–30분·40–50분)과 실습 안내 장, `ex03_todo_save`·`web-week14`·`ex07_react_todo`의 `README.md` 빈칸 표 |
+| 14주 `day2/ex07_react_todo/index.html` | `day2/web-week14/react/index.html`(해시가 같아야 한다) |
+| 14주 React 예제의 CDN 세 주소(React·ReactDOM 18.3.1, `babel-standalone` 7.29.13) | `ex06_react_hello`·`ex07_react_todo`(`index.start.html` 포함)·`web-week14/react`의 HTML, 14주 `examples/README.md`·`ex06_react_hello/README.md`·`README.md`(준비 절), 14주 두 덱의 30–40분 장, [ta_setup_guide.md](ta_setup_guide.md), [weeks/README.md](weeks/README.md)의 만들기 규칙, 이 파일의 예제 작성 규칙(JavaScript 예외)과 결정 사항 |
 | 주차의 시간표·필수 범위 | 그 주 `README.md`·`lab.md`·`walkthrough.md`·`slides.md`·`slides_en.md`·`examples/README.md` 여섯 곳 |
 | 홈 파일(`index.html`·`about.html`·`app.js`·`styles.css`·`images/profile.png`) | 이후 주차 완성본에 같은 파일을 넘길 때 함께 확인한다. 12·13주 홈과 내 정보는 W3.CSS CDN을 사용한다. 12주 홈은 도시별 날씨를 조회한다 |
 | 12주 `web-week12/weather.js` | 홈의 도시 선택과 `weather.http`의 도시·좌표가 일치해야 한다. 홈을 열 때 한 번 조회한다 |
@@ -83,11 +85,11 @@
 | 9주 `day2/web-week09/` | 15주 `examples/w09_readme_links/`. 두 폴더에 함께 있는 파일은 해시가 같다. `w09_readme_links`에는 `guestbook.before.html`과 `images/site-map.svg`를 두지 않는다 |
 | 11주 `day2/web-week11/guestbook.js` | 12주 `day2/web-week12/guestbook.local.js`(현재 같다)와 11주 `walkthrough.md`의 코드 전문 |
 | 7주 피드 CSS | 7주 완성 피드와 그 화면을 이어 쓰는 9주 발표·15주 README 문항에서 같은 배치를 확인한다 |
-| 정본 `weeks/week12_fetch_json/examples/day2/web-week12/config.example.js` | 14·15주와 hash SPA 특강 04의 `config.example.js` 사본(14주 `day1/ex01` 제외), 각 화면의 `id="key-clear-button"` 버튼, [공용 설정 안내](shared/README.md) |
+| 정본 `weeks/week12_fetch_json/examples/day2/web-week12/config.example.js` | 15주와 hash SPA 특강 04의 `config.example.js` 사본, 각 화면의 `id="key-clear-button"` 버튼, [공용 설정 안내](shared/README.md) |
 | 13주 `load-config.js`·`config.example.json` | 13주 기본 예제 네 폴더와 완성 방명록의 사본, 각 화면의 `id="config-status"`, [공용 설정 안내](shared/README.md) |
 | 8주 문제 `w01`~`w07` | 15주 `examples/README.md` 문제은행 표와 `rubric.md` |
 | 공통 운영 규칙(시간, 도입 주차, CDN, 업로드 시점) | [README.md](README.md), [weeks/README.md](weeks/README.md), [specials/README.md](specials/README.md), [ta_setup_guide.md](ta_setup_guide.md), 이 파일 |
-| 방명록 API 계약(경로, 헤더, 상태 코드) | `tools/guestbook-api/`의 `server.mjs`·`schema.sql`·`about-help.sql`·`student-guide.md`, 12~14주 `requests.http`, `specials/supabase_guestbook/` |
+| 방명록 API 계약(경로, 헤더, 상태 코드) | `tools/guestbook-api/`의 `server.mjs`·`schema.sql`·`about-help.sql`·`student-guide.md`, 12·13주와 15주 REST 문항의 `requests.http`, `specials/supabase_guestbook/` |
 | 공개 원고의 차시 구간·실습 정답에 닿는 변경 | 비공개 대본·해답(아래 경계 절). 공개 쪽만 고치고 보고에 적는다 |
 
 ## 검증
@@ -98,11 +100,11 @@
 # 바꾸거나 새로 만든 JS·MJS의 구문 검사. 종료 코드 0이면 통과(git의 CRLF 안내 경고는 오류가 아니다)
 { git diff --name-only --diff-filter=d HEAD -- web_programming; git ls-files -o --exclude-standard -- web_programming; } | grep -E '\.m?js$' | xargs -n1 node --check
 
-# 실습 서버·도구 시험. 정적 서버·방명록 API·홈 IoT·Supabase 06 시험 26개와 지도 시험 25개가 모두 통과해야 한다
+# 실습 서버·도구 시험. 정적 서버·방명록 API·홈 IoT·Supabase 06 시험 27개(Windows가 아니면 1개 건너뜀)와 지도 시험 25개가 모두 통과해야 한다
 npm run test:labs
 
-# config.example.js 사본 중 13주와 14주 첫 예제를 제외한다. 해시는 한 종류여야 한다
-git ls-files -co --exclude-standard -- 'web_programming/weeks/*config.example.js' 'web_programming/specials/hash_spa/*config.example.js' ':(exclude)web_programming/weeks/week13_guestbook_crud/**' ':(exclude)web_programming/weeks/week14_project_presentation/examples/day1/ex01/config.example.js' | xargs git hash-object | sort | uniq -c
+# config.example.js 사본 중 13주를 제외한다. 지운 파일이 인덱스에 남아 있어도 걸리지 않게 있는 파일만 거른다. 해시는 한 종류여야 한다
+git ls-files -co --exclude-standard -- 'web_programming/weeks/*config.example.js' 'web_programming/specials/hash_spa/*config.example.js' ':(exclude)web_programming/weeks/week13_guestbook_crud/**' | while read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done | xargs -r git hash-object | sort | uniq -c
 
 # 13주 JSON 견본과 로더는 각각 한 종류여야 한다
 git ls-files -co --exclude-standard -- 'web_programming/weeks/week13_guestbook_crud/*config.example.json' | xargs git hash-object | sort | uniq -c
@@ -110,6 +112,9 @@ git ls-files -co --exclude-standard -- 'web_programming/weeks/week13_guestbook_c
 
 # W3.CSS 주소는 4.1.0 한 종류만 나와야 한다
 git grep --untracked -ohE 'w3-css/[0-9.]+/w3(\.min)?\.css' -- web_programming | sort | uniq -c
+
+# React·ReactDOM·Babel 주소는 14주 React 예제의 세 줄(각 한 종류)만 나와야 한다
+git grep --untracked -ohE 'cdnjs\.cloudflare\.com/ajax/libs/(react|react-dom|babel-standalone)/[0-9.]+/[A-Za-z0-9./-]+\.js' -- web_programming | sort | uniq -c
 ```
 
 예제 동작은 정적 서버로 열어 확인한다. 포트는 비어 있는 번호를 쓰면 된다. 이 서버는 `.env`·`.git`·`.local`·`localfiles` 경로에 403을 돌려주고 `.env.example`은 200으로 준다.
@@ -119,7 +124,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 # 예: http://localhost:8111/weeks/week11_object_localstorage/examples/day2/ex04/
 ```
 
-브라우저에서는 버튼을 눌러 화면 결과가 문서의 기대 결과와 같은지, Console 오류가 0인지, 375px 폭에서 가로 넘침이 없는지 본다. 4주 `ex04`의 고정 640px 비교 상자는 의도한 넘침이다. `node --check`만으로 동작 검증을 대신하지 않는다.
+브라우저에서는 버튼을 눌러 화면 결과가 문서의 기대 결과와 같은지, Console 오류가 0인지, 375px 폭에서 가로 넘침이 없는지 본다. 4주 `ex04`의 고정 640px 비교 상자는 의도한 넘침이다. 처음 여는 주소에서 브라우저가 스스로 보내는 `favicon.ico`의 404 한 줄은 오류로 세지 않는다. 14주 React 예제는 정상일 때도 React DevTools 안내(`Download the React DevTools…`)와 Babel 경고(`You are using the in-browser Babel transformer…`) 두 줄이 나온다. 인라인 JSX는 `node --check`와 화면 문구 검사기가 보지 못하므로 브라우저 Console의 `SyntaxError` 유무와 화면 글자로 확인한다. `node --check`만으로 동작 검증을 대신하지 않는다.
 
 전체 빌드·시험은 다음과 같다.
 
@@ -131,24 +136,34 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 ## 결정 사항
 
-**SPA: 정규 과정은 세 HTML 페이지를 유지하고 SPA는 14주 뒤 선택 특강 `specials/hash_spa/`에서 다룬다**
-- 근거: 정규 11~14주의 저장·REST 작성량과 선수학습을 늘리지 않는다. 9개 독립안을 비교해 이 구성을 선정했다.
-- 대안: 9주에 작은 SPA 전환을 넣는 C02 등 정규 중간 전환안. 학생 수정 범위, 11→12주 인계, 기말 문항 연결에서 C01보다 낮게 평가됐다.
-- 재검토: 실제 수업에서 학생 완료 시간을 측정한 뒤 정규 편입 여부를 다시 본다. SPA 특강은 정규 시험에 내지 않는다.
+**정규 14주는 할 일 목록 한 앱에서 상태로 다시 그리기와 hash 필터를 다루고, 여러 화면 전환은 특강에 둔다**(2026-11-30 이교수님 확정)
+- 근거: 옛 14주가 13주 2일차와 같은 수정·삭제를 다시 다뤘다. 이교수님이 SPA 기법, React 소개, 할 일 목록을 제안했다. 방명록 사이트는 13주까지 세 HTML 페이지를 유지하고, 14주는 사이트가 아닌 할 일 목록 한 페이지에서 hash로 목록 필터를 고른다. 특강 `specials/hash_spa/`는 `hidden`으로 여러 `section` 화면 고르기, 제목 포커스, `aria-current`, 입력 유지, REST 통합을 맡는다. 특강 01의 요청 비교와 03의 hash 읽기는 14주와 겹친다.
+- hash SPA 특강은 정규 시험에 내지 않는다.
+- 대안: 정규 과정 전체를 세 HTML 페이지로 유지(2026-11-18 C01 결정). 특강 01·03의 hash 부분을 14주로 옮김.
+- 재검토: 첫 운영의 14주 학생 완료 시간을 잰 뒤.
 
-**12주는 키 없는 공개 API로 비동기 코드를 배우고, 13·14주는 강의자가 준비한 방명록에서 쓴다**
+**React는 14주 2차시에 CDN과 브라우저 Babel로 소개한다**(2026-11-30 이교수님 확정)
+- 근거: 설치 없이 정적 서버로 열고 W3.CSS와 같은 cdnjs를 쓴다. 학기 범위 밖 문법을 쓰지 않도록 예제를 학기 문법으로 쓰고 React 문서의 모양은 2차시 대조 장 하나에서만 보인다. 정규 시험에 내지 않는다. 주소는 React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13 한 종류씩이다. `.jsx`는 사이트 빌드가 복사하지 않고 `.js`에 두면 `node --check`가 실패하므로 JSX는 `index.html` 안의 `text/babel`에 둔다.
+- 대안: Vite + npm, React 19 ESM, Babel 없는 `React.createElement`.
+- 재검토: 실습실 망에서 세 주소가 막힐 때, React를 한 차시 이상으로 늘릴 때. 버전을 올릴 때는 React 19에 UMD 빌드가 없다는 점과 Babel 8의 JSX 자동 런타임 기본값이 UMD 방식과 맞는지를 먼저 확인한다.
+
+**14주 내용은 15주 문제은행에 넣지 않고, 15주 문서는 그대로 둔다**(2026-11-30 이교수님 확정)
+- 근거: 이교수님 지시(15주 문제은행은 남기고 14주 내용은 문제은행에 적용하지 않는다). 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차 내용이며 기말 범위에 그대로 있다. 15주 문서의 "1~14주 누적"·"12~14주 REST" 표기와 `w14_rest_edit`의 이름·출처 링크는 옛 14주를 따른 것이며 이 결정에 따라 고치지 않는다. 학생 혼동은 14주 README·lab·두 덱의 기말 범위 문장으로 막는다.
+- 재검토: 15주 문제은행을 다시 짤 때.
+
+**12주는 키 없는 공개 API로 비동기 코드를 배우고, 13주는 강의자가 준비한 방명록에서 쓴다**
 - 근거: 학생에게 Supabase 계정·SQL·SDK·로그인 구현을 요구하지 않고 HTTP 요청과 응답에 집중한다. 서버 구축은 `specials/supabase_guestbook/` 연구 특강의 몫이다.
 - 대안: 학생이 각자 서버를 만드는 안. 정규 시간 안에 계정·권한 설정까지 넣어야 한다.
 - 재검토: 학기마다 공용 API 운영 준비(태그 등록·공용 공개 키 배부, `_forAI/plan.md`)를 확인할 때.
 
-**12주 선택 방명록·14주 이후의 REST 예제는 주소와 방명록 번호를 `config.example.js`에 두고 공개 키를 브라우저에 저장한다**
+**12주 선택 방명록과 15주 REST 문항·hash SPA 특강 04의 REST 예제는 주소와 방명록 번호를 `config.example.js`에 두고 공개 키를 브라우저에 저장한다**
 - 근거: 학생 코드에서 요청 흐름(이벤트 → `await fetch` → 화면 반영)이 그대로 보여야 한다. 2026-11-18 C01의 설정 패널(`shared/api-settings.js`)은 제출 이벤트를 제공 코드가 받고 전역 값을 실행 중에 바꿔, 호출부마다 설정 변경에 대비하는 코드를 만들었다. 새로고침하면 설정이 사라져 13주의 '서버에 저장한 글은 새로고침 뒤에도 남는다'를 거꾸로 보여 줬다. 공개 키를 파일 대신 localStorage에 두면 학기마다 키를 바꿔도 저장소의 사본을 고치지 않는다. 키를 묻는 창과 **공개 키 지우기** 버튼은 개발자 도구 없이 쓸 수 있어 휴대폰에서도 같은 순서로 키를 넣고 바꾼다. 묻기·저장·지우기는 제공 코드인 `config.example.js`가 맡아 학생 코드에 섞이지 않는다.
 - 대안: 설정 패널(2026-11-22 이교수님 지시로 삭제). 공개 키를 `config.example.js`에 적는 방식은 키를 바꿀 때마다 사본을 모두 고쳐야 한다. 개발자 도구 Console에서 저장 명령을 치는 방식은 휴대폰에서 쓰기 어렵고 키를 바꿀 때마다 명령을 다시 쳐야 한다.
 - 재검토: 첫 운영에서 키를 묻는 창을 취소하거나 키를 잘못 넣어 HTTP 401로 막힌 경우를 본 뒤.
 
 **13주는 예제 폴더의 `config.json`에서 주소·공개 키·방명록 번호를 읽는다**
 - 근거: 값 세 개를 한 파일에서 관리하고, 설정을 읽은 뒤 방명록 요청을 시작한다. 공용 교재에는 키를 비운 JSON 견본을 올린다.
-- 재검토: 14주 이후에도 같은 설정이 필요할 때.
+- 재검토: 15주 REST 문항의 `config.example.js` 방식과 설정을 맞출 때.
 
 그 밖에 되돌리지 않는 결정은 다음과 같다.
 
@@ -160,7 +175,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 ## 하지 말 것
 
 - 실제 `config.json`과 `.env`, Supabase secret key, DB 비밀번호, `localfiles/`, `.local/`을 추적 파일·ZIP·캡처에 넣지 않는다. 브라우저용 publishable key만 공개 설정으로 쓸 수 있다.
-- 13주에서는 Git에서 제외한 `config.json`의 `API_PUBLIC_KEY`에 브라우저용 공개 키를 넣는다. 12주 선택 방명록, 14·15주와 hash SPA 특강 04는 처음 열 때 공개 키를 받아 localStorage에 저장하며 **공개 키 지우기**로 바꾼다.
+- 13주에서는 Git에서 제외한 `config.json`의 `API_PUBLIC_KEY`에 브라우저용 공개 키를 넣는다. 12주 선택 방명록, 15주와 hash SPA 특강 04는 처음 열 때 공개 키를 받아 localStorage에 저장하며 **공개 키 지우기**로 바꾼다.
 - `book_id`는 수업용 글을 구분하는 태그다. 공용 공개 키가 있으면 모든 태그의 글을 작성·조회·수정·삭제할 수 있다. 실습에서는 자기 태그에 쓴 글을 사용한다.
 - PATCH 200의 빈 배열이나 DELETE 204만으로 변경 성공을 판정하지 않는다. 같은 `id`로 다시 GET해 확인하고, 204 응답에 JSON 파싱을 하지 않는다.
 - 공용 Supabase의 실제 글을 지시 없이 추가·수정·삭제하지 않는다.
@@ -195,4 +210,4 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 강의 대본(`lecture_script.md`), 실습 해답(`lab_solution.md`), 시험의 실제 문항·값·정답은 비공개 짝 저장소 `univ_scoring_works/teaching_materials_private/`에 같은 주차 폴더 이름으로 있다. 학기 범위 밖 용어의 금지 목록도 공개 저장소 밖의 강의자 설계 문서가 관리한다. 공개 저장소에는 이 내용을 옮기지 않는다.
 
-대본의 구간 제목과 분 범위는 공개 `slides.md`와 같아야 한다. 공개 원고의 차시 구간이나 실습 정답에 닿는 부분을 바꾸면 비공개 쪽을 직접 고치지 말고 보고에 남긴다. 12~15주 비공개 자료를 공개 REST 범위에 맞추는 일은 아직 남아 있다(`_forAI/plan.md`).
+대본의 구간 제목과 분 범위는 공개 `slides.md`와 같아야 한다. 공개 원고의 차시 구간이나 실습 정답에 닿는 부분을 바꾸면 비공개 쪽을 직접 고치지 말고 보고에 남긴다. 12·13·15주 비공개 자료를 공개 REST 범위에 맞추는 일과 14주 비공개 대본·해답을 새 14주(할 일 목록·SPA·React)의 빈칸 표에 맞춰 다시 쓰는 일은 아직 남아 있다(`_forAI/plan.md`).

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React 할 일 목록</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+</head>
+<body class="w3-content w3-padding">
+  <h1>React 할 일 목록</h1>
+  <div id="root"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js"></script>
+  <script type="text/babel">
+    function TodoItem(props) {
+      const todo = props.todo;
+      let className = '';
+      if (todo.done) className = 'w3-opacity';
+      return (
+        <li className={className}>
+          <label>
+            <input className="w3-check" type="checkbox" checked={todo.done}
+              onChange={function (event) { props.onToggle(todo.id, event.target.checked); }} /> {todo.text}
+          </label>
+          <button className="w3-button w3-small w3-right" type="button"
+            onClick={function () { props.onRemove(todo.id); }}>삭제</button>
+        </li>
+      );
+    }
+
+    function TodoApp() {
+      const todosState = React.useState([]);
+      const todos = todosState[0];
+      const setTodos = todosState[1];
+      const textState = React.useState('');
+      const text = textState[0];
+      const setText = textState[1];
+
+      function addTodo(event) {
+        event.preventDefault();
+        const value = text.trim();
+        if (value === '') return;
+        const next = [];
+        for (let i = 0; i < todos.length; i++) {
+          next.push(todos[i]);
+        }
+        next.push({ id: Date.now(), text: value, done: false });
+        setTodos(next);
+        setText('');
+      }
+
+      function toggleTodo(id, checked) {
+        const next = [];
+        for (let i = 0; i < todos.length; i++) {
+          if (todos[i].id === id) {
+            next.push({ id: todos[i].id, text: todos[i].text, done: checked });
+          } else {
+            next.push(todos[i]);
+          }
+        }
+        setTodos(next);
+      }
+
+      function removeTodo(id) {
+        const next = [];
+        for (let i = 0; i < todos.length; i++) {
+          if (todos[i].id !== id) next.push(todos[i]);
+        }
+        setTodos(next);
+      }
+
+      const items = [];
+      for (let i = 0; i < todos.length; i++) {
+        items.push(<TodoItem key={todos[i].id} todo={todos[i]} onToggle={toggleTodo} onRemove={removeTodo} />);
+      }
+
+      let left = 0;
+      for (let i = 0; i < todos.length; i++) {
+        if (todos[i].done === false) left = left + 1;
+      }
+
+      return (
+        <div>
+          <form onSubmit={addTodo}>
+            <p>
+              <label htmlFor="todo-text">할 일</label>
+              <input id="todo-text" className="w3-input w3-border" type="text" maxLength="50"
+                value={text} onChange={function (event) { setText(event.target.value); }} />
+            </p>
+            <p><button className="w3-button w3-teal" type="submit">추가</button></p>
+          </form>
+          <ul className="w3-ul">{items}</ul>
+          <p>남은 할 일 {left}개</p>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<TodoApp />);
+  </script>
+</body>
+</html>

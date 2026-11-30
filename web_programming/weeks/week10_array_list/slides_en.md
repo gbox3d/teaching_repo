@@ -113,7 +113,7 @@ An empty string is also one array value in this example.
 |---|---|---|
 | JavaScript array | Week 10 | Initial array |
 | localStorage | Week 11 | Same-origin values remain |
-| Shared server | Weeks 12–14 | Read again with GET |
+| Shared server | Weeks 12–13 | Read again with GET |
 
 Week 11 requires string, JSON and form storage. The full stored guestbook is a provided demonstration.
 Supabase provisioning belongs to the [special session](../../specials/supabase_guestbook/README.md).
@@ -253,4 +253,4 @@ The full stored guestbook is a provided demonstration, separate from required st
 Localhost is valid for storage checks and screenshots.
 
 forEach, filter, map and reduce belong to the separate [advanced arrays session](../../specials/array_advanced/README.md).
-Direct SPA conversion is optional after Week 14.
+Week 14 switches to-do views by hash; a multi-screen SPA is an optional special session.

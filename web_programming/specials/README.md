@@ -19,11 +19,11 @@
 | 주제 | 연구·실습 내용 | 전제 | 자료 |
 |---|---|---|---|
 | 배열 심화 | 삽입·삭제·순회·filter·map·reduce, 원본과 반환값 비교 | 10주 배열, 11주 객체 | [array_advanced](array_advanced/) |
-| MPA에서 hash SPA로 전환 | 화면 전환·hash 탐색·입력 유지·REST 방명록 통합 | 14주 CRUD | [hash_spa](hash_spa/) |
-| Supabase 공용 방명록 API 구축 | 프로젝트·DB·REST API 구축, 권한과 기기 간 저장 검증 | 12~14주 REST 호출, Node.js 실행 | [supabase_guestbook](supabase_guestbook/) |
+| MPA에서 hash SPA로 전환 | 화면 전환·hash 탐색·입력 유지·REST 방명록 통합 | 13주 CRUD·14주 hash | [hash_spa](hash_spa/) |
+| Supabase 공용 방명록 API 구축 | 프로젝트·DB·REST API 구축, 권한과 기기 간 저장 검증 | 12·13주 REST 호출, Node.js 실행 | [supabase_guestbook](supabase_guestbook/) |
 | Kakao 항공 지도와 Canvas 이미지 편집 | 지도 조회·로컬 이미지·협업 API | 14주 이후, Node.js 실행 | [kakao_aerial_map](kakao_aerial_map/) |
 | 웹 신시사이저 만들어 보기 — 디스코 연주기 | 브라우저 음원 합성과 연주 화면 | 12주차(fetch)까지 권장 | [synthesizer](synthesizer/) |
-| HTTP로 홈 IoT 제어하기 | 장치 제어, 주기적 조회, 자동 제어와 통신 실패 실험 | 12~14주 REST 호출, Node.js 실행 | [home_iot_http](home_iot_http/) |
+| HTTP로 홈 IoT 제어하기 | 장치 제어, 주기적 조회, 자동 제어와 통신 실패 실험 | 12·13주 REST 호출, Node.js 실행 | [home_iot_http](home_iot_http/) |
 
 정규 수업에서는 강의자가 제공한 방명록 API를 사용한다. Supabase 특강에서는 그 API의 서버 쪽 구성을 직접 다룬다.
 홈 IoT 특강에서는 같은 HTTP 요청 원리를 가상 장치의 상태 읽기와 제어에 적용한다.

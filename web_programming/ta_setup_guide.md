@@ -29,7 +29,7 @@
 
 Marp 확장은 조교가 슬라이드를 미리 볼 때 사용한다. 학생의 HTML·CSS·JavaScript 실습에 필수는 아니다. VS Code의 Markdown 미리보기는 별도 확장 없이 사용할 수 있다.
 
-7주 전 cdnjs의 W3.CSS 4.1.0 연결을 확인한다. 라이브러리 파일은 별도로 설치하지 않는다. 7주 변환 이후와 9~14주 방명록은 같은 CDN을 사용한다. 11주 저장 기초와 배열 심화도 같은 CDN을 사용한다.
+7주 전 cdnjs의 W3.CSS 4.1.0 연결을 확인한다. 라이브러리 파일은 별도로 설치하지 않는다. 7주 변환 이후와 9~13주 방명록, 14주 할 일 목록은 같은 CDN을 사용한다. 11주 저장 기초와 배열 심화도 같은 CDN을 사용한다. 14주 React 예제는 cdnjs에서 [React 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js), [ReactDOM 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js), [Babel 7.29.13](https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js)을 더 읽는다. 14주 전에 실습실 망에서 세 주소가 열리는지 확인한다. 막힌 날의 React 구간·빈칸 6·완료 기준 처리는 강의자가 정한다.
 
 ## 필요할 때만 설치
 
@@ -42,7 +42,7 @@ Marp 확장은 조교가 슬라이드를 미리 볼 때 사용한다. 학생의 
 ## 별도 설치가 없는 서비스
 
 - GitHub·GitHub Pages: 2주부터 브라우저로 설정한다.
-- Supabase: 13·14주 방명록은 강의자가 API를 준비하므로 학생 계정·SQL·SDK가 필요 없다. 구축 특강에서는 학생 또는 소그룹 담당자가 새 프로젝트를 준비한다.
+- Supabase: 13주 방명록과 15주 REST 문항은 강의자가 API를 준비하므로 학생 계정·SQL·SDK가 필요 없다. 구축 특강에서는 학생 또는 소그룹 담당자가 새 프로젝트를 준비한다.
 - Kakao Developers: 지도 특강에서 계정·도메인·키 설정을 다룬다.
 
 ## 설치 확인
@@ -101,7 +101,7 @@ macOS·Linux도 같은 Node 정적 서버와 브라우저 예제를 쓴다. Git 
 | 11주 전 | 같은 origin의 폼 저장·복원, 예제별 저장 키, 강의자 시연본 구분 |
 | 12주 전 | REST Client, 할 일·환율·타로 카드·공휴일 GET, 브라우저에서 응답 읽기 |
 | 13주 전 | 수업용 주소·공개 키·학생별 태그 배부, 생성·조회·수정·삭제 확인 |
-| 14주 전 | 가운데 글의 삭제 버튼으로 삭제한 뒤 같은 번호를 재조회하고 양옆 글 확인 |
+| 14주 전 | React CDN 세 주소 접속, 할 일 목록 예제의 추가·완료·삭제·새로고침과 `#done` 화면, React 예제의 Console(안내·경고 두 줄 외 오류 없음. 처음 열 때 `favicon.ico` 404 한 줄은 오류가 아니다) |
 | 8·15주 전 | 문제은행 범위·시작 파일, 실제 제한시간, 로컬 대체 환경·시험 전용 태그 |
 | 연구 특강 전 | 각 특강 README의 계정·포트·도메인·시작 파일과 실행 조건 |
 
@@ -111,7 +111,7 @@ macOS·Linux도 같은 Node 정적 서버와 브라우저 예제를 쓴다. Git 
 
 13주 예제는 `config.example.json`을 같은 폴더의 `config.json`으로 복사해 주소·공개 키·방명록 번호를 입력한다. 로컬 정적 서버에서 파일이 먼저 읽히고 저장 버튼이 활성화되는지 확인한다. 교재 사이트는 빈 키가 든 견본만 배포한다. [13주 설정](weeks/week13_guestbook_crud/README.md)
 
-12주 선택 방명록과 14주 예제는 `config.example.js`의 `BOOK_ID`를 배정받은 번호로 바꾸고, 처음 열 때 묻는 창에 공개 키를 넣는다. 키가 바뀌면 화면의 **공개 키 지우기**를 누르고 새 키를 넣는다. REST Client는 같은 폴더의 `.env`를 읽는다.
+12주 선택 방명록과 15주 REST 문항은 `config.example.js`의 `BOOK_ID`를 배정받은 번호로 바꾸고, 처음 열 때 묻는 창에 공개 키를 넣는다. 키가 바뀌면 화면의 **공개 키 지우기**를 누르고 새 키를 넣는다. REST Client는 같은 폴더의 `.env`를 읽는다.
 
 `http://127.0.0.1:8787`과 `classroom-local`은 선택 로컬 모의 API용 값이다. 이것으로 공용 서버나 다른 기기의 공유를 검증했다고 기록하지 않는다. 로컬 HTTP 화면에서 공용 HTTPS API를 호출할 수 있으며, Pages 화면과 공용 API는 모두 HTTPS를 사용한다.
 

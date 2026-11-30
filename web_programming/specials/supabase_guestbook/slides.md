@@ -231,4 +231,4 @@ A에서 **목록 조회**를 누른 뒤 방금 쓴 글의 번호가 적힌 버�
 
 [07 완성 방명록](examples/07_guestbook_complete/index.html) · [requests.http](examples/07_guestbook_complete/requests.http) · [따라하기](walkthrough.md) · [연구 실습](lab.md)
 
-[12주 GET](../../weeks/week12_fetch_json/README.md) · [13주 CRUD](../../weeks/week13_guestbook_crud/README.md) · [14주 수정·삭제](../../weeks/week14_project_presentation/README.md)
+[12주 GET](../../weeks/week12_fetch_json/README.md) · [13주 CRUD](../../weeks/week13_guestbook_crud/README.md)

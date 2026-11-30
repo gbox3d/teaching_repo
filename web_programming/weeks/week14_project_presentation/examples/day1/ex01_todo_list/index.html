@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ex01 할 일 목록 그리기</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="w3-content w3-padding">
+  <h1>ex01 할 일 목록 그리기</h1>
+  <form id="todo-form">
+    <p>
+      <label for="todo-text">할 일</label>
+      <input id="todo-text" class="w3-input w3-border" type="text" maxlength="50">
+    </p>
+    <p><button class="w3-button w3-teal" type="submit">추가</button></p>
+  </form>
+  <p id="notice" class="w3-text-red" aria-live="polite"></p>
+  <ul id="list" class="w3-ul"></ul>
+</body>
+</html>

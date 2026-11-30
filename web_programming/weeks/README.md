@@ -6,10 +6,10 @@
 - 일반 27차시: 강의·시연 60분 + 학생 실습 30분. 필수 수정·강의자 시연·선택 연습을 구분한다.
 - 주당 합계는 180분이다. 8·15주 2차시는 안내 30분+실기 60분, 9주 2차시는 안내 5분+발표 75분+피드백 10분이다.
 - 1주차는 연습용 폴더 `week01`에서 로컬 Git을, 2주차는 GitHub 저장소 `my-web`과 Pages 등록을 배운다. **Git 설명은 2주차까지다.** 3주차는 `my-web`을 이어 쓰고, **4주차부터는 매주 새 저장소 `web-weekNN`을 만들어 올린다**(아래 실습 루틴).
-- 매주 시작점은 지난주 완성본이다(4주차부터 `examples/day2/web-weekNN/`, 그 전은 `examples/day2/`). 자기 코드로 이어 가도 되고, 막히면 교재의 지난주 완성본을 받아 이어 간다.
+- 매주 시작점은 지난주 완성본이다(4주차부터 `examples/day2/web-weekNN/`, 그 전은 `examples/day2/`). 자기 코드로 이어 가도 되고, 막히면 교재의 지난주 완성본을 받아 이어 간다. 14주는 예외로 13주 완성본에서 이어 가지 않고 새 할 일 목록을 `day1/ex03_todo_save/`의 시작 틀에서 시작한다.
 - 일반 구현 주차는 완료 동작의 캡처 1장을 제출한다. 1주는 웹 화면·Git 기록 2장, 2주는 공개 배포·브랜치 기록 4장이다. 8·9·15주는 평가 주차의 제출 형식을 따른다.
 - 실제 실습 배점은 학기별 수업 공지를 따른다. 제공 코드의 동작을 시연한 것과 학생이 직접 구현한 범위를 구분한다.
-- 고정 평가 주: 8주 중간 개인 실기, 9주 1차 과제 발표, 15주 기말 개인 실기. 14주는 REST 수정·삭제 실습이며 레포트는 별도 과제다. 두 실기는 그때까지의 실습 제출로 만든 문제 은행에서 낸다(8주 1~7주, 15주 1~14주 누적).
+- 고정 평가 주: 8주 중간 개인 실기, 9주 1차 과제 발표, 15주 기말 개인 실기. 14주는 할 일 목록으로 SPA 기법과 React를 배우는 구현 실습이며 레포트는 별도 과제다. 두 실기는 그때까지의 실습 제출로 만든 문제 은행에서 낸다(8주 1~7주, 15주 1~14주 누적).
 - 기본 문제를 먼저 완성하고 남는 시간에 확장 문제를 수행한다.
 
 시험과 발표 주차는 대학 일정과 분반 인원에 따라 실제 평가 시간이 달라질 수 있다. 공개 자료에는 평가 구조와 연습 절차만 두며, 학기별 실제 문항·정답·학생 정보는 별도 비공개 공간에서 관리한다.
@@ -72,10 +72,10 @@ git push -u origin main
 
 `examples/dayN/`의 규칙은 다음과 같다.
 
-- 예제는 개념별 폴더의 `index.html`과 `app.js`로 구성한다. 번호는 한 주 안에서 이어 센다. 새 예제의 스타일은 공용 CSS로 분리하며 배포 시 공용 자산과 상대 경로를 유지한다.
-- 만들기는 마지막 하나, `day2/web-weekNN/`뿐이다. 폴더 이름이 그 주 저장소 이름과 같다. 2일차 끝의 `web-weekNN` 저장소 맨 위 전체이고 다음 주의 시작점이다.
+- 예제는 개념별 폴더의 `index.html`과 `app.js`로 구성한다. 14주 React 예제는 예외로 `index.html` 하나에 JSX를 인라인 `<script type="text/babel">`로 둔다. 번호는 한 주 안에서 이어 센다. 새 예제의 스타일은 공용 CSS로 분리하며 배포 시 공용 자산과 상대 경로를 유지한다.
+- 만들기는 마지막 하나, `day2/web-weekNN/`뿐이다. 폴더 이름이 그 주 저장소 이름과 같다. 2일차 끝의 `web-weekNN` 저장소 맨 위 전체이고 다음 주의 시작점이다. 13주 완성본은 예외로 14주의 시작점이 아니다(14주는 새 할 일 목록을 만든다).
 - 3주차까지는 `dayN/`이 그날 수업이 끝났을 때의 **`my-web` 전체 파일**이다(그 주에 바뀌지 않은 파일도 포함).
-- 만들기 파일은 학생 수정 구역과 제공 구역을 나눈다. JavaScript는 클래식 `<script src="app.js" defer>`와 브라우저 기본 API를 사용한다. 페이지 동작은 JS 하나로 조립하고 설정 등 제공 기능을 따로 연결할 때는 로딩 순서를 설명한다. W3.CSS를 쓰는 예제는 cdnjs CDN과 W3.CSS 기본 클래스로 작성한다. 추가 CSS는 이교수님이 해당 실습에 직접 지시한 경우에만 쓴다.
+- 만들기 파일은 학생 수정 구역과 제공 구역을 나눈다. JavaScript는 클래식 `<script src="app.js" defer>`와 브라우저 기본 API를 사용한다. 14주 React 예제만 React·ReactDOM 18.3.1과 Babel 7.29.13을 cdnjs CDN에서 읽는다. 페이지 동작은 JS 하나로 조립하고 설정 등 제공 기능을 따로 연결할 때는 로딩 순서를 설명한다. W3.CSS를 쓰는 예제는 cdnjs CDN과 W3.CSS 기본 클래스로 작성한다. 추가 CSS는 이교수님이 해당 실습에 직접 지시한 경우에만 쓴다.
 - 모든 `dayN/index.html`(4주차부터는 `day2/web-weekNN/index.html`)은 브라우저 Console 오류 0으로 열린다. 비교 파일의 오류는 주석을 풀거나 버튼을 눌러 일부러 낼 때만 난다.
 
 시험·과제 주차는 같은 파일 세트에 다음을 더한다. 8·9·15주도 `README.md`·`slides.md`·`walkthrough.md`·`lab.md`를 두며, `lab.md`에는 1일차 연습·준비와 2일차 평가 시간표를 둔다. 14주는 다른 구현 주차처럼 2일간 실습한다.
@@ -85,7 +85,7 @@ git push -u origin main
 |---:|---|
 | 8 | `exam_structure.md`, `rubric.md`, `examples/README.md`(1~7주 문제 은행 목록), `examples/w01_*`~`w07_*`(문제 폴더) |
 | 9 | `project_brief.md`, `rubric.md` |
-| 14 | REST 수정·삭제 구현 자료. 기존 레포트 문서 경로에는 별도 과제 안내를 둔다 |
+| 14 | 할 일 목록 구현 자료(SPA 기법·React 소개). 기존 레포트 문서 경로(`project_brief.md`·`rubric.md`·`demo_outline.md`)에는 별도 과제 안내를 둔다 |
 | 15 | `rubric.md`, `examples/README.md`(1~14주 누적 문제 은행 목록), `examples/w09_*`~`w14_*`(문제 폴더. 1~7주 문제는 8주 폴더의 것을 함께 쓴다) |
 
 PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code Marp 확장으로 HTML, PDF, PPTX로 내보낼 수 있다.
@@ -107,12 +107,12 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 | 11 | 객체와 localStorage | 강의 60분·실습 30분, ex06 폼의 새로고침 후 복원과 저장 JSON | [`week11_object_localstorage`](week11_object_localstorage/) |
 | 12 | Promise와 async/await로 배우는 fetch | 타이머와 GET 요청을 `.then()`과 `await` 두 방식으로 기다리고 선택한 나라의 공휴일 목록 표시 | [`week12_fetch_json`](week12_fetch_json/) |
 | 13 | REST 방명록 CRUD | 글 하나를 생성·조회·수정·삭제하고 같은 번호로 결과 확인 | [`week13_guestbook_crud`](week13_guestbook_crud/) |
-| 14 | REST API로 방명록 수정·삭제하기 | 서버 id로 지정한 글의 수정·삭제와 재조회 | [`week14_project_presentation`](week14_project_presentation/) |
+| 14 | Todo 앱으로 배우는 SPA 기법과 React 소개 | 추가·완료·삭제가 새로고침 뒤에도 남는 할 일 목록에서 `#done` 화면 캡처, 같은 목록의 React판 | [`week14_project_presentation`](week14_project_presentation/) |
 | 15 | 기말 개인 실기 | 1일차 [1~14주 누적 문제 은행](week15_final_exam/examples/README.md) 연습, 2일차 기말 실기 — `web-week15/exam/` 공개 주소 · 저장소 주소 · Commits 탭 캡처 | [`week15_final_exam`](week15_final_exam/) |
 
 폴더 이름은 그 주의 주제를 따른다. 2026-10-25에 6·7·9·10·11·12주 폴더 이름을 실제 주제에 맞게 바꿨다. 옛 이름의 슬라이드 주소(`.../webprg/decks/<옛 폴더명>/`)는 새 덱으로 넘어간다.
 
-2026-11-13에 12~14주를 공용 REST 방명록으로 개편했다. 기존 링크를 유지하려고 이 세 주의 폴더 이름은 보존한다.
+2026-11-13에 12~14주를 공용 REST 방명록으로 개편했다. 기존 링크를 유지하려고 이 세 주의 폴더 이름은 보존한다. 2026-11-30에 14주를 다시 서버 없는 할 일 목록(SPA 기법·React 소개)으로 바꿨고, 폴더 이름 `week14_project_presentation`은 그대로 둔다.
 2026-11-18에 7주차를 W3.CSS 소개와 방명록 변환으로 개편했다. 기존 링크를 유지하려고 `week07_form_input` 폴더 이름은 보존한다.
 강의자 서버 준비는 [`tools/guestbook-api`](../tools/guestbook-api/README.md)를 따른다.
 기본 예제 URL은 로컬 리허설용이다. 공개 페이지·다른 기기의 공유 확인은 검증한 공용 HTTPS API를 연결한 뒤 수행한다.
@@ -126,8 +126,8 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 - `slides.md`에는 해당 주차의 강의 시간에 맞는 개념과 시연 코드를 둔다. 긴 설명은 강의 대본(비공개)으로 분리한다.
 - 예제는 한 번에 한 개념만 보여 주는 최소 코드로 만든다.
 - `lab.md`에는 정답 전체 대신 완료 조건과 단계별 힌트를 둔다. "막혔을 때" 항목은 실제로 재현해 본 Console·터미널 문구를 그대로 적는다.
-- **표준 API·표준 용어만 쓴다**: `document.querySelector`, `textContent`, `addEventListener`, `classList`, `createElement`/`append`, `localStorage`, `JSON`, `fetch`/`await`. 클릭·제출 리스너 안에서 화면을 직접 바꾼다. 목록을 다시 그리는 함수 이름은 `showList()`로 통일한다.
-- **학기 범위 밖**: 번들러, npm 패키지, 서버 DB 구축·로그인 구현, 화살표 함수, `map`·`filter`·`forEach`, 클래스, 구조 분해, spread, `git rebase`. 12주는 공개 API의 GET과 Promise, 13·14주는 강의자가 운영하는 방명록 API 호출을 다룬다.
+- **표준 API·표준 용어만 쓴다**: `document.querySelector`, `textContent`, `addEventListener`, `classList`, `createElement`/`append`, `localStorage`, `JSON`, `fetch`/`await`. 클릭·제출 리스너 안에서 화면을 직접 바꾼다. 목록을 다시 그리는 함수 이름은 `showList()`로 통일한다. 14주 React 예제는 예외로 CDN의 React·ReactDOM과 `React.useState`를 쓰고, 다시 그리기는 `showList()` 대신 React가 맡는다.
+- **학기 범위 밖**: 번들러, npm 패키지, 서버 DB 구축·로그인 구현, 화살표 함수, `map`·`filter`·`forEach`, 클래스, 구조 분해, spread, `git rebase`. 12주는 공개 API의 GET과 Promise, 13주는 강의자가 운영하는 방명록 API 호출을 다룬다. 14주 React 예제도 학기 문법으로 쓰고, React 문서의 관용 문법(구조 분해·`map`·화살표 함수)은 2차시 대조 장에서 읽기만 한다.
 - 표준 입문 교재에 없는 설계 틀과 용어는 들여오지 않는다. 금지 목록은 강의자 설계 문서가 관리하며, 주차 검사 스크립트가 공개·비공개 문서를 모두 검사한다.
 - 문법·API는 처음 필요한 주에 도입한다. 배열·반복처럼 중심 학습 내용은 해당 차시 강의·실습 시간을 확보하고, 제공 보조 코드는 직접 구현 평가에서 제외한다.
 
@@ -154,7 +154,9 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 | `response.ok`, `try / catch / finally` | 12주 1·2일차 | HTTP 오류와 통신 실패 비교, 실패 후 다시 조회 |
 | POST, `headers`, `body`, `JSON.stringify` 요청 본문 | 13주 1일차 | 정식 항목 |
 | PATCH·DELETE, `book_id`와 서버 `id`, 204의 빈 본문 | 13주 2일차 | 글을 수정하고 목록에서 해당 글의 삭제 버튼을 누른 뒤 같은 번호로 재조회 |
-| 수정·삭제 결과 확인 | 14주 | 존재하는 글과 삭제된 글에 같은 요청을 보내 응답과 재조회 결과 비교 |
+| `Date.now()`, `<input type="checkbox">`·`checked`, `change` 이벤트 | 14주 1일차 | 할 일 객체의 `id`와 완료 표시. 위치는 제공 함수 `findTodoIndex(id)`(`for`·`if`·`return`)로 얻고 10주의 `splice(i, 1)`로 지운다 |
+| `location.hash`, `window.addEventListener('hashchange', …)` | 14주 2일차 | 버튼으로 hash를 바꿔 전체·할 일·완료 화면을 고른다. 정적 `href="#…"` 대신 `<button type="button">`을 쓴다 |
+| React·ReactDOM CDN, JSX와 `{값}`, 컴포넌트 함수와 props, `React.useState`, `key`, 입력 칸·체크 상자의 `event.target` | 14주 2일차 | 소개 25분. 학생은 남은 개수만 더한다. 정규 시험에 내지 않는다 |
 
 - **개인정보**: 예시 아이디는 `student01`, 이메일은 `student01@example.com`, 저장소는 3주차까지 `my-web`, 4주차부터 `web-week04`·`web-week05`…, 공개 주소는 `https://student01.github.io/web-week05/`이다. 공개 저장소·캡처·예제에 실명·학번·전화번호·실제 이메일을 넣지 않는다.
 - 시험 주(8·15주) 폴더에는 문제 은행(문제 문장·시작 파일)과 채점표만 두고, 시험에 내는 값과 해답은 별도 비공개 공간에서 관리한다.

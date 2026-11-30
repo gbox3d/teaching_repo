@@ -1,7 +1,7 @@
 # 학생용 공용 방명록 API 사용 안내
 
 강의자가 준비한 서버에 `fetch`로 글을 저장하고 읽는다. 학생은 Supabase 계정이나 SQL이 필요 없다.
-12주 필수 예제는 키 없이 공개 API에 GET 요청을 보낸다. 이 안내는 12주 선택 방명록과 13주 방명록 CRUD, 14주 수정·삭제에 사용한다. 화면은 학생이 만든 HTML·JavaScript가 담당한다.
+12주 필수 예제는 키 없이 공개 API에 GET 요청을 보낸다. 이 안내는 12주 선택 방명록과 13주 방명록 CRUD, 15주 REST 문항에 사용한다. 화면은 학생이 만든 HTML·JavaScript가 담당한다.
 아래 01~07은 Supabase 구축 특강의 예제 번호다. 01 접속, 02 안내, 03 조회, 04 저장, 05 수정·삭제, 06 통합 실험, 07 완성 방명록 순서다.
 
 강의자가 [about-help.sql](about-help.sql)을 공용 서버에 적용했으며 2026-11-14에 about·help GET 200과 응답 1행·6행을 확인했다.
@@ -17,13 +17,13 @@ https://esoqbcwgzjtwcqszwvin.supabase.co
 
 13주 [글 생성 예제](../../weeks/week13_guestbook_crud/examples/day1/ex01_create/README.md)는 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 위 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 번호를 넣는다. 브라우저에서 읽는 JSON에는 공개 키만 사용한다. 로컬 정적 서버에서 예제를 연다.
 
-12주 [선택 방명록](../../weeks/week12_fetch_json/examples/day2/web-week12/README.md)과 14주 예제에서는 `config.example.js`의 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다. 같은 파일에 수업 API 주소가 들어 있다.
+12주 [선택 방명록](../../weeks/week12_fetch_json/examples/day2/web-week12/README.md)과 15주 REST 문항에서는 `config.example.js`의 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다. 같은 파일에 수업 API 주소가 들어 있다.
 
 ```js
 const BOOK_ID = 'student01';
 ```
 
-12주 선택 방명록과 14주 예제를 처음 열면 공개 키를 묻는 창이 뜬다. 배부받은 키를 넣으면 브라우저의 localStorage에 저장된다. 12주 선택 방명록은 페이지가 열릴 때 첫 GET을 보낸다. 취소를 누르거나 빈 칸으로 확인하면 서버가 HTTP 401을 돌려주고, 새로고침하면 다시 묻는다.
+12주 선택 방명록과 15주 REST 문항을 처음 열면 공개 키를 묻는 창이 뜬다. 배부받은 키를 넣으면 브라우저의 localStorage에 저장된다. 12주 선택 방명록은 페이지가 열릴 때 첫 GET을 보낸다. 취소를 누르거나 빈 칸으로 확인하면 서버가 HTTP 401을 돌려주고, 새로고침하면 다시 묻는다.
 
 localStorage는 화면 주소(출처)마다 따로 저장된다. 같은 주소에서 연 다른 예제는 저장한 키를 함께 쓰고 다시 묻지 않는다. 다른 브라우저, 포트가 다른 `localhost`, GitHub Pages 주소, 휴대폰에서는 처음 열 때 한 번 묻는다. 키를 잘못 넣었거나 학기가 바뀌어 키가 바뀌면 제목 아래의 **공개 키 지우기**를 누르고 새 키를 넣는다. 휴대폰에서도 같다.
 
@@ -99,7 +99,6 @@ checkApi();
 
 - [12주 선택 방명록 GET](../../weeks/week12_fetch_json/examples/day2/web-week12/guestbook.html): 목록 조회와 새로 불러오기
 - [13주 완성 방명록](../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.html): 글 생성, 조회, 내용 수정, 삭제
-- [14주 수정·삭제 완성 예제](../../weeks/week14_project_presentation/examples/day2/web-week14/guestbook.html): 태그와 글 번호, 변경 후 재조회
 - [12주 조회 코드](../../weeks/week12_fetch_json/examples/day2/web-week12/guestbook.js), [13주 CRUD 코드](../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.js)
 
 예제는 HTML·CSS·JavaScript로 된 정적 화면이다. 공용 Supabase API를 설정한 화면이 GitHub Pages에 게시되어 있으면
@@ -217,7 +216,7 @@ async function writeGuestbook(name, message) {
 
 ## 7. 수정·삭제와 API 문법 자료
 
-13·14주에는 수정·삭제도 같은 공개 키로 실행한다. [수정 예제](../../weeks/week13_guestbook_crud/examples/day2/ex03_update/requests.http)와 [삭제 예제](../../weeks/week13_guestbook_crud/examples/day2/ex04_delete/requests.http)에서 연습할 글의 태그와 번호를 지정한다.
+13주에는 수정·삭제도 같은 공개 키로 실행한다. [수정 예제](../../weeks/week13_guestbook_crud/examples/day2/ex03_update/requests.http)와 [삭제 예제](../../weeks/week13_guestbook_crud/examples/day2/ex04_delete/requests.http)에서 연습할 글의 태그와 번호를 지정한다.
 
 `PATCH`는 바꿀 이름이나 메시지를 JSON으로 보낸다. `Prefer: return=representation`을 쓰면 수정한 행이 돌아온다. `DELETE`는 응답이 `204`이며 본문이 비어 있다. 같은 태그와 번호로 GET을 보내 수정된 문장 또는 삭제 후 빈 배열 `[]`을 확인한다. [공용 API 요청과 응답](README.md#요청과-응답)
 

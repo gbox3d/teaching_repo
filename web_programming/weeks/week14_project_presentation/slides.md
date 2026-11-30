@@ -3,192 +3,222 @@ marp: true
 theme: default
 paginate: true
 header: "웹프로그래밍 · 14주차"
-footer: "REST API · PATCH · DELETE"
+footer: "SPA · hash · React"
 ---
 
-# 방명록 가운데 글 삭제와 남은 글 수정
+# Todo 앱으로 배우는 SPA 기법과 React 소개
 
-| 글 번호 (예시) | 삭제 전 | 실습을 마친 뒤 |
+| 차시 | 만드는 것 | 새로 쓰는 것 |
 |---|---|---|
-| 81 | 악보 가져가기 | 악보 가져가기 |
-| 73 | 간식 주문 | 목록에서 사라짐 |
-| 41 | 연습 오후 3시 | 연습 오후 4시 |
+| 1차시 | 추가·완료·삭제가 새로고침 뒤에도 남는 할 일 목록 | 할 일 객체(`id`·`text`·`done`), `Date.now()`, 체크 상자와 `change` |
+| 2차시 | 주소의 `#` 뒤 값으로 고르는 전체·할 일·완료 화면, 같은 목록의 React판 | `location.hash`, `hashchange`, React 컴포넌트와 `React.useState` |
 
-수업 전 [14주 완성 방명록](examples/day2/web-week14/guestbook.html)에서 표의 글을 아래부터 한 건씩 **남기기**로 등록하고, 받은 글 번호 세 개를 적는다.
+서버와 `fetch`는 쓰지 않는다. 각 차시는 강의·시연 60분과 실습 30분이다. 결과물은 `#done` 화면 캡처 1장이다.
 
-1일차에는 가운데 글을 삭제하고 2일차에는 연습 시간을 수정한다. 각 차시는 강의·시연 60분과 실습 30분이다.
+[예제 색인](examples/README.md) · [실습지](lab.md)
 
 ---
 
-# 1일차 · 0–20분: 준비와 서버 ID
+## 1차시 · 0–5분 · 준비
 
-```js
-const items = [{ id: 41 }, { id: 73 }];
-console.log(items[0].id); // 41
+새 저장소 `web-week14`를 열고 정적 서버를 켠다. 14주는 13주 완성본에서 이어 가지 않는다.
+
+```powershell
+node server.mjs
 ```
 
-두 객체의 순서를 바꾸면 위치 0에는 73번 글이 온다. 41번 글은 두 번째 위치로 옮겨도 ID가 41이다.
-
-방명록은 최신 글부터 표시한다. 새 글을 쓰면 가운데 글의 위치도 달라진다.
-삭제 버튼은 그 행에 담긴 `row.id`를 사용한다.
-
-[배열 위치와 서버 ID](examples/day1/ex01/index.html) · [예제 코드](examples/day1/ex01/app.js)
+`http://localhost:8000/`이 열리면 준비가 끝난다. Console에 `favicon.ico`의 404 한 줄은 괜찮다.
 
 ---
 
-# 1일차 · 20–30분: 태그와 글 번호
+## 1차시 · 5–15분 · 페이지 이동과 다시 그리기
 
-```http
-GET /rest/v1/guestbook?book_id=eq.student01&id=eq.73
-```
+| | 13주 방명록 | 이번 주 할 일 목록 |
+|---|---|---|
+| 메뉴·버튼을 누르면 | HTML을 다시 받는다(Network의 Document) | HTML은 그대로, 목록만 다시 그린다 |
+| 화면의 근거 | 서버에 저장된 글 | 브라우저의 배열 `todos` |
 
-`book_id`는 방명록을, `id`는 그 안에서 확인할 글을 고른다.
-`config.example.js`의 `BOOK_ID`를 자기 태그로 바꾸고, 처음 열 때 수업용 공개 키를 입력한다.
+한 HTML 안에서 화면을 바꾸는 앱을 한 페이지 앱(SPA)이라 한다.
 
-모두 같은 `apikey`로 모든 태그의 글을 바꿀 수 있다. 실습에는 자기가 쓴 글을 사용한다.
-
-[방명록 설정 파일](examples/day2/web-week14/config.example.js)
+[ex01 할 일 목록 그리기](examples/day1/ex01_todo_list/index.html)
 
 ---
 
-# 1일차 · 30–40분: DELETE 대상과 요청
-
-목록에서 **73번 ‘간식 주문’ 옆의 삭제**를 누른다.
-확인창의 **취소**를 누르면 요청은 0건이다. 다시 같은 행에서 **확인**을 누른다.
+## 1차시 · 15–30분 · 할 일 객체와 `showList()`
 
 ```js
-const url = bookUrl + '&id=eq.' + id;
-const response = await fetch(url, {
-  method: 'DELETE',
-  headers: { apikey: API_PUBLIC_KEY }
+todos.push({ id: Date.now(), text: text, done: false });
+showList();
+```
+
+`showList()`는 목록을 비우고 배열을 처음부터 그린다. 빈칸 1의 자리는 `for` 안의 끝이다.
+
+```js
+label.append(checkbox);
+label.append(' ' + todo.text);
+if (todo.done) li.classList.add('w3-opacity');
+list.append(li);
+```
+
+`id`는 할 일마다 붙인 이름표다. 13주 방명록의 글 번호, 2차시 React의 `key`와 같은 역할을 한다.
+
+---
+
+## 1차시 · 30–45분 · 완료와 삭제는 `id`로
+
+```js
+checkbox.addEventListener('change', function () {
+  const index = findTodoIndex(todo.id);
+  todos[index].done = checkbox.checked;   // 빈칸 2
+  saveList();
+  showList();
 });
 ```
 
-`bookUrl`에는 이미 자기 태그가 들어 있다. 버튼이 넘긴 `id`로 한 행을 지정한다.
-[행별 삭제 예제](examples/day1/ex02/index.html) · [삭제 코드](examples/day1/ex02/app.js)
+삭제(빈칸 3)도 `findTodoIndex(todo.id)`로 위치를 얻고 `todos.splice(index, 1)` 뒤 저장하고 다시 그린다. `findTodoIndex(id)`는 제공 함수다. 기말 `w10_list_delete` 문항은 문자열 배열을 위치 `i`로 지운다.
+
+[ex02 완료와 삭제](examples/day1/ex02_todo_done/index.html)
 
 ---
 
-# 1일차 · 40–45분: 204와 응답 본문
+## 1차시 · 45–55분 · 저장과 복원
 
-| 브라우저에서 한 일 | Network에서 보이는 결과 |
-|---|---|
-| 확인창에서 취소 | DELETE 요청 없음 |
-| 확인창에서 확인 | DELETE → 204, 응답 본문 없음 |
-| 이미 지운 번호로 같은 DELETE 재전송 | 이때도 204가 올 수 있음 |
+| 함수 | 부르는 때 | 하는 일 |
+|---|---|---|
+| `loadList()` | 페이지를 열 때 한 번 | `week14-ex03-todos`를 읽어 `todos`에 넣는다. 값이 망가졌으면 빈 목록 |
+| `saveList()` | 배열을 바꿀 때마다 | `JSON.stringify(todos)`를 저장한다 |
 
-204 응답에는 읽을 JSON이 없다. 삭제 요청의 상태를 본 뒤 **같은 글 번호로 GET**을 보낸다.
+11주 방명록과 같은 이름·구조다. 학생은 빈칸 2·3 안에서 `saveList();`를 부른다.
 
----
-
-# 1일차 · 45–55분: 같은 ID 재조회
-
-| 삭제 후 확인할 것 | 예시 결과 |
-|---|---|
-| 자기 태그 + 73번으로 GET | `200 []` |
-| 자기 태그의 목록으로 GET | 81번과 41번이 남음 |
-
-먼저 삭제 전에 73번 글이 있었는지 확인해야 두 결과를 비교할 수 있다.
-[글 다시 읽기](examples/day2/ex04/index.html)에서 같은 번호를 입력하고 **다시 읽기**를 누른다.
-삭제된 번호면 화면에 **해당 글 없음**이 표시된다.
+[ex03 저장하는 할 일 목록](examples/day1/ex03_todo_save/index.html)
 
 ---
 
-# 1일차 · 55–60분: 실습 안내
+## 1차시 · 55–60분 · 실습 안내
 
-| 실습 시간 | 자기 방명록에서 할 일 |
-|---|---|
-| 0–5분 | 세 글을 준비한다. `.http`에서 about → help → 목록을 조회하고, 가운데 글 ID를 `.env`의 `MESSAGE_ID`에 넣어 대상 GET을 보낸다. |
-| 5–17분 | 제공된 `guestbook.js`에서 삭제 대상 URL, method, 헤더를 작성한다. |
-| 17–30분 | 가운데 글의 삭제를 취소한 뒤 다시 눌러 확인한다. 같은 ID의 빈 배열과 남은 두 글을 확인한다. |
+`ex03_todo_save`의 `index.html`과 `app.start.js`를 `web-week14`에 복사하고 `app.start.js`를 `app.js`로 바꾼다.
 
-[VS Code 요청 파일](examples/day1/ex02/requests.http)에서 각 요청 위 **Send Request**를 누른다.
-[1일차 실습지](lab.md#1일차-실습)
+| 실습 30분 | 빈칸 | 확인 |
+|---|---|---|
+| 0–10분 | 1 · `showList()`의 `for` 안 4줄 | 추가한 할 일이 목록 끝에 보인다 |
+| 10–17분 | 2 · `change` 리스너 3줄 | 완료하면 흐려지고 새로고침 뒤에도 흐리다 |
+| 17–24분 | 3 · 삭제 리스너 4줄 | 누른 줄만 사라진다 |
+| 24–30분 | 확인 | 시험 삼아 넣은 할 일을 지우고 세 개 추가 → 하나 완료 → 다른 하나 삭제 → 새로고침 |
 
----
-
-# 2일차 · 0–20분: 준비와 PATCH
-
-41번에 남아 있는 ‘연습 오후 3시’를 ‘연습 오후 4시’로 수정한다.
-
-```http
-PATCH /rest/v1/guestbook?id=eq.41&book_id=eq.student01
-apikey: {{apiKey}}
-Content-Type: application/json
-Prefer: return=representation
-
-{ "message": "연습 오후 4시" }
-```
-
-URL로 글을 고르고 본문에는 바꿀 값만 담는다.
-[수정 요청 예제](examples/day2/ex03/index.html)에서 글 ID와 새 메시지를 입력하고 **수정 요청**을 누른다.
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [실습지](lab.md)
 
 ---
 
-# 2일차 · 20–30분: 기존 글을 폼에 넣기
+## 2차시 · 0–5분 · 준비
 
-완성 방명록에서는 **41번 옆의 수정**을 누르면 폼에 글 번호와 현재 메시지가 채워진다.
+`web-week14`의 `index.html`과 `app.js`를 `day2/web-week14/`의 `index.html`과 `app.start.js`(이름을 `app.js`로)로 바꾼다. 1차시 빈칸은 채워져 있다.
+
+1차시를 못 끝낸 학생도 같은 파일에서 시작한다. 저장 키가 달라 1차시에 넣은 할 일은 보이지 않는다. 메뉴 세 개가 생기고, 아직은 어느 메뉴를 눌러도 모든 할 일이 보인다.
+
+---
+
+## 2차시 · 5–15분 · `location.hash`와 `hashchange`
 
 ```js
-editId.value = item.id;
-editMessage.value = item.message;
-editMessage.focus();
+activeButton.addEventListener('click', function () {
+  location.hash = 'active';        // 주소 끝이 #active가 된다
+});
+window.addEventListener('hashchange', showList);
 ```
 
-글 번호는 읽기 전용이다. 메시지를 ‘연습 오후 4시’로 바꾸고 **수정 저장**을 누를 때 PATCH가 전송된다.
-[완성 방명록](examples/day2/web-week14/guestbook.html) · [폼 연결 코드](examples/day2/web-week14/guestbook.js)
+주소의 `#` 뒤만 바뀌면 페이지를 다시 받지 않는다. 주소창에 직접 `#done`을 넣어도, 뒤로 가기를 눌러도 같은 `hashchange`가 온다.
+
+[ex04 주소의 hash](examples/day2/ex04_hash/index.html)
 
 ---
 
-# 2일차 · 30–40분: 응답 배열 확인
+## 2차시 · 15–30분 · 필터 화면과 남은 개수
 
-`Prefer: return=representation`을 보내면 PATCH가 바꾼 행을 배열로 돌려준다.
-
-| 자기 태그에서 PATCH한 글 | HTTP 상태 | 응답 배열에서 확인할 값 |
+| 주소 | `getFilter()` | 보이는 줄 |
 |---|---|---|
-| 남아 있는 41번 | 200 | 한 행 · `id: 41` · 새 메시지 |
-| 이미 삭제한 73번 | 200 | `[]` · 바뀐 행 0개 |
+| `#all`, `#abc`, 없음 | `'all'` | 전부 |
+| `#active` | `'active'` | 흐리지 않은 줄 |
+| `#done` | `'done'` | 흐린 줄 |
 
-[수정 요청 파일](examples/day2/ex03/requests.http)에서 자신의 글 번호로 두 응답을 비교한다.
-두 응답 모두 200이므로 배열을 열어 행 수와 글 번호를 읽는다.
+빈칸 4는 `isVisible(todo, filter)`의 `if` 두 줄, 빈칸 5는 `showList()` 끝에서 완료하지 않은 할 일을 세는 5줄이다. 개수는 화면에 보이는 줄이 아니라 배열 전체에서 센다. 지금 메뉴의 `w3-blue`는 제공 함수 `showMenu(filter)`가 붙인다.
 
----
-
-# 2일차 · 40–45분: 저장 메시지 재조회
-
-[글 다시 읽기](examples/day2/ex04/index.html)에서 자기 태그의 글 번호를 하나씩 조회한다.
-
-| 글 번호 (예시) | 같은 태그와 번호로 GET한 결과 |
-|---|---|
-| 41 | 한 행 · **연습 오후 4시** |
-| 73 | 빈 배열 |
-| 81 | 한 행 · **악보 가져가기** |
-
-수정 요청을 보낸 뒤 연결이 끊겨도 같은 GET으로 현재 메시지부터 확인한다.
-[조회 전용 요청 파일](examples/day2/ex04/requests.http)
+[ex05 할 일 필터](examples/day2/ex05_todo_filter/index.html) · [완성본](examples/day2/web-week14/index.html)
 
 ---
 
-# 2일차 · 45–55분: 한 파일에서 CRUD
+## 2차시 · 30–40분 · React 첫 화면
 
-| 완성 방명록에서 누르는 버튼 | 서버에서 일어나는 일 |
-|---|---|
-| **남기기** | POST로 새 글을 저장하고 목록을 다시 읽는다. |
-| **새로 불러오기** | GET으로 자기 태그의 최신 글을 불러온다. |
-| 글 옆 **수정** → **수정 저장** | 해당 ID를 PATCH하고 같은 ID를 다시 읽는다. |
-| 글 옆 **삭제** → 확인 | 해당 ID를 DELETE하고 같은 ID와 목록을 다시 읽는다. |
+```html
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js"></script>
+<script type="text/babel">
+  function App() {
+    const count = 3;
+    return <p className="w3-panel w3-pale-blue">할 일 {count}개</p>;
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+```
 
-[완성 방명록 열기](examples/day2/web-week14/guestbook.html) · [guestbook.js](examples/day2/web-week14/guestbook.js)
+ex06을 줄인 코드다. JSX의 `{값}` 자리에 변수 값이 들어간다. Console의 React DevTools 안내와 Babel 경고는 오류가 아니다.
+
+[ex06 React 첫 화면](examples/day2/ex06_react_hello/index.html)
 
 ---
 
-# 2일차 · 55–60분: 실습 안내
+## 2차시 · 40–50분 · 같은 목록을 React로
 
-| 실습 시간 | 자기 글로 확인할 것 |
+```js
+const todosState = React.useState([]);
+const todos = todosState[0];
+const setTodos = todosState[1];
+```
+
+| 바닐라 JS | React |
 |---|---|
-| 0–12분 | `guestbook.js`에서 PATCH 대상 URL, JSON 본문, 같은 ID를 읽는 GET을 작성한다. |
-| 12–25분 | 새 연습 글 세 개 중 가운데 글을 수정하고 같은 번호로 읽는다. 그 글을 지운 뒤 같은 번호로 PATCH해 빈 배열을 확인한다. |
-| 25–30분 | 남은 목록과 수정 직후 GET의 응답을 한 화면에 담는다. |
+| 배열을 바꾸고 `showList()`를 부른다 | 새 배열을 만들어 `setTodos(next)`에 넘기면 React가 다시 그린다 |
+| `createElement`로 줄을 만든다 | `TodoItem`이 props로 할 일 하나를 받아 JSX를 돌려준다. 줄마다 `key={todos[i].id}` |
 
-캡처할 때는 Network에서 **Response**를 열어 공개 키가 화면에 나오지 않게 한다.
-[2일차 실습지](lab.md#2일차-실습) · [단계별 따라하기](walkthrough.md)
+같은 배열을 `splice`로 지우거나 `todos[i].done`을 직접 바꿔 그 배열을 넘기면 다시 그리지 않는다. 빈칸 6은 남은 개수 4줄과 `<p>` 1줄이다.
+
+[ex07 React 할 일 목록](examples/day2/ex07_react_todo/index.html)
+
+---
+
+## 2차시 · 50–55분 · React 문서와 대조
+
+React 문서와 검색 결과는 다음 모양으로 쓴다. 학기 범위 밖 문법(구조 분해, `map`, 화살표 함수, spread, 단축 속성)이라 읽기만 한다.
+
+```js
+const [todos, setTodos] = useState([]);
+const items = todos.map((todo) => <TodoItem key={todo.id} todo={todo} />);
+setTodos([...todos, { id: Date.now(), text, done: false }]);
+```
+
+다음 단계는 Vite 같은 빌드 도구로 JSX를 미리 바꾸는 것이다. 이번 수업에서는 설치하지 않는다.
+
+---
+
+## 2차시 · 55–60분 · 실습 안내
+
+| 실습 30분 | 할 일 | 확인 |
+|---|---|---|
+| 0–8분 | 빈칸 4 · `isVisible`의 `if` 2줄 | `#active`·`#done`에서 맞는 줄만 |
+| 8–15분 | 빈칸 5 · 남은 개수 5줄 | 어느 화면에서도 같은 '남은 할 일 N개' |
+| 15–22분 | 시험 삼아 넣은 할 일을 지우고 세 개 추가·하나 완료, 직접 `#done`, 뒤로 가기, 새로고침, `#abc` · 캡처 | `#done` 화면, '남은 할 일 2개', 주소창 |
+| 22–30분 | 빈칸 6 · `react/index.html` | React 화면의 '남은 할 일 N개' |
+
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [실습지](lab.md) · [따라하기](walkthrough.md)
+
+---
+
+# 정리와 다음 수업
+
+- 1차시: 상태(배열)를 바꾸고 다시 그리기, `id`로 찾기, 저장과 복원
+- 2차시: 주소의 hash로 화면 고르기, React의 상태와 컴포넌트
+
+이번 주의 Todo·hash·React는 기말 문제은행에 없다. 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차에 배운 요청이며 기말 범위에 그대로 있다.
+
+15주는 기말 개인 실기다. [기말 대비 선택 연습](lab.md#기말-대비-선택-연습)

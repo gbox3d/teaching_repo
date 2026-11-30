@@ -1,6 +1,6 @@
-# 04 14주 CRUD를 Hash SPA에 합친다
+# 04 REST 방명록 CRUD를 Hash SPA에 합친다
 
-[완성 화면](index.html)은 홈·내 정보·방명록을 한 문서에 둔다. 방명록 폼·목록·편집 영역과 GET·POST·PATCH·DELETE는 [14주 완성본](../../../../weeks/week14_project_presentation/examples/day2/web-week14/README.md)을 재사용한다. 설정은 `config.example.js`, 동작은 `app.js` 하나다. 03의 미리 보기 코드는 제거하고 서버 방명록으로 교체했다.
+[완성 화면](index.html)은 홈·내 정보·방명록을 한 문서에 둔다. 방명록 폼·목록·편집 영역과 GET·POST·PATCH·DELETE는 예전 14주 방명록 완성본에서 가져온 코드를 이 폴더에 직접 둔다. 설정은 `config.example.js`, 동작은 `app.js` 하나다. 03의 미리 보기 코드는 제거하고 서버 방명록으로 교체했다.
 
 ## 로컬 실행
 

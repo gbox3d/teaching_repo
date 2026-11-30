@@ -34,6 +34,6 @@ localStorage는 화면 주소(출처)마다 따로 저장된다. 다른 브라�
 
 ## 파일
 
-[config.example.js](config.example.js)는 주소와 방명록 번호를 정하고, 공개 키를 묻거나 저장된 키를 읽으며, **공개 키 지우기** 버튼의 동작을 붙인다. 이 파일은 `guestbook.js`보다 먼저 읽힌다. 13주는 예제 옆의 `config.json`을 읽는다. 14주 방명록은 이 JavaScript 설정을 다시 쓴다. [공용 설정 안내](../../../../../shared/README.md)
+[config.example.js](config.example.js)는 주소와 방명록 번호를 정하고, 공개 키를 묻거나 저장된 키를 읽으며, **공개 키 지우기** 버튼의 동작을 붙인다. 이 파일은 `guestbook.js`보다 먼저 읽힌다. 13주는 예제 옆의 `config.json`을 읽는다. 15주 REST 문항은 이 JavaScript 설정을 다시 쓴다. [공용 설정 안내](../../../../../shared/README.md)
 
 `guestbook.js`의 `loadMessages()`가 서버 목록을 읽고 `showList(items)`가 글을 화면에 표시한다. [서버 글 조회 코드](guestbook.js)

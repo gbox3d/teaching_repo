@@ -14,11 +14,11 @@
 
 브라우저에서 JSON을 직접 열 수 있으므로 공개 키만 사용한다. 실제 `config.json`은 Git과 교재 사이트 배포에서 제외한다. 설정을 준비한 뒤 로컬 정적 서버에서 예제를 연다. [13주 따라하기](../weeks/week13_guestbook_crud/walkthrough.md)
 
-## 12주 선택 방명록·14주 이후의 설정
+## 12주 선택 방명록·15주 REST 문항·hash SPA 특강 04의 설정
 
-12주 선택 방명록, 14·15주 REST 예제와 hash SPA 특강 04는 폴더마다 `config.example.js`를 둔다. HTML은 이 파일을 동작 JS보다 먼저 `defer`로 읽는다.
+12주 선택 방명록, 15주 REST 문항과 hash SPA 특강 04는 폴더마다 `config.example.js`를 둔다. HTML은 이 파일을 동작 JS보다 먼저 `defer`로 읽는다. 14주는 서버를 부르지 않아 설정 파일이 없다.
 
-정본은 [12주 선택 방명록의 config.example.js](../weeks/week12_fetch_json/examples/day2/web-week12/config.example.js)다. 14주 예제, 15주 REST 문항과 hash SPA 특강 04의 사본은 `git hash-object` 값이 정본과 같아야 한다. 14주 `day1/ex01`에는 안내 주석만 있다. [작업 지침의 검증 절](../AGENTS.md#검증)
+정본은 [12주 선택 방명록의 config.example.js](../weeks/week12_fetch_json/examples/day2/web-week12/config.example.js)다. 15주 REST 문항과 hash SPA 특강 04의 사본은 `git hash-object` 값이 정본과 같아야 한다. [작업 지침의 검증 절](../AGENTS.md#검증)
 
 학생은 자기 저장소에 복사한 파일에서 `BOOK_ID`만 배정받은 방명록 번호로 바꾼다. 바꾸지 않으면 `student01` 방명록을 읽고 그곳에 글을 저장한다.
 

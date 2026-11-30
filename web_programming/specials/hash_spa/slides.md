@@ -8,9 +8,9 @@ footer: "MPA · hash · DOM · REST"
 
 # Hash SPA 특강
 
-14주 방명록을 한 문서의 세 화면으로 합친다.
+세 페이지 방명록 사이트를 한 문서의 세 화면으로 합친다.
 
-- 정규 수업은 MPA를 유지한다.
+- 정규 방명록 사이트는 13주까지 MPA다.
 - 14주 이후 선택 특강이며 정규 시험 범위에서 제외한다.
 - 프레임워크·npm 설치·History API 없이 구현한다.
 
@@ -39,10 +39,10 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 |---|---|
 | 학생 수정 | section 표시 조건·hash·이벤트 연결·ID 구별 |
 | 강의자 시연 | MPA 요청·미등록 주소·포커스·CRUD 실패 |
-| 제공 | 14주 REST·config.example.js·이전 요청 응답 보호 |
+| 제공 | REST CRUD·config.example.js·이전 요청 응답 보호 |
 | 선택 | 방명록 진입 때 재조회 정책 비교 |
 
-01~03은 60분 설명·시연+30분 실습 운영 예다.
+01~03은 60분 설명·시연+30분 실습 운영 예다. 01 요청 비교와 03 hash 읽기는 14주에서 본 내용이다.
 04 조립·REST 실패 실험은 후속 시간에 진행한다.
 
 ---
@@ -165,7 +165,7 @@ hidden은 화면을 숨기며 DOM을 제거하지 않는다.
 
 ---
 
-## 04: 14주 화면을 조립한다
+## 04: 방명록 화면을 조립한다
 
 [04 REST 통합](examples/04_rest_guestbook/README.md)
 
@@ -176,7 +176,7 @@ hidden은 화면을 숨기며 DOM을 제거하지 않는다.
 | 동작 | app.js 한 파일 |
 | 제공 설정 | config.example.js 별도 |
 
-03 미리 보기 코드를 14주 CRUD로 교체한다.
+03 미리 보기 코드를 서버 CRUD로 교체한다.
 
 ---
 

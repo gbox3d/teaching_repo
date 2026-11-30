@@ -174,7 +174,7 @@ node --test web_programming/specials/supabase_guestbook/examples/06_http_lab/req
 ```
 
 이 검사는 통합 요청 구성과 화면 처리만 확인한다. 실제 Supabase 검증은 [서버 안내](../../../tools/guestbook-api/README.md#공용-서버-검증)를 따른다.
-정규 수업 화면은 [12주 GET](../../../weeks/week12_fetch_json/examples/day2/web-week12/guestbook.html)·[13주 방명록 CRUD](../../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.html)·[14주 수정·삭제](../../../weeks/week14_project_presentation/examples/day2/web-week14/guestbook.html)에 연결한다.
+정규 수업 화면은 [12주 GET](../../../weeks/week12_fetch_json/examples/day2/web-week12/guestbook.html)·[13주 방명록 CRUD](../../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.html)에 연결한다.
 
 근거: [GitHub Pages 정적 호스팅](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages),
 [GitHub Pages HTTPS 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https),

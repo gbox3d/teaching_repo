@@ -8,9 +8,9 @@ footer: "MPA · hash · DOM · REST"
 
 # Hash SPA Workshop
 
-Combine the week 14 guestbook into three views in one document.
+Combine the three-page guestbook site into three views in one document.
 
-- Keep the regular course as an MPA.
+- The regular guestbook site stays an MPA through week 13.
 - Optional workshop after week 14; excluded from regular exams.
 - No framework, npm install, or History API.
 
@@ -39,10 +39,10 @@ The workshop has no fixed total duration or session limit.
 |---|---|
 | Student changes | Visibility condition, hash, event wiring, unique IDs |
 | Instructor demo | Document requests, unknown routes, focus, CRUD failures |
-| Supplied | Week 14 REST, config.example.js, stale-response protection |
+| Supplied | REST CRUD, config.example.js, stale-response protection |
 | Optional | Compare refresh-on-entry policies |
 
-A first 01–03 session may use 60 minutes of lecture/demo + 30 minutes of lab.
+A first 01–03 session may use 60 minutes of lecture/demo + 30 minutes of lab. The 01 request comparison and 03 hash reading repeat week 14.
 Schedule 04 assembly and REST failure experiments as follow-up work.
 
 ---
@@ -165,7 +165,7 @@ Registering handlers on each transition can repeat a single action.
 
 ---
 
-## 04: Assemble the week 14 interface
+## 04: Assemble the guestbook interface
 
 [04 REST integration](examples/04_rest_guestbook/README.md)
 
@@ -176,7 +176,7 @@ Registering handlers on each transition can repeat a single action.
 | Behavior | One app.js file |
 | Supplied settings | Separate config.example.js |
 
-Replace the 03 preview code with week 14 CRUD.
+Replace the 03 preview code with server CRUD.
 
 ---
 

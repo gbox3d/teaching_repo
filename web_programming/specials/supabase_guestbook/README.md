@@ -19,7 +19,7 @@
 
 ## 수업의 목적
 
-정규 12~14주에는 강의자가 준비한 API를 `fetch`로 호출한다.
+정규 12·13주에는 강의자가 준비한 API를 `fetch`로 호출한다.
 이 특강의 화면 실습은 `01_about` 접속 확인부터 시작해 `02_help` 안내 조회, 방명록 읽기·저장 순서로 진행한다. 완성 화면은 `07_guestbook_complete`에 따로 둔다.
 이 특강에서는 그 API를 새 Supabase 프로젝트에 직접 만들고 요청 결과와 실제 데이터 변화를 대조한다.
 강의자가 수업용 테이블과 공개 API를 준비하고 학생은 방명록 화면에서 요청을 보낸다. 방학 연구수업에서는 원하는 조가 새 프로젝트를 직접 구축할 수 있다.
@@ -49,7 +49,7 @@ Supabase SDK를 설치하지 않고 브라우저의 `fetch`로 GET·POST·PATCH�
 | 강의자 시연과 공용 실습 | API 주소·공개 키·실습 태그 | 계정 없이 준비된 API로 요청·응답 실험 |
 | 로컬 선행 연습 | Node.js와 교재 파일 | 요청 문법과 화면 실행 확인. 클라우드 구축·기기 간 공유 검증은 미완료로 기록 |
 
-권장 선수 내용은 정규 12~14주의 `fetch`, JSON, 폼, 서버 `id`, PATCH·DELETE다.
+권장 선수 내용은 정규 12·13주의 `fetch`, JSON, 폼, 서버 `id`, PATCH·DELETE다.
 Node.js 24 이상, VS Code, Git, Chrome 개발자 도구의 Network 탭과 Console을 준비한다.
 계정이 없는 학생에게 유료 계정이나 프로젝트 생성을 요구하지 않는다. 강의자 시연과 공용 API 실습으로 계속 참여할 수 있다.
 
@@ -156,7 +156,6 @@ VS Code REST Client에서 같은 폴더의 `.env.example`을 `.env`로 복사하
 | 안내 API 추가 SQL | [about-help.sql](../../tools/guestbook-api/about-help.sql) |
 | 기존 수업 프로젝트 갱신 | [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql) |
 | 방명록 CRUD 완성본 | [13주 예제](../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.html) |
-| PATCH·DELETE 방명록 완성본 | [14주 예제](../../weeks/week14_project_presentation/examples/day2/web-week14/guestbook.html) |
 
 연구 결과에는 실행한 SQL의 교재 커밋과 날짜를 기록한다.
 교재 사이트: https://gbox3d.github.io/teaching_repo/webprg/decks/supabase_guestbook/index.html

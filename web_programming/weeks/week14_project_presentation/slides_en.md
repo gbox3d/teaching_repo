@@ -2,193 +2,223 @@
 marp: true
 theme: default
 paginate: true
-header: "Web Programming · Week 14"
-footer: "REST API · PATCH · DELETE"
+header: "Web programming · Week 14"
+footer: "SPA · hash · React"
 ---
 
-# Delete the middle entry and edit a remaining one
+# SPA Techniques with a Todo App and a First Look at React
 
-| Example ID | Before | After the exercise |
+| Session | What you build | New in this session |
 |---|---|---|
-| 81 | Bring the sheet music | Bring the sheet music |
-| 73 | Order snacks | Gone from the list |
-| 41 | Rehearsal at 3 | Rehearsal at 4 |
+| Session 1 | A to-do list that keeps additions, completions and deletions after a reload | To-do object (`id`, `text`, `done`), `Date.now()`, checkbox and `change` |
+| Session 2 | All, active and done views chosen by the part of the address after `#`, and the same list in React | `location.hash`, `hashchange`, React components and `React.useState` |
 
-Before class, open the [Week 14 guestbook](examples/day2/web-week14/guestbook.html). Enter the three messages from the bottom of the table up, click **남기기** (Post) for each, and record the three IDs you receive.
+No server and no `fetch` this week. Each session is a 60-minute lecture and demo followed by a 30-minute lab. The result is one screenshot of the `#done` view.
 
-Day 1 covers deletion. Day 2 covers editing the rehearsal time. Each day has a 60-minute lecture and demo and a 30-minute lab.
+[Example index](examples/README.md) · [Lab sheet](lab.md)
 
 ---
 
-# Day 1 · 0–20 min: Setup and server IDs
+## Session 1 · 0–5 min · Setup
 
-```js
-const items = [{ id: 41 }, { id: 73 }];
-console.log(items[0].id); // 41
+Open the new repository `web-week14` and start the static server. Week 14 does not continue from the Week 13 final version.
+
+```powershell
+node server.mjs
 ```
 
-Swap the two objects. Entry 73 now occupies position 0. Entry 41 moves to the second position and its ID is still 41.
-
-The guestbook shows newest entries first. Adding an entry can move the middle one.
-Each Delete button uses the `row.id` stored in its own row.
-
-[Array position and server ID](examples/day1/ex01/index.html) · [Example code](examples/day1/ex01/app.js)
+You are ready when `http://localhost:8000/` opens. One 404 line for `favicon.ico` in the Console is fine.
 
 ---
 
-# Day 1 · 20–30 min: Book tags and entry IDs
+## Session 1 · 5–15 min · Page loads and redrawing
 
-```http
-GET /rest/v1/guestbook?book_id=eq.student01&id=eq.73
-```
+| | Week 13 guestbook | This week's to-do list |
+|---|---|---|
+| When you click a menu or button | The browser fetches the HTML again (Document in Network) | The HTML stays; only the list is redrawn |
+| What the screen shows | Entries saved on the server | The browser array `todos` |
 
-`book_id` selects a guestbook. `id` selects an entry in it.
-Set `BOOK_ID` to your tag in `config.example.js`. Enter the classroom publishable key when prompted on your first visit.
+An app that changes its screen inside one HTML page is a single-page application (SPA).
 
-Anyone with that `apikey` can change entries under any tag. Use entries you wrote for the lab.
-
-[Guestbook settings](examples/day2/web-week14/config.example.js)
+[ex01 Drawing the to-do list](examples/day1/ex01_todo_list/index.html)
 
 ---
 
-# Day 1 · 30–40 min: DELETE target and request
-
-Click **Delete (삭제)** beside entry 73, “Order snacks.”
-Choose **Cancel** to send zero requests. Click the same button again and confirm.
+## Session 1 · 15–30 min · To-do objects and `showList()`
 
 ```js
-const url = bookUrl + '&id=eq.' + id;
-const response = await fetch(url, {
-  method: 'DELETE',
-  headers: { apikey: API_PUBLIC_KEY }
+todos.push({ id: Date.now(), text: text, done: false });
+showList();
+```
+
+`showList()` empties the list and draws the array from the start. Blank 1 is at the end of the `for` loop.
+
+```js
+label.append(checkbox);
+label.append(' ' + todo.text);
+if (todo.done) li.classList.add('w3-opacity');
+list.append(li);
+```
+
+The `id` is a name tag on each to-do. It plays the same role as the entry ID in the Week 13 guestbook and the React `key` in Session 2.
+
+---
+
+## Session 1 · 30–45 min · Mark done and delete by `id`
+
+```js
+checkbox.addEventListener('change', function () {
+  const index = findTodoIndex(todo.id);
+  todos[index].done = checkbox.checked;   // blank 2
+  saveList();
+  showList();
 });
 ```
 
-`bookUrl` already includes your tag. The button supplies the entry ID.
-[Delete from a row](examples/day1/ex02/index.html) · [Delete code](examples/day1/ex02/app.js)
+Delete (blank 3) also gets the position with `findTodoIndex(todo.id)`, calls `todos.splice(index, 1)`, then saves and redraws. `findTodoIndex(id)` is provided. The final exam item `w10_list_delete` deletes from a string array by position `i`.
+
+[ex02 Done and delete](examples/day1/ex02_todo_done/index.html)
 
 ---
 
-# Day 1 · 40–45 min: 204 has no body
+## Session 1 · 45–55 min · Save and restore
 
-| Browser action | What the Network panel shows |
-|---|---|
-| Cancel the confirmation | No DELETE request |
-| Confirm the deletion | DELETE → 204, empty response body |
-| Send DELETE again with the same ID | Can also return 204 |
+| Function | When it runs | What it does |
+|---|---|---|
+| `loadList()` | Once when the page opens | Reads `week14-ex03-todos` into `todos`. A broken value gives an empty list |
+| `saveList()` | Every time the array changes | Saves `JSON.stringify(todos)` |
 
-A 204 has no JSON body to read. After checking its status, **GET the same entry ID**.
+The names and structure match the Week 11 guestbook. Students call `saveList();` inside blanks 2 and 3.
 
----
-
-# Day 1 · 45–55 min: GET the same ID
-
-| What to look up after deletion | Example result |
-|---|---|
-| GET your tag and ID 73 | `200 []` |
-| GET the list for your tag | Entries 81 and 41 remain |
-
-Check that entry 73 exists before deletion so you can compare the two reads.
-In [Read an entry again](examples/day2/ex04/index.html), enter the same ID and click **Read again (다시 읽기)**.
-For the deleted ID, the page shows **해당 글 없음** (No matching entry).
+[ex03 To-do list with saving](examples/day1/ex03_todo_save/index.html)
 
 ---
 
-# Day 1 · 55–60 min: Lab guidance
+## Session 1 · 55–60 min · Lab instructions
 
-| Lab time | What to do in your guestbook |
-|---|---|
-| 0–5 min | Prepare three entries. Run about, help, and the list GET. Set `MESSAGE_ID` in `.env` to the middle entry's ID and GET that entry. |
-| 5–17 min | In the supplied `guestbook.js`, fill in the DELETE URL, method, and headers. |
-| 17–30 min | Cancel the middle row's deletion, then confirm it. Check the empty array for that ID and the two remaining entries. |
+Copy `index.html` and `app.start.js` from `ex03_todo_save` into `web-week14` and rename `app.start.js` to `app.js`.
 
-Open the [VS Code requests](examples/day1/ex02/requests.http) and click **Send Request** above each request.
-[Day 1 lab](lab.md#1일차-실습)
+| Lab 30 min | Blank | Check |
+|---|---|---|
+| 0–10 min | 1 · 4 lines in the `for` loop of `showList()` | A new to-do appears at the end of the list |
+| 10–17 min | 2 · 3 lines in the `change` listener | A done item fades and stays faded after a reload |
+| 17–24 min | 3 · 4 lines in the delete listener | Only the clicked row disappears |
+| 24–30 min | Check | Delete test to-dos, then add three → mark one done → delete another → reload |
 
----
-
-# Day 2 · 0–20 min: Setup and PATCH
-
-Change entry 41 from “Rehearsal at 3” to “Rehearsal at 4.”
-
-```http
-PATCH /rest/v1/guestbook?id=eq.41&book_id=eq.student01
-apikey: {{apiKey}}
-Content-Type: application/json
-Prefer: return=representation
-
-{ "message": "Rehearsal at 4" }
-```
-
-The URL selects the entry. The body carries the new value.
-In the [PATCH example](examples/day2/ex03/index.html), enter the ID and new message, then click **수정 요청** (Send update).
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [Lab sheet](lab.md)
 
 ---
 
-# Day 2 · 20–30 min: Fill the edit form
+## Session 2 · 0–5 min · Setup
 
-In the complete guestbook, click **Edit (수정)** beside entry 41. Its ID and current message appear in the form.
+Replace `index.html` and `app.js` in `web-week14` with `index.html` and `app.start.js` (renamed to `app.js`) from `day2/web-week14/`. The Session 1 blanks are already filled.
+
+Students who did not finish Session 1 start from the same files. The storage key differs, so to-dos from Session 1 do not appear. Three menu buttons appear, and for now every to-do shows under every menu.
+
+---
+
+## Session 2 · 5–15 min · `location.hash` and `hashchange`
 
 ```js
-editId.value = item.id;
-editMessage.value = item.message;
-editMessage.focus();
+activeButton.addEventListener('click', function () {
+  location.hash = 'active';        // the address now ends with #active
+});
+window.addEventListener('hashchange', showList);
 ```
 
-The ID is read-only. Change the text to “Rehearsal at 4.” Clicking **Save changes (수정 저장)** sends PATCH.
-[Complete guestbook](examples/day2/web-week14/guestbook.html) · [Form code](examples/day2/web-week14/guestbook.js)
+When only the part after `#` changes, the page is not fetched again. Typing `#done` in the address bar or pressing Back fires the same `hashchange`.
+
+[ex04 The hash in the address](examples/day2/ex04_hash/index.html)
 
 ---
 
-# Day 2 · 30–40 min: Inspect the response array
+## Session 2 · 15–30 min · Filtered views and the remaining count
 
-With `Prefer: return=representation`, PATCH returns the changed rows in an array.
-
-| PATCH target under your tag | HTTP status | What to find in the array |
+| Address | `getFilter()` | Rows shown |
 |---|---|---|
-| Entry 41, still present | 200 | One row · `id: 41` · new message |
-| Entry 73, already deleted | 200 | `[]` · zero rows changed |
+| `#all`, `#abc`, none | `'all'` | All |
+| `#active` | `'active'` | Rows that are not faded |
+| `#done` | `'done'` | Faded rows |
 
-Use your IDs in the [PATCH requests](examples/day2/ex03/requests.http) to compare the responses.
-Both return 200. Open each array and check its length and entry ID.
+Blank 4 is the two `if` lines in `isVisible(todo, filter)`. Blank 5 is five lines at the end of `showList()` that count unfinished to-dos. Count the whole array, not the rows on screen. The provided function `showMenu(filter)` adds `w3-blue` to the current menu.
 
----
-
-# Day 2 · 40–45 min: Verify the saved message
-
-In [Read an entry again](examples/day2/ex04/index.html), look up each entry under your tag.
-
-| Example ID | GET with the same tag and ID |
-|---|---|
-| 41 | One row · **Rehearsal at 4** |
-| 73 | Empty array |
-| 81 | One row · **Bring the sheet music** |
-
-If the connection drops after sending PATCH, use the same GET to check the current message first.
-[GET-only request file](examples/day2/ex04/requests.http)
+[ex05 To-do filter](examples/day2/ex05_todo_filter/index.html) · [Final version](examples/day2/web-week14/index.html)
 
 ---
 
-# Day 2 · 45–55 min: CRUD in one file
+## Session 2 · 30–40 min · A first React screen
 
-| Button in the complete guestbook | Requests it sends |
-|---|---|
-| **남기기** (Post) | POST a new entry, then read the list. |
-| **새로 불러오기** (Reload) | GET the latest entries under your tag. |
-| Row's **수정** (Edit) → **수정 저장** (Save) | PATCH that ID, then read it again. |
-| Row's **삭제** (Delete) → confirm | DELETE that ID, then read it and the list again. |
+```html
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js"></script>
+<script type="text/babel">
+  function App() {
+    const count = 3;
+    return <p className="w3-panel w3-pale-blue">할 일 {count}개</p>;
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+```
 
-[Open the complete guestbook](examples/day2/web-week14/guestbook.html) · [guestbook.js](examples/day2/web-week14/guestbook.js)
+This is a shortened version of ex06. A JSX `{value}` slot shows the value of a variable. The React DevTools notice and the Babel warning in the Console are not errors.
+
+[ex06 A first React screen](examples/day2/ex06_react_hello/index.html)
 
 ---
 
-# Day 2 · 55–60 min: Lab guidance
+## Session 2 · 40–50 min · The same list in React
 
-| Lab time | What to verify with your own entries |
+```js
+const todosState = React.useState([]);
+const todos = todosState[0];
+const setTodos = todosState[1];
+```
+
+| Plain JavaScript | React |
 |---|---|
-| 0–12 min | Fill in the PATCH URL, JSON body, and GET for the same ID in `guestbook.js`. |
-| 12–25 min | Use three fresh entries. Edit the middle one and read it back. Delete it, then PATCH its old ID and check the empty array. |
-| 25–30 min | Capture the remaining list and the GET response that showed the edited text in one screenshot. |
+| Change the array, then call `showList()` | Build a new array and pass it to `setTodos(next)`; React redraws |
+| Build rows with `createElement` | `TodoItem` receives one to-do through props and returns JSX. Each row has `key={todos[i].id}` |
 
-Open **Response** in the Network panel to keep the key out of the screenshot.
-[Day 2 lab](lab.md#2일차-실습) · [Walkthrough](walkthrough.md)
+If you `splice` the same array or change `todos[i].done` directly and pass that array, React does not redraw. Blank 6 is four lines for the remaining count and one `<p>` line.
+
+[ex07 To-do list in React](examples/day2/ex07_react_todo/index.html)
+
+---
+
+## Session 2 · 50–55 min · Compare with the React docs
+
+The React docs and search results use the shape below. It relies on syntax outside this course (destructuring, `map`, arrow functions, spread, shorthand properties), so only read it here.
+
+```js
+const [todos, setTodos] = useState([]);
+const items = todos.map((todo) => <TodoItem key={todo.id} todo={todo} />);
+setTodos([...todos, { id: Date.now(), text, done: false }]);
+```
+
+The next step is a build tool such as Vite that converts JSX ahead of time. This class does not install one.
+
+---
+
+## Session 2 · 55–60 min · Lab instructions
+
+| Lab 30 min | Task | Check |
+|---|---|---|
+| 0–8 min | Blank 4 · two `if` lines in `isVisible` | Only the right rows under `#active` and `#done` |
+| 8–15 min | Blank 5 · five lines for the remaining count | The same “남은 할 일 N개” (N to-dos left) on every view |
+| 15–22 min | Delete test to-dos, add three and mark one done; type `#done`, Back, reload, `#abc` · capture | The `#done` view, “남은 할 일 2개”, the address bar |
+| 22–30 min | Blank 6 · `react/index.html` | “남은 할 일 N개” on the React screen |
+
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [Lab sheet](lab.md) · [Walkthrough](walkthrough.md)
+
+---
+
+# Summary and next class
+
+- Session 1: change the state (array) and redraw, find by `id`, save and restore
+- Session 2: choose a view from the hash in the address, state and components in React
+
+This week's to-do app, hash routing and React are not in the final problem bank. The bank's `w14_rest_edit` (one PATCH or DELETE request) covers Week 13 Day 2 and stays in the final exam scope.
+
+Week 15 is the individual final exam. [Optional final exam practice](lab.md#기말-대비-선택-연습)

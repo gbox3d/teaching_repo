@@ -96,7 +96,7 @@
 
 9주 방명록은 작성자·시각·본문을 최신순으로 보여 준다. 새로고침하면 글이 사라진다.
 10주에는 [배열 실습용 시작 폴더](../week10_array_list/examples/day2/web-week10/)에 이번 주 홈·내 정보를 옮긴다. 방명록은 제공된 `guestbook.start.html`에서 시작한다. 글을 문자열 배열에 등록순으로 담아 첫 줄과 `items[0]`를 비교하고 가운데 글을 지운다. 11주차 필수 실습은 폼 한 객체의 저장·복원이며, 전체 저장 방명록은 제공 시연본으로 비교한다.
-오늘 쓴 README는 이후 기능을 추가할 때 갱신한다. 레포트는 별도 과제로 안내하며 14주는 REST 수정·삭제 실습이다. README 1차판 쓰기는 15주차 기말 [문제 은행](../week15_final_exam/examples/README.md)에도 [w09_readme_links](../week15_final_exam/examples/w09_readme_links/README.md) 문제로 들어 있다.
+오늘 쓴 README는 이후 기능을 추가할 때 갱신한다. 레포트는 별도 과제로 안내하며 14주는 할 일 목록 SPA·React 실습이다. README 1차판 쓰기는 15주차 기말 [문제 은행](../week15_final_exam/examples/README.md)에도 [w09_readme_links](../week15_final_exam/examples/w09_readme_links/README.md) 문제로 들어 있다.
 
 ## 공식 참고 자료
 

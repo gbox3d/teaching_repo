@@ -113,7 +113,7 @@ append만 생략하면 개수만 늘고 줄은 없다.
 |---|---|---|
 | JavaScript 배열 | 10주 | 초기 배열로 복귀 |
 | localStorage | 11주 | 같은 출처의 값 유지 |
-| 공용 서버 | 12~14주 | GET으로 다시 조회 |
+| 공용 서버 | 12·13주 | GET으로 다시 조회 |
 
 11주 필수는 문자열·JSON·폼 저장이다. 전체 저장 방명록은 제공 시연본이다.
 Supabase 서버 구축은 [별도 특강](../../specials/supabase_guestbook/README.md)이다.
@@ -253,4 +253,4 @@ localhost 주소창·남은 두 글·삭제 버튼·2개가 보이는 캡처 한
 localhost에서도 저장·복원을 확인하고 캡처할 수 있다.
 
 [배열 심화](../../specials/array_advanced/README.md)의 forEach·filter·map·reduce는 별도 보강 수업이다.
-SPA 직접 전환은 14주 이후 선택 특강이다.
+14주는 할 일 목록의 hash 보기 전환을 다루고, 여러 화면 SPA는 선택 특강이다.
