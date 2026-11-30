@@ -19,7 +19,7 @@
 - Name: `teaching_repo`
 - Path: 현재 체크아웃에서 `git rev-parse --show-toplevel`로 확인한다. 다른 머신의 과거 경로를 가정하지 않는다.
 - Summary: 대학·학기와 무관하게 재사용하는 공개 수업교재(모바일·웹·오픈소스 AI)의 단일 기준. Markdown 원고를 Marp로 렌더해 GitHub Pages 슬라이드 도서관으로 배포한다.
-- 기준: 2026-11-30 커밋 `6872119`의 교재 내용이다. `d0ad054` 뒤의 `9202f5d`·`3ccf38d`(2026-11-29 웹 과목 페이지 목차와 12주 예제)와 `6872119`(홈 IoT 시뮬레이터 경로 비교, 문구 검사기 사본)를 반영했다.
+- 기준: 2026-11-30 커밋 `55e9751`의 교재 내용이다. `d0ad054` 뒤의 `9202f5d`·`3ccf38d`(2026-11-29 웹 과목 페이지 목차와 12주 예제), `6872119`(홈 IoT 시뮬레이터 경로 비교, 문구 검사기 사본), `3d6597c`(웹 14주 개편), `55e9751`(14주 CDN이 막힌 날의 대체 수업)를 반영했다.
 
 ## Top-level structure
 
@@ -89,14 +89,14 @@ npm test           # check + scripts/deck-fit.test.mjs + test:labs
 ```
 
 - Node.js 24 이상이 필요하다(스크립트가 검사). 빌드는 Git 체크아웃에서 실행한다.
-- 커밋 `6872119`의 기대값: 60개 덱, 한글·영문 각 1,219장(Android 20개·378장, 웹 21개·376장, 오픈소스 AI 19개·465장). 2026-11-30 `6872119`에서 로컬 `npm run build`·`npm test`와 Pages 워크플로가 통과했다. 로컬 빌드 출력은 "교재 도서관 빌드 완료: 60개 덱, 1219장 (영문판 60개 덱, 1219장), 상대 Markdown 링크 651개 변환, 자산 744개 복사"다. 과목별 기대값은 `scripts/check-site.mjs`의 `EXPECTED`에 있다.
+- 커밋 `3d6597c`의 기대값: 60개 덱, 한글·영문 각 1,221장(Android 20개·378장, 웹 21개·378장, 오픈소스 AI 19개·465장). 2026-11-30 커밋 직전의 같은 작업 트리에서 로컬 `npm run build`·`npm test`가, 커밋 뒤 Pages 워크플로가 통과했다. 로컬 빌드 출력은 "교재 도서관 빌드 완료: 60개 덱, 1221장 (영문판 60개 덱, 1221장), 상대 Markdown 링크 655개 변환, 자산 640개 복사"다(`6872119`는 1219장, 링크 651개, 자산 744개. 자산 수는 옛 14주 예제를 지워 줄었다). `55e9751`은 덱이 아닌 문서만 고쳐 기대값이 같다. 과목별 기대값은 `scripts/check-site.mjs`의 `EXPECTED`에 있다.
 - `render-site.mjs`의 `EXPECTED_DECKS`·`EXPECTED_SLIDES`와 `check-site.mjs`의 같은 상수, `EXPECTED[course]`는 정확한 수를 고정 검사한다. 장 수를 바꾸면 두 파일을 함께 갱신해야 빌드가 통과한다.
 - 원고 검사 규칙: `theme: default`는 파일당 정확히 1회, raw HTML은 줄 끝 `<br>`·`<code>`·HTML 주석만 허용, 상대 `.md` 링크는 GitHub blob URL로, 상대 자산은 `dist/<교재>/decks/<단원>/assets/`로 복사된다.
 - 영문판 장 수가 한국어판과 다르면 `경고: 영문판 장수가 한국어판과 다릅니다`만 출력하고 빌드는 계속된다.
 
 ## Tests
 
-`npm test`와 `npm run test:labs`의 대상은 위 절에 있다. `test:labs`의 node 시험 파일은 `web_programming/tools/static-server/server.test.mjs`, `web_programming/tools/guestbook-api/server.test.mjs`, `web_programming/specials/home_iot_http/examples/simulator/server.test.mjs`, `web_programming/specials/supabase_guestbook/examples/06_http_lab/request.test.mjs`다. 2026-11-30 `6872119` 결과는 27개(홈 IoT 16개)와 지도 시험 25개 통과다(Windows, 셸 현재 폴더의 드라이브 문자가 `C:`·`c:`인 두 경우). 홈 IoT 시험 'Windows 터미널의 드라이브 문자가 소문자여도 화면 파일을 제공한다'는 Windows에서만 돌고 Pages 워크플로(`ubuntu-latest`)에서는 건너뛴다. `server.mjs`의 경로 처리를 바꾸면 Windows에서 `npm run test:labs`를 돌린다.
+`npm test`와 `npm run test:labs`의 대상은 위 절에 있다. `test:labs`의 node 시험 파일은 `web_programming/tools/static-server/server.test.mjs`, `web_programming/tools/guestbook-api/server.test.mjs`, `web_programming/specials/home_iot_http/examples/simulator/server.test.mjs`, `web_programming/specials/supabase_guestbook/examples/06_http_lab/request.test.mjs`다. 2026-11-30 `6872119` 결과는 27개(홈 IoT 16개)와 지도 시험 25개 통과다(Windows, 셸 현재 폴더의 드라이브 문자가 `C:`·`c:`인 두 경우). `3d6597c` 커밋 직전에도 같은 수가 통과했다. 홈 IoT 시험 'Windows 터미널의 드라이브 문자가 소문자여도 화면 파일을 제공한다'는 Windows에서만 돌고 Pages 워크플로(`ubuntu-latest`)에서는 건너뛴다. `server.mjs`의 경로 처리를 바꾸면 Windows에서 `npm run test:labs`를 돌린다.
 
 사이트 밖의 시험은 저장소 루트에서 실행한다. 모델·Ollama·실행 중인 시뮬레이터가 필요 없다.
 
@@ -120,19 +120,19 @@ npm test           # check + scripts/deck-fit.test.mjs + test:labs
 - 수업 시간 구조는 과목마다 다르다. 값은 [memo의 수업 시간 구조](memo.md#기본-설정값)에 있다.
 - 오픈소스 AI 예제의 `uv.lock`은 3·4주차 일부 교시와 5·6·7·9~14주차, 특강 4개(`huggingface_hub` 교시 3개, `pytorch_basics`, `reasoning_tips`, `chatbot_rag_finetune`의 `examples/`·`finetune/`), `tools/bleuno-control`에 커밋되어 있다. 10주차 lock은 PyPI의 `wleno==0.1.0`을 고정한다. `tools/wleno/uv.lock`은 `543ab2e`에서 삭제됐다.
 - `dist/`는 빌드 산출물로 추적하지 않는다. `site/`가 원본이다.
-- 2026-11-30 `6872119`의 작업 트리에 CRLF 파일은 0개다. 새 파일도 LF로 저장한다. 비교 방법은 [memo의 저장소 공통 교훈](memo.md#저장소-공통-교훈)에 있다.
+- 2026-11-30 `55e9751`의 작업 트리에 CRLF 파일은 0개다(`git ls-files --eol`의 `w/crlf`). 새 파일도 LF로 저장한다. 비교 방법은 [memo의 저장소 공통 교훈](memo.md#저장소-공통-교훈)에 있다.
 
 ## 웹 REST 교재와 연구 특강
 
-과목 작업 규칙과 함께 고칠 곳은 [web_programming/AGENTS.md](../web_programming/AGENTS.md)가 정본이다. 여기에는 위치와 실행 명령만 둔다. 정규 12~14주는 11주의 폼·객체·JSON·localStorage 학습을 서버 저장으로 확장한다. 13주 폴더만 `bd02eaa`에서 `week13_guestbook_crud`로 바꿨고(옛 `week13_release_security` 주소는 `formerIds`로 넘긴다) 다른 주차 폴더 이름은 유지한다.
+과목 작업 규칙과 함께 고칠 곳은 [web_programming/AGENTS.md](../web_programming/AGENTS.md)가 정본이다. 여기에는 위치와 실행 명령만 둔다. 정규 12·13주는 11주의 폼·객체·JSON·localStorage 학습을 서버 저장으로 확장한다. 14주는 `3d6597c`부터 방명록을 잇지 않고 서버 없는 할 일 목록을 만든다. 13주 폴더만 `bd02eaa`에서 `week13_guestbook_crud`로 바꿨고(옛 `week13_release_security` 주소는 `formerIds`로 넘긴다) 다른 주차 폴더 이름은 유지한다. 14주도 내용과 달리 `week14_project_presentation`을 그대로 쓴다.
 
 | 자료 | 위치·역할 |
 |---|---|
 | 12주 타이머·공개 API GET | `web_programming/weeks/week12_fetch_json/`. 1일차 `ex01`(타이머 실행 순서), `ex01b_wait`(`wait` 함수와 `.then()`), `ex01c_async_await`(같은 순서를 `await`로), `ex01d_async_return`(`async` 함수가 돌려주는 Promise, `return`·`throw`), `ex02`·`ex03`(JSONPlaceholder 할 일 한 건을 `.then()`과 `await`로). 2일차 `ex04` 환율(Frankfurter), `ex05` 타로 카드 200·404, `ex06` 나라별 공휴일(Nager.Date, 주차 결과물), `ex07` 도시별 기온(Open-Meteo, 선택). `web-week12`는 홈 기온 조회(`weather.js`·`weather.http`), 브라우저 방명록(`guestbook.local.*`), 선택 서버 글 조회(`guestbook.html`·`config.example.js`)다 |
 | 13주 방명록 CRUD | `web_programming/weeks/week13_guestbook_crud/`. `ex01_create`(POST) → `ex02_read`(GET) → `ex03_update`(PATCH) → `ex04_delete`(DELETE)와 완성 `web-week13`. 각 폴더에 `load-config.js`·`config.example.json`·`requests.http`·`.env.example`이 있다 |
-| 14주 수정·삭제 결과 확인 | `web_programming/weeks/week14_project_presentation/` |
+| 14주 할 일 목록·SPA 기법·React 소개 | `web_programming/weeks/week14_project_presentation/`(`3d6597c`). 1차시 `day1/ex01_todo_list`(할 일 객체 배열과 `showList()`), `ex02_todo_done`(완료·삭제를 `id`로), `ex03_todo_save`(localStorage, 시작 틀 `app.start.js`). 2차시 `day2/ex04_hash`(`location.hash`·`hashchange`), `ex05_todo_filter`(hash 필터와 남은 개수), `ex06_react_hello`, `ex07_react_todo`(시작 틀 `index.start.html`). 완성본 `day2/web-week14`(`app.start.js`, `react/index.html` 포함). React 예제는 `index.html` 안 `<script type="text/babel">`에 JSX를 두고 CDN 세 주소(과목 지침 예제 작성 규칙·결정 사항)를 읽는다. 서버·공개 키·`config.example.js`는 쓰지 않는다. 옛 14주 예제 파일 49개(REST 예제 다섯 폴더, 옛 완성본의 방명록·홈·자료·캡처)는 지웠다(Git 기록에 남는다) |
 | 15주 누적 복습·개인 실기 | `web_programming/weeks/week15_final_exam/` |
-| REST 예제 설정 | 13주는 `load-config.js`가 같은 폴더의 Git 제외 `config.json`(`config.example.json`을 복사해 주소·공개 키·`BOOK_ID`를 넣는다)을 읽고 `#config-status`에 상태를 쓴다(사본 5곳). 그 밖의 정본은 `weeks/week12_fetch_json/examples/day2/web-week12/config.example.js`이고 14주 4곳·15주 REST 문항 3곳·hash SPA 04에 같은 사본이 있다(정본 포함 9개, 14주 `day1/ex01`의 주석 안내 파일은 제외). 각 폴더에는 `requests.http`·`.env.example`·`README.md`도 있다. Git 제외 규칙은 루트 `.gitignore` 한 곳이다 |
+| REST 예제 설정 | 13주는 `load-config.js`가 같은 폴더의 Git 제외 `config.json`(`config.example.json`을 복사해 주소·공개 키·`BOOK_ID`를 넣는다)을 읽고 `#config-status`에 상태를 쓴다(사본 5곳). 그 밖의 정본은 `weeks/week12_fetch_json/examples/day2/web-week12/config.example.js`이고 15주 REST 문항 3곳·hash SPA 04에 같은 사본이 있다(정본 포함 5개, `git hash-object`가 같다. 14주 사본 4개는 `3d6597c`에서 지웠다). 각 폴더에는 `requests.http`·`.env.example`·`README.md`도 있다. Git 제외 규칙은 루트 `.gitignore` 한 곳이다 |
 | 강의자 서버 준비 | `web_programming/tools/guestbook-api/`. 새 프로젝트는 `schema.sql` → `about-help.sql`, 이미 쓰는 프로젝트는 `enable-public-crud.sql`(공개 키로 모든 태그 PATCH·DELETE 허용, 옛 `edit_key_hash` 열을 null 허용으로 바꿈). `provision.mjs`는 `bd02eaa`에서 지웠다 |
 | 학생 요청 안내 | `web_programming/tools/guestbook-api/student-guide.md` |
 | Supabase 구축 연구 | `web_programming/specials/supabase_guestbook/` |

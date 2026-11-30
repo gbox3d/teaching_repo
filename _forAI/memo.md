@@ -86,7 +86,7 @@
 4. 시간 구조: 정규 주차는 과목별 시간 기준을 따른다. 오픈소스 AI는 설명 0–20분·실습 0–30분의 연속성을 확인한다. 연구 특강에는 고정 시간 검사를 적용하지 않는다.
 5. Marp 제약: `theme: default` 덱당 1회, raw HTML은 줄 끝 `<br>`·`<code>`·주석만.
 6. 링크: 모든 상대 링크의 대상 파일과 `#앵커`가 실제로 있는가(문서 링크는 자동 검사가 없다).
-7. 코드: `python -m compileall`(`PYTHONPYCACHEPREFIX`를 저장소 밖 폴더로 두고)이 통과하고 `ruff check --select E9,F63,F7,F82`가 깨끗한가(8주차 `broken_project` 두 곳 제외). 웹 JS는 `node --check`.
+7. 코드: `python -m compileall`(`PYTHONPYCACHEPREFIX`를 저장소 밖 폴더로 두고)이 통과하고 `ruff check --select E9,F63,F7,F82`가 깨끗한가(8주차 `broken_project` 두 곳 제외). 웹 JS는 `node --check`. 14주 React 예제의 인라인 JSX는 `node --check`가 보지 못하므로 브라우저 Console로 본다(과목 지침 검증 절).
 8. 루브릭: 배점 합계가 문서에 적힌 총점과 같은가.
 9. 대본: `lecture_script.md`의 구간 제목·분 범위가 같은 주차 `slides.md`와 일치하는가.
 10. 사이트: `npm run build`와 `npm test`가 통과하고 덱·슬라이드 수 상수가 맞는가.
@@ -111,6 +111,7 @@
 - `git log`의 날짜 필터는 시각까지 적는다. `--since=2026-11-13`처럼 시각을 빼면 git이 지금 시각을 붙여 그날 앞부분 커밋이 빠진다(2026-11-18 실측: 11-13 06:12·07:52의 오픈소스 AI 개편 커밋 두 개가 빠졌다). 하루 단위로 볼 때는 `--since='YYYY-MM-DD 00:00'`을 쓴다.
 - 작업 트리의 CRLF는 `git diff`와 커밋에서 보이지 않는다(`.gitattributes`가 정규화한다). 2026-11-18 작업 트리에는 추적 파일 187개(웹 155, Android 27, 루트 3, `tools` 2)와 새 파일 119개(모두 웹)가 CRLF였다. 사본 비교는 `cmp`나 `sha256sum` 대신 `git hash-object A B`로 한다. Windows Git Bash의 `grep -c $'\r'`는 CRLF 파일에도 0을 내는 등 결과를 믿을 수 없었다(2026-11-18 확인). CR 개수는 `tr -cd '\r' < 파일 | wc -c`나 `git ls-files --eol`로 센다.
 - `git ls-files --eol`은 추적하지 않는 새 파일을 출력하지 않는다. 새 파일은 `git ls-files --eol -o --exclude-standard -- <경로>`로 본다.
+- Windows Git의 시스템 설정에 `core.autocrlf=true`가 있으면 저장소 밖 폴더에서 `git apply`로 만든 검토용 사본이 CRLF가 되어 원본과 모든 줄이 달라 보인다(2026-11-30 웹 14주 검토 사본에서 확인). 사본은 `git -c core.autocrlf=false apply`로 만든다.
 - 같은 작업 폴더에서 여러 에이전트가 `npm run build`를 동시에 돌리면 `dist/`가 충돌한다. 빌드와 전체 시험은 한 곳에서 돌리고 과목 담당은 `npm run test:labs`와 단위 시험만 돌린다.
 - 저장소 안에서 Python 시험을 돌리면 `__pycache__/`가 생긴다. Git 제외 대상이지만 배포 ZIP 검사 항목이므로 `python -B`로 돌린다. `uv run --project`·`--directory`는 대상 폴더에 `.venv/`를 만들고, `--frozen` 없이 돌리면 `uv.lock`이 바뀔 수 있다.
 - `_forAI`의 과목 서술은 커밋보다 늦을 수 있다(2026-11-18 Android 개편 뒤에도 12~15주 BLE 서술이 남아 있었다). 작업을 시작할 때 dev_log 최신 날짜 이후의 `git log`와 `git status`를 본다.
@@ -121,12 +122,12 @@
 
 ## 웹 REST와 Supabase 운영
 
-- 정규 12주는 타이머와 키 없는 공개 API GET(할 일·환율·타로·공휴일, 선택 기온), 13주는 방명록 CRUD(POST → GET → PATCH → DELETE), 14주는 태그와 글 번호를 바꿔 수정·삭제한 뒤 같은 번호로 다시 조회해 결과를 확인한다(`bd02eaa`). 15주는 누적 문제은행 복습과 개인 실기를 유지한다. 레포트는 별도 공지하며 14주 검사 주차를 되살리지 않는다.
+- 정규 12주는 타이머와 키 없는 공개 API GET(할 일·환율·타로·공휴일, 선택 기온), 13주는 방명록 CRUD(POST → GET → PATCH → DELETE)다(`bd02eaa`). 14주는 REST를 쓰지 않는다. `bd02eaa`의 14주(태그와 글 번호를 바꿔 수정·삭제한 뒤 다시 조회)가 13주 2일차와 겹쳐 `3d6597c`에서 서버 없는 할 일 목록(상태로 다시 그리기, hash 필터, React 소개)으로 바꿨다. 결정 기록과 CDN 버전은 [과목 지침의 결정 사항](../web_programming/AGENTS.md#결정-사항)에, 전체 주소는 `web_programming/ta_setup_guide.md`와 14주 `examples/README.md`의 외부 파일 절에 있다. 15주는 누적 문제은행 복습과 개인 실기를 유지하고, 문제은행의 `w14_rest_edit`(PATCH·DELETE)는 13주 2일차 범위로 남는다. 레포트는 별도 공지하며 14주 검사 주차를 되살리지 않는다.
 - 강의자가 준비한 서버를 학생 계정 없이 호출한다. Supabase 계정·SQL·키 등록은 구축 연구 특강의 담당자 작업이다. 특강 분량·회차·총시간은 제한하지 않는다.
 - 브라우저 설정은 두 방식이 함께 있다.
   - 13주(`bd02eaa`): `load-config.js`가 같은 폴더의 `config.json`을 `fetch`로 읽고 주소·공개 키·`BOOK_ID`를 검사한다. 파일이 없으면(404) 복사 안내를, JSON 문법이나 값이 틀리면 확인 안내를 `#config-status`에 쓴다. `config.json`은 Git 제외이고 사이트 빌드도 복사하지 않으므로, 코드상 Pages의 13주 화면은 복사 안내에서 멈춘다.
-  - 12주 선택 방명록·14·15주·hash SPA 04·Supabase 특강 01~07(2026-11-22 결정, `8cc49ea`): 주소와 `BOOK_ID`는 `config.example.js`에 둔다. 키가 없을 때 `prompt`로 한 번 묻고 localStorage의 `API_PUBLIC_KEY`에 저장한다. 취소·빈 칸이면 저장하지 않고(요청은 401) 새로고침하면 다시 묻는다. **공개 키 지우기**(`id="key-clear-button"`, 동작은 `config.example.js`가 붙인다)는 키를 지우고 새로고침한다. 같은 키 이름을 쓰므로 같은 출처에서는 한 번만 넣는다. 화면 설정 패널(`shared/api-settings.js`)은 없앴다.
-- 13주 완성본을 14주가 이어 받으면 설정 방식이 `config.json`에서 묻는 창으로 바뀐다. 과목 지침은 "14주 이후에도 같은 설정이 필요할 때" 다시 보기로 했다.
+  - 12주 선택 방명록·15주 REST 문항·hash SPA 04·Supabase 특강 01~07(2026-11-22 결정, `8cc49ea`. 14주 사본은 `3d6597c`에서 지웠다): 주소와 `BOOK_ID`는 `config.example.js`에 둔다. 키가 없을 때 `prompt`로 한 번 묻고 localStorage의 `API_PUBLIC_KEY`에 저장한다. 취소·빈 칸이면 저장하지 않고(요청은 401) 새로고침하면 다시 묻는다. **공개 키 지우기**(`id="key-clear-button"`, 동작은 `config.example.js`가 붙인다)는 키를 지우고 새로고침한다. 같은 키 이름을 쓰므로 같은 출처에서는 한 번만 넣는다. 화면 설정 패널(`shared/api-settings.js`)은 없앴다.
+- 13주(`config.json`)와 12주 선택 방명록·15주 REST 문항(`config.example.js`와 묻는 창)의 설정 방식이 다르다. 14주는 `3d6597c`부터 REST를 쓰지 않는다. 맞출지는 plan 웹 18번에 있다.
 - localStorage는 출처마다 따로다. 다른 브라우저, 포트가 다른 localhost, `127.0.0.1`과 `localhost`, Pages 주소, 휴대폰에서는 처음 열 때 다시 묻는다. 학기마다 키를 바꾸면 localStorage 쪽 학생은 **공개 키 지우기** 뒤 새 키를 넣고, 13주 학생은 `config.json`을 고친다. 저장소 파일은 고치지 않는다. 2026-11-22 확인한 Supabase 공식 문서에는 publishable key의 삭제·교체 절차가 적혀 있지 않다(secret key만 적혀 있다). 대시보드 Settings > API Keys에서 직접 확인한다.
 - 공용 API 주소는 `web_programming/tools/guestbook-api/README.md`와 각 예제의 `config.example.js`·`config.example.json`·`.env.example`에 있다. 2026-11-22 이전 커밋의 특강 `config.example.js`와 walkthrough에는 공개 키 값이 들어 있었다(Git 기록에 남는다). 2026-11-14에 공용 서버에서 확인한 태그는 `student01`, `student02`다. 새 프로젝트의 `schema.sql`은 student01~30을 등록하지만, 기존 공용 프로젝트의 등록 현황은 SQL Editor에서 확인한다.
 - `book_id`는 수업용 글을 구분하는 태그이고 학생 인증이 아니다. 2026-11-25 `bd02eaa`부터 편집 키가 없고, 공용 공개 키를 가진 사람은 모든 태그의 글을 작성·조회·수정·삭제할 수 있다. 예제는 PATCH·DELETE 주소에 `book_id`와 `id`를 함께 넣어 한 행을 지정한다.
@@ -137,12 +138,12 @@
 - POST 201은 저장된 행의 배열이다. PATCH 200의 빈 배열과 DELETE 204만으로 실제 변경을 판단하지 않는다. book_id·id로 같은 글을 GET해 확인하고 204에 JSON 파싱을 하지 않는다.
 
 Supabase 특강 예제는 루트 README와 독립 폴더 01~07로 구성한다. 06은 메서드·본문을 바꾸는 실험 화면, 07은 등록 폼·목록·선택 편집을 갖춘 완성 방명록이다.
-각 폴더의 `.env`는 REST Client의 `requests.http` 전용이다. 브라우저는 같은 폴더의 `config.example.js`를 HTML의 `defer` 스크립트로 먼저 읽고 공개 키는 localStorage에서 읽는다(13주는 `config.json`). 한쪽 설정을 바꾸어도 다른 쪽은 자동으로 바뀌지 않는다. 12·13주의 `.env.example`은 수업용 서버를, 14·15주와 hash SPA의 `.env.example`은 로컬 모의 API를 가리킨다. 브라우저 기본값은 모두 수업용 서버다.
+각 폴더의 `.env`는 REST Client의 `requests.http` 전용이다. 브라우저는 같은 폴더의 `config.example.js`를 HTML의 `defer` 스크립트로 먼저 읽고 공개 키는 localStorage에서 읽는다(13주는 `config.json`). 한쪽 설정을 바꾸어도 다른 쪽은 자동으로 바뀌지 않는다. 12·13주의 `.env.example`은 수업용 서버를, 15주 REST 문항과 hash SPA 04의 `.env.example`은 로컬 모의 API를 가리킨다(14주 것은 `3d6597c`에서 지웠다). 브라우저 기본값은 모두 수업용 서버다.
 REST Client의 `{{$dotenv ...}}`는 `.http`와 같은 폴더의 `.env`를 읽는다. 요청 이력에는 `apikey` 헤더와 본문이 남는다. 공유 전 값을 확인하고 실습 후 **Rest Client: Clear Request History**로 정리한다.
 
 `localfiles/`, `.local/`, 실제 `.env`·`config.json`, 비밀번호는 Git과 배포 ZIP·Pages에서 제외한다. `_forAI`에도 키 값을 복사하지 않는다.
 로컬 HTTP 화면이 공용 HTTPS API를 호출할 수 있으며 페이지 주소는 HTTP로 유지된다. 브라우저 CORS와 REST Client 성공은 따로 검증한다. 각 폴더를 Pages에 게시할 때는 화면과 API 모두 HTTPS를 사용한다.
-2026-11-14 확인 범위는 공용 about·help GET 200(1행·6행), localhost의 01·02 브라우저 조회, 방명록 GET·POST다. 2026-11-23에는 localhost에서 공개 키 묻는 창(취소 → 401, 새로고침 → 다시 묻기, 입력 → GET 200), **공개 키 지우기**, 12~15주·hash SPA·특강 대표 화면 13개의 GET과 375px 넘침을 확인했고, Pages에 새 파일이 올라간 것(HTTP 200)을 확인했다. 공용 PATCH·DELETE 권한과 Pages 화면에서의 조회는 미검증이다. 2026-11-25 `bd02eaa`(13주 `config.json`, 편집 키 폐지) 뒤의 브라우저·공용 서버 확인 기록은 저장소에 없다. 공용 프로젝트에 `enable-public-crud.sql`을 실행했는지도 기록이 없다. 13·14주 화면이 처음부터 수업용 서버를 부르므로 수업 전에 확인한다.
+2026-11-14 확인 범위는 공용 about·help GET 200(1행·6행), localhost의 01·02 브라우저 조회, 방명록 GET·POST다. 2026-11-23에는 localhost에서 공개 키 묻는 창(취소 → 401, 새로고침 → 다시 묻기, 입력 → GET 200), **공개 키 지우기**, 12~15주·hash SPA·특강 대표 화면 13개의 GET과 375px 넘침을 확인했고, Pages에 새 파일이 올라간 것(HTTP 200)을 확인했다. 공용 PATCH·DELETE 권한과 Pages 화면에서의 조회는 미검증이다. 2026-11-25 `bd02eaa`(13주 `config.json`, 편집 키 폐지) 뒤의 브라우저·공용 서버 확인 기록은 저장소에 없다. 공용 프로젝트에 `enable-public-crud.sql`을 실행했는지도 기록이 없다. 13주 화면과 15주 `w14_rest_edit`가 처음부터 수업용 서버로 PATCH·DELETE를 보내므로 수업 전에 확인한다.
 
 ## HTTP 홈 IoT 연구 기준
 
