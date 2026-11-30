@@ -105,7 +105,7 @@ Copy `index.html` and `app.start.js` from `ex03_todo_save` into `web-week14` and
 | 17–24 min | 3 · 4 lines in the delete listener | Only the clicked row disappears |
 | 24–30 min | Check | Delete test to-dos, then add three → mark one done → delete another → reload |
 
-[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [Lab sheet](lab.md)
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [Lab sheet](lab.md)
 
 ---
 
@@ -210,7 +210,7 @@ The next step is a build tool such as Vite that converts JSX ahead of time. This
 | 15–22 min | Delete test to-dos, add three and mark one done; type `#done`, Back, reload, `#abc` · capture | The `#done` view, “남은 할 일 2개”, the address bar |
 | 22–30 min | Blank 6 · `react/index.html` | “남은 할 일 N개” on the React screen |
 
-[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [Lab sheet](lab.md) · [Walkthrough](walkthrough.md)
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [Lab sheet](lab.md) · [Walkthrough](walkthrough.md)
 
 ---
 

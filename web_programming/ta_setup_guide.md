@@ -107,7 +107,7 @@ macOS·Linux도 같은 Node 정적 서버와 브라우저 예제를 쓴다. Git 
 
 ## REST 방명록과 홈 IoT 준비
 
-공용 API는 [강의자 준비 안내](tools/guestbook-api/README.md)에 따라 점검한다. 학생에게 HTTPS API 주소·공개 키·book_id를 배부한다. `book_id`로 학생별 글을 모아 본다. 공개 키로 모든 태그의 글을 수정·삭제할 수 있으므로 학생에게 자기 태그의 실습 글을 사용하도록 안내한다.
+공용 API는 [강의자 준비 안내](tools/guestbook-api/README.md)에 따라 점검한다. 학생에게 HTTPS API 주소·공개 키·book_id를 배부한다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](tools/guestbook-api/README.md#공개-키-확인)에 있다. `book_id`로 학생별 글을 모아 본다. 공개 키로 모든 태그의 글을 수정·삭제할 수 있으므로 학생에게 자기 태그의 실습 글을 사용하도록 안내한다.
 
 13주 예제는 `config.example.json`을 같은 폴더의 `config.json`으로 복사해 주소·공개 키·방명록 번호를 입력한다. 로컬 정적 서버에서 파일이 먼저 읽히고 저장 버튼이 활성화되는지 확인한다. 교재 사이트는 빈 키가 든 견본만 배포한다. [13주 설정](weeks/week13_guestbook_crud/README.md)
 

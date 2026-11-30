@@ -10,7 +10,7 @@
 
 ## 13주 방명록의 JSON 설정
 
-예제 폴더의 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 수업 API 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 방명록 번호를 넣는다. `load-config.js`가 이 파일을 읽으면 예제의 버튼을 사용할 수 있다.
+예제 폴더의 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 수업 API 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 방명록 번호를 넣는다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../tools/guestbook-api/README.md#공개-키-확인)에 있다. `load-config.js`가 이 파일을 읽으면 예제의 버튼을 사용할 수 있다.
 
 브라우저에서 JSON을 직접 열 수 있으므로 공개 키만 사용한다. 실제 `config.json`은 Git과 교재 사이트 배포에서 제외한다. 설정을 준비한 뒤 로컬 정적 서버에서 예제를 연다. [13주 따라하기](../weeks/week13_guestbook_crud/walkthrough.md)
 
@@ -26,7 +26,7 @@
 const BOOK_ID = 'student01';
 ```
 
-공개 키는 파일에 적지 않는다. localStorage에 키가 없으면 `config.example.js`가 처음 열 때 ‘배부받은 공개 키를 입력하세요.’라고 묻는 창을 띄운다. 학생이 강의자가 배부한 공개 키를 넣고 확인을 누르면 앞뒤 공백을 지운 값이 localStorage의 `API_PUBLIC_KEY`에 저장된다. 새로고침해도 저장한 키와 서버에 남긴 글이 그대로 있다. 취소를 누르거나 빈 칸으로 확인하면 저장하지 않으므로 서버가 HTTP 401을 돌려주고 화면에 조회·저장 실패가 보인다. 새로고침하면 다시 묻는다.
+공개 키는 파일에 적지 않는다. localStorage에 키가 없으면 `config.example.js`가 처음 열 때 ‘배부받은 공개 키를 입력하세요.’라고 묻는 창을 띄운다. 학생이 강의자가 배부한 공개 키를 넣고 확인을 누르면 앞뒤 공백을 지운 값이 localStorage의 `API_PUBLIC_KEY`에 저장된다. 새로고침해도 저장한 키와 서버에 남긴 글이 그대로 있다. 취소를 누르거나 빈 칸으로 확인하면 저장하지 않으므로 서버가 HTTP 401을 돌려주고 화면에 조회·저장 실패가 보인다. 새로고침하면 다시 묻는다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../tools/guestbook-api/README.md#공개-키-확인)에 있다.
 
 localStorage는 화면 주소의 출처(프로토콜·호스트·포트)마다 따로 저장된다. 같은 출처에서 연 다른 예제는 저장한 키를 함께 쓰고 다시 묻지 않는다. 다른 브라우저, 포트가 다른 `localhost`, GitHub Pages 주소, 휴대폰에서는 처음 열 때 한 번 묻는다.
 

@@ -23,9 +23,20 @@ on conflict (book_id) do nothing;
 
 `private.classroom_books`는 강의자용 태그 목록이다. Data API에는 `public` 스키마의 방명록과 안내 뷰를 노출한다. 학생은 Supabase에 가입하거나 SQL을 실행할 필요가 없다.
 
+## 공개 키 확인
+
+공용 공개 키(publishable key)는 저장소 파일에 없다. 강의자가 Supabase 대시보드에서 확인해 배부한다.
+
+1. [Supabase 대시보드](https://supabase.com/dashboard)에 로그인하고 수업 프로젝트(주소가 `https://esoqbcwgzjtwcqszwvin.supabase.co`인 프로젝트)를 연다.
+2. 왼쪽 메뉴의 **Settings › API Keys**로 간다. 프로젝트 화면 위쪽의 **Connect** 창에도 프로젝트 URL과 publishable key가 함께 보인다.
+3. publishable key(`sb_publishable_...`) 값을 복사한다. 이 값이 학생에게 배부하는 공개 키다. 같은 화면의 secret key(`sb_secret_...`)는 배부하지 않는다.
+4. 확인: [접속 확인 요청](../../specials/supabase_guestbook/examples/01_about/requests.http)의 `apikey`에 이 값을 넣어 `GET /rest/v1/about`이 `200`이면 맞는 키다. 틀리면 `401`이다.
+
+publishable key가 아직 없는 프로젝트는 같은 **Settings › API Keys**에서 먼저 만든다. 만들어도 예전 `anon` 키는 그대로 쓸 수 있고 두 방식이 함께 동작한다. `anon` 키도 공개 키 역할을 하지만 수업 자료는 publishable key를 기준으로 쓴다. 메뉴 이름이 바뀌었으면 [Supabase API 키 안내](https://supabase.com/docs/guides/api/api-keys)에서 다시 확인한다(2026-11-30 확인).
+
 ## 학생에게 배부할 자료
 
-수업 API 기본 주소는 `https://esoqbcwgzjtwcqszwvin.supabase.co`다. 브라우저에 쓰는 publishable key와 등록된 태그를 [학생용 안내](student-guide.md)와 함께 배부한다. 학생마다 키를 생성할 필요가 없다. 강의자의 DB 비밀번호와 서버용 secret key는 학생 실습에 사용하지 않는다.
+수업 API 기본 주소는 `https://esoqbcwgzjtwcqszwvin.supabase.co`다. 브라우저에 쓰는 [공개 키](#공개-키-확인)와 등록된 태그를 [학생용 안내](student-guide.md)와 함께 배부한다. 학생마다 키를 생성할 필요가 없다. 강의자의 DB 비밀번호와 서버용 secret key는 학생 실습에 사용하지 않는다.
 
 - 13주에는 HTML 옆에 `config.example.json`을 `config.json`으로 복사하고 URL·공개 키·태그를 넣는다. [정규 수업 CRUD](../../weeks/week13_guestbook_crud/examples/README.md)
 - `config.example.js`를 쓰는 기존 예제는 파일에서 태그를 설정하고, 처음 열 때 공개 키를 입력한다. [방학 특강 예제](../../specials/supabase_guestbook/examples/README.md)

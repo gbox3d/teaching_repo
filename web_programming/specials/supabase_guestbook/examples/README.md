@@ -104,7 +104,7 @@ node web_programming/tools/static-server/server.mjs web_programming/specials/sup
 
 공개 키는 `config.example.js`에 적지 않는다. 설정 파일의 `const API_PUBLIC_KEY = localStorage.getItem("API_PUBLIC_KEY") || "";` 줄이 이 브라우저에 저장한 값을 읽는다.
 localStorage에 키가 없으면 예제 화면을 처음 열 때 `공개 키(publishable key)를 입력하세요.`라고 묻는 창이 뜬다.
-강의자가 배부한 공개 키를 넣으면 설정 파일이 앞뒤 공백을 지우고 localStorage의 `API_PUBLIC_KEY`에 저장한다.
+강의자가 배부한 공개 키를 넣으면 설정 파일이 앞뒤 공백을 지우고 localStorage의 `API_PUBLIC_KEY`에 저장한다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../../tools/guestbook-api/README.md#공개-키-확인)에 있다.
 localStorage는 화면 주소의 출처(프로토콜·호스트·포트)마다 따로 저장된다. 같은 주소의 01~07이 이 값을 함께 쓰므로 다음부터는 묻지 않는다.
 
 - 창을 취소하거나 빈 칸으로 두면 키를 저장하지 않는다. 요청은 HTTP 401로 실패하고, 새로고침하면 다시 묻는다.

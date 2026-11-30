@@ -63,8 +63,8 @@
 - Git 인증은 **HTTPS + 브라우저 로그인**이 기본이다. 비밀번호나 토큰을 명령에 적지 않는다.
   공용 PC는 실습 끝에 자격 증명 관리자에서 `git:https://github.com`을 지운다(절차는 [`ta_setup_guide.md`](ta_setup_guide.md#공용-pc-운영)).
 - 학생 PC의 정적 서버 실행 기준은 Node.js 24 이상이다. 학생 예제에는 npm 패키지를 설치하지 않는다.
-- 정규 주차의 JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 사용한다. 예외는 14주 React 예제 하나로, React·ReactDOM·Babel을 cdnjs CDN에서 읽는다([14주 예제 색인](weeks/week14_project_presentation/examples/README.md#외부-파일)). 11주차 저장 예제와 배열 심화 특강은 cdnjs CDN에서 W3.CSS를 불러와 화면을 구성한다. 연구 특강의 서버·제어 코드는 해당 자료의 구성을 따른다.
+- 정규 주차의 JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 사용한다. 예외는 14주 React 예제 하나로, React·ReactDOM·Babel을 cdnjs CDN에서 읽는다([14주 예제 색인](weeks/week14_spa_todo/examples/README.md#외부-파일)). 11주차 저장 예제와 배열 심화 특강은 cdnjs CDN에서 W3.CSS를 불러와 화면을 구성한다. 연구 특강의 서버·제어 코드는 해당 자료의 구성을 따른다.
 - 공개 저장소·캡처·예제에 실명·학번·전화번호·실제 이메일을 넣지 않는다. 예시는 `student01`·`student01@example.com`이다.
 - GitHub 화면과 무료 정책은 개강 전에 공식 문서와 새 실습 계정으로 다시 확인한다.
-- 12주 필수 예제는 키 없이 JSONPlaceholder, Frankfurter, Tarot API, Nager.Date를 호출한다. 13주 방명록과 15주 REST 문항은 강의자가 배부한 공개 키와 방명록 번호로 수업용 Supabase에 접속한다. [학생용 API 안내](tools/guestbook-api/student-guide.md)에서 주소와 요청 형식을 확인한다.
+- 12주 필수 예제는 키 없이 JSONPlaceholder, Frankfurter, Tarot API, Nager.Date를 호출한다. 13주 방명록과 15주 REST 문항은 강의자가 배부한 공개 키와 방명록 번호로 수업용 Supabase에 접속한다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](tools/guestbook-api/README.md#공개-키-확인)에 있다. [학생용 API 안내](tools/guestbook-api/student-guide.md)에서 주소와 요청 형식을 확인한다.
 - 홈 IoT 특강은 학생 PC에서 Node.js 서버를 실행한다. 완료 확인은 `http://localhost:8014/`이며 GitHub Pages에서는 서버가 실행되지 않는다.

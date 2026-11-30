@@ -15,7 +15,7 @@
 https://esoqbcwgzjtwcqszwvin.supabase.co
 ```
 
-13주 [글 생성 예제](../../weeks/week13_guestbook_crud/examples/day1/ex01_create/README.md)는 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 위 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 번호를 넣는다. 브라우저에서 읽는 JSON에는 공개 키만 사용한다. 로컬 정적 서버에서 예제를 연다.
+13주 [글 생성 예제](../../weeks/week13_guestbook_crud/examples/day1/ex01_create/README.md)는 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 위 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 번호를 넣는다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../tools/guestbook-api/README.md#공개-키-확인)에 있다. 브라우저에서 읽는 JSON에는 공개 키만 사용한다. 로컬 정적 서버에서 예제를 연다.
 
 12주 [선택 방명록](../../weeks/week12_fetch_json/examples/day2/web-week12/README.md)과 15주 REST 문항에서는 `config.example.js`의 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다. 같은 파일에 수업 API 주소가 들어 있다.
 

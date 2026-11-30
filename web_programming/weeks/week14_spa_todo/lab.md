@@ -1,6 +1,6 @@
 # 14주차 실습 · 할 일 목록 만들기
 
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo)
 
 두 차시 모두 강의·시연 60분 뒤 학생 실습 30분이다. 새 저장소 `web-week14`와 정적 서버는 수업 전에 준비하고, GitHub 업로드는 수업 뒤에 한다. 학생은 아래 표의 빈칸만 쓴다. 저장 값 검사, `findTodoIndex(id)`, `getFilter()`, 메뉴 표시, 폼 제출은 제공 코드다. 기말 REST 문항 연습은 끝의 [기말 대비 선택 연습](#기말-대비-선택-연습)에 있다. [예제 색인](examples/README.md) · [따라하기](walkthrough.md)
 

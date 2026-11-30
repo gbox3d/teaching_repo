@@ -6,7 +6,11 @@
 
 ## Entries
 
-최신 날짜가 위에 온다. 2026-11-18과 2026-11-30의 두 항목은 나중에 한 일을 위에 두었다.
+최신 날짜가 위에 온다. 2026-11-18과 2026-11-30의 여러 항목은 나중에 한 일을 위에 두었다.
+
+### 2026-11-30 — 웹 14주 폴더 이름을 `week14_spa_todo`로 바꿈
+
+- 사용자 지시로 웹 14주 폴더와 덱 ID를 `week14_project_presentation`에서 `week14_spa_todo`로 옮기고, 옛 덱 주소는 `catalog.json`의 `formerIds`로 넘겼다. 14주 문서의 실습 페이지·슬라이드·localhost 주소, 과목 지침 50·171행, 과목 `README.md`, `weeks/README.md`, 15주 `w14_rest_edit/README.md`의 출처 링크, inventory·plan의 폴더 서술을 함께 고쳤다. 비공개 짝 저장소의 폴더 이름은 plan 웹 21번에 넘겼다.
 
 ### 2026-11-30 — 웹 14주를 할 일 목록·SPA·React로 다시 쓰고 CDN이 막힌 날의 대체 수업을 정함
 

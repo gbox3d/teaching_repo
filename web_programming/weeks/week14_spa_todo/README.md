@@ -1,4 +1,4 @@
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo)
 
 # 14주차 · Todo 앱으로 배우는 SPA 기법과 React 소개
 
@@ -53,8 +53,8 @@
 node web_programming/tools/static-server/server.mjs web_programming 8111
 ```
 
-- 1차시: [ex01 열기](http://localhost:8111/weeks/week14_project_presentation/examples/day1/ex01_todo_list/)
-- 2차시: [ex04 열기](http://localhost:8111/weeks/week14_project_presentation/examples/day2/ex04_hash/)
+- 1차시: [ex01 열기](http://localhost:8111/weeks/week14_spa_todo/examples/day1/ex01_todo_list/)
+- 2차시: [ex04 열기](http://localhost:8111/weeks/week14_spa_todo/examples/day2/ex04_hash/)
 
 화면은 [W3.CSS 4.1.0](https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css)을 CDN에서 읽는다. React 예제는 React·ReactDOM 18.3.1과 Babel 7.29.13을 CDN에서 더 읽는다(주소는 [예제 색인](examples/README.md#외부-파일)). 정규 주차에서 CDN으로 JavaScript 라이브러리를 읽는 곳은 이 React 예제뿐이다. 설치와 빌드는 하지 않는다.
 
@@ -87,7 +87,7 @@ React 문서와 검색 결과는 구조 분해·`map`·화살표 함수로 쓴�
 
 ## 수업 자료
 
-[강의 슬라이드](https://gbox3d.github.io/teaching_repo/webprg/decks/week14_project_presentation/index.html) · [한글 원고](slides.md) · [영문 원고](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [예제 색인](examples/README.md)
+[강의 슬라이드](https://gbox3d.github.io/teaching_repo/webprg/decks/week14_spa_todo/index.html) · [한글 원고](slides.md) · [영문 원고](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [예제 색인](examples/README.md)
 
 [별도 과제 안내](project_brief.md) · [기존 평가 안내](rubric.md) · [기존 발표 안내](demo_outline.md)는 옛 링크를 위해 남긴 안내문이다.
 

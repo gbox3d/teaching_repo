@@ -107,12 +107,12 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 | 11 | 객체와 localStorage | 강의 60분·실습 30분, ex06 폼의 새로고침 후 복원과 저장 JSON | [`week11_object_localstorage`](week11_object_localstorage/) |
 | 12 | Promise와 async/await로 배우는 fetch | 타이머와 GET 요청을 `.then()`과 `await` 두 방식으로 기다리고 선택한 나라의 공휴일 목록 표시 | [`week12_fetch_json`](week12_fetch_json/) |
 | 13 | REST 방명록 CRUD | 글 하나를 생성·조회·수정·삭제하고 같은 번호로 결과 확인 | [`week13_guestbook_crud`](week13_guestbook_crud/) |
-| 14 | Todo 앱으로 배우는 SPA 기법과 React 소개 | 추가·완료·삭제가 새로고침 뒤에도 남는 할 일 목록에서 `#done` 화면 캡처, 같은 목록의 React판 | [`week14_project_presentation`](week14_project_presentation/) |
+| 14 | Todo 앱으로 배우는 SPA 기법과 React 소개 | 추가·완료·삭제가 새로고침 뒤에도 남는 할 일 목록에서 `#done` 화면 캡처, 같은 목록의 React판 | [`week14_spa_todo`](week14_spa_todo/) |
 | 15 | 기말 개인 실기 | 1일차 [1~14주 누적 문제 은행](week15_final_exam/examples/README.md) 연습, 2일차 기말 실기 — `web-week15/exam/` 공개 주소 · 저장소 주소 · Commits 탭 캡처 | [`week15_final_exam`](week15_final_exam/) |
 
 폴더 이름은 그 주의 주제를 따른다. 2026-10-25에 6·7·9·10·11·12주 폴더 이름을 실제 주제에 맞게 바꿨다. 옛 이름의 슬라이드 주소(`.../webprg/decks/<옛 폴더명>/`)는 새 덱으로 넘어간다.
 
-2026-11-13에 12~14주를 공용 REST 방명록으로 개편했다. 기존 링크를 유지하려고 이 세 주의 폴더 이름은 보존한다. 2026-11-30에 14주를 다시 서버 없는 할 일 목록(SPA 기법·React 소개)으로 바꿨고, 폴더 이름 `week14_project_presentation`은 그대로 둔다.
+2026-11-13에 12~14주를 공용 REST 방명록으로 개편했다. 기존 링크를 유지하려고 이 세 주의 폴더 이름은 보존한다. 2026-11-30에 14주를 다시 서버 없는 할 일 목록(SPA 기법·React 소개)으로 바꾸고 폴더를 `week14_project_presentation`에서 `week14_spa_todo`로 옮겼다. 옛 슬라이드 주소는 새 덱으로 넘어간다.
 2026-11-18에 7주차를 W3.CSS 소개와 방명록 변환으로 개편했다. 기존 링크를 유지하려고 `week07_form_input` 폴더 이름은 보존한다.
 강의자 서버 준비는 [`tools/guestbook-api`](../tools/guestbook-api/README.md)를 따른다.
 기본 예제 URL은 로컬 리허설용이다. 공개 페이지·다른 기기의 공유 확인은 검증한 공용 HTTPS API를 연결한 뒤 수행한다.

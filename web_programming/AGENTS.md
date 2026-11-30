@@ -47,7 +47,7 @@
 
 이름 규칙은 다음과 같다.
 
-- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 7주 CSS 응용과 14주 할 일 목록·SPA·React는 기존 폴더 `week07_form_input`, `week14_project_presentation`을 사용한다.
+- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 14주 할 일 목록·SPA·React의 폴더와 덱 ID는 `week14_spa_todo`이다(2026-11-30, 옛 `week14_project_presentation`). 7주 CSS 응용은 기존 폴더 `week07_form_input`을 사용한다.
 - 예제 번호는 한 주 안에서 이어 센다(1일차 `ex01`~, 2일차는 그다음 번호부터). 문제 폴더는 `wNN_주제`이고 NN은 출처 주차다.
 - 예시 계정은 `student01`, 이메일은 `student01@example.com`, 저장소는 3주까지 `my-web`, 4주부터 `web-weekNN`이다.
 
@@ -168,7 +168,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 그 밖에 되돌리지 않는 결정은 다음과 같다.
 
-- 13주차는 이전에 배포한 슬라이드 주소로 접속해도 새 덱이 열린다. 다른 주차는 기존 폴더 이름과 덱 ID를 유지한다.
+- 13·14주차는 이전에 배포한 슬라이드 주소로 접속해도 새 덱이 열린다. 다른 주차는 기존 폴더 이름과 덱 ID를 유지한다.
 - 14주를 레포트 검사 주차로, 13주를 릴리스·보안 독립 주제로 되돌리지 않는다. 레포트는 별도 과제로 공지한다.
 - 배열 심화(`filter`·`map`·`reduce` 등)는 `specials/array_advanced/` 보강 특강에 두고 정규 시험에 넣지 않는다. 11주 `ex08` 이후 예제를 다시 만들지 않는다.
 - 7주 2일차 예제는 `ex04`·`ex05`와 `web-week07`이다. 옛 `ex06`~`ex08`은 교재에서 빠졌다. 이교수님이 직접 수정하고 보존을 요청한 7주 타임라인·방명록 피드와 이를 이어 쓰는 9·15주 자료의 기존 CSS는 보존한다.

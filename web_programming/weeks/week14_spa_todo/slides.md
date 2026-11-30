@@ -105,7 +105,7 @@ checkbox.addEventListener('change', function () {
 | 17–24분 | 3 · 삭제 리스너 4줄 | 누른 줄만 사라진다 |
 | 24–30분 | 확인 | 시험 삼아 넣은 할 일을 지우고 세 개 추가 → 하나 완료 → 다른 하나 삭제 → 새로고침 |
 
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [실습지](lab.md)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [실습지](lab.md)
 
 ---
 
@@ -210,7 +210,7 @@ setTodos([...todos, { id: Date.now(), text, done: false }]);
 | 15–22분 | 시험 삼아 넣은 할 일을 지우고 세 개 추가·하나 완료, 직접 `#done`, 뒤로 가기, 새로고침, `#abc` · 캡처 | `#done` 화면, '남은 할 일 2개', 주소창 |
 | 22–30분 | 빈칸 6 · `react/index.html` | React 화면의 '남은 할 일 N개' |
 
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_project_presentation) · [실습지](lab.md) · [따라하기](walkthrough.md)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [실습지](lab.md) · [따라하기](walkthrough.md)
 
 ---
 
