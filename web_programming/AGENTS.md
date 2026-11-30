@@ -145,6 +145,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 **React는 14주 2차시에 CDN과 브라우저 Babel로 소개한다**(2026-11-30 이교수님 확정)
 - 근거: 설치 없이 정적 서버로 열고 W3.CSS와 같은 cdnjs를 쓴다. 학기 범위 밖 문법을 쓰지 않도록 예제를 학기 문법으로 쓰고 React 문서의 모양은 2차시 대조 장 하나에서만 보인다. 정규 시험에 내지 않는다. 주소는 React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13 한 종류씩이다. `.jsx`는 사이트 빌드가 복사하지 않고 `.js`에 두면 `node --check`가 실패하므로 JSX는 `index.html` 안의 `text/babel`에 둔다.
 - 대안: Vite + npm, React 19 ESM, Babel 없는 `React.createElement`.
+- 세 주소가 막힌 날(2026-11-30 이교수님 승인): React 구간(2차시 강의 30–55분, 실습 22–30분의 빈칸 6)을 빼고 학생이 hash 화면 하나를 더 만든다(예: 완료한 할 일 모두 지우기). 완료 기준의 React 항목은 그 화면으로 바꾼다. 이 화면의 예제와 빈칸은 교재에 없다. 운영 문장은 [ta_setup_guide.md](ta_setup_guide.md)에 있다.
 - 재검토: 실습실 망에서 세 주소가 막힐 때, React를 한 차시 이상으로 늘릴 때. 버전을 올릴 때는 React 19에 UMD 빌드가 없다는 점과 Babel 8의 JSX 자동 런타임 기본값이 UMD 방식과 맞는지를 먼저 확인한다.
 
 **14주 내용은 15주 문제은행에 넣지 않고, 15주 문서는 그대로 둔다**(2026-11-30 이교수님 확정)
