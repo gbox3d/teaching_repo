@@ -23,8 +23,8 @@ No new features this week. In a new repository, `web-week14`, finish a site buil
 
 | When | Submission or presentation | Points |
 |---|---|---|
-| Week 14, Day 2 | One-page plan and a demo of the current site | 10 |
-| Week 15, Day 2 | Repository, public URL and README version 2 | 20 |
+| Week 14, Day 2 | One-page plan and a demo of the current site | 5 |
+| Week 15, Day 2 | Repository, public URL, README version 2 and a demo video | 15 |
 
 The project is a three-page site: home, about and guestbook. Start from the Week 13 [complete guestbook](../week13_guestbook_crud/examples/day2/web-week13/README.md) and replace the home and about content with your own from Weeks 9–10. This is an individual project; deadlines and presentation order follow the class notice. Scores are separate from the Week 9 first project and the Week 15 final exam.
 
@@ -137,9 +137,9 @@ No presentation slides are needed. Open only the one-page plan and the running s
 
 | Stage | Points | What is checked |
 |---|---|---|
-| Plan presentation | 10 | Site and pages 2, checks and remaining work 2, buttons and requests 2, schedule and environment 1, current demo 1.5, code explanation 1.5 |
-| Final demo | 12 | The six required features, 2 each |
-| README report | 8 | How to run, features and screenshots, code, problems solved, 2 each |
+| Plan presentation | 5 | Site and pages 1, checks and remaining work 1, buttons and requests 1, schedule and environment 0.5, current demo 0.5, code explanation 1 |
+| Final demo (video) | 9 | The six required features, 1.5 each |
+| README report | 6 | How to run, features and screenshots, code, problems solved, 1.5 each |
 
 Edit and delete that do not work yet cost no plan points. A guestbook that does not run on the Pages URL is not penalized either.
 
@@ -152,6 +152,7 @@ Edit and delete that do not work yet cost no plan points. A guestbook that does 
 | Repository `web-week14` | HTML and JS for three pages, `config.example.json`, `load-config.js`, `images/`, `screenshots/`, `.gitignore` (excludes `config.json` and `.env`) |
 | Public URL | `https://<id>.github.io/web-week14/` |
 | `README.md` version 2 | Public URL, how to run, features with three screenshots, code, problems solved |
+| Demo video | 2–3 min: three pages, menu and home buttons on Pages; the four guestbook features on localhost. Not in the repository |
 
 Keep `config.json`, `.env` and the publishable key out of the repository. The deadline is Week 15, Day 2.
 
@@ -180,6 +181,6 @@ Listeners write one strength and one thing to fix for each talk. Each presenter 
 # Next class · Final exam and project submission
 
 - Week 15, Day 1: practice with the problem bank
-- Week 15, Day 2: individual final exam and final submission of the second project (repository, public URL, README version 2)
+- Week 15, Day 2: individual final exam and final submission of the second project (repository, public URL, README version 2, demo video)
 
 Fix the features marked as not working in your plan first, then take the three screenshots again.

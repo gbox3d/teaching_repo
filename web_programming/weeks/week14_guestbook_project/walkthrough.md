@@ -88,4 +88,4 @@ git push -u origin main
 
 **예상 결과**: 세 페이지와 홈 버튼이 동작한다. 방명록에는 "같은 폴더의 config.example.json을 config.json으로 복사하고 설정값을 입력하세요."가 보이는데 `config.json`을 올리지 않았기 때문이며 정상이다. GitHub 저장소 파일 목록에 `.gitignore`가 있고 `config.json`과 `.env`가 없는지 확인한다.
 
-15주차 2일차까지 README 2차판(공개 주소, 실행 방법, 기능과 캡처, 코드 설명, 해결한 문제)과 `screenshots/`의 캡처 세 장을 완성해 다시 push한다.
+15주차 2일차까지 README 2차판(공개 주소, 실행 방법, 기능과 캡처, 코드 설명, 해결한 문제)과 `screenshots/`의 캡처 세 장을 완성해 다시 push한다. 최종 시연은 [과제 안내의 시연 영상](project_brief.md#시연-영상)대로 2~3분 영상을 녹화해 따로 낸다. 영상 파일은 저장소에 올리지 않는다.

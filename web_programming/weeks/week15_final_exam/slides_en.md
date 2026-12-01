@@ -125,7 +125,7 @@ If no equivalent environment exists, defer REST assessment.
 # Day 2 · 20–25 min — Submission
 
 Submit public URL, repository URL and a Commits screenshot.
-Second project: submit the `web-week14` repository, its Pages URL and README version 2 separately.
+Second project: submit the `web-week14` repository, its Pages URL, README version 2 and a demo video separately.
 Explain one line of your own code.
 
 Record your exam book tag so that the instructor can check the result.

@@ -85,7 +85,7 @@ git push -u origin main
 |---:|---|
 | 8 | `exam_structure.md`, `rubric.md`, `examples/README.md`(1~7주 문제 은행 목록), `examples/w01_*`~`w07_*`(문제 폴더) |
 | 9 | `project_brief.md`, `rubric.md` |
-| 14 | `project_brief.md`(2차 과제 안내), `rubric.md`(계획안 10점·최종 20점). `examples/`는 두지 않는다 |
+| 14 | `project_brief.md`(2차 과제 안내), `rubric.md`(계획안 5점·최종 15점). `examples/`는 두지 않는다 |
 | 15 | `rubric.md`, `examples/README.md`(1~14주 누적 문제 은행 목록), `examples/w09_*`~`w14_*`(문제 폴더. 1~7주 문제는 8주 폴더의 것을 함께 쓴다) |
 
 PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code Marp 확장으로 HTML, PDF, PPTX로 내보낼 수 있다.
@@ -108,7 +108,7 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 | 12 | Promise와 async/await로 배우는 fetch | 타이머와 GET 요청을 `.then()`과 `await` 두 방식으로 기다리고 선택한 나라의 공휴일 목록 표시 | [`week12_fetch_json`](week12_fetch_json/) |
 | 13 | REST 방명록 CRUD | 글 하나를 생성·조회·수정·삭제하고 같은 번호로 결과 확인 | [`week13_guestbook_crud`](week13_guestbook_crud/) |
 | 14 | 내 방명록 사이트 과제 지침과 계획안 발표 | 필수 기능 여섯 가지 점검표와 2차 과제 계획안 1쪽·3분 발표 | [`week14_guestbook_project`](week14_guestbook_project/) |
-| 15 | 기말 개인 실기 | 1일차 [1~14주 누적 문제 은행](week15_final_exam/examples/README.md) 연습, 2일차 기말 실기 — `web-week15/exam/` 공개 주소 · 저장소 주소 · Commits 탭 캡처, 2차 과제 최종 제출(`web-week14` 저장소 · 공개 주소 · README 2차판) | [`week15_final_exam`](week15_final_exam/) |
+| 15 | 기말 개인 실기 | 1일차 [1~14주 누적 문제 은행](week15_final_exam/examples/README.md) 연습, 2일차 기말 실기 — `web-week15/exam/` 공개 주소 · 저장소 주소 · Commits 탭 캡처, 2차 과제 최종 제출(`web-week14` 저장소 · 공개 주소 · README 2차판 · 시연 영상) | [`week15_final_exam`](week15_final_exam/) |
 
 폴더 이름은 그 주의 주제를 따른다. 2026-10-25에 6·7·9·10·11·12주 폴더 이름을 실제 주제에 맞게 바꿨다. 옛 이름의 슬라이드 주소(`.../webprg/decks/<옛 폴더명>/`)는 새 덱으로 넘어간다.
 

@@ -35,7 +35,7 @@
 
 1일차 연습은 별도 점수에 넣지 않는다.
 
-2차 과제 최종 제출물(저장소·공개 주소·README 2차판)은 [14주 과제 안내](../week14_guestbook_project/project_brief.md)를 따르며 기말 실기 제출과 따로 낸다.
+2차 과제 최종 제출물(저장소·공개 주소·README 2차판·2~3분 시연 영상)은 [14주 과제 안내](../week14_guestbook_project/project_brief.md)를 따르며 기말 실기 제출과 따로 낸다.
 
 ## 막혔을 때
 
