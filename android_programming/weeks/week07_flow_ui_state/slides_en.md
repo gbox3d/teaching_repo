@@ -273,12 +273,12 @@ when (state) {
 
 ## Day 2 · 27–30 min ① — Project Preview
 
-- There is **one project**. It is announced in **week 12**, you present your **plan in week 14 (day 2)**, and you submit the **finished app in week 15**.
-- Target: the `Smart I/O Controller` you are building now. In week 12 you find and connect to the board over Bluetooth, then finish that app.
+- There is one project. It is announced in week 12, you present your **plan in week 14 (day 2)**, and you submit the finished app in week 15.
+- Target: `RoomControl`, a new app you start in week 11. It connects to the WlEno simulator on a PC over LAN to control lights and read temperature/humidity.
 - Points: plan presentation 10 + final submission 20
-- Plan presentation criteria: the app with its screen and feature list / the board command list / the remaining 2-week schedule / where you expect trouble and your fallback / a demo of what already works / code walkthrough (individual Q&A). Completeness is not graded that day.
-- Final submission criteria: the seven required features working / the 2–3 minute reproducible demo procedure / the report. The code walkthrough is one person at a time.
-- This week's screen is the skeleton of that app. Full instructions and how to submit come with the week 12 announcement and the week 14 materials.
+- Plan presentation criteria: app purpose and screens / required-feature check and remaining work / commands matched to the UI / remaining schedule and run environment / a demo of connection and lamp control / code walkthrough (individual Q&A).
+- Final submission criteria: a demo video of the six required features (including your scene button) / three screenshots and a run report (demo order, code explanation).
+- The state-based button enabling you build this week comes back on that app's control screen. Full instructions and how to submit come with the week 12 announcement and the week 14 materials.
 
 ---
 

@@ -209,6 +209,6 @@ Submit ControlActivity, its XML layout, and two scene captures.
 
 Explain where the selected lamp and brightness enter the command.
 
-Next: check room-control scenarios and present a project plan.
+Next: room temperature and humidity, then call history.
 
 See the walkthrough and lab sheets.

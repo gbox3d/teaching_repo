@@ -45,14 +45,15 @@
 | 바꾼 것 | 같이 볼 곳 |
 |---|---|
 | 슬라이드 | 같은 주차의 다른 언어 슬라이드. 장 수가 바뀌면 `scripts/check-site.mjs`의 `EXPECTED.android`와 두 스크립트(`render-site.mjs`, `check-site.mjs`)의 `EXPECTED_DECKS`·`EXPECTED_SLIDES`. 구간 제목과 분 범위는 비공개 강의 대본과 같아야 한다 |
-| 주차 제목·산출물 | `site/catalog.json`의 한·영 `title`·`description`, `weeks/README.md` 주차 목록, 과목 README 학습 흐름 표 |
-| 11~15주 예제 파일 | 아래 사본 관계의 다른 주차, 그 줄을 인용한 walkthrough·slides·lab·`examples/README.md`, 다음 주차 README의 시작점 |
+| 주차 제목·산출물·순서 | `site/catalog.json`의 한·영 `title`·`description`, `weeks/README.md` 주차 목록, 과목 README 학습 흐름 표, `iot_sim/lab.md` 주차별 추가 기능 표, 1주 슬라이드의 15주 흐름·평가 표, 그 주를 번호나 내용으로 가리키는 다른 주차 문장(앞 주 슬라이드의 다음 수업 장, 4·7·8·9·12주의 과제·명령 안내). 번호는 아래 '바꾼 문자열이 남은 곳 찾기' 명령에 `-i`를 붙여 `N주`·`week N`을, 내용은 옛 제목을 찾는다 |
+| 11~15주 예제 파일 | 아래 사본 관계의 다른 주차, 그 줄을 인용한 walkthrough·slides·lab·`examples/README.md`, 다음 주차 README의 시작점. 13주 `day2`의 id·화면 문구·함수 이름이나 15주 `starter`의 TODO 번호를 바꾸면 15주 문제 은행(`examples/README.md`의 TODO 표, `bNN_*/README.md`의 할 일·힌트·이 문제의 값), `rubric.md`, `exam_structure.md`, 15주 slides·walkthrough·lab도 고친다 |
+| 14주 과제의 필수 기능·배점·제출물 | 14주 `project_brief.md`·`rubric.md`·README·walkthrough·lab·두 덱, 15주 README·두 덱·lab·walkthrough의 과제 제출 안내, 1·7주 슬라이드의 과제 소개. 웹 14주(`web_programming/weeks/week14_guestbook_project`)와 같은 짜임을 유지하므로 그쪽 지침도 확인한다 |
 | WlEno 동작·명령·포트·실행 명령 | `tools/wleno/README.md` 1·8·11절, `tools/wleno/tests/`, `tools/wleno/examples/*.http`, `tools/wleno/android/README.md`·`INSTALL.md`, 11~15주 문서, `iot_sim/lab.md`, `ta_setup_guide.md`, `bleuno/README.md` 10절, `tools/bleuno-control/`(README·`src`·`tests`), 오픈소스 AI 10~13주 |
 | AAR 소스(`tools/wleno/android/src`) | `gradle.properties`의 `wlenoVersion`을 올리고 AAR을 다시 만들어 GitHub Release에 올린다. 파일 이름이 나오는 문서(`git grep -l --untracked "wleno-android-0.1.0"`)도 고친다. 릴리스 없이 소스만 고치면 학생 앱은 바뀌지 않는다 |
 | 특강 공통 클래스(`bleuno/src`) | `specials/legacy_week12~15`의 사본 7곳, 그 특강 walkthrough 부록의 전문, `bleuno/README.md`의 파일 표 |
 | 학생 실습 범위·채점 기준 | 비공개 짝 저장소의 해답·대본. 직접 고치지 못하면 보고에 적는다 |
 
-11~15주 예제 사본의 관계(2026-11-18 확인)는 다음과 같다.
+11~15주 예제 사본의 관계(2026-12-01 확인)는 다음과 같다.
 
 - `MainActivity.kt`는 11주 `day2`부터 15주 `starter`까지 6곳이 같고 11주 `day1`만 다르다.
 - `activity_main.xml`, `strings.xml`, `res/values/themes.xml`은 7곳이 모두 같다. `AndroidManifest.xml`은 11주 `day1`만 다르다.
@@ -96,11 +97,11 @@ for f in android_programming/{weeks,specials}/*/slides.md; do
   [ "$k" = "$e" ] || echo "장 수 다름: $f $k/$e"
 done
 
-# Android 장 수 추정. check-site.mjs의 EXPECTED.android(20개 덱, 378장)와 비교하고 확정 값은 빌드 출력으로 본다
+# Android 장 수 추정. check-site.mjs의 EXPECTED.android(20개 덱, 377장)와 비교하고 확정 값은 빌드 출력으로 본다
 for f in android_programming/{weeks,specials}/*/slides.md; do grep -cE '^---\s*$' "$f"; done \
   | awk '{s+=$1-1} END {print NR" decks", s" slides"}'
 
-# 11~15주 예제 사본. 같은 해시 묶음이 위 사본 관계와 맞아야 한다(MainActivity.kt 8곳+1곳 등)
+# 11~15주 예제 사본. 같은 해시 묶음이 위 사본 관계와 맞아야 한다(MainActivity.kt·AndroidManifest.xml 6곳+1곳, activity_main.xml·strings.xml 7곳)
 for n in MainActivity.kt activity_main.xml strings.xml AndroidManifest.xml; do
   echo "$n"; git hash-object android_programming/weeks/week1[1-5]*/examples/*/$n | sort | uniq -c
 done

@@ -71,9 +71,9 @@ val humidity = values.getDouble(1)
 
 # Day 1 · 18–25 min: Units and update timing
 
-Temperature: 24.5 °C / Humidity: 40.0 %
+Room temperature: 24.5 °C / Humidity: 40.0 %
 
-Moving a simulator slider does not update the app immediately.
+Moving a simulator slider does not change the values in the app.
 Press the sensor button again to get the new values.
 
 Do not hard-code sensor readings.
@@ -97,11 +97,12 @@ Practice: add controls → process response → capture before/after
 Use WlEno [Input button] as the room call button.
 
 ```json
-{"event":"input","index":0,"value":1}
+{"event":"input","index":0,"value":1,"sequence":1}
 ```
 
 An event arrives without an app request.
 The next press changes value to 0.
+`sequence` is the input counter. This lab does not read it.
 
 ---
 
@@ -121,8 +122,8 @@ Do not add sensor replies to call history.
 
 # Day 2 · 16–23 min: Display call history
 
-Input index 0 · value 1
-Input index 0 · value 0
+Call input: 0 / value: 1
+Call input: 0 / value: 0
 
 Append one row for each input.
 Keep the latest 20 rows for this control screen.

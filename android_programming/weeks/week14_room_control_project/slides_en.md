@@ -6,15 +6,15 @@ header: Android Programming · 14
 footer: RoomControl · LAN
 ---
 
-# Building the room-control project and presenting a plan
+# Room Control Project Guidelines and Plan Presentation
 
 Week 14
 
-Day 1: project guide and required-function check
+Day 1: project guidelines and required-feature check
 
-Day 2: plan presentations and the Week 15 problem bank
+Day 2: plan presentations and the Week 15 problem bank release
 
-No new features this week. Finish the Week 11–13 app as a project.
+Finish the Week 11–13 app as a project and add one scene button of your own.
 
 ---
 
@@ -23,24 +23,24 @@ No new features this week. Finish the Week 11–13 app as a project.
 | Item | Detail |
 |---|---|
 | Build | Standalone app `RoomControl` (room control) |
-| Submit | Source project, three captures, run report |
+| Submit | Source project, three screenshots, run report, demo video |
 | Plan | Presented on Week 14 Day 2, 10 points |
-| Final submission | Week 15, 20 points |
+| Final submission | Week 15 Day 2, 20 points |
 
 The Week 15 exam and the project are scored separately.
 
 ---
 
-# Day 1 · 5–10 min · Six required functions
+# Day 1 · 5–10 min · Six required features
 
-| Function | Week learned | Check |
+| Feature | Week built | Check |
 |---|---|---|
-| Control screen after connecting | 11 | Control screen opens |
+| Connect, leave, control again | 11, 13 | Restart from the connection screen |
 | Lamp selection, on, off | 11–12 | Only the selected LED changes |
 | Brightness and completion | 12 | Completion text after the reply |
 | Room temperature and humidity | 13 Day 1 | Same values as WlEno |
 | Call display | 13 Day 2 | Two presses, two lines |
-| Leave and control again | 11, 13 | Restart from the connection screen |
+| My scene button | 14 | Two or more commands in one press |
 
 ---
 
@@ -53,7 +53,7 @@ The Week 15 exam and the project are scored separately.
 | Leaving | All room lights off | Every LED off |
 | Room status | Read climate, press input | Same values, two call lines |
 
-Each scene becomes one line of the demo order.
+Each scene becomes one line of the demo order. Turn one of them into your scene button.
 
 ---
 
@@ -67,18 +67,21 @@ Each scene becomes one line of the demo order.
 | All room lights off | off -1 |
 | Read room conditions | dht11 |
 | Show a call | Simulator input button |
+| [Start study] scene button (example) | pwm 0 255 → off 1 |
 
-Rewrite the table with your own button labels.
+The scene button calls `send` in order inside its listener. Rewrite the table with your own button labels.
 
 ---
 
-# Day 1 · 19–23 min · Three captures
+# Day 1 · 19–23 min · Three screenshots and a demo video
 
 1. Control screen and the lamp result
 2. Same temperature and humidity in WlEno and the app
 3. Call history after the WlEno input button
 
 Capture the app and the WlEno window together in one image.
+
+Record a 2–3 minute demo video with both windows in view. The final demo is scored from the video.
 
 Keep names, student IDs, and other personal data off the screen.
 
@@ -89,8 +92,9 @@ Keep names, student IDs, and other personal data off the screen.
 ```text
 1. Environment: emulator or phone, WlEno start command
 2. Address: 10.0.2.2:8266 for an emulator on the same PC
-3. Demo order: connect → lamp → brightness → climate → input button → connection screen
-4. Changed files and code explanation
+3. Demo order: connect → desk on → bedside on → desk off → brightness → climate
+   → input → scene button → back → reconnect
+4. Changed files and code explanation (including the scene button)
 5. Problems solved or known limits
 ```
 
@@ -100,9 +104,9 @@ Two to three pages. Another person should be able to run the app from it.
 
 # Day 1 · 27–30 min · 60-minute lab
 
-- Fill in the required-function checklist
-- Fix a failing function by comparing it with that week's example
-- Write your room scenes and button table
+- Fill in the required-feature checklist
+- Fix a failing feature by comparing it with that week's example
+- Choose your room scenes and the command order of your scene button
 - Draft the one-page plan
 
 Tomorrow, demonstrate what works now as it is.
@@ -113,7 +117,8 @@ Tomorrow, demonstrate what works now as it is.
 
 - One-sentence app summary and the two screens
 - Checklist result: what works and what does not
-- Room scenes and button-to-command table
+- Room scenes, and the name and commands of your scene button
+- Button-to-command table
 - Remaining work and order until Week 15
 - Run environment and connection address
 
@@ -125,11 +130,11 @@ A separate slide presentation is unnecessary.
 
 First minute: connect and show lamps, climate, and calls.
 
-Second minute: explain what does not work yet and the remaining work.
+Second minute: explain what does not work yet, the scene button you will build, and the remaining work.
 
-Final minute: point to one code location, explain it, and answer questions.
+Next 30 seconds: point to one code location, explain it, and answer questions.
 
-Twenty students fit in 60 minutes. Follow the class schedule.
+Last 30 seconds: switch screens for the next speaker. Three minutes each; twenty students take 60 minutes.
 
 ---
 
@@ -138,10 +143,10 @@ Twenty students fit in 60 minutes. Follow the class schedule.
 | Part | Points |
 |---|---|
 | Plan and current app talk | 10 |
-| Final functional demo | 12 |
+| Final demo (demo video) | 12 |
 | Run report | 8 |
 
-The plan talk does not lose points for functions that do not work yet.
+The plan-talk demo checks only connection and lamp control (1.5 points). Climate, calls, and the scene button are scored in the final demo.
 
 No physical board, UDP discovery, or contacts requirement.
 
@@ -153,13 +158,14 @@ No physical board, UDP discovery, or contacts requirement.
 |---|---|
 | Gradle settings, `app/src` | `build` folders |
 | `app/libs/wleno-android-0.1.0.aar` | `local.properties` |
-| Three captures, run report | Accounts, passwords, real contacts |
+| Three screenshots, run report | Accounts, passwords, real contacts |
+| 2–3 minute demo video | Screens that show names or student IDs |
 
-The source alone must rebuild the app.
+Submit on Week 15 Day 2. The source alone must rebuild the app.
 
 ---
 
-# Day 2 · 20–25 min · The Week 15 problem bank
+# Day 2 · 20–25 min · Week 15 problem bank released
 
 Five problems come from the Week 11–13 labs.
 
@@ -185,6 +191,6 @@ Submit the plan as the class announcement says.
 
 Week 15 Day 1: problem-bank practice
 
-Week 15 Day 2: final exam and final project submission
+Week 15 Day 2: final exam and final project submission (with the demo video)
 
 See the [project brief](project_brief.md) · [rubric](rubric.md)

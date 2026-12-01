@@ -20,7 +20,7 @@
 
 ## 프로젝트에 넣을 위치
 
-프로젝트는 `RoomControl`, package는 `com.example.roomcontrol`이다. [공통 설정](../../../../tools/wleno/android/README.md)에 맞춰 Empty Views Activity, ViewBinding, compileSdk·targetSdk 36을 사용한다. 11주차부터 쓰던 프로젝트가 있으면 그 프로젝트에 같은 이름의 파일을 교체한다.
+프로젝트는 `RoomControl`, package는 `com.example.roomcontrol`이다. [공통 설정](../../../../tools/wleno/android/README.md)에 맞춰 Empty Views Activity, ViewBinding, compileSdk·targetSdk 36을 사용한다. 11주차부터 쓰던 프로젝트가 있으면 폴더째 복사한 사본(예: `RoomControl_practice`)을 Android Studio에서 열고 사본의 같은 이름 파일을 교체한다. 원래 프로젝트는 15주차에 내는 과제이므로 덮어쓰지 않는다. AAR과 Gradle 설정은 사본에도 그대로 있다.
 
 | 예제 파일 | 프로젝트 위치 |
 |---|---|
@@ -31,7 +31,7 @@
 | `res/values/themes.xml` | `app/src/main/res/values/themes.xml` |
 | `AndroidManifest.xml` | `app/src/main/AndroidManifest.xml` |
 
-[wleno-android-0.1.0.aar](https://github.com/gbox3d/teaching_repo/releases/download/wleno-android-v0.1.0/wleno-android-0.1.0.aar) 파일 한 개를 압축을 풀지 않은 채 `app/libs/`에 넣는다. ZIP이나 공통 Kotlin 소스를 함께 넣지 않는다. `app/build.gradle.kts`의 기존 `dependencies` 블록에 다음 두 의존성 중 없는 항목만 추가하고 Gradle Sync를 실행한다.
+[wleno-android-0.1.0.aar](https://github.com/gbox3d/teaching_repo/releases/download/wleno-android-v0.1.0/wleno-android-0.1.0.aar) 파일 한 개를 압축을 풀지 않은 채 `app/libs/`에 넣는다. ZIP이나 공통 Kotlin 소스를 함께 넣지 않는다. 폴더가 없으면 만든다. `app/build.gradle.kts`의 기존 `dependencies` 블록에 다음 두 의존성 중 없는 항목만 추가하고 Gradle Sync를 실행한다.
 
 ```kotlin
 dependencies {
@@ -49,4 +49,4 @@ dependencies {
 3. [제어 시작]을 눌러 제어 화면으로 이동한다.
 4. 문제의 "확인할 것"을 앱과 WlEno 창에서 하나씩 맞춘다.
 
-시뮬레이터 입력 이벤트는 `{"event":"input","index":0,"value":1}`이고 `value`는 누를 때마다 0과 1을 번갈아 보낸다. 온습도 응답의 `value`는 `"[24.5,40.0]"`처럼 배열을 담은 문자열이다.
+시뮬레이터 입력 이벤트는 `{"event":"input","index":0,"value":1,"sequence":1}`처럼 오고 `value`는 누를 때마다 0과 1을 번갈아 보낸다. `sequence`는 입력 순서 번호이며 앱에서 읽지 않는다. 온습도 응답의 `value`는 `"[24.5,40.0]"`처럼 배열을 담은 문자열이다.

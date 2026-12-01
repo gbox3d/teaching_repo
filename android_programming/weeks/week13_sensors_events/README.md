@@ -36,4 +36,4 @@ PC에서 `tools/wleno`로 이동하여 `python main.py`를 실행한다. WlEno�
 
 [설명 슬라이드](slides.md) · [영문 슬라이드](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [예제와 파일 위치](examples/README.md)
 
-14주차에는 이 앱을 과제로 완성하는 방법을 배우고 계획안을 발표한다. 과제 조건은 [14주차 과제 안내](../week14_room_control_project/project_brief.md)를 따른다. 15주차 기말 실기는 11~13주 실습에서 낸다. 이전 자료는 [특강](../../specials/legacy_week14_ble_input_project/README.md)에서 볼 수 있다.
+14주차에는 이 앱을 과제로 완성하는 방법을 배우고 2일차에 계획안을 발표한다. 과제 조건은 [14주차 과제 안내](../week14_room_control_project/project_brief.md)를 따른다. 15주차 기말 실기는 11~13주 실습을 정리한 [문제 은행](../week15_final_exam/examples/README.md)에서 값만 바꿔 출제한다. 문제 은행은 14주차 2일차에 공개한다. 이전 자료는 [특강](../../specials/legacy_week14_ble_input_project/README.md)에서 볼 수 있다.

@@ -192,12 +192,12 @@
           "id": "week14_room_control_project",
           "label": "14주차",
           "title": "내 방 제어 과제 지침과 계획안 발표",
-          "description": "11~13주에 만든 앱을 과제로 완성하는 방법을 배우고 계획안을 발표합니다. 15주 기말 문제 은행을 공개합니다.",
+          "description": "11~13주에 만든 앱에 나만의 장면 버튼을 더해 과제로 완성하는 방법을 배우고 계획안을 발표합니다. 15주 기말 문제 은행을 공개합니다.",
           "type": "week",
           "en": {
             "label": "Week 14",
-            "title": "Room Control Project Guide and Plan",
-            "description": "Learn how to finish the Week 11–13 app as a project, present a plan, and preview the Week 15 problem bank."
+            "title": "Room Control Project Guidelines and Plan Presentation",
+            "description": "Learn how to finish the Week 11–13 app as a project with a scene button of your own, and present a plan. The Week 15 problem bank is released."
           },
           "formerIds": [
             "week14_ble_input_project",

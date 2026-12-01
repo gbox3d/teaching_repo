@@ -51,6 +51,7 @@ class ControlActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 client.connectionState.collect { state ->
                     // TODO 1: 상태를 표시하고, 준비됐을 때만 제어 버튼 다섯 개를 켠다.
+                    //         준비되지 않았으면 resultText에 다시 연결 안내를 보인다.
                 }
             }
         }
@@ -98,6 +99,7 @@ class ControlActivity : AppCompatActivity() {
 
     private fun showInput(line: String) {
         // TODO 5: index와 value를 읽어 호출 이력에 한 줄 추가하고 최근 20줄만 표시한다.
+        //         결과 글자(resultText)는 호출 수신으로 바꾼다.
     }
 
     override fun onStop() {

@@ -8,7 +8,7 @@
 
 ## 할 일
 
-1. [시작 코드](../starter/)를 넣은 `RoomControl`에서 `ControlActivity.kt`의 TODO 1을 찾는다. `client.connectionState.collect { state -> … }` 안이다.
+1. [시작 코드](../starter/)를 넣은 연습용 사본에서 `ControlActivity.kt`의 TODO 1을 찾는다. `client.connectionState.collect { state -> … }` 안이다.
 2. `stateText`에 `상태: 준비됨`처럼 받은 상태를 붙여 보인다.
 3. `state`가 `ConnState.READY`이면 `sensorButton`·`onButton`·`offButton`·`pwmButton`·`allOffButton` 다섯 버튼의 `isEnabled`를 `true`로, 아니면 `false`로 한다.
 4. 준비 상태가 아니면 `resultText`에 `연결 화면에서 다시 연결하세요.`를 보인다.

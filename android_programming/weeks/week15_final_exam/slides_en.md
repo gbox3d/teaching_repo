@@ -26,7 +26,7 @@ It is the same bank released on Week 14 Day 2.
 
 Exam: 2–4 bank problems with changed values, 20 points
 
-Answers are not published. A problem is done when every check passes.
+Exam answers are not published. A problem is done when every check passes.
 
 ---
 
@@ -46,7 +46,7 @@ Example: [b02_lamp_buttons](examples/b02_lamp_buttons/README.md)
 
 # Day 1 · 10–15 min: Starter code and TODOs
 
-Copy `examples/starter` into RoomControl.
+Copy `examples/starter` into a practice copy of RoomControl. Keep the original project for the project submission.
 
 | TODO | Problem |
 |---|---|
@@ -154,8 +154,8 @@ Save and run once more right before submitting.
 
 The exam and the project are graded separately.
 
-Project: source, three feature screenshots, run report
+Project: source, three feature screenshots, run report, demo video (2–3 minutes)
 
 Requirements: [Week 14 project brief](../week14_room_control_project/project_brief.md)
 
-The deadline and submission location follow the announcement.
+The final demo is scored from the video. The deadline and submission location follow the announcement.

@@ -42,7 +42,7 @@ val name = ""
 name.isEmpty()                 // true   (no characters at all)
 ```
 
-- `"on $pin"`: this is how we build the command string sent to the board in Week 13.
+- `"on $pin"`: in Week 12 we build the command string sent to the simulator the same way.
 - `.toInt()`: crashes on non-numeric text, so use it **after checking for empty input**.
 - `isEmpty()`: use it to check whether an input field is blank.
 

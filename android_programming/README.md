@@ -25,7 +25,7 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 - [수업 전 연결 점검](iot_sim/lab.md)
 - [조교 설치 안내](ta_setup_guide.md)
 
-각 주차는 README, 한국어·영어 슬라이드, 따라하기, 실습지, 날짜별 완성 예제로 구성한다. 11~15주차의 패키지는 `com.example.roomcontrol`이다.
+각 주차는 README, 한국어·영어 슬라이드, 따라하기, 실습지, 예제로 구성한다. 예제의 형태(날짜별 완성본, 1주 문법 예제, 8·15주 문제 은행, 14주는 없음)는 [주차 폴더 구성](weeks/README.md#주차-폴더-구성)을 따른다. 11~15주차의 패키지는 `com.example.roomcontrol`이다.
 
 ## 선택 특강
 

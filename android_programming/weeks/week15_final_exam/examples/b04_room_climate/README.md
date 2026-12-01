@@ -23,6 +23,7 @@
 
 ## 힌트
 
+- [온습도 확인]이 꺼져 있어 누를 수 없으면 [b01](../b01_ready_buttons/)의 TODO 1부터 채운다.
 - `value`는 배열이 아니라 배열을 담은 문자열이다. `JSONArray(문자열)`로 한 번 더 읽어야 숫자를 꺼낼 수 있다.
 - `WlenoMessage.value(line)`은 값이 없으면 `null`이다. `JSONArray(WlenoMessage.value(line) ?: return)`처럼 그때는 함수를 끝낸다.
 - `values.getDouble(0)`이 온도, `values.getDouble(1)`이 습도다. 문자열 템플릿으로 단위를 붙인다.

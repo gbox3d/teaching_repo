@@ -39,10 +39,11 @@ The ID and name above are examples for practice.
 | 2–3 | First app `StudentCard` — my info screen, buttons, screen rotation |
 | 4–7 | `Smart I/O Controller` screens — input fields, a second screen, an app that keeps responding while waiting |
 | 8 | Midterm (hands-on) |
-| 9 | App components compared — Service and Fragment |
-| 10–11 | Battery display, permission requests, lists, saving |
-| 12–14 | Turn on board LEDs and read temperature/humidity over Bluetooth, project plan presentation in week 14 |
-| 15 | Final exam (hands-on) |
+| 9 | Service: work without a screen |
+| 10 | Battery display, permission requests |
+| 11–13 | New app `RoomControl` — connect to a PC simulator over LAN: lights, brightness, temperature/humidity, calls |
+| 14 | Project guidelines and plan presentation |
+| 15 | Final exam (hands-on) and project submission |
 
 Every week ends with a **screenshot of a screen you built**.
 
@@ -51,30 +52,30 @@ Every week ends with a **screenshot of a screen you built**.
 ## Day 1 · 0–5 min ② — Course Overview: The App We Build
 
 ```text
-[Phone app: Smart I/O Controller]          [Board: ESP32]
-Status: Ready                              4 LEDs, temp/humidity sensor
-[Scan] [Connect] [Disconnect]  Bluetooth
-LED 0 [ON]   LED 1 [OFF]       <------>    an LED turns on
-Temp 24.5  Humidity 40.0                   sensor values are sent back
-Log: on 0 -> {"result":"ok"}
+[Phone app: RoomControl]              [PC: WlEno simulator]
+Status: Ready                         4 LEDs, temp/humidity, input button
+Desk lamp · LED 0       LAN/TCP
+[Turn on] [Turn off]    <------>      an LED turns on
+Room temp 24.5 °C / Humidity 40.0 %   sensor values are sent back
+Sent: on 0 -> request complete
 ```
 
-- Press a button in the phone app and an **LED on the board turns on**; sensor values **appear** in the app.
-- You present your plan in week 14 and submit the finished app in week 15. The board itself is shown in class.
+- From week 11 you build `RoomControl`: press a button and an **LED in the PC simulator turns on**; temperature and humidity **appear** in the app.
+- You present your plan in week 14 and submit the finished app in week 15.
 - Today we take the first step: **printing one line of text**.
 
 ---
 
 ## Day 1 · 0–5 min ③ — Course Overview: Grading
 
-| Item | Weight | Based on |
-|---|---|---|
-| Weekly labs | 20% | The **screenshot** you submit at the end of each lab (weeks 1–7, 9–14) |
-| Midterm | 20% | Week 8, hands-on at the computer |
-| Project | 30% | Week 14 plan presentation + week 15 finished submission (app connected to the board) |
-| Final exam | 20% | Week 15 hands-on + demo |
+| Item | Based on |
+|---|---|
+| Weekly labs | The **screenshot** you submit at the end of each lab (weeks 1–7, 9–13) |
+| Midterm | Week 8, hands-on at the computer |
+| Project | Week 14 plan presentation + week 15 finished submission (app connected to the PC simulator) |
+| Final exam | Week 15 hands-on (bank problems with changed values) |
 
-The remaining share follows the syllabus.
+Grading weights follow the syllabus.
 Each week's screenshot counts directly, so **submit each week's work in that week.**
 
 ---

@@ -7,7 +7,7 @@
 - 주당 합계: 이론·시연 60분 + 실습 120분
 - 8주 중간고사, 14주 2일차 과제 계획안 발표, 15주 기말고사와 과제 최종 제출은 고정이다.
 - 1주차는 Android Studio에서 `StudentCard` 프로젝트를 만들어 출력·변수·`if`·`fun`을 연습한다(에뮬레이터는 2주차부터 쓴다). 2~3주차는 그 프로젝트로 `StudentCard` 앱을 만들고, 4~10주차는 `SmartIO`를 사용한다. 11주차에는 독립 프로젝트 `RoomControl`을 새로 만든다.
-- 2~10주차 시작점은 전주 `examples/day2` 완성본이다. 자기 코드로 이어 가도 되고, 막히면 전주 완성본을 받아 이어 간다. 예외: 9주차는 곁가지라 **10주차 시작점은 7주차 `examples/day2`**이다. 11주차는 이전 프로젝트를 이어 쓰지 않으며, 12·13주차는 새 `RoomControl`을 확장한다. 14주차는 새 코드 없이 13주차 `examples/day2`를 과제로 완성한다.
+- 2~10주차 시작점은 전주 `examples/day2` 완성본이다. 자기 코드로 이어 가도 되고, 막히면 전주 완성본을 받아 이어 간다. 예외: 9주차는 곁가지라 **10주차 시작점은 7주차 `examples/day2`**이다. 11주차는 이전 프로젝트를 이어 쓰지 않으며, 12·13주차는 전주 `examples/day2`에서 새 `RoomControl`을 확장한다. 14주차는 새 예제 없이 13주차까지 만든 앱을 과제로 완성하고 나만의 장면 버튼을 더한다. 앱이 없거나 막히면 13주차 `examples/day2`로 시작한다. 15주차 연습은 문제 은행의 `starter`를 연습용 사본에 넣어 한다.
 - 기본 문제를 먼저 완성하고 남는 시간에 확장 문제를 수행한다.
 
 시험과 발표 주차는 대학 일정과 분반 인원에 따라 실제 평가 시간이 달라질 수 있다. 공개 자료에는 평가 구조와 연습 절차만 두며, 학기별 실제 문항·정답·학생 정보는 별도 비공개 공간에서 관리한다.
@@ -61,7 +61,7 @@ PT 원고는 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code 
 | 11 | LAN 연결과 새 제어 화면 | RoomControl: 주소 입력 → TCP 연결 → 제어 화면 → 책상 조명 켜기·끄기 | [`week11_lan_connection`](week11_lan_connection/) |
 | 12 | 조명 선택과 밝기 조절 | 책상·침대 조명 선택, 밝기 막대, 응답 표시 | [`week12_lighting_control`](week12_lighting_control/) |
 | 13 | 실내 온습도와 호출 버튼 | 센서 값 한 번 읽기, 시뮬레이터 입력 표시 | [`week13_sensors_events`](week13_sensors_events/) |
-| 14 | 과제 지침과 계획안 발표 | 필수 기능 점검표, 개인 계획안, 15주 문제 은행 공개 | [`week14_room_control_project`](week14_room_control_project/) |
+| 14 | 과제 지침과 계획안 발표 | 필수 기능 점검표, 나만의 장면 버튼 계획, 개인 계획안, 15주 문제 은행 공개 | [`week14_room_control_project`](week14_room_control_project/) |
 | 15 | 기말 실기와 과제 제출 | 11~13주 문제 은행으로 연습, 값만 바꾼 문제로 시험, 과제 최종 제출 | [`week15_final_exam`](week15_final_exam/) |
 
 ## 자료 작성 원칙
@@ -88,7 +88,7 @@ PT 원고는 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code 
 | 익명 객체 `object : BroadcastReceiver() { override fun onReceive }` | 10주 1일차 | 복붙 틀 |
 | `client.connect(address)`, 성공 후 `Intent` | 11주 | 제공 TCP 클라이언트로 연결 화면과 제어 화면 구성 |
 | 문자열 명령, 선택 상태와 `progress` | 12주 | 조명 선택과 밝기 막대 값 사용 |
-| JSON 문자열에서 값 꺼내기(제공 helper), `JSONArray` | 13주 | 실내 온습도 표시 |
+| JSON 문자열에서 값 꺼내기(제공 helper), `JSONArray`·`JSONObject` | 13주 | 실내 온습도 표시(1일차), 호출 이력(2일차) |
 
 `when`·`while`·상속·제네릭·확장 함수·`lateinit`은 필요할 때 한 줄로만 설명하고 채점하지 않는다. `lateinit var binding`은 4주 ViewBinding 틀에 나오므로 "이 줄은 틀이다"로 처리한다.
 
