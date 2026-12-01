@@ -9,7 +9,7 @@
 | 위치 | 내용 | 따를 지침 |
 |---|---|---|
 | `android_programming/` | 모바일프로그래밍 15주, 옛 11~15주 보존 특강(`specials/legacy_week11~15_*`), 특강용 BLE 자료(`bleuno/`) | [android_programming/AGENTS.md](android_programming/AGENTS.md) |
-| `web_programming/` | 웹프로그래밍 15주, 특강 6개, 공용 자산(`shared/`), 수업 도구(`tools/`), 로컬 개편 기록(`reviews/`, Git 제외) | [web_programming/AGENTS.md](web_programming/AGENTS.md) |
+| `web_programming/` | 웹프로그래밍 15주, 특강 7개, 공용 자산(`shared/`), 수업 도구(`tools/`), 로컬 개편 기록(`reviews/`, Git 제외) | [web_programming/AGENTS.md](web_programming/AGENTS.md) |
 | `open_source_ai/` | 오픈소스 AI 응용 15주, 특강(`specials/`) | [open_source_ai/AGENTS.md](open_source_ai/AGENTS.md) |
 | `tools/wleno/` | LAN 시뮬레이터 WlEno와 Android AAR Gradle 프로젝트(`android/`). Android 11~15주와 오픈소스 AI 10~13주가 함께 쓴다 | Android 지침과 오픈소스 AI 지침 둘 다 |
 | `tools/bleuno-control/` | WlEno를 TCP로 제어·평가하는 Python 패키지(uv 프로젝트). 오픈소스 AI 10~13주가 쓴다 | 오픈소스 AI 지침(Android 지침도 범위에 넣는다) |
@@ -73,7 +73,7 @@ npm test        # npm run check + scripts/deck-fit.test.mjs + npm run test:labs
 - `scripts/render-site.mjs`와 `scripts/check-site.mjs`의 `EXPECTED_DECKS`·`EXPECTED_SLIDES`, `check-site.mjs`의 `EXPECTED[과목]`
 - `site/catalog.json`의 과목 `summary`에 장 수가 적혀 있으면 그 수
 - 덱을 더하거나 이름을 바꾸면 `catalog.json`의 `chapters`. 이름을 바꾸면 옛 id를 `formerIds`에 남겨 옛 주소를 새 덱으로 넘긴다. `sourcePath`는 세 과목 모두 `weeks/`와 `specials/`를 이미 매핑하므로 새 폴더 종류를 만들 때만 고친다.
-- 웹 주차나 특강의 수를 바꾸면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 6개). 이 검사는 `type`이 `week`인 덱이 목록 순서대로 `N주차`·`Week N` 라벨을 가졌는지도 본다.
+- 웹 주차나 특강의 수를 바꾸면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 7개). 이 검사는 `type`이 `week`인 덱이 목록 순서대로 `N주차`·`Week N` 라벨을 가졌는지도 본다.
 
 공용 도구(`tools/wleno`, `tools/bleuno-control`)와 과목 예제의 시험 명령은 과목 지침의 검증 절에 있다. 링크·앵커를 자동으로 검사하는 것은 빌드된 덱 HTML뿐이다. README·lab·walkthrough의 상대 링크와 `#앵커`는 바꾼 곳을 직접 확인한다.
 

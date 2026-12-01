@@ -4,7 +4,7 @@
 
 ## 범위
 
-- 이 과목의 범위는 정규 15주(`weeks/`), 특강 6개(`specials/`), 공용 자산(`shared/`), 수업 도구(`tools/`), 개편 기록(`reviews/`)이다.
+- 이 과목의 범위는 정규 15주(`weeks/`), 특강 7개(`specials/`), 공용 자산(`shared/`), 수업 도구(`tools/`), 개편 기록(`reviews/`)이다.
 - 웹 덱을 더하거나 빼고 제목·장 수를 바꾸면 저장소 루트의 `site/catalog.json`(`web` 과목)을 고친다. 덱 수나 장 수가 바뀌면 `scripts/render-site.mjs`·`scripts/check-site.mjs`의 기대값도 고친다. 다른 과목 폴더와 저장소 루트의 `tools/`는 고치지 않는다.
 - 커밋·푸시·브랜치 변경은 지시가 있을 때만 한다. 다른 창이나 다른 에이전트가 진행 중인 변경을 되돌리거나 덮어쓰지 않는다.
 
@@ -18,9 +18,9 @@
 
 ## 수업 구성
 
-15주, 주 2회, 회당 90분이다. 일반 27차시는 강의·시연 60분과 학생 실습 30분이고, 8·15주 2차시는 안내 30분과 실기 60분, 9주 2차시는 안내 5분·발표 75분·피드백 10분이다. 1~6주는 자체 CSS를 쓰고 7주부터 W3.CSS 4.1.0을 cdnjs CDN으로 읽는다.
+15주, 주 2회, 회당 90분이다. 일반 25차시는 강의·시연 60분과 학생 실습 30분이고, 8·15주 2차시는 안내 30분과 실기 60분, 9주 2차시는 안내 5분·발표 75분·피드백 10분, 14주 두 차시는 설명 30분과 실습(과제 점검·발표) 60분이다. 1~6주는 자체 CSS를 쓰고 7주부터 W3.CSS 4.1.0을 cdnjs CDN으로 읽는다.
 
-방명록 하나를 주차마다 넓힌다. 3주 폼에서 시작해 7주에 W3.CSS로 바꾸고 최신 글이 위에 오는 피드를 붙인다. 10주 배열 목록, 11주 객체·JSON·폼 저장, 12주 공개 API GET·Promise, 13주 방명록 CRUD를 거쳐 15주 기말 실기로 끝난다. 14주는 방명록 대신 서버 없는 할 일 목록 한 페이지로 SPA 기법(상태로 다시 그리기, hash로 화면 고르기)과 React를 소개한다. 4주부터 매주 새 저장소 `web-weekNN`을 쓰며, 방명록을 이어 가는 주에는 `examples/day2/web-weekNN/`을 다음 주 시작점으로 쓴다. 12주 필수 결과물은 나라별 공휴일 조회 화면이다. `web-week12`는 홈의 기온 조회와 브라우저 방명록을 담은 통합 예제이며, 서버 방명록 조회도 선택 실습으로 제공한다.
+방명록 하나를 주차마다 넓힌다. 3주 폼에서 시작해 7주에 W3.CSS로 바꾸고 최신 글이 위에 오는 피드를 붙인다. 10주 배열 목록, 11주 객체·JSON·폼 저장, 12주 공개 API GET·Promise, 13주 방명록 CRUD를 거쳐 15주 기말 실기로 끝난다. 14주는 교재 13주 완성본에 자기 홈·내 정보를 넣은 방명록 사이트를 2차 과제로 점검하고 계획안을 발표한다. 4주부터 새 저장소 `web-weekNN`을 쓰며(11~13주는 교재 예제 폴더에서 실습하므로 필수가 아니다), 방명록을 이어 가는 주에는 `examples/day2/web-weekNN/`을 다음 주 시작점으로 쓴다. 12주 필수 결과물은 나라별 공휴일 조회 화면이다. `web-week12`는 홈의 기온 조회와 브라우저 방명록을 담은 통합 예제이며, 서버 방명록 조회도 선택 실습으로 제공한다.
 
 ## 폴더와 파일의 역할
 
@@ -28,17 +28,17 @@
 |---|---|
 | `weeks/weekNN_slug/README.md` | 첫 줄 실습 페이지 링크, 목표·결과물·용어표·덱 주소·완료 기준·다음 수업 연결 |
 | `slides.md`, `slides_en.md` | 한국어·영어 Marp 원고. 장 수와 순서, 시간표, 코드가 같아야 한다 |
-| `walkthrough.md` | 처음부터 따라 하는 단계. 4~6·11·14주는 그 주에 바뀐 완성 파일을 전문으로 인용한다. 12주는 타이머 예제(ex01b~ex01d)에서 `.then()`과 `await`를, 같은 GET에서 Promise 체인과 `async`/`await` 코드를 대조한다. 7·9·10·13주는 고칠 구역을 보여 준다 |
+| `walkthrough.md` | 처음부터 따라 하는 단계. 4~6·11주는 그 주에 바뀐 완성 파일을 전문으로 인용한다. 14주는 과제 점검 단계다. 12주는 타이머 예제(ex01b~ex01d)에서 `.then()`과 `await`를, 같은 GET에서 Promise 체인과 `async`/`await` 코드를 대조한다. 7·9·10·13주는 고칠 구역을 보여 준다 |
 | `lab.md` | 30분 시간표, 학생 수정 구역, 막혔을 때 표, 제출물. 평가 차시는 별도 시간표 |
 | `examples/README.md` | 비교 예제 표(필수·시연·선택), 조립표, 주차 간 변경표 |
-| `examples/dayN/exNN/` | 개념 하나의 예제. `index.html`·`app.js`, 5주부터는 예제별 `README.md`(기대 결과와 조작). 14주 React 예제(`day2/ex06_react_hello`·`day2/ex07_react_todo`)는 `app.js` 없이 `index.html` 안의 `<script type="text/babel">`에 JSX를 둔다 |
+| `examples/dayN/exNN/` | 개념 하나의 예제. `index.html`·`app.js`, 5주부터는 예제별 `README.md`(기대 결과와 조작). SPA·Todo·React 특강의 React 예제(`day2/ex06_react_hello`·`day2/ex07_react_todo`)는 `app.js` 없이 `index.html` 안의 `<script type="text/babel">`에 JSX를 둔다 |
 | `examples/day2/web-weekNN/` | 그 주 완성본(4주부터). 3주까지는 `examples/dayN/`이 그날의 `my-web` 전체다 |
 | `*.start.js`, `*.start.html`, `README.start.md` | 학생 시작 틀. 완성 파일과 따로 둔다 |
 | `before.html`, `guestbook.before.html` | 7주 W3.CSS 변환 전 비교본(7주 `day1/ex01`, 7·9주 완성본) |
-| `exam_structure.md`, `rubric.md`, `project_brief.md`, `demo_outline.md` | 평가 문서. 8주(`exam_structure`·`rubric`), 9주(`project_brief`·`rubric`), 14주(`project_brief`·`rubric`·`demo_outline`, 별도 과제 안내), 15주(`rubric`) |
+| `exam_structure.md`, `rubric.md`, `project_brief.md` | 평가 문서. 8주(`exam_structure`·`rubric`), 9주(`project_brief`·`rubric`), 14주(`project_brief`·`rubric`, 2차 과제), 15주(`rubric`) |
 | `weeks/week08_midterm/examples/w01_*`~`w07_*` | 1~7주 문제은행. 15주도 이 폴더를 다시 쓴다 |
 | `weeks/week15_final_exam/examples/w09_*`~`w14_*` | 9~14주 문제은행. `w12_fetch_cards`·`w13_text_safe`·`w14_readme_images`는 옛 주소를 위한 이동 안내만 남은 폴더다 |
-| REST 예제 폴더 | API를 호출하는 폴더에는 `requests.http`와 `README.md`를 둔다. 12주 필수 예제는 키 없는 URL을 요청 파일에 적는다. 13주는 `config.example.json`·`load-config.js`·`.env.example`을 둔다. 12주 선택 방명록, 15주와 hash SPA 특강 04는 `config.example.js`와 `.env.example`을 쓴다. 14주는 서버를 부르지 않아 설정 파일이 없다. Git 제외 규칙은 저장소 루트 `.gitignore`에서 관리한다 |
+| REST 예제 폴더 | API를 호출하는 폴더에는 `requests.http`와 `README.md`를 둔다. 12주 필수 예제는 키 없는 URL을 요청 파일에 적는다. 13주는 `config.example.json`·`load-config.js`·`.env.example`을 둔다. 12주 선택 방명록, 15주와 hash SPA 특강 04는 `config.example.js`와 `.env.example`을 쓴다. SPA·Todo·React 특강은 서버를 부르지 않아 설정 파일이 없다. Git 제외 규칙은 저장소 루트 `.gitignore`에서 관리한다 |
 | `specials/NAME/` | README·slides·slides_en·walkthrough·lab·examples(`kakao_aerial_map`에는 walkthrough가 없다) |
 | `shared/` | `README.md`(W3.CSS CDN 연결, 정규 REST 예제의 설정 안내) |
 | `tools/static-server/` | 수업용 정적 서버 `server.mjs`와 시험 `server.test.mjs` |
@@ -47,7 +47,7 @@
 
 이름 규칙은 다음과 같다.
 
-- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 14주 할 일 목록·SPA·React의 폴더와 덱 ID는 `week14_spa_todo`이다(2026-11-30, 옛 `week14_project_presentation`). 7주 CSS 응용은 기존 폴더 `week07_form_input`을 사용한다.
+- 13주차 방명록 CRUD의 폴더와 덱 ID는 `week13_guestbook_crud`이다. 새 자료는 이 이름으로 연결한다. 14주 2차 과제의 폴더와 덱 ID는 `week14_guestbook_project`이다(2026-12-01). 옛 덱 주소 `week14_project_presentation`은 이 덱으로, `week14_spa_todo`는 특강 `spa_todo_react`로 넘어간다. 7주 CSS 응용은 기존 폴더 `week07_form_input`을 사용한다.
 - 예제 번호는 한 주 안에서 이어 센다(1일차 `ex01`~, 2일차는 그다음 번호부터). 문제 폴더는 `wNN_주제`이고 NN은 출처 주차다.
 - 예시 계정은 `student01`, 이메일은 `student01@example.com`, 저장소는 3주까지 `my-web`, 4주부터 `web-weekNN`이다.
 
@@ -58,7 +58,7 @@
 - 기본 예제는 학생이 입력하고 버튼을 눌러 결과를 화면에서 확인할 수 있게 만든다. 콘솔 출력만으로 사용자 동작을 대신하지 않는다.
 - 예제를 기본 동작부터 단계별 폴더로 나누고, 확장 기능은 기본 예제와 구분한다. 필수 수정, 강의자 시연, 선택 연습을 README·lab에 구분해 적는다.
 - W3.CSS는 cdnjs의 버전 고정 주소 `https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css`로 연결한다. 입력창·버튼·목록은 HTML과 W3.CSS 클래스로 작성한다. 이교수님이 해당 실습에 별도 CSS를 쓰라고 직접 지시한 경우에만 추가한다. 그 지시가 없으면 별도 스타일시트, HTML의 `<style>`·`style` 속성, JavaScript로 추가하는 스타일을 사용하지 않는다. 스타일을 정리할 때는 예제 개수와 실습 내용을 유지한다. 주차 예제 색인에 CDN 주소를 한 번 안내한다.
-- JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 쓴다. 문법·API를 처음 쓰는 주와 학기 범위 밖 문법은 [weeks/README.md](weeks/README.md#자료-작성-원칙)를 따른다. 예외는 14주 React 예제 하나다. React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13을 cdnjs에서 `defer` 없이 `body` 끝에 읽고, JSX는 그 뒤의 인라인 `<script type="text/babel">`에 학기 문법으로 쓴다(아래 결정 사항).
+- JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 쓴다. 문법·API를 처음 쓰는 주와 학기 범위 밖 문법은 [weeks/README.md](weeks/README.md#자료-작성-원칙)를 따른다. 예외는 SPA·Todo·React 특강의 React 예제다. React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13을 cdnjs에서 `defer` 없이 `body` 끝에 읽고, JSX는 그 뒤의 인라인 `<script type="text/babel">`에 학기 문법으로 쓴다(아래 결정 사항).
 - 차시 시간은 위 수업 구성을 따른다(일반 차시 60+30, 평가 차시 예외). 파일 준비·저장소 준비는 수업 전에, 3주 이후 공개 업로드는 수업 뒤에 한다. Git 자체를 배우는 1~2주는 Git 작업을 수업 안에 둔다.
 - 7주차 CSS 응용에서는 W3.CSS로 반응형 메뉴와 카드, 최신 글이 위에 오는 피드를 구성해 방명록에 적용한다. 7주의 최신순 피드와 제공 JS를 9주까지 이어 쓴다. 10주부터는 같은 W3.CSS CDN·폼 ID를 쓰고, 배열 인덱스와 화면의 줄을 비교하도록 등록순으로 그리는 문자열 목록 틀을 제공한다.
 - 11주차는 문자열 저장 → JSON → 폼 저장 순서다. 11주 전체 저장 방명록은 제공 시연본이며 기말 필수 저장 문항은 폼 한 객체 저장 수준이다.
@@ -73,12 +73,15 @@
 | 고친 것 | 함께 고칠 곳 |
 |---|---|
 | `slides.md` | `slides_en.md`의 같은 장. 장 수를 바꾸면 `site/catalog.json`의 `web` 요약에 적힌 장 수, 두 빌드 스크립트의 `EXPECTED_SLIDES`, `check-site.mjs`의 `EXPECTED.web` |
-| 덱 추가·삭제 | 위 항목과 `EXPECTED_DECKS`, `catalog.json`의 `chapters`, [specials/README.md](specials/README.md) 또는 [weeks/README.md](weeks/README.md) 목록. 주차나 특강의 수가 바뀌면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 6개) |
+| 덱 추가·삭제 | 위 항목과 `EXPECTED_DECKS`, `catalog.json`의 `chapters`, [specials/README.md](specials/README.md) 또는 [weeks/README.md](weeks/README.md) 목록. 주차나 특강의 수가 바뀌면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 7개) |
 | 완성 파일(`web-weekNN/`, 3주까지 `dayN/`) | `walkthrough.md`가 인용한 코드(전문을 싣는 주는 전문, 구역만 싣는 주는 그 구역을 글자 단위로 같게), `examples/README.md`의 조립표, `lab.md`의 수정 구역, 다음 주차의 같은 파일 |
-| 14주 시작 틀(`day1/ex03_todo_save/app.start.js`, `day2/web-week14/app.start.js`, `day2/ex07_react_todo/index.start.html`) | 같은 폴더의 완성 파일(`app.js`·`index.html`). 빈칸 자리 밖의 줄은 같게 둔다. 빈칸의 자리나 줄 수를 바꾸면 14주 `README.md`·`lab.md`·`walkthrough.md`의 빈칸 표, 두 덱의 빈칸을 싣는 구간 장(1차시 15–30분·30–45분, 2차시 15–30분·40–50분)과 실습 안내 장, `ex03_todo_save`·`web-week14`·`ex07_react_todo`의 `README.md` 빈칸 표 |
-| 14주 `day2/ex07_react_todo/index.html` | `day2/web-week14/react/index.html`(해시가 같아야 한다) |
-| 14주 React 예제의 CDN 세 주소(React·ReactDOM 18.3.1, `babel-standalone` 7.29.13) | `ex06_react_hello`·`ex07_react_todo`(`index.start.html` 포함)·`web-week14/react`의 HTML, 14주 `examples/README.md`·`ex06_react_hello/README.md`·`README.md`(준비 절), 14주 두 덱의 30–40분 장, [ta_setup_guide.md](ta_setup_guide.md), [weeks/README.md](weeks/README.md)의 만들기 규칙, 이 파일의 예제 작성 규칙(JavaScript 예외)과 결정 사항 |
-| 주차의 시간표·필수 범위 | 그 주 `README.md`·`lab.md`·`walkthrough.md`·`slides.md`·`slides_en.md`·`examples/README.md` 여섯 곳 |
+| SPA·Todo·React 특강 시작 틀(`day1/ex03_todo_save/app.start.js`, `day2/spa-todo/app.start.js`, `day2/ex07_react_todo/index.start.html`) | 같은 폴더의 완성 파일(`app.js`·`index.html`). 빈칸 자리 밖의 줄은 같게 둔다. 빈칸의 자리나 줄 수를 바꾸면 특강 `README.md`·`lab.md`·`walkthrough.md`의 빈칸 표, 두 덱의 빈칸을 싣는 구간 장(1차시 15–30분·30–45분, 2차시 15–30분·40–50분)과 실습 안내 장, `ex03_todo_save`·`spa-todo`·`ex07_react_todo`의 `README.md` 빈칸 표 |
+| SPA·Todo·React 특강 완성본(`day2/spa-todo/`의 `index.html`·`app.js`) | 특강 `walkthrough.md` 6절의 전문(글자 단위로 같게), 특강 `examples/README.md`의 조립표, 같은 폴더 `app.start.js`의 빈칸 밖 줄 |
+| 14주 `project_brief.md`의 필수 기능·배점·제출물 | 14주 `rubric.md`·`README.md`·`lab.md`(준비·점검표·제출)·`walkthrough.md`(1·2·3·5절), 두 덱의 1일차 0–10분·19–30분과 2일차 0–20분 장, 마지막 '다음 수업' 장, 과목 [README.md](README.md)의 범위 문단, 9주 `README.md`의 다음 수업 문단, [weeks/README.md](weeks/README.md)의 운영 기준·추가 파일 표·주차 목록, `site/catalog.json`의 14·15주 설명, 15주 `README.md`·`lab.md`·`walkthrough.md`·`rubric.md`·두 덱의 2차 과제 제출 안내, 이 파일의 결정 사항(배점·보고서), 기준 사이트인 13주 `web-week13`. 차시 구성·배점·문제은행 공개 시점을 바꾸면 안드로이드 14·15주가 같은 구조인지 확인하고, 다르면 고치지 말고 보고에 적는다 |
+| 13주 `web-week13`의 버튼 이름, `load-config.js`·`guestbook.js` 안내 문구, `app.js` 첫 줄의 `name`과 홈·내 정보의 `student01` 문구 | 14주 `README.md`·`project_brief.md`·`rubric.md`·`lab.md`(점검표·막혔을 때)·`walkthrough.md`·두 덱이 그대로 인용한 문구 |
+| SPA·Todo·React 특강 `day2/ex07_react_todo/index.html` | `day2/spa-todo/react/index.html`(해시가 같아야 한다) |
+| SPA·Todo·React 특강 React 예제의 CDN 세 주소(React·ReactDOM 18.3.1, `babel-standalone` 7.29.13) | `ex06_react_hello`·`ex07_react_todo`(`index.start.html` 포함)·`spa-todo/react`의 HTML, 특강 `examples/README.md`·`ex06_react_hello/README.md`·`README.md`(준비 절), 특강 두 덱의 30–40분 장, [ta_setup_guide.md](ta_setup_guide.md), 이 파일의 예제 작성 규칙(JavaScript 예외)과 결정 사항 |
+| 주차의 시간표·필수 범위 | 그 주 `README.md`·`lab.md`·`walkthrough.md`·`slides.md`·`slides_en.md`·`examples/README.md` 여섯 곳(14주는 `examples/README.md` 대신 `project_brief.md`·`rubric.md`) |
 | 홈 파일(`index.html`·`about.html`·`app.js`·`styles.css`·`images/profile.png`) | 이후 주차 완성본에 같은 파일을 넘길 때 함께 확인한다. 12·13주 홈과 내 정보는 W3.CSS CDN을 사용한다. 12주 홈은 도시별 날씨를 조회한다 |
 | 12주 `web-week12/weather.js` | 홈의 도시 선택과 `weather.http`의 도시·좌표가 일치해야 한다. 홈을 열 때 한 번 조회한다 |
 | 7주 `day2/web-week07/`의 9개 파일 | 9주 `day2/web-week09/`의 같은 이름 파일(현재 모두 같다) |
@@ -113,7 +116,7 @@ git ls-files -co --exclude-standard -- 'web_programming/weeks/week13_guestbook_c
 # W3.CSS 주소는 4.1.0 한 종류만 나와야 한다
 git grep --untracked -ohE 'w3-css/[0-9.]+/w3(\.min)?\.css' -- web_programming | sort | uniq -c
 
-# React·ReactDOM·Babel 주소는 14주 React 예제의 세 줄(각 한 종류)만 나와야 한다
+# React·ReactDOM·Babel 주소는 SPA·Todo·React 특강 React 예제의 세 줄(각 한 종류)만 나와야 한다
 git grep --untracked -ohE 'cdnjs\.cloudflare\.com/ajax/libs/(react|react-dom|babel-standalone)/[0-9.]+/[A-Za-z0-9./-]+\.js' -- web_programming | sort | uniq -c
 ```
 
@@ -124,7 +127,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 # 예: http://localhost:8111/weeks/week11_object_localstorage/examples/day2/ex04/
 ```
 
-브라우저에서는 버튼을 눌러 화면 결과가 문서의 기대 결과와 같은지, Console 오류가 0인지, 375px 폭에서 가로 넘침이 없는지 본다. 4주 `ex04`의 고정 640px 비교 상자는 의도한 넘침이다. 처음 여는 주소에서 브라우저가 스스로 보내는 `favicon.ico`의 404 한 줄은 오류로 세지 않는다. 14주 React 예제는 정상일 때도 React DevTools 안내(`Download the React DevTools…`)와 Babel 경고(`You are using the in-browser Babel transformer…`) 두 줄이 나온다. 인라인 JSX는 `node --check`와 화면 문구 검사기가 보지 못하므로 브라우저 Console의 `SyntaxError` 유무와 화면 글자로 확인한다. `node --check`만으로 동작 검증을 대신하지 않는다.
+브라우저에서는 버튼을 눌러 화면 결과가 문서의 기대 결과와 같은지, Console 오류가 0인지, 375px 폭에서 가로 넘침이 없는지 본다. 4주 `ex04`의 고정 640px 비교 상자는 의도한 넘침이다. 처음 여는 주소에서 브라우저가 스스로 보내는 `favicon.ico`의 404 한 줄은 오류로 세지 않는다. SPA·Todo·React 특강의 React 예제는 정상일 때도 React DevTools 안내(`Download the React DevTools…`)와 Babel 경고(`You are using the in-browser Babel transformer…`) 두 줄이 나온다. 인라인 JSX는 `node --check`와 화면 문구 검사기가 보지 못하므로 브라우저 Console의 `SyntaxError` 유무와 화면 글자로 확인한다. `node --check`만으로 동작 검증을 대신하지 않는다.
 
 전체 빌드·시험은 다음과 같다.
 
@@ -136,20 +139,22 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 ## 결정 사항
 
-**정규 14주는 할 일 목록 한 앱에서 상태로 다시 그리기와 hash 필터를 다루고, 여러 화면 전환은 특강에 둔다**(2026-11-30 이교수님 확정)
-- 근거: 옛 14주가 13주 2일차와 같은 수정·삭제를 다시 다뤘다. 이교수님이 SPA 기법, React 소개, 할 일 목록을 제안했다. 방명록 사이트는 13주까지 세 HTML 페이지를 유지하고, 14주는 사이트가 아닌 할 일 목록 한 페이지에서 hash로 목록 필터를 고른다. 특강 `specials/hash_spa/`는 `hidden`으로 여러 `section` 화면 고르기, 제목 포커스, `aria-current`, 입력 유지, REST 통합을 맡는다. 특강 01의 요청 비교와 03의 hash 읽기는 14주와 겹친다.
-- hash SPA 특강은 정규 시험에 내지 않는다.
-- 대안: 정규 과정 전체를 세 HTML 페이지로 유지(2026-11-18 C01 결정). 특강 01·03의 hash 부분을 14주로 옮김.
-- 재검토: 첫 운영의 14주 학생 완료 시간을 잰 뒤.
+**14주는 2차 과제 주로 두고, 할 일 목록 SPA·React는 선택 특강 `specials/spa_todo_react/`에 둔다**(2026-12-01 이교수님 확정, 2026-11-30 결정과 '14주를 레포트 검사 주차로 되돌리지 않는다'를 바꿈)
+- 근거: 안드로이드 14주(과제 지침·계획안 발표)와 같은 구성으로 맞춘다(이교수님: "SPA 는 특강으로 빼세요"). 1일차는 과제 지침(필수 기능 점검표·시연 장면·캡처·README 보고서), 2일차는 계획안 발표와 15주 문제은행 공개다. 과제 대상은 홈·내 정보·방명록 세 페이지 사이트다. 11~13주에는 학생 저장소가 필수가 아니므로 기본 출발점은 교재 13주 완성본이고 홈·내 정보는 자기 9·10주 내용으로 바꾼다(자기 사이트로 시작해도 된다). 2026-11-30에 만든 할 일 목록 SPA·React 자료(덱 15장·예제)는 수업 내용을 그대로 두고 특강으로 옮겼다. 14주 과제가 저장소 `web-week14`를 쓰므로 특강의 학생 저장소와 완성본 폴더는 `spa-todo`, localStorage 키는 `spa-` 접두어로 바꿨다. hash SPA 특강에 합치지 않은 것은 확정한 덱과 예제를 그대로 보존하기 위해서다.
+- 배점: 14주 2일차 계획안 발표 10점, 15주 2일차 최종 제출 20점(안드로이드와 같음). 9주 1차 과제와 별도다. 방명록은 Git에서 빼는 `config.json`을 읽으므로 localhost 시연만으로 만점을 받을 수 있다.
+- 특강 `hash_spa/`는 `hidden`으로 여러 `section` 화면 고르기, 제목 포커스, `aria-current`, 입력 유지, REST 통합을 맡는다. 두 SPA 특강은 정규 시험에 내지 않는다.
+- 대안: 14주 1일차에 SPA·Todo 1차시를 남김(과제 지침이 30분으로 줆). 기존 hash SPA 특강 앞부분에 합침(hash SPA 덱을 다시 짜야 함).
+- 재검토: 첫 운영의 계획안 발표 시간과 15주 최종 제출 결과를 본 뒤.
 
-**React는 14주 2차시에 CDN과 브라우저 Babel로 소개한다**(2026-11-30 이교수님 확정)
+**React는 SPA·Todo·React 특강 2차시에 CDN과 브라우저 Babel로 소개한다**(2026-11-30 이교수님 확정, 2026-12-01 특강으로 옮김)
 - 근거: 설치 없이 정적 서버로 열고 W3.CSS와 같은 cdnjs를 쓴다. 학기 범위 밖 문법을 쓰지 않도록 예제를 학기 문법으로 쓰고 React 문서의 모양은 2차시 대조 장 하나에서만 보인다. 정규 시험에 내지 않는다. 주소는 React·ReactDOM 18.3.1 UMD development와 `babel-standalone` 7.29.13 한 종류씩이다. `.jsx`는 사이트 빌드가 복사하지 않고 `.js`에 두면 `node --check`가 실패하므로 JSX는 `index.html` 안의 `text/babel`에 둔다.
 - 대안: Vite + npm, React 19 ESM, Babel 없는 `React.createElement`.
 - 세 주소가 막힌 날(2026-11-30 이교수님 승인): React 구간(2차시 강의 30–55분, 실습 22–30분의 빈칸 6)을 빼고 학생이 hash 화면 하나를 더 만든다(예: 완료한 할 일 모두 지우기). 완료 기준의 React 항목은 그 화면으로 바꾼다. 이 화면의 예제와 빈칸은 교재에 없다. 운영 문장은 [ta_setup_guide.md](ta_setup_guide.md)에 있다.
 - 재검토: 실습실 망에서 세 주소가 막힐 때, React를 한 차시 이상으로 늘릴 때. 버전을 올릴 때는 React 19에 UMD 빌드가 없다는 점과 Babel 8의 JSX 자동 런타임 기본값이 UMD 방식과 맞는지를 먼저 확인한다.
 
-**14주 내용은 15주 문제은행에 넣지 않고, 15주 문서는 그대로 둔다**(2026-11-30 이교수님 확정)
-- 근거: 이교수님 지시(15주 문제은행은 남기고 14주 내용은 문제은행에 적용하지 않는다). 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차 내용이며 기말 범위에 그대로 있다. 15주 문서의 "1~14주 누적"·"12~14주 REST" 표기와 `w14_rest_edit`의 이름·출처 링크는 옛 14주를 따른 것이며 이 결정에 따라 고치지 않는다. 학생 혼동은 14주 README·lab·두 덱의 기말 범위 문장으로 막는다.
+**15주 문제은행의 표기와 문항 이름은 그대로 둔다**(2026-11-30 이교수님 확정, 2026-12-01 다시 확인)
+- 근거: 이교수님 지시. 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차 내용이며 기말 범위에 그대로 있다. 15주 문서의 "1~14주 누적"·"12~14주 REST" 표기와 `w14_rest_edit`의 이름은 옛 14주를 따른 것이며 고치지 않는다. `w14_rest_edit`의 출처 링크는 14주 폴더 이름이 바뀌어 경로만 고쳤다. 14주 `lab.md`의 기말 대비 연습과 README·두 덱의 문장이 그 문항이 13주 내용임을 알린다. 14주 2일차에 문제은행을 공개한다. 15주 README·두 덱·실습지·따라하기·채점표에는 2차 과제 최종 제출 안내만 더했다(2026-12-01 검토).
+- 대안: 표기를 '1~13주 누적'으로 고치고 `w14_rest_edit`를 `w13_rest_edit`로 바꿈(15주 여러 문서와 링크를 함께 고침).
 - 재검토: 15주 문제은행을 다시 짤 때.
 
 **12주는 키 없는 공개 API로 비동기 코드를 배우고, 13주는 강의자가 준비한 방명록에서 쓴다**
@@ -169,7 +174,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 그 밖에 되돌리지 않는 결정은 다음과 같다.
 
 - 13·14주차는 이전에 배포한 슬라이드 주소로 접속해도 새 덱이 열린다. 다른 주차는 기존 폴더 이름과 덱 ID를 유지한다.
-- 14주를 레포트 검사 주차로, 13주를 릴리스·보안 독립 주제로 되돌리지 않는다. 레포트는 별도 과제로 공지한다.
+- 13주를 릴리스·보안 독립 주제로 되돌리지 않는다. 14주는 위 결정 사항대로 2차 과제 주이며, 과제 보고서는 15주에 내는 README 2차판이다.
 - 배열 심화(`filter`·`map`·`reduce` 등)는 `specials/array_advanced/` 보강 특강에 두고 정규 시험에 넣지 않는다. 11주 `ex08` 이후 예제를 다시 만들지 않는다.
 - 7주 2일차 예제는 `ex04`·`ex05`와 `web-week07`이다. 옛 `ex06`~`ex08`은 교재에서 빠졌다. 이교수님이 직접 수정하고 보존을 요청한 7주 타임라인·방명록 피드와 이를 이어 쓰는 9·15주 자료의 기존 CSS는 보존한다.
 
@@ -189,7 +194,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 ## 완료 기준
 
-- 바꾼 주차의 여섯 문서가 같은 시간표, 필수 범위, 파일 이름을 말한다.
+- 바꾼 주차의 여섯 문서(14주는 `examples/README.md` 대신 과제 문서)가 같은 시간표, 필수 범위, 파일 이름을 말한다.
 - 위 표의 짝 파일을 고쳤고, 사본 검사 명령의 결과가 한 종류로 나온다.
 - 바꾼 JS가 구문 검사를 통과하고, 바꾼 예제를 정적 서버에서 열어 기대 결과·Console 오류 0·375px 가로 넘침 없음을 확인했다.
 - 서버·도구·특강 서버 코드를 바꿨으면 `npm run test:labs`가 통과한다. 원고·덱·예제를 바꿨으면 `npm run build`와 `npm test`가 통과한다.
@@ -211,4 +216,4 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 
 강의 대본(`lecture_script.md`), 실습 해답(`lab_solution.md`), 시험의 실제 문항·값·정답은 비공개 짝 저장소 `univ_scoring_works/teaching_materials_private/`에 같은 주차 폴더 이름으로 있다. 학기 범위 밖 용어의 금지 목록도 공개 저장소 밖의 강의자 설계 문서가 관리한다. 공개 저장소에는 이 내용을 옮기지 않는다.
 
-대본의 구간 제목과 분 범위는 공개 `slides.md`와 같아야 한다. 공개 원고의 차시 구간이나 실습 정답에 닿는 부분을 바꾸면 비공개 쪽을 직접 고치지 말고 보고에 남긴다. 12·13·15주 비공개 자료를 공개 REST 범위에 맞추는 일과 14주 비공개 대본·해답을 새 14주(할 일 목록·SPA·React)의 빈칸 표에 맞춰 다시 쓰는 일은 아직 남아 있다(`_forAI/plan.md`).
+대본의 구간 제목과 분 범위는 공개 `slides.md`와 같아야 한다. 공개 원고의 차시 구간이나 실습 정답에 닿는 부분을 바꾸면 비공개 쪽을 직접 고치지 말고 보고에 남긴다. 12·13·15주 비공개 자료를 공개 REST 범위에 맞추는 일, 14주 비공개 대본을 새 14주(2차 과제 지침·계획안 발표)에 맞춰 다시 쓰는 일, SPA·Todo·React 특강(옛 `week14_spa_todo`)의 대본·해답을 특강 폴더 이름 `spa_todo_react`로 두고 빈칸 1~6과 두 덱의 구간 제목·분 범위에 맞추는 일은 아직 남아 있다(`_forAI/plan.md`).

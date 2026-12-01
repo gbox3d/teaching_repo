@@ -2,7 +2,7 @@
 
 # 15주차 — 기말 개인 실기
 
-1~14주 문제은행으로 연습하고 같은 문제를 다른 값으로 푼다. 12~14주의 범위는 서버 방명록 GET·POST·PATCH·DELETE다. 14주 레포트 검사는 없으며 레포트는 별도 공지를 따른다.
+1~14주 문제은행으로 연습하고 같은 문제를 다른 값으로 푼다. 12~14주의 범위는 서버 방명록 GET·POST·PATCH·DELETE다. 2일차에는 14주 [2차 과제](../week14_guestbook_project/project_brief.md)도 최종 제출한다(저장소·공개 주소·README 2차판). 2차 과제는 기말 실기와 따로 [과제 채점표](../week14_guestbook_project/rubric.md)로 평가한다.
 
 ## 학습 목표
 
@@ -54,6 +54,7 @@
 
 - [문제은행 13문항](examples/README.md) · [실습지](lab.md) · [따라하기](walkthrough.md) · [채점표](rubric.md)
 - [슬라이드](slides.md) · [영문 슬라이드](slides_en.md)
+- 2차 과제 최종 제출: [14주 과제 안내](../week14_guestbook_project/project_brief.md) · [과제 채점표](../week14_guestbook_project/rubric.md)
 - 덱: https://gbox3d.github.io/teaching_repo/webprg/decks/week15_final_exam/index.html
 
 ## 완료 기준
@@ -62,6 +63,7 @@
 - [ ] 2일차에 받은 `exam/` 폴더가 저장소 맨 위에 있고 목차에서 다섯 문제가 열린다.
 - [ ] REST 문항은 배부된 자기 시험 공간만 사용하고 요청 후 다시 읽어 확인했다.
 - [ ] 공개 주소·저장소 주소·Commits 캡처를 제출했다.
+- [ ] 14주 2차 과제의 저장소·공개 주소·README 2차판을 제출했다.
 - [ ] 구술에서 코드 한 줄의 역할을 설명했다.
 - [ ] 개인정보를 코드·캡처에 넣지 않았다.
 

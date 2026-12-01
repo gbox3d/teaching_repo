@@ -2,7 +2,7 @@
 
 2차시 40–50분 강의자 시연과 2차시 실습 빈칸 6의 자리다. 1차시와 같은 할 일 목록(추가·완료·삭제, 남은 개수)을 React로 만든다. 저장과 hash 필터는 넣지 않는다. [완성 화면](index.html) · [시작 틀 화면](index.start.html)
 
-CDN 세 줄과 `text/babel` 블록의 배치는 [ex06](../ex06_react_hello/README.md#파일-구성)과 같다. `index.html`은 완성본 `web-week14/react/index.html`과 같은 파일이다.
+CDN 세 줄과 `text/babel` 블록의 배치는 [ex06](../ex06_react_hello/README.md#파일-구성)과 같다. `index.html`은 완성본 `spa-todo/react/index.html`과 같은 파일이다.
 
 ## 바닐라 JS와 비교
 
@@ -25,7 +25,7 @@ CDN 세 줄과 `text/babel` 블록의 배치는 [ex06](../ex06_react_hello/READM
 
 ## 빈칸 6
 
-`web-week14` 저장소에 `react` 폴더를 만들고 [index.start.html](index.start.html)을 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일은 필요 없다. 시작 틀에서도 추가·완료·삭제는 된다.
+`spa-todo` 저장소에 `react` 폴더를 만들고 [index.start.html](index.start.html)을 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일은 필요 없다. 시작 틀에서도 추가·완료·삭제는 된다.
 
 | 자리 | 쓸 것 |
 |---|---|

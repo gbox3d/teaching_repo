@@ -16,7 +16,7 @@
 
 ## 12주 선택 방명록·15주 REST 문항·hash SPA 특강 04의 설정
 
-12주 선택 방명록, 15주 REST 문항과 hash SPA 특강 04는 폴더마다 `config.example.js`를 둔다. HTML은 이 파일을 동작 JS보다 먼저 `defer`로 읽는다. 14주는 서버를 부르지 않아 설정 파일이 없다.
+12주 선택 방명록, 15주 REST 문항과 hash SPA 특강 04는 폴더마다 `config.example.js`를 둔다. HTML은 이 파일을 동작 JS보다 먼저 `defer`로 읽는다. 14주 2차 과제는 13주처럼 `config.json`을 쓴다.
 
 정본은 [12주 선택 방명록의 config.example.js](../weeks/week12_fetch_json/examples/day2/web-week12/config.example.js)다. 15주 REST 문항과 hash SPA 특강 04의 사본은 `git hash-object` 값이 정본과 같아야 한다. [작업 지침의 검증 절](../AGENTS.md#검증)
 

@@ -1,15 +1,15 @@
-# web-week14 · 할 일 목록 완성본
+# spa-todo · 할 일 목록 완성본
 
-14주 2차시가 끝났을 때의 `web-week14` 저장소 맨 위 전체다. 1차시의 추가·완료·삭제·저장에 2차시의 hash 필터와 남은 개수를 더했다. 저장 키는 `week14-todos`다. [완성 화면](index.html) · [app.js](app.js) · [React 화면](react/index.html)
+특강 2차시가 끝났을 때의 `spa-todo` 저장소 맨 위 전체다. 1차시의 추가·완료·삭제·저장에 2차시의 hash 필터와 남은 개수를 더했다. 저장 키는 `spa-todos`다. [완성 화면](index.html) · [app.js](app.js) · [React 화면](react/index.html)
 
 ```text
-web-week14/
+spa-todo/
   index.html       할 일 목록 화면
   app.js           동작 전체
   react/index.html 같은 할 일 목록의 React판(ex07_react_todo/index.html과 같은 파일)
 ```
 
-14주는 13주 완성본에서 시작하지 않는 새 저장소다. `app.start.js`는 2차시 실습의 시작 틀이고 학생 저장소에는 `app.js`라는 이름으로 들어간다.
+정규 13주 완성본에서 시작하지 않는 새 저장소다. `app.start.js`는 2차시 실습의 시작 틀이고 학생 저장소에는 `app.js`라는 이름으로 들어간다.
 
 ## 2차시 실습 시작
 

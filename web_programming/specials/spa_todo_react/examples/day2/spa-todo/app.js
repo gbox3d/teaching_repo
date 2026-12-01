@@ -6,7 +6,7 @@ const count = document.querySelector('#count');
 const allButton = document.querySelector('#all-button');
 const activeButton = document.querySelector('#active-button');
 const doneButton = document.querySelector('#done-button');
-const storageKey = 'week14-todos';
+const storageKey = 'spa-todos';
 let todos = [];
 
 // 제공 코드: 저장 값이 손상되어도 빈 목록으로 연다.
@@ -66,8 +66,8 @@ function showMenu(filter) {
 }
 
 function isVisible(todo, filter) {
-  // 빈칸 4: filter가 'active'면 완료하지 않은 할 일만, 'done'이면 완료한 할 일만 true (if 두 줄)
-
+  if (filter === 'active') return todo.done === false;
+  if (filter === 'done') return todo.done === true;
   return true;
 }
 
@@ -112,8 +112,11 @@ function showList() {
     }
   }
 
-  // 빈칸 5: 완료하지 않은 할 일을 left에 세고 count에 '남은 할 일 N개'로 표시 (5줄)
-
+  let left = 0;
+  for (let i = 0; i < todos.length; i++) {
+    if (todos[i].done === false) left = left + 1;
+  }
+  count.textContent = `남은 할 일 ${left}개`;
 }
 
 form.addEventListener('submit', function (event) {

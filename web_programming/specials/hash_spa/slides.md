@@ -10,8 +10,8 @@ footer: "MPA · hash · DOM · REST"
 
 세 페이지 방명록 사이트를 한 문서의 세 화면으로 합친다.
 
-- 정규 방명록 사이트는 13주까지 MPA다.
-- 14주 이후 선택 특강이며 정규 시험 범위에서 제외한다.
+- 정규 방명록 사이트는 14주 2차 과제까지 MPA다.
+- 정규 13주 이후 선택 특강이며 정규 시험 범위에서 제외한다.
 - 프레임워크·npm 설치·History API 없이 구현한다.
 
 [실습지](lab.md) · [따라하기](walkthrough.md)
@@ -42,7 +42,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 | 제공 | REST CRUD·config.example.js·이전 요청 응답 보호 |
 | 선택 | 방명록 진입 때 재조회 정책 비교 |
 
-01~03은 60분 설명·시연+30분 실습 운영 예다. 01 요청 비교와 03 hash 읽기는 14주에서 본 내용이다.
+01~03은 60분 설명·시연+30분 실습 운영 예다. 01 요청 비교와 03 hash 읽기는 SPA·Todo·React 특강과 겹친다.
 04 조립·REST 실패 실험은 후속 시간에 진행한다.
 
 ---

@@ -2,7 +2,7 @@ const form = document.querySelector('#todo-form');
 const textInput = document.querySelector('#todo-text');
 const notice = document.querySelector('#notice');
 const list = document.querySelector('#list');
-const storageKey = 'week14-ex03-todos';
+const storageKey = 'spa-ex03-todos';
 let todos = [];
 
 // 제공 코드: 저장 값이 손상되어도 빈 목록으로 연다.
@@ -63,22 +63,17 @@ function showList() {
 
     checkbox.addEventListener('change', function () {
       const index = findTodoIndex(todo.id);
-      todos[index].done = checkbox.checked;
-      saveList();
-      showList();
+      // 빈칸 2: todos[index]의 done을 체크 상자 값으로 바꾸고 저장한 뒤 다시 그리기 (3줄)
+
     });
 
     removeButton.addEventListener('click', function () {
-      const index = findTodoIndex(todo.id);
-      todos.splice(index, 1);
-      saveList();
-      showList();
+      // 빈칸 3: findTodoIndex로 위치를 찾아 splice로 지우고 저장한 뒤 다시 그리기 (4줄)
+
     });
 
-    label.append(checkbox);
-    label.append(' ' + todo.text);
-    if (todo.done) li.classList.add('w3-opacity');
-    list.append(li);
+    // 빈칸 1: label에 체크 상자와 글자를 붙이고, 완료면 li에 w3-opacity, li를 list에 붙이기 (4줄)
+
   }
 }
 

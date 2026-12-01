@@ -253,4 +253,4 @@ localhost 주소창·남은 두 글·삭제 버튼·2개가 보이는 캡처 한
 localhost에서도 저장·복원을 확인하고 캡처할 수 있다.
 
 [배열 심화](../../specials/array_advanced/README.md)의 forEach·filter·map·reduce는 별도 보강 수업이다.
-14주는 할 일 목록의 hash 보기 전환을 다루고, 여러 화면 SPA는 선택 특강이다.
+SPA 기법(할 일 목록·hash·React)과 여러 화면 SPA는 선택 특강이다.

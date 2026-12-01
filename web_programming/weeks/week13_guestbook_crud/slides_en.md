@@ -217,4 +217,4 @@ Save and click 목록 보기 (View list). Enter “일요일 모임” under 수
 
 [Complete guestbook](examples/day2/web-week13/guestbook.html) · [Complete requests.http](examples/day2/web-week13/requests.http)
 
-In Week 14, build a to-do app in the browser without a server and switch views within one page.
+In Week 14, check this site as the second project and present a plan.

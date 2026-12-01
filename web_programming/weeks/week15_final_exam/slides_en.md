@@ -10,7 +10,7 @@ footer: "Final practical exam · REST"
 
 Practice with the Weeks 1–14 bank, then solve the same tasks with new values.
 Weeks 12–14: REST GET, POST, PATCH and DELETE.
-Reports are separate assignments.
+Day 2 also includes the final submission of the second project, graded separately.
 
 ---
 
@@ -125,6 +125,7 @@ If no equivalent environment exists, defer REST assessment.
 # Day 2 · 20–25 min — Submission
 
 Submit public URL, repository URL and a Commits screenshot.
+Second project: submit the `web-week14` repository, its Pages URL and README version 2 separately.
 Explain one line of your own code.
 
 Record your exam book tag so that the instructor can check the result.

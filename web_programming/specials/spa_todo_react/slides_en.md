@@ -2,7 +2,7 @@
 marp: true
 theme: default
 paginate: true
-header: "Web programming · Week 14"
+header: "Web programming · SPA, To-do and React"
 footer: "SPA · hash · React"
 ---
 
@@ -13,7 +13,7 @@ footer: "SPA · hash · React"
 | Session 1 | A to-do list that keeps additions, completions and deletions after a reload | To-do object (`id`, `text`, `done`), `Date.now()`, checkbox and `change` |
 | Session 2 | All, active and done views chosen by the part of the address after `#`, and the same list in React | `location.hash`, `hashchange`, React components and `React.useState` |
 
-No server and no `fetch` this week. Each session is a 60-minute lecture and demo followed by a 30-minute lab. The result is one screenshot of the `#done` view.
+No server and no `fetch`. Each session is a 60-minute lecture and demo followed by a 30-minute lab. The result is one screenshot of the `#done` view.
 
 [Example index](examples/README.md) · [Lab sheet](lab.md)
 
@@ -21,7 +21,7 @@ No server and no `fetch` this week. Each session is a 60-minute lecture and demo
 
 ## Session 1 · 0–5 min · Setup
 
-Open the new repository `web-week14` and start the static server. Week 14 does not continue from the Week 13 final version.
+Open the new repository `spa-todo` and start the static server. It is a new repository, separate from the regular guestbook site.
 
 ```powershell
 node server.mjs
@@ -33,7 +33,7 @@ You are ready when `http://localhost:8000/` opens. One 404 line for `favicon.ico
 
 ## Session 1 · 5–15 min · Page loads and redrawing
 
-| | Week 13 guestbook | This week's to-do list |
+| | Week 13 guestbook | The to-do list in this session |
 |---|---|---|
 | When you click a menu or button | The browser fetches the HTML again (Document in Network) | The HTML stays; only the list is redrawn |
 | What the screen shows | Entries saved on the server | The browser array `todos` |
@@ -85,7 +85,7 @@ Delete (blank 3) also gets the position with `findTodoIndex(todo.id)`, calls `to
 
 | Function | When it runs | What it does |
 |---|---|---|
-| `loadList()` | Once when the page opens | Reads `week14-ex03-todos` into `todos`. A broken value gives an empty list |
+| `loadList()` | Once when the page opens | Reads `spa-ex03-todos` into `todos`. A broken value gives an empty list |
 | `saveList()` | Every time the array changes | Saves `JSON.stringify(todos)` |
 
 The names and structure match the Week 11 guestbook. Students call `saveList();` inside blanks 2 and 3.
@@ -96,7 +96,7 @@ The names and structure match the Week 11 guestbook. Students call `saveList();`
 
 ## Session 1 · 55–60 min · Lab instructions
 
-Copy `index.html` and `app.start.js` from `ex03_todo_save` into `web-week14` and rename `app.start.js` to `app.js`.
+Copy `index.html` and `app.start.js` from `ex03_todo_save` into `spa-todo` and rename `app.start.js` to `app.js`.
 
 | Lab 30 min | Blank | Check |
 |---|---|---|
@@ -105,13 +105,13 @@ Copy `index.html` and `app.start.js` from `ex03_todo_save` into `web-week14` and
 | 17–24 min | 3 · 4 lines in the delete listener | Only the clicked row disappears |
 | 24–30 min | Check | Delete test to-dos, then add three → mark one done → delete another → reload |
 
-[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [Lab sheet](lab.md)
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react) · [Lab sheet](lab.md)
 
 ---
 
 ## Session 2 · 0–5 min · Setup
 
-Replace `index.html` and `app.js` in `web-week14` with `index.html` and `app.start.js` (renamed to `app.js`) from `day2/web-week14/`. The Session 1 blanks are already filled.
+Replace `index.html` and `app.js` in `spa-todo` with `index.html` and `app.start.js` (renamed to `app.js`) from `day2/spa-todo/`. The Session 1 blanks are already filled.
 
 Students who did not finish Session 1 start from the same files. The storage key differs, so to-dos from Session 1 do not appear. Three menu buttons appear, and for now every to-do shows under every menu.
 
@@ -142,7 +142,7 @@ When only the part after `#` changes, the page is not fetched again. Typing `#do
 
 Blank 4 is the two `if` lines in `isVisible(todo, filter)`. Blank 5 is five lines at the end of `showList()` that count unfinished to-dos. Count the whole array, not the rows on screen. The provided function `showMenu(filter)` adds `w3-blue` to the current menu.
 
-[ex05 To-do filter](examples/day2/ex05_todo_filter/index.html) · [Final version](examples/day2/web-week14/index.html)
+[ex05 To-do filter](examples/day2/ex05_todo_filter/index.html) · [Final version](examples/day2/spa-todo/index.html)
 
 ---
 
@@ -210,7 +210,7 @@ The next step is a build tool such as Vite that converts JSX ahead of time. This
 | 15–22 min | Delete test to-dos, add three and mark one done; type `#done`, Back, reload, `#abc` · capture | The `#done` view, “남은 할 일 2개”, the address bar |
 | 22–30 min | Blank 6 · `react/index.html` | “남은 할 일 N개” on the React screen |
 
-[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [Lab sheet](lab.md) · [Walkthrough](walkthrough.md)
+[Lab page](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react) · [Lab sheet](lab.md) · [Walkthrough](walkthrough.md)
 
 ---
 
@@ -219,6 +219,6 @@ The next step is a build tool such as Vite that converts JSX ahead of time. This
 - Session 1: change the state (array) and redraw, find by `id`, save and restore
 - Session 2: choose a view from the hash in the address, state and components in React
 
-This week's to-do app, hash routing and React are not in the final problem bank. The bank's `w14_rest_edit` (one PATCH or DELETE request) covers Week 13 Day 2 and stays in the final exam scope.
+The to-do app, hash routing and React in this special session are not in regular exams or the final problem bank.
 
-Week 15 is the individual final exam. [Optional final exam practice](lab.md#기말-대비-선택-연습)
+The [hash SPA special session](../hash_spa/README.md) continues with choosing several screens built from `section` elements.

@@ -253,4 +253,4 @@ The full stored guestbook is a provided demonstration, separate from required st
 Localhost is valid for storage checks and screenshots.
 
 forEach, filter, map and reduce belong to the separate [advanced arrays session](../../specials/array_advanced/README.md).
-Week 14 switches to-do views by hash; a multi-screen SPA is an optional special session.
+SPA techniques (a to-do list, hash views, React) and a multi-screen SPA are optional special sessions.

@@ -290,7 +290,7 @@
       "description": "HTML·CSS·JavaScript로 사이트를 만들고, 브라우저 저장에서 공용 REST API의 방명록 읽기·저장·수정·삭제로 이어지는 15주 입문 과정입니다.",
       "status": "published",
       "accent": "#62a8ff",
-      "summary": "15개 주차 + 6개 특강 · 378장",
+      "summary": "15개 주차 + 7개 특강 · 393장",
       "sourceUrl": "https://github.com/gbox3d/teaching_repo/tree/main/web_programming",
       "chapters": [
         {
@@ -471,15 +471,15 @@
           }
         },
         {
-          "id": "week14_spa_todo",
+          "id": "week14_guestbook_project",
           "label": "14주차",
-          "title": "Todo 앱으로 배우는 SPA 기법과 React 소개",
-          "description": "할 일 배열을 화면에 다시 그리고 localStorage에 저장한 뒤, 주소의 # 뒤 값으로 전체·할 일·완료 화면을 고릅니다. 같은 Todo를 React로 만들어 비교합니다.",
+          "title": "내 방명록 사이트 과제 지침과 계획안 발표",
+          "description": "교재 13주 완성본에 자기 홈·내 정보를 넣은 방명록 사이트의 필수 기능 여섯 가지를 점검하고 계획안 1쪽으로 발표합니다. 15주 기말 문제은행을 공개합니다.",
           "type": "week",
           "en": {
             "label": "Week 14",
-            "title": "SPA Techniques with a Todo App and a First Look at React",
-            "description": "Redraw a to-do array and save it in localStorage, then choose all, active and done views from the part of the address after #. Build the same to-do app in React and compare."
+            "title": "Guestbook Site Project Guidelines and Plan Presentation",
+            "description": "Check six required features of a guestbook site built from the Week 13 final version with your own home and about pages, then present a one-page plan. The Week 15 final problem bank is released."
           },
           "formerIds": [
             "week14_project_presentation"
@@ -489,12 +489,12 @@
           "id": "week15_final_exam",
           "label": "15주차",
           "title": "기말 개인 실기",
-          "description": "폼 한 객체의 저장·복원과 REST 요청을 연습하고 A~E 영역의 60분 개인 실기를 수행합니다.",
+          "description": "폼 한 객체의 저장·복원과 REST 요청을 연습하고 A~E 영역의 60분 개인 실기를 수행한 뒤 2차 과제를 최종 제출합니다.",
           "type": "week",
           "en": {
             "label": "Week 15",
             "title": "Final Individual Exam",
-            "description": "Practice saving and restoring one form object and sending REST requests, then complete a 60-minute individual exam across areas A–E."
+            "description": "Practice saving and restoring one form object and sending REST requests, complete a 60-minute individual exam across areas A–E, then submit the second project."
           }
         },
         {
@@ -510,15 +510,30 @@
           }
         },
         {
+          "id": "spa_todo_react",
+          "label": "특강",
+          "title": "Todo 앱으로 배우는 SPA 기법과 React 소개",
+          "description": "할 일 배열을 화면에 다시 그리고 localStorage에 저장한 뒤, 주소의 # 뒤 값으로 전체·할 일·완료 화면을 고릅니다. 같은 Todo를 React로 만들어 비교합니다.",
+          "type": "special",
+          "en": {
+            "label": "Special",
+            "title": "SPA Techniques with a Todo App and a First Look at React",
+            "description": "Redraw a to-do array and save it in localStorage, then choose all, active and done views from the part of the address after #. Build the same to-do app in React and compare."
+          },
+          "formerIds": [
+            "week14_spa_todo"
+          ]
+        },
+        {
           "id": "hash_spa",
           "label": "특강",
           "title": "MPA에서 hash SPA로 전환",
-          "description": "방명록 세 페이지를 한 문서로 합쳐 화면 전환과 hash 탐색을 단계별로 구현하고 입력 유지·뒤로 가기·REST 동작을 확인합니다. 14주 hash 필터의 다음 단계입니다.",
+          "description": "방명록 세 페이지를 한 문서로 합쳐 화면 전환과 hash 탐색을 단계별로 구현하고 입력 유지·뒤로 가기·REST 동작을 확인합니다. SPA·Todo·React 특강의 hash 필터 다음 단계입니다.",
           "type": "special",
           "en": {
             "label": "Special",
             "title": "Moving from MPA to a Hash SPA",
-            "description": "Merge the three guestbook pages into one document, build screen switching and hash navigation step by step, then verify retained input, browser history and REST behavior. It follows the Week 14 hash filter."
+            "description": "Merge the three guestbook pages into one document, build screen switching and hash navigation step by step, then verify retained input, browser history and REST behavior. It follows the hash filter in the SPA, To-do and React special session."
           }
         },
         {

@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { isDeepStrictEqual } from "node:util";
 
-const EXPECTED_DECKS = 60;
-const EXPECTED_SLIDES = 1220;
+const EXPECTED_DECKS = 61;
+const EXPECTED_SLIDES = 1235;
 const EXPECTED = {
   android: { slug: "android", decks: 20, slides: 377, status: "published" },
-  web: { slug: "webprg", decks: 21, slides: 378, status: "published" },
+  web: { slug: "webprg", decks: 22, slides: 393, status: "published" },
   "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 465, status: "published" },
 };
 const BLOB = "https://github.com/gbox3d/teaching_repo/blob/main";
@@ -279,7 +279,7 @@ async function checkCourseCatalog(course, updated) {
   if (course.id === "web" && Array.isArray(catalog.chapters)) {
     const weeks = catalog.chapters.filter((chapter) => chapter.type === "week");
     const specials = catalog.chapters.filter((chapter) => chapter.type === "special");
-    check(weeks.length === 15 && specials.length === 6, `${relative}: expected 15 weeks and 6 special lectures`);
+    check(weeks.length === 15 && specials.length === 7, `${relative}: expected 15 weeks and 7 special lectures`);
     for (const [index, week] of weeks.entries()) {
       const number = index + 1;
       check(

@@ -217,4 +217,4 @@ button.addEventListener('click', function () {
 
 [완성 방명록](examples/day2/web-week13/guestbook.html) · [완성본 requests.http](examples/day2/web-week13/requests.http)
 
-14주에는 서버 없이 할 일 목록 앱을 만들며 한 페이지 안에서 화면을 바꾼다.
+14주에는 이 사이트를 2차 과제로 점검하고 계획안을 발표한다.

@@ -1,6 +1,6 @@
 # w14_rest_edit · PATCH 한 요청
 
-출처: [14주](../../../week14_spa_todo/lab.md) · 권장 8분 · E REST 3점.
+출처: [14주](../../../week14_guestbook_project/lab.md) · 권장 8분 · E REST 3점.
 
 ## 할 일
 

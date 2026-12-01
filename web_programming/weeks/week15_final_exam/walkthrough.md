@@ -49,6 +49,6 @@ GitHub Settings → Pages에서 main의 root를 고른다. 공개 URL의 목차 
 
 현재 폴더: 기존 `web-week15`. 배부받은 `exam/`을 맨 위에 둔다. 안에는 목차와 A~E 시작 파일이 있다. 문제 값·API 공간·초기 글은 시험 배부값을 사용한다. REST 문항 폴더의 `config.example.js`에는 시험용 주소가 들어 있다. `BOOK_ID`를 자기 시험 방명록 번호로 바꾸고 REST 문항 화면에서 [공개 키 지우기]를 누른 뒤 배부받은 시험용 공개 키를 입력한다. 같은 주소에 연습 때 넣은 키가 남아 있으면 묻는 창이 뜨지 않기 때문이다. 연습 데이터와 섞지 않는다.
 
-시작 commit을 남기고 구현한다. 종료 전 다시 commit·push한 뒤 공개 URL·저장소 URL·Commits 캡처를 제출한다. 구술은 강의자가 지정한 코드 한 줄을 설명한다.
+시작 commit을 남기고 구현한다. 종료 전 다시 commit·push한 뒤 공개 URL·저장소 URL·Commits 캡처를 제출한다. 구술은 강의자가 지정한 코드 한 줄을 설명한다. 2차 과제는 [14주 과제 안내](../week14_guestbook_project/project_brief.md)대로 `web-week14` 저장소·Pages 주소·README 2차판을 기말 실기와 따로 낸다.
 
 시간표와 장애 처리는 [실습지](lab.md), 판단 기준은 [채점표](rubric.md)를 따른다.

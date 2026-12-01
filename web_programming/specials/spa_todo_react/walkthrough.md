@@ -1,14 +1,14 @@
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react)
 
-# 14주차 따라하기 · 할 일 목록 만들기
+# SPA·Todo·React 특강 따라하기 · 할 일 목록 만들기
 
-두 차시 모두 강의·시연 60분 뒤 학생 실습 30분이다. 새 저장소 `web-week14`에 할 일 목록 한 페이지를 만든다. 1차시가 끝나면 추가·완료·삭제가 새로고침 뒤에도 남고, 2차시가 끝나면 주소의 `#` 뒤 값으로 전체·할 일·완료 화면을 고르며 같은 목록의 React판이 생긴다. 끝에 완성본 `index.html`과 `app.js` 전문을 싣는다.
+두 차시 모두 강의·시연 60분 뒤 학생 실습 30분이다. 새 저장소 `spa-todo`에 할 일 목록 한 페이지를 만든다. 1차시가 끝나면 추가·완료·삭제가 새로고침 뒤에도 남고, 2차시가 끝나면 주소의 `#` 뒤 값으로 전체·할 일·완료 화면을 고르며 같은 목록의 React판이 생긴다. 끝에 완성본 `index.html`과 `app.js` 전문을 싣는다.
 
 ## 1. 수업 전 준비
 
-GitHub에서 새 저장소 `web-week14`를 만들고(Public, README 추가하지 않음) PC에 같은 이름의 폴더를 VS Code로 연다. 14주는 13주 완성본에서 이어 가지 않는다. 교재 저장소의 [14주 예제](examples/README.md)와 [정적 서버](../../tools/static-server/README.md)의 `server.mjs`를 준비한다.
+GitHub에서 새 저장소 `spa-todo`를 만들고(Public, README 추가하지 않음) PC에 같은 이름의 폴더를 VS Code로 연다. 정규 방명록 사이트와 별개인 새 저장소다. 교재 저장소의 [이 특강의 예제](examples/README.md)와 [정적 서버](../../tools/static-server/README.md)의 `server.mjs`를 준비한다.
 
-현재 폴더: `web-week14`
+현재 폴더: `spa-todo`
 
 ```powershell
 node server.mjs
@@ -20,11 +20,11 @@ Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server 
 
 ## 2. 학생이 쓰는 빈칸
 
-`day1/`·`day2/`로 시작하는 경로는 14주 `examples/` 아래 기준이고, `web-week14`는 학생이 만드는 저장소다.
+`day1/`·`day2/`로 시작하는 경로는 이 특강의 `examples/` 아래 기준이고, `spa-todo`는 학생이 만드는 저장소다.
 
-- 1차시: 새 저장소 `web-week14`에 `day1/ex03_todo_save/`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`를 `app.js`로 바꿔 시작한다.
-- 2차시: `day2/web-week14/`의 `index.html`과 `app.start.js`(1차시 빈칸까지 채운 상태)로 바꿔 시작한다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 1차시를 못 끝낸 학생도 같은 시작점에서 2차시를 한다. 저장 키가 달라(`week14-ex03-todos` → `week14-todos`) 1차시에 넣은 할 일은 보이지 않는다.
-- 빈칸 6: `day2/ex07_react_todo/index.start.html`을 `web-week14` 안의 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일이 필요 없다.
+- 1차시: 새 저장소 `spa-todo`에 `day1/ex03_todo_save/`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`를 `app.js`로 바꿔 시작한다.
+- 2차시: `day2/spa-todo/`의 `index.html`과 `app.start.js`(1차시 빈칸까지 채운 상태)로 바꿔 시작한다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 1차시를 못 끝낸 학생도 같은 시작점에서 2차시를 한다. 저장 키가 달라(`spa-ex03-todos` → `spa-todos`) 1차시에 넣은 할 일은 보이지 않는다.
+- 빈칸 6: `day2/ex07_react_todo/index.start.html`을 `spa-todo` 안의 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일이 필요 없다.
 
 | 번호 | 파일 | 자리와 줄 수 | 차시·실습 시간 | 기대 결과 |
 |---|---|---|---|---|
@@ -32,10 +32,10 @@ Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server 
 | 2 | 같은 파일 | 체크 상자 `change` 리스너 안, 3줄(`todos[index].done = checkbox.checked;`, `saveList();`, `showList();`). 첫 줄 `const index = findTodoIndex(todo.id);`는 제공 | 1차시 10–17분 | 완료하면 흐려지고 새로고침 뒤에도 흐리다 |
 | 3 | 같은 파일 | 삭제 버튼 리스너 안, 4줄(`findTodoIndex` 결과로 `splice`, `saveList()`, `showList()`) | 1차시 17–24분 | 누른 줄만 사라지고 새로고침 뒤에도 없다 |
 | 확인 | 같은 파일 | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 완료하지 않은 다른 하나 삭제 → 새로고침 | 1차시 24–30분 | 남은 두 줄 중 완료한 한 줄이 흐리다 |
-| 4 | `day2/web-week14/app.start.js` | `isVisible(todo, filter)` 안 `if` 두 줄. 마지막 `return true;`는 제공 | 2차시 0–8분 | 시작 상태에서는 모든 화면에 전부 보이고, 채우면 `#active`에서 흐리지 않은 줄만, `#done`에서 흐린 줄만 보인다 |
+| 4 | `day2/spa-todo/app.start.js` | `isVisible(todo, filter)` 안 `if` 두 줄. 마지막 `return true;`는 제공 | 2차시 0–8분 | 시작 상태에서는 모든 화면에 전부 보이고, 채우면 `#active`에서 흐리지 않은 줄만, `#done`에서 흐린 줄만 보인다 |
 | 5 | 같은 파일 | 남은 개수, 5줄(`let left = 0;`, `for`·`if`로 세기 3줄, `count.textContent`) | 2차시 8–15분 | 어느 화면에서도 '남은 할 일 N개'가 완료 안 한 수와 같다 |
-| 확인·캡처 | `web-week14` | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 주소창에 직접 `#done` 입력, 뒤로 가기, 새로고침, 없는 주소 `#abc` | 2차시 15–22분 | 캡처 1장: 할 일 세 개 중 하나를 완료한 뒤의 `#done` 화면(완료한 한 줄과 '남은 할 일 2개', 주소창이 보이게). localhost 화면도 인정한다. Pages 업로드는 수업 뒤에 한다 |
-| 6 | `web-week14/react/index.html`(`day2/ex07_react_todo/index.start.html`의 사본) | `TodoApp` 안 남은 개수 세기 4줄, JSX `<p>` 1줄 | 2차시 22–30분 | React 화면에도 '남은 할 일 N개'가 보이고 완료할 때마다 바뀐다 |
+| 확인·캡처 | `spa-todo` | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 주소창에 직접 `#done` 입력, 뒤로 가기, 새로고침, 없는 주소 `#abc` | 2차시 15–22분 | 캡처 1장: 할 일 세 개 중 하나를 완료한 뒤의 `#done` 화면(완료한 한 줄과 '남은 할 일 2개', 주소창이 보이게). localhost 화면도 인정한다. Pages 업로드는 수업 뒤에 한다 |
+| 6 | `spa-todo/react/index.html`(`day2/ex07_react_todo/index.start.html`의 사본) | `TodoApp` 안 남은 개수 세기 4줄, JSX `<p>` 1줄 | 2차시 22–30분 | React 화면에도 '남은 할 일 N개'가 보이고 완료할 때마다 바뀐다 |
 
 빈칸 6은 필수다. 빈칸 1~5의 완성 코드는 각 폴더의 `app.js`, 빈칸 6은 `day2/ex07_react_todo/index.html`에 있다. 캡처는 빈칸 6 앞의 15–22분에 먼저 끝낸다. React에서 막혀도 제출할 캡처는 남는다. 시간이 모자라면 강의자가 1차시는 빈칸 3, 2차시는 빈칸 6을 완성 코드로 나눠 준다.
 
@@ -48,15 +48,15 @@ Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server 
 3. [ex02](examples/day1/ex02_todo_done/index.html)에서 체크 상자와 **삭제**를 눌러 본다.
    **예상 결과**: 완료한 줄이 흐려지고(`w3-opacity`), 삭제한 줄만 사라진다. 두 리스너 모두 `findTodoIndex(todo.id)`로 배열 위치를 찾는다.
 4. [ex03](examples/day1/ex03_todo_save/index.html)에서 할 일을 추가하고 새로고침한다.
-   **예상 결과**: 목록이 남는다. **Application › Local storage**의 `week14-ex03-todos`에 할 일 배열이 JSON 문자열로 있다.
-5. 실습: `web-week14` 폴더에 `ex03_todo_save`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`의 이름을 `app.js`로 바꾼다. `http://localhost:8000/`을 연다.
+   **예상 결과**: 목록이 남는다. **Application › Local storage**의 `spa-ex03-todos`에 할 일 배열이 JSON 문자열로 있다.
+5. 실습: `spa-todo` 폴더에 `ex03_todo_save`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`의 이름을 `app.js`로 바꾼다. `http://localhost:8000/`을 연다.
    **예상 결과**: Console 오류 없이 열리지만 할 일을 추가해도 목록이 비어 있다.
 6. 빈칸 1·2·3을 채운다. 시험 삼아 넣은 할 일을 지운 뒤 확인 순서(세 개 추가 → 하나 완료 → 완료하지 않은 다른 하나 삭제 → 새로고침)를 따른다.
    **예상 결과**: 남은 두 줄 중 완료한 한 줄이 흐리다.
 
 ## 4. 2차시 · 주소로 고르는 화면과 React 소개
 
-1. 준비(0–5분): `web-week14`의 `index.html`과 `app.js`를 `day2/web-week14/`의 `index.html`과 `app.start.js`로 바꾼다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 저장 키가 달라(`week14-ex03-todos` → `week14-todos`) 1차시에 넣은 할 일은 보이지 않는다.
+1. 준비(0–5분): `spa-todo`의 `index.html`과 `app.js`를 `day2/spa-todo/`의 `index.html`과 `app.start.js`로 바꾼다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 저장 키가 달라(`spa-ex03-todos` → `spa-todos`) 1차시에 넣은 할 일은 보이지 않는다.
    **예상 결과**: 위에 메뉴 세 개가 있고, 어느 메뉴를 눌러도 모든 할 일이 보이며 남은 개수 자리가 비어 있다. 메뉴를 눌러도 주소의 `#` 뒤가 바뀌지 않으면 이름 바꾸기를 빠뜨린 것이다.
 2. [ex04](examples/day2/ex04_hash/index.html)에서 버튼을 누르고, 뒤로 가기를 누르고, 주소창 끝을 직접 `#done`으로 고친다.
    **예상 결과**: `location.hash`가 바뀔 때마다 'hashchange N회'가 1씩 늘고 Network에는 Document 요청이 새로 생기지 않는다.
@@ -68,29 +68,29 @@ Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server 
    **예상 결과**: `#active`에서 흐리지 않은 줄만, `#done`에서 흐린 줄만 보이고 어느 화면에서도 '남은 할 일 N개'가 같다.
 6. 시험 삼아 넣은 할 일을 지운다. 할 일 세 개를 추가하고 하나를 완료한 뒤 **완료** 메뉴를 누른다. 주소창에 직접 `#done`을 넣어 보고, 뒤로 가기와 새로고침, `#abc`도 해 본다. `#done` 화면을 캡처한다.
    **예상 결과**: 완료한 한 줄, '남은 할 일 2개', 주소창의 `#done`이 한 화면에 보인다.
-7. 실습: `web-week14` 안에 `react` 폴더를 만들고 `day2/ex07_react_todo/index.start.html`을 `react/index.html`로 복사한다. `http://localhost:8000/react/`를 열고 빈칸 6을 채운다.
+7. 실습: `spa-todo` 안에 `react` 폴더를 만들고 `day2/ex07_react_todo/index.start.html`을 `react/index.html`로 복사한다. `http://localhost:8000/react/`를 열고 빈칸 6을 채운다.
    **예상 결과**: 할 일을 완료할 때마다 '남은 할 일 N개'가 바뀐다.
 
 ## 5. 수업 뒤 업로드
 
-현재 폴더: `web-week14`
+현재 폴더: `spa-todo`
 
 ```bash
 git init
 git add .
-git commit -m "14주 할 일 목록"
+git commit -m "할 일 목록 특강"
 git branch -M main
-git remote add origin https://github.com/<아이디>/web-week14.git
+git remote add origin https://github.com/<아이디>/spa-todo.git
 git push -u origin main
 ```
 
-**Settings › Pages**에서 main 브랜치를 배포하고 `https://<아이디>.github.io/web-week14/`을 연다.
+**Settings › Pages**에서 main 브랜치를 배포하고 `https://<아이디>.github.io/spa-todo/`을 연다.
 
 **예상 결과**: localhost에서 저장한 목록은 보이지 않고 빈 목록에서 시작한다. localStorage는 주소(출처)마다 따로다. 할 일을 다시 추가해 `#done` 화면과 `react/` 화면을 확인한다.
 
 ## 6. 완성본 전문
 
-아래 두 파일은 [day2/web-week14](examples/day2/web-week14/README.md)의 `index.html`·`app.js`와 같다. `react/index.html`은 [ex07_react_todo/index.html](examples/day2/ex07_react_todo/index.html)과 같은 파일이라 싣지 않는다.
+아래 두 파일은 [day2/spa-todo](examples/day2/spa-todo/README.md)의 `index.html`·`app.js`와 같다. `react/index.html`은 [ex07_react_todo/index.html](examples/day2/ex07_react_todo/index.html)과 같은 파일이라 싣지 않는다.
 
 ### index.html
 
@@ -100,7 +100,7 @@ git push -u origin main
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>web-week14 · 할 일 목록</title>
+  <title>spa-todo · 할 일 목록</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
   <script src="app.js" defer></script>
 </head>
@@ -147,7 +147,7 @@ const count = document.querySelector('#count');
 const allButton = document.querySelector('#all-button');
 const activeButton = document.querySelector('#active-button');
 const doneButton = document.querySelector('#done-button');
-const storageKey = 'week14-todos';
+const storageKey = 'spa-todos';
 let todos = [];
 
 // 제공 코드: 저장 값이 손상되어도 빈 목록으로 연다.

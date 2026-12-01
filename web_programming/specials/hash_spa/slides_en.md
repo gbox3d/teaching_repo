@@ -10,8 +10,8 @@ footer: "MPA · hash · DOM · REST"
 
 Combine the three-page guestbook site into three views in one document.
 
-- The regular guestbook site stays an MPA through week 13.
-- Optional workshop after week 14; excluded from regular exams.
+- The regular guestbook site stays an MPA through the week 14 project.
+- Optional workshop after regular week 13; excluded from regular exams.
 - No framework, npm install, or History API.
 
 [Lab](lab.md) · [Walkthrough](walkthrough.md)
@@ -42,7 +42,7 @@ The workshop has no fixed total duration or session limit.
 | Supplied | REST CRUD, config.example.js, stale-response protection |
 | Optional | Compare refresh-on-entry policies |
 
-A first 01–03 session may use 60 minutes of lecture/demo + 30 minutes of lab. The 01 request comparison and 03 hash reading repeat week 14.
+A first 01–03 session may use 60 minutes of lecture/demo + 30 minutes of lab. The 01 request comparison and 03 hash reading overlap the SPA, To-do and React special session.
 Schedule 04 assembly and REST failure experiments as follow-up work.
 
 ---

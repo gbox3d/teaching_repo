@@ -29,7 +29,7 @@
 
 Marp 확장은 조교가 슬라이드를 미리 볼 때 사용한다. 학생의 HTML·CSS·JavaScript 실습에 필수는 아니다. VS Code의 Markdown 미리보기는 별도 확장 없이 사용할 수 있다.
 
-7주 전 cdnjs의 W3.CSS 4.1.0 연결을 확인한다. 라이브러리 파일은 별도로 설치하지 않는다. 7주 변환 이후와 9~13주 방명록, 14주 할 일 목록은 같은 CDN을 사용한다. 11주 저장 기초와 배열 심화도 같은 CDN을 사용한다. 14주 React 예제는 cdnjs에서 [React 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js), [ReactDOM 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js), [Babel 7.29.13](https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js)을 더 읽는다. 14주 전에 실습실 망에서 세 주소가 열리는지 확인한다. 막힌 날은 2차시의 React 구간(강의 30–55분, 실습 22–30분의 빈칸 6)을 빼고, 그 시간에 학생이 hash 화면 하나를 더 만든다(예: 완료한 할 일 모두 지우기). 완료 기준의 React 항목은 그 화면으로 바꾼다. 이 화면의 예제와 빈칸은 교재에 없으므로 강의자가 미리 준비한다.
+7주 전 cdnjs의 W3.CSS 4.1.0 연결을 확인한다. 라이브러리 파일은 별도로 설치하지 않는다. 7주 변환 이후와 9~13주 방명록, 14주 과제와 SPA·Todo·React 특강은 같은 CDN을 사용한다. 11주 저장 기초와 배열 심화도 같은 CDN을 사용한다. SPA·Todo·React 특강의 React 예제는 cdnjs에서 [React 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js), [ReactDOM 18.3.1](https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js), [Babel 7.29.13](https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.29.13/babel.min.js)을 더 읽는다. 특강 전에 실습실 망에서 세 주소가 열리는지 확인한다. 막힌 날은 2차시의 React 구간(강의 30–55분, 실습 22–30분의 빈칸 6)을 빼고, 그 시간에 학생이 hash 화면 하나를 더 만든다(예: 완료한 할 일 모두 지우기). 완료 기준의 React 항목은 그 화면으로 바꾼다. 이 화면의 예제와 빈칸은 교재에 없으므로 강의자가 미리 준비한다.
 
 ## 필요할 때만 설치
 
@@ -101,7 +101,8 @@ macOS·Linux도 같은 Node 정적 서버와 브라우저 예제를 쓴다. Git 
 | 11주 전 | 같은 origin의 폼 저장·복원, 예제별 저장 키, 강의자 시연본 구분 |
 | 12주 전 | REST Client, 할 일·환율·타로 카드·공휴일 GET, 브라우저에서 응답 읽기 |
 | 13주 전 | 수업용 주소·공개 키·학생별 태그 배부, 생성·조회·수정·삭제 확인 |
-| 14주 전 | React CDN 세 주소 접속, 할 일 목록 예제의 추가·완료·삭제·새로고침과 `#done` 화면, React 예제의 Console(안내·경고 두 줄 외 오류 없음. 처음 열 때 `favicon.ico` 404 한 줄은 오류가 아니다) |
+| 14주 전 | 학생별 방명록 태그·공개 키 재확인, 13주 완성 방명록의 저장·목록·수정·삭제, 15주 문제은행 공개 준비 |
+| SPA·Todo·React 특강 전 | React CDN 세 주소 접속, 할 일 목록 예제의 추가·완료·삭제·새로고침과 `#done` 화면, React 예제의 Console(안내·경고 두 줄 외 오류 없음. 처음 열 때 `favicon.ico` 404 한 줄은 오류가 아니다) |
 | 8·15주 전 | 문제은행 범위·시작 파일, 실제 제한시간, 로컬 대체 환경·시험 전용 태그 |
 | 연구 특강 전 | 각 특강 README의 계정·포트·도메인·시작 파일과 실행 조건 |
 

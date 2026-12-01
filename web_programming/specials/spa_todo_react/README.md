@@ -1,8 +1,8 @@
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react)
 
-# 14주차 · Todo 앱으로 배우는 SPA 기법과 React 소개
+# Todo 앱으로 배우는 SPA 기법과 React 소개
 
-13주까지의 방명록은 메뉴를 누를 때마다 HTML 페이지를 새로 받았다. 이번 주에는 서버 없이 할 일 목록(Todo) 한 페이지를 만들며 페이지를 다시 받지 않고 화면을 바꾸는 방법을 배운다. 1차시는 배열 상태를 바꾸고 `showList()`로 다시 그린 뒤 localStorage에 저장한다. 2차시는 주소의 `#` 뒤 값으로 전체·할 일·완료 화면을 고르고, 같은 목록을 React로 만들어 비교한다. 각 차시는 강의·시연 60분과 학생 실습 30분이다.
+정규 13주까지의 방명록은 메뉴를 누를 때마다 HTML 페이지를 새로 받았다. 이 특강에서는 서버 없이 할 일 목록(Todo) 한 페이지를 만들며 페이지를 다시 받지 않고 화면을 바꾸는 방법을 배운다. 1차시는 배열 상태를 바꾸고 `showList()`로 다시 그린 뒤 localStorage에 저장한다. 2차시는 주소의 `#` 뒤 값으로 전체·할 일·완료 화면을 고르고, 같은 목록을 React로 만들어 비교한다. 13주까지 마친 뒤 듣는 선택 특강이며 정규 시험과 기말 문제은행에 내지 않는다. 아래는 강의·시연 60분과 학생 실습 30분씩 두 차시로 운영하는 예다.
 
 ## 학습 목표와 결과물
 
@@ -11,7 +11,7 @@
 3. `location.hash`와 `hashchange`로 한 페이지 안에서 보기를 바꾸고, 직접 입력한 주소·새로고침·뒤로 가기에서도 같은 화면을 연다.
 4. React 컴포넌트와 `React.useState`로 같은 목록을 그리고, `showList()`를 부르는 방식과 비교한다.
 
-결과물은 `web-week14`의 `#done` 화면 캡처 1장이다. 할 일 세 개 중 하나를 완료 처리하고 **완료** 메뉴를 누른 화면에 완료한 한 줄, '남은 할 일 2개', 주소창의 `#done`이 보이게 찍는다.
+결과물은 `spa-todo`의 `#done` 화면 캡처 1장이다. 할 일 세 개 중 하나를 완료 처리하고 **완료** 메뉴를 누른 화면에 완료한 한 줄, '남은 할 일 2개', 주소창의 `#done`이 보이게 찍는다.
 
 ## 두 차시 수업
 
@@ -24,11 +24,11 @@
 
 ## 학생이 쓰는 빈칸
 
-`day1/`·`day2/`로 시작하는 경로는 14주 `examples/` 아래 기준이고, `web-week14`는 학생이 만드는 저장소다.
+`day1/`·`day2/`로 시작하는 경로는 이 특강의 `examples/` 아래 기준이고, `spa-todo`는 학생이 만드는 저장소다.
 
-- 1차시: 새 저장소 `web-week14`에 `day1/ex03_todo_save/`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`를 `app.js`로 바꿔 시작한다.
-- 2차시: `day2/web-week14/`의 `index.html`과 `app.start.js`(1차시 빈칸까지 채운 상태)로 바꿔 시작한다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 1차시를 못 끝낸 학생도 같은 시작점에서 2차시를 한다. 저장 키가 달라(`week14-ex03-todos` → `week14-todos`) 1차시에 넣은 할 일은 보이지 않는다.
-- 빈칸 6: `day2/ex07_react_todo/index.start.html`을 `web-week14` 안의 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일이 필요 없다.
+- 1차시: 새 저장소 `spa-todo`에 `day1/ex03_todo_save/`의 `index.html`과 `app.start.js`를 복사하고 `app.start.js`를 `app.js`로 바꿔 시작한다.
+- 2차시: `day2/spa-todo/`의 `index.html`과 `app.start.js`(1차시 빈칸까지 채운 상태)로 바꿔 시작한다. `app.start.js`는 이름을 `app.js`로 바꿔 1차시 `app.js`를 덮어쓴다. 1차시를 못 끝낸 학생도 같은 시작점에서 2차시를 한다. 저장 키가 달라(`spa-ex03-todos` → `spa-todos`) 1차시에 넣은 할 일은 보이지 않는다.
+- 빈칸 6: `day2/ex07_react_todo/index.start.html`을 `spa-todo` 안의 `react/index.html`로 복사해 연다. CDN만 읽으므로 다른 파일이 필요 없다.
 
 | 번호 | 파일 | 자리와 줄 수 | 차시·실습 시간 | 기대 결과 |
 |---|---|---|---|---|
@@ -36,16 +36,16 @@
 | 2 | 같은 파일 | 체크 상자 `change` 리스너 안, 3줄(`todos[index].done = checkbox.checked;`, `saveList();`, `showList();`). 첫 줄 `const index = findTodoIndex(todo.id);`는 제공 | 1차시 10–17분 | 완료하면 흐려지고 새로고침 뒤에도 흐리다 |
 | 3 | 같은 파일 | 삭제 버튼 리스너 안, 4줄(`findTodoIndex` 결과로 `splice`, `saveList()`, `showList()`) | 1차시 17–24분 | 누른 줄만 사라지고 새로고침 뒤에도 없다 |
 | 확인 | 같은 파일 | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 완료하지 않은 다른 하나 삭제 → 새로고침 | 1차시 24–30분 | 남은 두 줄 중 완료한 한 줄이 흐리다 |
-| 4 | `day2/web-week14/app.start.js` | `isVisible(todo, filter)` 안 `if` 두 줄. 마지막 `return true;`는 제공 | 2차시 0–8분 | 시작 상태에서는 모든 화면에 전부 보이고, 채우면 `#active`에서 흐리지 않은 줄만, `#done`에서 흐린 줄만 보인다 |
+| 4 | `day2/spa-todo/app.start.js` | `isVisible(todo, filter)` 안 `if` 두 줄. 마지막 `return true;`는 제공 | 2차시 0–8분 | 시작 상태에서는 모든 화면에 전부 보이고, 채우면 `#active`에서 흐리지 않은 줄만, `#done`에서 흐린 줄만 보인다 |
 | 5 | 같은 파일 | 남은 개수, 5줄(`let left = 0;`, `for`·`if`로 세기 3줄, `count.textContent`) | 2차시 8–15분 | 어느 화면에서도 '남은 할 일 N개'가 완료 안 한 수와 같다 |
-| 확인·캡처 | `web-week14` | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 주소창에 직접 `#done` 입력, 뒤로 가기, 새로고침, 없는 주소 `#abc` | 2차시 15–22분 | 캡처 1장: 할 일 세 개 중 하나를 완료한 뒤의 `#done` 화면(완료한 한 줄과 '남은 할 일 2개', 주소창이 보이게). localhost 화면도 인정한다. Pages 업로드는 수업 뒤에 한다 |
-| 6 | `web-week14/react/index.html`(`day2/ex07_react_todo/index.start.html`의 사본) | `TodoApp` 안 남은 개수 세기 4줄, JSX `<p>` 1줄 | 2차시 22–30분 | React 화면에도 '남은 할 일 N개'가 보이고 완료할 때마다 바뀐다 |
+| 확인·캡처 | `spa-todo` | 확인 전에 시험 삼아 넣은 할 일을 지운다. 할 일 세 개 추가 → 하나 완료 → 주소창에 직접 `#done` 입력, 뒤로 가기, 새로고침, 없는 주소 `#abc` | 2차시 15–22분 | 캡처 1장: 할 일 세 개 중 하나를 완료한 뒤의 `#done` 화면(완료한 한 줄과 '남은 할 일 2개', 주소창이 보이게). localhost 화면도 인정한다. Pages 업로드는 수업 뒤에 한다 |
+| 6 | `spa-todo/react/index.html`(`day2/ex07_react_todo/index.start.html`의 사본) | `TodoApp` 안 남은 개수 세기 4줄, JSX `<p>` 1줄 | 2차시 22–30분 | React 화면에도 '남은 할 일 N개'가 보이고 완료할 때마다 바뀐다 |
 
 빈칸 6은 필수다. 빈칸 1~5의 완성 코드는 각 폴더의 `app.js`, 빈칸 6은 `day2/ex07_react_todo/index.html`에 있다. 캡처는 빈칸 6 앞의 15–22분에 먼저 끝낸다. React에서 막혀도 제출할 캡처는 남는다. 시간이 모자라면 강의자가 1차시는 빈칸 3, 2차시는 빈칸 6을 완성 코드로 나눠 준다.
 
 ## 준비
 
-수업 전에 GitHub에 새 저장소 `web-week14`를 만들고 PC에 같은 이름의 폴더를 연다. 14주는 13주 완성본에서 이어 가지 않는다. 방명록 API·설정 파일·공개 키는 쓰지 않는다.
+수업 전에 GitHub에 새 저장소 `spa-todo`를 만들고 PC에 같은 이름의 폴더를 연다. 정규 방명록 사이트와 별개인 새 저장소다. 방명록 API·설정 파일·공개 키는 쓰지 않는다.
 
 `teaching_repo` 폴더에서 실행해 예제를 연다. 학생 폴더에서는 `server.mjs`를 폴더에 두고 `node server.mjs`로 연다([정적 서버 안내](../../tools/static-server/README.md)).
 
@@ -53,10 +53,10 @@
 node web_programming/tools/static-server/server.mjs web_programming 8111
 ```
 
-- 1차시: [ex01 열기](http://localhost:8111/weeks/week14_spa_todo/examples/day1/ex01_todo_list/)
-- 2차시: [ex04 열기](http://localhost:8111/weeks/week14_spa_todo/examples/day2/ex04_hash/)
+- 1차시: [ex01 열기](http://localhost:8111/specials/spa_todo_react/examples/day1/ex01_todo_list/)
+- 2차시: [ex04 열기](http://localhost:8111/specials/spa_todo_react/examples/day2/ex04_hash/)
 
-화면은 [W3.CSS 4.1.0](https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css)을 CDN에서 읽는다. React 예제는 React·ReactDOM 18.3.1과 Babel 7.29.13을 CDN에서 더 읽는다(주소는 [예제 색인](examples/README.md#외부-파일)). 정규 주차에서 CDN으로 JavaScript 라이브러리를 읽는 곳은 이 React 예제뿐이다. 설치와 빌드는 하지 않는다.
+화면은 [W3.CSS 4.1.0](https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css)을 CDN에서 읽는다. React 예제는 정규 주차와 달리 JavaScript 라이브러리인 React·ReactDOM 18.3.1과 Babel 7.29.13을 CDN에서 더 읽는다(주소는 [예제 색인](examples/README.md#외부-파일)). 설치와 빌드는 하지 않는다.
 
 React 예제의 Console에는 정상일 때도 다음 두 줄이 보인다. 오류가 아니다.
 
@@ -71,9 +71,9 @@ React 예제도 학기 문법으로 쓴다. 상태는 `const todosState = React.
 
 바닐라 JS에서는 배열을 바꾼 뒤 `showList()`를 직접 불렀다. React에서는 새 배열을 만들어 `setTodos`에 넘기면 React가 다시 그린다. 같은 배열을 `splice`로 지우거나 `todos[i].done`을 직접 바꾼 뒤 그 배열을 넘기면 React는 바뀐 것이 없다고 보고 다시 그리지 않는다. Console 오류도 나지 않는다. 추가에서는 입력 칸을 비우는 `setText('')`가 따로 다시 그려 같은 실수가 가려진다.
 
-React 문서와 검색 결과는 구조 분해·`map`·화살표 함수로 쓴다. 그 모양은 2차시 50–55분 대조 장에서만 본다. 학기 범위 밖 문법이라 실습과 시험에는 쓰지 않는다.
+React 문서와 검색 결과는 구조 분해·`map`·화살표 함수로 쓴다. 그 모양은 2차시 50–55분 대조 장에서만 본다. 학기 범위 밖 문법이라 실습에는 쓰지 않는다.
 
-## 이번 주 용어
+## 이 특강의 용어
 
 | 한국어 | English | 中文 |
 |---|---|---|
@@ -87,9 +87,7 @@ React 문서와 검색 결과는 구조 분해·`map`·화살표 함수로 쓴�
 
 ## 수업 자료
 
-[강의 슬라이드](https://gbox3d.github.io/teaching_repo/webprg/decks/week14_spa_todo/index.html) · [한글 원고](slides.md) · [영문 원고](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [예제 색인](examples/README.md)
-
-[별도 과제 안내](project_brief.md) · [기존 평가 안내](rubric.md) · [기존 발표 안내](demo_outline.md)는 옛 링크를 위해 남긴 안내문이다.
+[강의 슬라이드](https://gbox3d.github.io/teaching_repo/webprg/decks/spa_todo_react/index.html) · [한글 원고](slides.md) · [영문 원고](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [예제 색인](examples/README.md)
 
 ## 완료 기준과 다음 수업
 
@@ -100,9 +98,7 @@ React 문서와 검색 결과는 구조 분해·`map`·화살표 함수로 쓴�
 
 localStorage는 주소(출처)마다 따로다. 수업 뒤 GitHub Pages 주소에서 열면 localhost에서 저장한 목록은 보이지 않고 빈 목록에서 시작한다.
 
-이번 주의 Todo·hash·React는 기말 문제은행에 없다. 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차에 배운 요청이며 기말 범위에 그대로 있다. 연습 방법은 [실습지의 기말 대비 선택 연습](lab.md#기말-대비-선택-연습)에 있다. 15주는 기말 개인 실기다.
-
-여러 화면을 `section`으로 나눠 고르는 방법과 방명록 API를 한 페이지에 합치는 방법은 [hash SPA 특강](../../specials/hash_spa/README.md)에서 이어서 다룬다(선택).
+여러 화면을 `section`으로 나눠 고르는 방법과 방명록 API를 한 페이지에 합치는 방법은 [hash SPA 특강](../hash_spa/README.md)에서 이어서 다룬다(선택).
 
 ## 공식 참고 자료
 

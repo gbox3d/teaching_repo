@@ -2,7 +2,7 @@
 marp: true
 theme: default
 paginate: true
-header: "웹프로그래밍 · 14주차"
+header: "웹프로그래밍 · SPA·Todo·React 특강"
 footer: "SPA · hash · React"
 ---
 
@@ -21,7 +21,7 @@ footer: "SPA · hash · React"
 
 ## 1차시 · 0–5분 · 준비
 
-새 저장소 `web-week14`를 열고 정적 서버를 켠다. 14주는 13주 완성본에서 이어 가지 않는다.
+새 저장소 `spa-todo`를 열고 정적 서버를 켠다. 정규 방명록 사이트와 별개인 새 저장소다.
 
 ```powershell
 node server.mjs
@@ -33,7 +33,7 @@ node server.mjs
 
 ## 1차시 · 5–15분 · 페이지 이동과 다시 그리기
 
-| | 13주 방명록 | 이번 주 할 일 목록 |
+| | 13주 방명록 | 이 특강의 할 일 목록 |
 |---|---|---|
 | 메뉴·버튼을 누르면 | HTML을 다시 받는다(Network의 Document) | HTML은 그대로, 목록만 다시 그린다 |
 | 화면의 근거 | 서버에 저장된 글 | 브라우저의 배열 `todos` |
@@ -85,7 +85,7 @@ checkbox.addEventListener('change', function () {
 
 | 함수 | 부르는 때 | 하는 일 |
 |---|---|---|
-| `loadList()` | 페이지를 열 때 한 번 | `week14-ex03-todos`를 읽어 `todos`에 넣는다. 값이 망가졌으면 빈 목록 |
+| `loadList()` | 페이지를 열 때 한 번 | `spa-ex03-todos`를 읽어 `todos`에 넣는다. 값이 망가졌으면 빈 목록 |
 | `saveList()` | 배열을 바꿀 때마다 | `JSON.stringify(todos)`를 저장한다 |
 
 11주 방명록과 같은 이름·구조다. 학생은 빈칸 2·3 안에서 `saveList();`를 부른다.
@@ -96,7 +96,7 @@ checkbox.addEventListener('change', function () {
 
 ## 1차시 · 55–60분 · 실습 안내
 
-`ex03_todo_save`의 `index.html`과 `app.start.js`를 `web-week14`에 복사하고 `app.start.js`를 `app.js`로 바꾼다.
+`ex03_todo_save`의 `index.html`과 `app.start.js`를 `spa-todo`에 복사하고 `app.start.js`를 `app.js`로 바꾼다.
 
 | 실습 30분 | 빈칸 | 확인 |
 |---|---|---|
@@ -105,13 +105,13 @@ checkbox.addEventListener('change', function () {
 | 17–24분 | 3 · 삭제 리스너 4줄 | 누른 줄만 사라진다 |
 | 24–30분 | 확인 | 시험 삼아 넣은 할 일을 지우고 세 개 추가 → 하나 완료 → 다른 하나 삭제 → 새로고침 |
 
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [실습지](lab.md)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react) · [실습지](lab.md)
 
 ---
 
 ## 2차시 · 0–5분 · 준비
 
-`web-week14`의 `index.html`과 `app.js`를 `day2/web-week14/`의 `index.html`과 `app.start.js`(이름을 `app.js`로)로 바꾼다. 1차시 빈칸은 채워져 있다.
+`spa-todo`의 `index.html`과 `app.js`를 `day2/spa-todo/`의 `index.html`과 `app.start.js`(이름을 `app.js`로)로 바꾼다. 1차시 빈칸은 채워져 있다.
 
 1차시를 못 끝낸 학생도 같은 파일에서 시작한다. 저장 키가 달라 1차시에 넣은 할 일은 보이지 않는다. 메뉴 세 개가 생기고, 아직은 어느 메뉴를 눌러도 모든 할 일이 보인다.
 
@@ -142,7 +142,7 @@ window.addEventListener('hashchange', showList);
 
 빈칸 4는 `isVisible(todo, filter)`의 `if` 두 줄, 빈칸 5는 `showList()` 끝에서 완료하지 않은 할 일을 세는 5줄이다. 개수는 화면에 보이는 줄이 아니라 배열 전체에서 센다. 지금 메뉴의 `w3-blue`는 제공 함수 `showMenu(filter)`가 붙인다.
 
-[ex05 할 일 필터](examples/day2/ex05_todo_filter/index.html) · [완성본](examples/day2/web-week14/index.html)
+[ex05 할 일 필터](examples/day2/ex05_todo_filter/index.html) · [완성본](examples/day2/spa-todo/index.html)
 
 ---
 
@@ -210,7 +210,7 @@ setTodos([...todos, { id: Date.now(), text, done: false }]);
 | 15–22분 | 시험 삼아 넣은 할 일을 지우고 세 개 추가·하나 완료, 직접 `#done`, 뒤로 가기, 새로고침, `#abc` · 캡처 | `#done` 화면, '남은 할 일 2개', 주소창 |
 | 22–30분 | 빈칸 6 · `react/index.html` | React 화면의 '남은 할 일 N개' |
 
-[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week14_spa_todo) · [실습지](lab.md) · [따라하기](walkthrough.md)
+[실습 페이지](https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/spa_todo_react) · [실습지](lab.md) · [따라하기](walkthrough.md)
 
 ---
 
@@ -219,6 +219,6 @@ setTodos([...todos, { id: Date.now(), text, done: false }]);
 - 1차시: 상태(배열)를 바꾸고 다시 그리기, `id`로 찾기, 저장과 복원
 - 2차시: 주소의 hash로 화면 고르기, React의 상태와 컴포넌트
 
-이번 주의 Todo·hash·React는 기말 문제은행에 없다. 문제은행의 `w14_rest_edit`(PATCH·DELETE 중 한 요청)는 13주 2일차에 배운 요청이며 기말 범위에 그대로 있다.
+이 특강의 Todo·hash·React는 정규 시험과 기말 문제은행에 내지 않는다.
 
-15주는 기말 개인 실기다. [기말 대비 선택 연습](lab.md#기말-대비-선택-연습)
+여러 화면을 `section`으로 고르는 방법은 [hash SPA 특강](../hash_spa/README.md)에서 이어진다.

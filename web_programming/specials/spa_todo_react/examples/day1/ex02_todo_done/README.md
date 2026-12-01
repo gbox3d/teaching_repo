@@ -29,4 +29,4 @@ removeButton.addEventListener('click', function () {
 });
 ```
 
-[ex03](../ex03_todo_save/README.md)의 빈칸 2·3은 여기에 `saveList();` 한 줄씩을 더한다. 기말 문제은행의 `w10_list_delete`는 문자열 배열을 위치 `i`로 지운다. 이번 주처럼 객체에 `id`를 두는 방식과 구분한다.
+[ex03](../ex03_todo_save/README.md)의 빈칸 2·3은 여기에 `saveList();` 한 줄씩을 더한다. 기말 문제은행의 `w10_list_delete`는 문자열 배열을 위치 `i`로 지운다. 이 특강처럼 객체에 `id`를 두는 방식과 구분한다.
