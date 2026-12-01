@@ -5,9 +5,9 @@
 - 15주, 주 2회 × 90분
 - 매 수업: 설명·시연 30분 + 직접 해결 실습 60분
 - 주당 합계: 이론·시연 60분 + 실습 120분
-- 8주 중간고사, 13주 2일차 과제 계획안 발표, 15주 기말고사와 과제 최종 제출은 고정이다.
+- 8주 중간고사, 14주 2일차 과제 계획안 발표, 15주 기말고사와 과제 최종 제출은 고정이다.
 - 1주차는 Android Studio에서 `StudentCard` 프로젝트를 만들어 출력·변수·`if`·`fun`을 연습한다(에뮬레이터는 2주차부터 쓴다). 2~3주차는 그 프로젝트로 `StudentCard` 앱을 만들고, 4~10주차는 `SmartIO`를 사용한다. 11주차에는 독립 프로젝트 `RoomControl`을 새로 만든다.
-- 2~10주차 시작점은 전주 `examples/day2` 완성본이다. 자기 코드로 이어 가도 되고, 막히면 전주 완성본을 받아 이어 간다. 예외 둘: 9주차는 곁가지라 **10주차 시작점은 7주차 `examples/day2`**이고, 13주차는 2일차가 발표라 **14주차 시작점은 13주차 `examples/day1`**이다. 11주차는 이전 프로젝트를 이어 쓰지 않으며, 12주차부터는 새 `RoomControl`을 확장한다.
+- 2~10주차 시작점은 전주 `examples/day2` 완성본이다. 자기 코드로 이어 가도 되고, 막히면 전주 완성본을 받아 이어 간다. 예외: 9주차는 곁가지라 **10주차 시작점은 7주차 `examples/day2`**이다. 11주차는 이전 프로젝트를 이어 쓰지 않으며, 12·13주차는 새 `RoomControl`을 확장한다. 14주차는 새 코드 없이 13주차 `examples/day2`를 과제로 완성한다.
 - 기본 문제를 먼저 완성하고 남는 시간에 확장 문제를 수행한다.
 
 시험과 발표 주차는 대학 일정과 분반 인원에 따라 실제 평가 시간이 달라질 수 있다. 공개 자료에는 평가 구조와 연습 절차만 두며, 학기별 실제 문항·정답·학생 정보는 별도 비공개 공간에서 관리한다.
@@ -23,8 +23,8 @@
 | `walkthrough.md` | 모든 주차. 처음부터 그대로 따라 하는 단계(할 일 → 예상 결과). 전체 코드 블록은 `examples/` 파일과 글자 단위로 같다 |
 | `lab.md` | 일차별 60분 시간표, 단계별 문제와 힌트, 막혔을 때 표(실제 오류 메시지), 제출물, 먼저 끝났다면 |
 | `examples/README.md` | 예제 파일 ↔ 프로젝트 위치 표, 개념별 최소 코드와 실행 결과 |
-| `examples/dayN/` | 그날 수업이 끝났을 때의 **완성본 전체 파일**(2~7주·9~12주·14주는 `day1`·`day2`, 13주는 `day1`). 1주차는 프로젝트에 넣어 하나씩 실행하는 문법 예제 `.kt` 파일 7개, 8주는 문제 은행 `aNN_*/README.md`(시작 코드 없음), 15주는 `rehearsal_starter`·`rehearsal_solution`, 9주는 SmartIO 곁가지라 `day1`에 Service를 넣고 `day2`에서 그 값을 화면으로 받는다 |
-| `exam_structure.md`·`project_brief.md`·`rubric.md` | 시험·과제 주차만. 8주 시험 구조·채점표, 13주 과제 안내·채점표(계획안 10 + 최종 제출 20), 15주 기말 채점표 |
+| `examples/dayN/` | 그날 수업이 끝났을 때의 **완성본 전체 파일**(2~7주·9~13주는 `day1`·`day2`). 1주차는 프로젝트에 넣어 하나씩 실행하는 문법 예제 `.kt` 파일 7개, 8주는 문제 은행 `aNN_*/README.md`(시작 코드 없음), 14주는 과제 지침 주라 예제가 없고, 15주는 문제 은행 `bNN_*/README.md`와 TODO를 비운 `starter`, 9주는 SmartIO 곁가지라 `day1`에 Service를 넣고 `day2`에서 그 값을 화면으로 받는다 |
+| `exam_structure.md`·`project_brief.md`·`rubric.md` | 시험·과제 주차만. 8주 시험 구조·채점표, 14주 과제 안내·채점표(계획안 10 + 최종 제출 20), 15주 시험 구조·기말 채점표 |
 
 `examples/dayN/`의 파일은 Android Studio의 **Empty Views Activity** 템플릿 프로젝트에 다음 규칙으로 넣으면 그대로 빌드된다.
 
@@ -60,9 +60,9 @@ PT 원고는 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code 
 | 10 | BroadcastReceiver와 런타임 권한 | 연결 화면 배터리 문구, [권한 확인] → 처음 거절은 Toast, 두 번 거절하면 AlertDialog → 설정 화면 | [`week10_receivers_permissions`](week10_receivers_permissions/) |
 | 11 | LAN 연결과 새 제어 화면 | RoomControl: 주소 입력 → TCP 연결 → 제어 화면 → 책상 조명 켜기·끄기 | [`week11_lan_connection`](week11_lan_connection/) |
 | 12 | 조명 선택과 밝기 조절 | 책상·침대 조명 선택, 밝기 막대, 응답 표시 | [`week12_lighting_control`](week12_lighting_control/) |
-| 13 | 제어 화면 완성과 과제 계획안 발표 | 공부·취침 장면의 조명 조작 점검, 개인 계획안 | [`week13_room_control_project`](week13_room_control_project/) |
-| 14 | 실내 온습도와 호출 버튼 | 센서 값 한 번 읽기, 시뮬레이터 입력 표시 | [`week14_sensors_events`](week14_sensors_events/) |
-| 15 | 기말 실기와 과제 제출 | 연결 후 제어 화면에서 조명·센서 조작, 결과 시연 | [`week15_final_exam`](week15_final_exam/) |
+| 13 | 실내 온습도와 호출 버튼 | 센서 값 한 번 읽기, 시뮬레이터 입력 표시 | [`week13_sensors_events`](week13_sensors_events/) |
+| 14 | 과제 지침과 계획안 발표 | 필수 기능 점검표, 개인 계획안, 15주 문제 은행 공개 | [`week14_room_control_project`](week14_room_control_project/) |
+| 15 | 기말 실기와 과제 제출 | 11~13주 문제 은행으로 연습, 값만 바꾼 문제로 시험, 과제 최종 제출 | [`week15_final_exam`](week15_final_exam/) |
 
 ## 자료 작성 원칙
 
@@ -88,8 +88,7 @@ PT 원고는 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code 
 | 익명 객체 `object : BroadcastReceiver() { override fun onReceive }` | 10주 1일차 | 복붙 틀 |
 | `client.connect(address)`, 성공 후 `Intent` | 11주 | 제공 TCP 클라이언트로 연결 화면과 제어 화면 구성 |
 | 문자열 명령, 선택 상태와 `progress` | 12주 | 조명 선택과 밝기 막대 값 사용 |
-| 버튼 → 명령 → 응답 흐름 복습 | 13주 1일차 | 제어 시나리오 점검 |
-| JSON 문자열에서 값 꺼내기(제공 helper), `JSONArray` | 14주 | 실내 온습도 표시 |
+| JSON 문자열에서 값 꺼내기(제공 helper), `JSONArray` | 13주 | 실내 온습도 표시 |
 
 `when`·`while`·상속·제네릭·확장 함수·`lateinit`은 필요할 때 한 줄로만 설명하고 채점하지 않는다. `lateinit var binding`은 4주 ViewBinding 틀에 나오므로 "이 줄은 틀이다"로 처리한다.
 

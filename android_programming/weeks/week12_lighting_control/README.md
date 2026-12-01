@@ -28,7 +28,7 @@ WlEno와 같은 PC의 에뮬레이터는 `10.0.2.2:8266`, 다른 PC의 에뮬레
 
 - [슬라이드](slides.md), [영문 슬라이드](slides_en.md)
 - [따라하기](walkthrough.md), [실습지](lab.md), [완성 예제](examples/README.md)
-- 다음 주 [과제 안내](../week13_room_control_project/project_brief.md)
+- [과제 안내](../week14_room_control_project/project_brief.md): 14주차 2일차 계획안 발표, 15주차 최종 제출
 
 ## 완료 기준
 

@@ -5,9 +5,9 @@ import { runInNewContext } from "node:vm";
 import { isDeepStrictEqual } from "node:util";
 
 const EXPECTED_DECKS = 60;
-const EXPECTED_SLIDES = 1221;
+const EXPECTED_SLIDES = 1220;
 const EXPECTED = {
-  android: { slug: "android", decks: 20, slides: 378, status: "published" },
+  android: { slug: "android", decks: 20, slides: 377, status: "published" },
   web: { slug: "webprg", decks: 21, slides: 378, status: "published" },
   "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 465, status: "published" },
 };

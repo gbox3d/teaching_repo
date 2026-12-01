@@ -242,4 +242,4 @@ Every screen so far has been an **Activity**.
 
 In Week 9, **App Components Compared: Service and Fragment**, we compare Service, BroadcastReceiver, and ContentProvider side by side with Activity, and you add a Service and a Fragment yourself.
 
-The project is announced in week 12 and you present your plan in week 13. It is also judged by showing the app working and explaining your code — the same way you practiced in this exam.
+The project is announced in week 12 and you present your plan in week 14. It is also judged by showing the app working and explaining your code — the same way you practiced in this exam.

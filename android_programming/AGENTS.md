@@ -34,8 +34,8 @@
 
 - 주차 폴더는 `weeks/weekNN_주제`(두 자리 번호), 보존 특강은 `specials/legacy_weekNN_옛주제`다. 폴더 이름이 사이트의 chapter id다. 이름을 바꾸면 `site/catalog.json`의 `id`를 고치고 옛 이름을 `formerIds`에 남긴다. 옛 주소가 새 덱으로 넘어간다.
 - `slides.md`(한국어)와 `slides_en.md`(영어)는 장 구분 `---`의 수와 순서, 코드 블록 수가 같다. 코드 블록 안의 화면 그림·주석·문자열은 언어에 맞게 번역되어 있으므로 코드를 고치면 두 파일을 따로 고친다.
-- 슬라이드 구간 제목 형식이 둘로 갈려 있다. 1~10주는 `## N일차 · A–B분 — 제목`, 11~15주는 `# N일차 · A~B분: 제목`(12·13주는 `· 제목`)이다. 고치는 덱의 기존 형식을 따른다. 통일 여부는 강의자가 비공개 대본과 대조한 뒤 정한다.
-- `examples/dayN/`은 그날 수업이 끝났을 때의 완성본 전체 파일이다. 예외는 1주 문법 `.kt` 7개, 8주 `aNN_*/README.md`, 13주 `day1`만, 15주 `rehearsal_starter`·`rehearsal_solution`이다.
+- 슬라이드 구간 제목 형식이 둘로 갈려 있다. 1~10주는 `## N일차 · A–B분 — 제목`, 11~15주는 `# N일차 · A~B분: 제목`(12·14주는 `· 제목`)이다. 고치는 덱의 기존 형식을 따른다. 통일 여부는 강의자가 비공개 대본과 대조한 뒤 정한다.
+- `examples/dayN/`은 그날 수업이 끝났을 때의 완성본 전체 파일이다. 예외는 1주 문법 `.kt` 7개, 8주 `aNN_*/README.md`, 예제가 없는 14주(과제 지침과 계획안 발표), 15주 문제 은행 `bNN_*/README.md`와 TODO를 비운 `starter`다.
 - 1~10주 `walkthrough.md`의 전체 코드 블록은 예제 파일과 글자 단위로 같게 유지한다. 11~15주 walkthrough와 슬라이드는 일부 줄만 인용한다. 인용한 줄은 예제에 그대로 있어야 하며, 슬라이드는 화면 폭 때문에 줄을 나눈 곳이 있다.
 - `lab.md`에는 예상·관찰 표와 힌트만 둔다. 정답, 실측 기록, 강의 대본은 공개 폴더에 두지 않는다.
 - 문서(`README.md`·`walkthrough.md`·`lab.md`)는 해라체로 쓴다. 슬라이드는 그 덱의 기존 말투를 따른다. 지금 1~10주 슬라이드는 합쇼체, 11~15주 슬라이드는 해라체이며 통일 여부는 강의자가 정한다. 앱 화면 문구(`strings.xml`, Toast, 상태 글자)는 명사형이나 합쇼체로 쓴다. 예: `응답 대기 중`, `IPv4 주소와 포트를 입력하세요.`
@@ -54,9 +54,9 @@
 
 11~15주 예제 사본의 관계(2026-11-18 확인)는 다음과 같다.
 
-- `MainActivity.kt`는 11주 `day2`부터 15주 두 폴더까지 8곳이 같고 11주 `day1`만 다르다.
-- `activity_main.xml`, `strings.xml`, `res/values/themes.xml`은 9곳이 모두 같다. `AndroidManifest.xml`은 11주 `day1`만 다르다.
-- `ControlActivity.kt`는 12주 `day2`와 13주 `day1`이 같고, 14주 `day2`와 15주 `rehearsal_solution`이 같다. `rehearsal_starter`는 TODO를 비워 둔 판이다. `activity_control.xml`도 12주 `day2`와 13주 `day1`이 같고, 14주 `day2`와 15주 두 폴더가 같다.
+- `MainActivity.kt`는 11주 `day2`부터 15주 `starter`까지 6곳이 같고 11주 `day1`만 다르다.
+- `activity_main.xml`, `strings.xml`, `res/values/themes.xml`은 7곳이 모두 같다. `AndroidManifest.xml`은 11주 `day1`만 다르다.
+- `ControlActivity.kt`는 사본이 없다. 15주 `starter`는 13주 `day2`에서 문제 은행 다섯 곳을 TODO로 비운 판이다. `activity_control.xml`은 13주 `day2`와 15주 `starter`가 같다.
 
 ## 하지 말 것
 
@@ -68,7 +68,7 @@
 - 없어진 실행 경로를 되살리지 않는다: `uv run main`, `pygame-ce`, `sim.py`, `tools/bleuno-sim`, `iot_sim/sim.py`.
 - 10주차 권한 거절 흐름(처음 거절은 Toast, 다시 물을 수 없을 때만 설정 대화상자)을 되돌리지 않는다(2026-11-11 결정).
 - 보고만 하기로 한 기존 문제는 강의자 결정 없이 고치지 않는다. 7·9·10주 `ConnViewModel`의 `catch (e: Exception)`이 취소를 삼키는 문제와 Switch 리스너가 회전 때 다시 불리는 문제다(`_forAI/plan.md` 10번).
-- 학교명, 분반, 실제 날짜, 배점 비율, LMS 이름, 학생 정보, 실제 서버 주소, 키를 넣지 않는다. 채점표는 기존 배점 체계(8주 20점, 13주 계획안 10점과 최종 제출 20점, 15주 20점)를 유지한다.
+- 학교명, 분반, 실제 날짜, 배점 비율, LMS 이름, 학생 정보, 실제 서버 주소, 키를 넣지 않는다. 채점표는 기존 배점 체계(8주 20점, 14주 계획안 10점과 최종 제출 20점, 15주 20점)를 유지한다.
 - 실기기, 학교 Wi-Fi, macOS·Linux 실행처럼 확인하지 않은 결과를 확인한 것처럼 쓰지 않는다.
 - 사용자 동의 없이 `_forAI/`를 고치거나 commit·push하지 않는다.
 - `dist/`, `build/`, `__pycache__/`, `.venv/`, `local.properties`를 추적하지 않는다. 사이트 빌드는 여러 작업자가 동시에 돌리지 않는다(`dist/`가 충돌한다).
