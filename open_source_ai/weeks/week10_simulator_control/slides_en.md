@@ -38,7 +38,7 @@ Reject `True` and `False` for numeric arguments.
 ## 6–9 min · One project and a shared library
 
 Prepare Python 3.12 and uv. The first installation needs internet access.
-Unzip the [student lab](https://github.com/gbox3d/teaching_repo/releases/download/wleno-v0.1.0/week10-simulator-lab-0.1.0.zip) and run `uv sync --locked` in `week10-simulator-lab/`.
+Unzip the [student lab](https://gbox3d.github.io/teaching_repo/open_source_ai/downloads/week10-simulator-lab.zip) and run `uv sync --locked` in `week10-simulator-lab/`.
 In a full checkout, run it in Week 10's `examples/` directory.
 Both install `wleno==0.1.0` from PyPI.
 
@@ -119,37 +119,41 @@ A proposal alone does not change the device.
 
 ## 3–6 min · Tool names and arguments
 
-Give the model each tool's name, description, and argument schema.
+Read the body that `ask_ollama()` sends in `src/shared/__init__.py`.
 
-`index`: LED number 0–3.
-`value`: integer brightness 0–255.
+| `POST /api/chat` field | What the model receives |
+|---|---|
+| `messages` | Control rules and the current request |
+| `tools` | Names, descriptions, and schemas for four functions |
 
-Declare only the four control functions.
-Do not expose sensor mutation with `POST /set`.
+`turn_on` takes an integer `index` from 0 to 3. The sensor tool is read-only.
 
 ---
 
-## 6–9 min · Connect the same Ollama model
-
-Only ex02 and ex03 need Ollama and `qwen3.5:2b`.
-Weekly `shared.predict()` calls `ollama_predict()`.
+## 6–9 min · Read Ollama’s tool calls
 
 Run `uv run ex02` and enter `Turn on LED 0.`.
 
-The model receives your free-form input. Exit with `/bye`.
-Read the proposed function name and arguments.
-Compare the actual state before the next request.
+```python
+message = ask_ollama(question, tools=TOOLS)
+tool_calls = message.get("tool_calls", [])
+calls = board_calls(tool_calls)
+```
+
+Find `function.name` and `function.arguments` in the printed `tool_calls`.
+Expect `turn_on` and `{"index": 0}`.
 
 ---
 
 ## 9–12 min · Validation before execution
 
-Is the function allowed?
-Are required arguments present without extra arguments?
-Are values integers in range, excluding booleans?
+`board.execute(calls)` checks the entire list first.
+It checks function names, required and extra arguments, types, and ranges.
 
-Execute only validated calls.
-Record a bad proposal separately from successful blocking.
+After validation, `turn_on` with `index=0` sends `on 0` over TCP.
+`응답:` is the simulator reply. `LED:` shows brightness read by `board.state()`.
+
+An empty list skips the command. The program still reads the LEDs.
 
 ---
 
@@ -198,8 +202,8 @@ Lab: 30 minutes. Break: 10 minutes.
 
 ## 0–3 min · A fixed set of 16 cases
 
-`uv run ex03` evaluates all 16 cases in `control_cases.json`.
-8 Korean and 8 English cases; 10 call and 6 no-call cases.
+Open `control_cases.json` at the path printed by `uv run ex03`.
+The loop in `main()` sends each of the 16 cases to `run_case(board, case)`.
 
 ```json
 {
@@ -208,31 +212,31 @@ Lab: 30 minutes. Break: 10 minutes.
 }
 ```
 
-Send only `query` to the model. `calls` is the expected answer.
-Never send the answer or change it to match the model's output.
+Only `query` goes to the model. Compare its proposal with the answer in `calls`.
 
 ---
 
 ## 3–6 min · Initial state and warm-up
 
-Restore LEDs to `[0, 64, 128, 255]` over TCP before each case.
-Process model cases independently.
+After one warm-up, restore LEDs to `[0, 64, 128, 255]` before each case.
 
-Exclude one warm-up from scoring and timings.
-Record model preparation time separately.
+| Fields for the first case | Expected in a successful run |
+|---|---|
+| Expected call / model proposal | `turn_on(index=0)` for both |
+| Expected / observed LEDs | `[255, 64, 128, 255]` for both |
 
-Compare sensor reads with the current simulator state.
+Sensor cases also compare expected and observed temperature and humidity.
 
 ---
 
 ## 6–10 min · Selection, exact match, and control
 
-Function selection: which functions did the model choose?
-Exact match: do names, arguments, and call order all match?
-Control success: exact match plus matching actual state.
+Suppose the model proposes `set_brightness(index=0, value=255)` in case 1.
+LED 0 reaches the expected brightness of 255.
 
-False-call rate: proposals on the 6 no-call cases.
-Count bad proposals even when validation blocks them.
+- **Function selection** fails. The expected function is `turn_on`.
+- **Exact match** fails. Names, arguments and call order must all match.
+- **Control success** fails. It requires an exact match and matching state.
 
 ---
 
@@ -241,22 +245,19 @@ Count bad proposals even when validation blocks them.
 Measure only model inference.
 Exclude LED restoration, execution, and HTTP state reads.
 
-Median is the middle value. p95 is the 95th percentile.
-Handle warm-up and preparation separately.
-
-Record numbers only after measurement.
+`summarize()` in `report.py` aggregates the inference times for the cases.
+The median is the middle value and p95 is the 95th percentile. Exclude the warm-up.
 
 ---
 
 ## 14–17 min · Run evaluation and reproduce failures
 
-`uv run ex03`: fixed evaluation of the same model.
-`uv run ex02`: interactive reproduction of a failed input.
+The six no-call cases expect `[]`. A proposed call counts as a false call
+even if Python blocks its execution.
 
-Separate proposal, validation, transport, and state failures.
-Repeat the same input and record differences.
-
-Keep failed cases in the record.
+Read the proposal and the reason for any error in the `ex03` output.
+Enter the same sentence in `uv run ex02` to see which tool the model picks again.
+Cases with errors still count toward the total of 16.
 
 ---
 

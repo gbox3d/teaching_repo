@@ -4,17 +4,17 @@
 
 ## 공통 준비
 
-Python 3.12와 uv를 사용한다. `teaching_repo` 전체 clone에서 `tools/bleuno-control`과 주차 `examples/`의 상대 위치를 유지한다. 주차 예제 폴더만 복사하지 않는다. 프로젝트는 한 개를 세 교시에 이어 쓴다.
+Python 3.12와 uv를 사용한다. 주차 `examples/`에서 `uv sync --locked`로 PyPI의 `wleno[needle]==0.1.0`과 Streamlit을 설치한다. 12주차와 13주차 디렉터리를 나란히 두면 학습 결과 파일을 그대로 읽는다. 프로젝트는 한 개를 세 교시에 이어 쓴다.
 
 ```sh
 # teaching_repo 루트에서
 cd open_source_ai/weeks/week13_control_streamlit/examples
-uv sync
+uv sync --locked
 ```
 
 수업 전에 패키지·Cactus 엔진·비교용 기본 4bit·20층 모델과 12주차 학습 4bit·20층 `tuned.cact`를 준비한다. 다운로드나 재학습을 이번 주 30분 실습의 선행 작업으로 끼워 넣지 않는다. 준비되지 않은 경우는 오류와 미확인 범위를 기록한다.
 
-설명 변경은 `ex02_improve`의 `DESCRIPTIONS`, UI 포트는 `ex03_app`의 `PORT`에서 수정한다. 공용 연결·검증·지표는 [`bleuno_control`](../../../tools/bleuno-control/src/bleuno_control/__init__.py)을 읽는다. 소스는 [ex01_evaluate](examples/src/ex01_evaluate/__init__.py), [ex02_improve](examples/src/ex02_improve/__init__.py), [ex03_app](examples/src/ex03_app/__init__.py), [화면 코드](examples/src/ex03_app/app.py)다. [shared/__init__.py](examples/src/shared/__init__.py)의 `MODELS_DIR`이 12주차 `examples/models/`를 가리키므로 `baseline.cact`·`tuned.cact`를 복사하지 않는다. 시뮬레이터는 모든 예제에 필요하다. 공용 `Board` 기본 주소는 TCP `127.0.0.1:8266`, HTTP `http://127.0.0.1:8080`이다.
+설명 변경은 `ex02_improve`의 `DESCRIPTIONS`, UI 포트는 `ex03_app`의 `PORT`에서 수정한다. 공용 연결·검증·지표는 [`wleno.control`](../../../tools/wleno/control/__init__.py)을 읽는다. 소스는 [ex01_evaluate](examples/src/ex01_evaluate/__init__.py), [ex02_improve](examples/src/ex02_improve/__init__.py), [ex03_app](examples/src/ex03_app/__init__.py), [화면 코드](examples/src/ex03_app/app.py)다. [shared/__init__.py](examples/src/shared/__init__.py)의 `MODELS_DIR`이 12주차 `examples/models/`를 가리키므로 `baseline.cact`·`tuned.cact`를 복사하지 않는다. 시뮬레이터는 모든 예제에 필요하다. 공용 `Board` 기본 주소는 TCP `127.0.0.1:8266`, HTTP `http://127.0.0.1:8080`이다.
 
 ### 별도 경로에서 패키지 구조 확인
 
@@ -75,7 +75,7 @@ uv run ex01
 ```
 
 1. `ex01`은 대화 입력을 받지 않고 16문항을 자동 처리한다. 12주차 `models/baseline.cact`와 `models/tuned.cact`의 4bit·20층 조건을 확인한다. 기본 모델은 B=0인 `models/baseline_adapter.safetensors`로 변화 없이 내보낸 결과다. `adapter.safetensors`를 추론용 `tuned.cact`로 잘못 지정하지 않는다.
-2. 공용 [control_cases.json](../../../tools/bleuno-control/src/bleuno_control/data/control_cases.json)은 한국어 8·영어 8, 호출 10·무호출 6의 16문항이다. 학습 원본 48개와 정확 문자열 중복은 없지만 의미 독립성까지 증명한 것은 아니다. 같은 문항·순서·도구 정의·생성 조건을 두 모델에 사용한다. 문항마다 모델 대화 이력을 초기화한다.
+2. 공용 [control_cases.json](../../../tools/wleno/control/data/control_cases.json)은 한국어 8·영어 8, 호출 10·무호출 6의 16문항이다. 학습 원본 48개와 정확 문자열 중복은 없지만 의미 독립성까지 증명한 것은 아니다. 같은 문항·순서·도구 정의·생성 조건을 두 모델에 사용한다. 문항마다 모델 대화 이력을 초기화한다.
 3. 매 문항과 모델 전환 시 같은 LED 초기 상태를 설정하고 `GET /state`의 값과 맞춘다. 초기 상태가 다르면 해당 비교를 멈추고 조건부터 수정한다.
 4. 제안한 호출의 함수 이름·인자와 검증 결과를 읽고 실행 후 상태를 대조한다. 센서는 해당 실행 시점의 실제 함수 반환을 읽는다.
 

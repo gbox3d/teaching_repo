@@ -12,27 +12,23 @@ uv init --package --python 3.12 --vcs none week11-skeleton
 
 `.python-version`, `pyproject.toml`, `src/`를 찾는다. `main()`은 실행 시작점, `[project.scripts]`는 명령 연결, `[build-system]`의 `uv_build`는 패키지 설치 방법이다. scripts를 수정하면 `uv sync`를 다시 실행한다.
 
-실제 실습은 전체 저장소를 clone한 경로에서 진행한다. 이미 clone했다면 그 경로를 사용한다.
+교재를 처음 받는 경우 저장소를 clone한다. 이미 받았다면 주차의 `examples/`에서 시작한다.
 
 ```powershell
 git clone https://github.com/gbox3d/teaching_repo.git
-cd teaching_repo
+cd teaching_repo/open_source_ai/weeks/week11_tiny_tool_calling/examples
 ```
 
-터미널 A는 저장소 루트에 두고 시뮬레이터를 실행한다.
+터미널 A에서 의존성을 설치하고 시뮬레이터를 실행한다.
 
 ```powershell
-python tools/wleno/main.py --bind 127.0.0.1
+uv sync --locked
+uv run wleno --bind 127.0.0.1
 ```
 
-창 없이 확인할 때만 `--no-window`를 추가한다. 시뮬레이터는 켜 둔다. 터미널 B도 같은 저장소 루트에서 시작한 뒤 다음과 같이 이동한다.
+창 없이 확인할 때는 `--no-window`를 추가한다. 시뮬레이터를 켜 둔 채 같은 `examples/`에서 터미널 B를 연다.
 
-```powershell
-cd open_source_ai/weeks/week11_tiny_tool_calling/examples
-uv sync
-```
-
-이후 세 교시의 `uv run ex01`~`uv run ex03`은 모두 터미널 B에서 실행한다. `period1`~`period3`로 이동하지 않는다. `examples/`만 복사하면 `[tool.uv.sources]`의 상대 path가 끊긴다. 주차 `shared`가 import하는 `bleuno_control`은 저장소의 `tools/bleuno-control`에 있다.
+이후 세 교시의 `uv run ex01`~`uv run ex03`은 모두 터미널 B에서 실행한다. `period1`~`period3`로 이동하지 않는다. 주차 `shared`는 `wleno.control`에서 보드 제어와 도구 호출 함수를 가져온다.
 
 브라우저에서 `http://127.0.0.1:8080/state`를 연다. TCP 8266은 명령을 보내는 연결이고 HTTP 8080은 상태를 읽는 주소다. 연결 직후의 `hello`와 중간 이벤트는 명령 응답에서 제외한다. TCP 연결을 새로 만들거나 끊어도 LED 상태는 유지된다. 제어 전후 상태를 확인한다.
 
@@ -99,7 +95,7 @@ Kev 선택 소개에서는 공식 카드만 읽는다. 영어 상태와 미리 �
 
 ## 고정 평가셋과 측정 기준
 
-평가 입력은 저장소 공용 [control_cases.json](../../../tools/bleuno-control/src/bleuno_control/data/control_cases.json)의 16문항이다. 한글 8개·영어 8개이며 호출 문항 10개·무호출 문항 6개다. 문항마다 LED를 TCP 명령으로 `[0, 64, 128, 255]`로 복원한다. 센서 값은 그 시점의 읽기 결과와 상태를 대조한다.
+평가 입력은 저장소 공용 [control_cases.json](../../../tools/wleno/control/data/control_cases.json)의 16문항이다. 한글 8개·영어 8개이며 호출 문항 10개·무호출 문항 6개다. 문항마다 LED를 TCP 명령으로 `[0, 64, 128, 255]`로 복원한다. 센서 값은 그 시점의 읽기 결과와 상태를 대조한다.
 
 예열 1회는 점수와 시간 통계에서 제외한다. 모델 시간은 추론만 측정하며 모델 준비, LED 복원, 함수 실행, HTTP 상태 조회 시간을 섞지 않는다. 준비 시간은 별도로 기록한다.
 

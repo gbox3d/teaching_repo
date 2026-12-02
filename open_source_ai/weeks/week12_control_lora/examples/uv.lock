@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -210,23 +210,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c0314
 wheels = [
     { url = "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309", size = 67548, upload-time = "2026-03-19T14:22:23.645Z" },
 ]
-
-[[package]]
-name = "bleuno-control"
-version = "0.1.0"
-source = { editable = "../../../../tools/bleuno-control" }
-
-[package.optional-dependencies]
-train = [
-    { name = "cactus-compute", extra = ["train"] },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "cactus-compute", marker = "extra == 'needle'", specifier = "==4.2.0" },
-    { name = "cactus-compute", extras = ["train"], marker = "extra == 'train'", specifier = "==4.2.0" },
-]
-provides-extras = ["needle", "train"]
 
 [[package]]
 name = "cactus-compute"
@@ -1587,11 +1570,11 @@ name = "osa-week12-control"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "bleuno-control", extra = ["train"] },
+    { name = "wleno", extra = ["train"] },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "bleuno-control", extras = ["train"], editable = "../../../../tools/bleuno-control" }]
+requires-dist = [{ name = "wleno", extras = ["train"], specifier = "==0.1.0" }]
 
 [[package]]
 name = "packaging"
@@ -2531,6 +2514,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/68/3a/03b76361dd7672485860b91baf0a757437082c09f78311c2799defb40b8b/whisper_normalizer-1.0.1.tar.gz", hash = "sha256:244fa67b6b8c89e55cc8daa9e4565e3c435628b3233eb74f4c10fa92b83588c6", size = 59772, upload-time = "2026-11-10T12:38:09.351Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/3b/90273eb673d80cd3e8e6f82a030ae903207be786b9aad07b47017a0786ec/whisper_normalizer-1.0.1-py3-none-any.whl", hash = "sha256:26528d1eb21ebb68e054d6e4507686ad8114eef91ad54f629440ec5438949ea0", size = 56402, upload-time = "2026-11-10T12:38:07.309Z" },
+]
+
+[[package]]
+name = "wleno"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/f6/0629ebbc2de26bb3a8833cc3f32fc7965998be096be7929741d4416dd8c1/wleno-0.1.0.tar.gz", hash = "sha256:3c45a5588c111a25b9ccad7c7340a8a14cf821350b4036a549caca1328b93938", size = 23908, upload-time = "2026-11-25T06:40:28.816Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/b0/b7235479e32d81134b8e390d4c2b4ef55f3adf659c3305c3d2c8e0cf3db7/wleno-0.1.0-py3-none-any.whl", hash = "sha256:91f70c17173a50f1f50bdf2ddc67012dbcb39620e2347e0bb0393d6cfbd602f7", size = 28152, upload-time = "2026-11-25T06:40:27.879Z" },
+]
+
+[package.optional-dependencies]
+train = [
+    { name = "cactus-compute", extra = ["train"] },
 ]
 
 [[package]]

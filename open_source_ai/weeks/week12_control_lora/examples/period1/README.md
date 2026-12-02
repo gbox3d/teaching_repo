@@ -4,18 +4,18 @@
 
 ## 실행 위치와 소스
 
-전체 저장소를 clone한 뒤 `open_source_ai/weeks/week12_control_lora/examples`에서 실행한다. 이 `period1/`은 안내 폴더이며 별도 프로젝트가 아니다. Python 3.12, 수업 전 준비한 의존성·엔진·기본 모델을 사용한다.
+`open_source_ai/weeks/week12_control_lora/examples`에서 실행한다. 이 `period1/`은 안내 폴더이며 별도 프로젝트가 아니다. Python 3.12, 수업 전 준비한 의존성·엔진·기본 모델을 사용한다.
 
-같은 `examples/` 위치의 다른 터미널에서 WlEno를 먼저 시작한다. WlEno는 Python 표준 라이브러리만 사용하며 uv 환경을 만들지 않는다.
+같은 `examples/` 위치의 다른 터미널에서 의존성을 설치하고 WlEno를 시작한다.
 
 ```powershell
-python ../../../../tools/wleno/main.py
+uv sync --locked
+uv run wleno --bind 127.0.0.1
 ```
 
 TCP `127.0.0.1:8266`과 HTTP `http://127.0.0.1:8080`이 준비되면 AI 예제 터미널에서 다음 명령을 실행한다. 연결 확인은 [WlEno REST Client 안내](../../../../../tools/wleno/examples/README.md)의 `01_connection/requests.http`를 따른다. `GET /state`의 `leds`와 센서값을 대화 출력과 대조한다.
 
 ```powershell
-uv sync
 uv run ex01
 ```
 

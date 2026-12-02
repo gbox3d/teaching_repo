@@ -10,7 +10,7 @@
 2. [주차 색인](weeks/README.md): 운영 기준, 주차 목록, 검증용 기본값
 3. [제작 계획 10절](materials_plan.md#10-1015주차-개편안-2026-11-12): 10~15주차 개편 결정과 실측 범위. 1~9절은 초판 이력이다.
 4. [`_forAI/`](../_forAI/README.md): README, inventory, memo, dev_log, plan 순서. 이 과목의 대기 작업은 plan의 '기존 과목의 대기 작업'과 '오픈소스 AI 후속 작업'에 있다. `_forAI`와 이 파일·`weeks/README.md`가 다르면 이 파일을 따르고 다른 점을 보고에 적는다.
-5. 10~13주차를 고칠 때: [WlEno 시뮬레이터](../tools/wleno/README.md), [공용 제어 도구](../tools/bleuno-control/README.md)
+5. 10~13주차를 고칠 때: [WlEno 시뮬레이터](../tools/wleno/README.md), [WlEno 제어 API](../tools/wleno/control/README.md)
 6. 14·15주차를 고칠 때: [평가 명세](weeks/week14_chatbot_project/evaluation_spec.md)
 
 ## 폴더와 파일
@@ -44,10 +44,10 @@ open_source_ai/
 
 - 5·6·7·9~14주차 `examples/`는 아래 '예제 코드'의 5주차 규격을 따르는 uv 프로젝트 하나다(`.python-version` 3.12, `uv.lock` 포함). `examples/`에서 `uv sync` 후 `uv run exNN`으로 실행한다. 9주차 Streamlit 앱은 예외로 `uv run streamlit run src/<예제>/app.py`를 쓴다(아래 '예제 코드').
 - 1~4·8주차는 교시 폴더별 파일·템플릿 구조이고, 15주차 `examples/`에는 안내 README만 있다. 이 주차들을 크게 고칠 때는 5주차 규격으로 옮긴다.
-- 10주차 저장소 예제와 학생용 ZIP은 같은 `pyproject.toml`과 `uv.lock`을 쓴다. `uv sync --locked`로 PyPI의 `wleno`를 설치한다. 실습 ZIP에는 예제 소스·설정·안내를 넣는다. 11~13주차는 `../../../../tools/bleuno-control`을 참조하고, 13주차는 12주차 `examples/models/`의 학습 결과를 읽는다.
+- 10~13주차는 `uv sync --locked`로 PyPI의 `wleno`와 주차별 의존성을 설치한다. 10주차 저장소 예제와 학생용 ZIP은 같은 `pyproject.toml`과 `uv.lock`을 쓴다. 실습 ZIP에는 예제 소스·설정·안내를 넣는다. 13주차는 12주차 `examples/models/`의 학습 결과를 읽는다.
 - 10주차 학생용 ZIP은 주차 폴더에서 `uv run --python 3.12 python distribution/build.py --out-dir dist`로 만든다. `wleno` 패키지 자체의 새 버전을 게시할 때는 저장소 루트에서 `uv build tools --out-dir dist`로 wheel과 소스 배포판을 만든다.
 - 특강 `chatbot_rag_finetune`은 uv 프로젝트가 둘이다. `examples/`(명령 `ex04`~`ex07`)는 14주차 예제 프로젝트를 `[tool.uv.sources]`의 상대 경로로 설치하고, `finetune/`(명령 `prepare`·`ft01`·`ft02`)은 7주차와 같은 torch·transformers·peft 버전을 쓴다. `ex06`의 학습 예시는 특강 루트의 `outputs/sft/`에 생기고, 학습·변환 산출물과 `finetune/tools/llama.cpp/`는 특강 루트의 `.gitignore`로 막는다.
-- 10주차 설치판에서는 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행하고 `from wleno.control import Board`로 연결한다. 저장소 루트에서는 기존 명령 `python tools/wleno/main.py --bind 127.0.0.1`도 쓸 수 있다. 기본 TCP 포트는 8266, HTTP 포트는 8080이다. 창을 쓰려면 Tkinter가 필요하다.
+- 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행하고 `from wleno.control import Board`로 연결한다. 기본 TCP 포트는 8266, HTTP 포트는 8080이다. 창을 쓰려면 Tkinter가 필요하다.
 
 주차 폴더 이름 `weekNN_<영문 주제>`가 콘텐츠 ID다. `site/catalog.json`의 chapter `id`와 비공개 대본·해답 폴더도 같은 이름을 쓴다. 이름을 바꾸면 catalog의 `formerIds`에 옛 이름을 넣어 옛 슬라이드 주소를 살린다(2026-11-13 10~15주차 폴더 이름 변경 사례).
 
@@ -63,7 +63,7 @@ open_source_ai/
 - 정규 흐름은 4주차 Ollama, 5주차 LangChain, 6주차 임베딩·RAG, 7주차 LoRA, 8주차 평가, 9주차 Streamlit 앱 순서다. Hugging Face 상세 분석과 PyTorch는 선택 특강으로 둔다. PyTorch 특강은 텐서 연산·저장·불러오기부터 작은 가상 데이터의 회귀 모델로 마무리하며 정규 수업의 선행 조건으로 두지 않는다. 특강 보고서를 정규 과제의 필수 조건으로 다시 넣지 않는다.
 - `specials/reasoning_tips`의 「팁엔트릭엔 추론」은 터미널 예제를 쓰는 독립 복습 자료다. 주차·교시·수업 시간을 배정하거나 정규 주차의 후속 실습으로 연결하지 않는다. 사이트에서는 `special` 유형을 재사용하되 한국어 표시는 `복습`, 영어 표시는 `Review`로 구분한다.
 - Ollama 다음에 학습 도구를 도입할 때는 기존 대화, 실행과 학습의 차이, 짧은 Transformers 대화, 데이터 수정·LoRA 학습·저장·복원 순서로 연결한다(2026-11-11 사용자 승인). 도구 전환 이유를 설명하기 전에 rank·VRAM 계산·Trainer 내부·마스킹 구현을 필수 과제로 요구하지 않는다. 학습 전후는 같은 기본 모델과 입력·생성 조건에서 비교하고, Ollama 재사용은 사전에 검증한 가져오기 경로로 시연한다.
-- 2026-11-13 승인에 따라 10~13주차는 시뮬레이터 제어, 초소형 툴 호출 모델, 로컬 LoRA 학습·저장·복원, 제어 평가와 Streamlit 앱으로 연결한다. 공용 TCP 연결·검증·평가는 `tools/bleuno-control`을 재사용한다. 모델의 호출 제안과 실제 실행을 분리하고, 명령의 응답과 함께 시뮬레이터 상태로 성공을 확인한다. 학습 전후에는 같은 모델·깊이·양자화·입력 조건을 적용한다.
+- 2026-11-13 승인에 따라 10~13주차는 시뮬레이터 제어, 초소형 툴 호출 모델, 로컬 LoRA 학습·저장·복원, 제어 평가와 Streamlit 앱으로 연결한다. 공용 TCP 연결·검증·평가는 `wleno.control`에서 가져온다. 모델의 호출 제안과 실제 실행을 분리하고, 명령의 응답과 함께 시뮬레이터 상태로 성공을 확인한다. 학습 전후에는 같은 모델·깊이·양자화·입력 조건을 적용한다.
 - WlEno(프로토콜 2.0.0)는 TCP 연결·해제 때 LED·센서 상태를 초기화하지 않고, 범위 밖 번호·밝기를 오류로 거부한다. 비교할 초기 상태(문항마다 LED `[0, 64, 128, 255]`)는 명령으로 맞추고 `GET /state`로 확인한다. 모델 도구는 `turn_on`·`turn_off`·`set_brightness`·`read_environment` 네 개이며 센서 값을 바꾸는 `POST /set`은 모델에 주지 않는다.
 - 정규 앱이 동작한 뒤 남는 시간에 얼굴·이미지 임베딩 유사도, 음성 인식·출력, 약 1B급 소형 모델, 다른 생성 방식 중 하나를 선택해 소개한다. 실제 입출력을 확인하는 시연으로 구성하고 모든 선택 주제를 필수 실습에 덧붙이지 않는다.
 - 기말과제는 기존 발표 점수를 챗봇의 AI 성능 평가 점수로 대체하고, 레포트 점수는 개발 내용을 정리한 보고서로 별도 평가한다(2026-11-12 사용자 지시). 기존 성적 반영 비율을 유지하며 임의의 통합 비율을 만들지 않는다. 14주차에 과제 규칙·공개 평가세트·평가 도구를 제공하고, 제출 버전은 같은 규격의 비공개 문항으로 평가한다. 이번 공개 적용 과제의 대상은 원광대학교 소개 챗봇이며 실제 강좌 배점·마감·학생 자료와 비공개 정답은 학교 저장소에 둔다.
@@ -72,7 +72,7 @@ open_source_ai/
 
 - 실행 가능한 Python 예제는 배포 표준 구조로 둔다(2026-10-16). 예제 하나가 `src/<모듈>/__init__.py` 패키지 하나이고 진입점은 `def main()`이다. `pyproject.toml`에 `[project.scripts]`(`<명령> = "<모듈>:main"`), `[build-system]`(`uv_build`), 패키지 이름이 프로젝트 이름과 다르면 `[tool.uv.build-backend] module-name`을 둔다. 실행 안내는 `uv run <명령>`이며 `uv run python 파일.py`로 단순화하지 않는다. `main`·`[build-system]`이 왜 필요한지와 scripts를 고치면 `uv sync`를 다시 해야 한다는 점을 문서에 설명한다.
 - 매 주차(챕터)에 uv로 **특정 Python 버전을 지정해 프로젝트를 만드는 단계**를 넣는다(2026-10-16). 과목 기준 버전(현재 3.12)으로 `uv init --package --python 3.12 --vcs none <이름>`을 실행해 `.python-version`·`pyproject.toml`·`src/` 구조를 직접 확인하게 하고, 교재 예제 폴더에도 같은 버전의 `.python-version`을 둔다.
-- 여러 예제가 함께 쓰는 코드(설정값·모델 ID·도우미 함수)는 `src/` 안의 공용 패키지로 두고 라이브러리처럼 `from <패키지> import ...`로 쓴다(2026-10-16). 형제 `.py` 파일을 직접 import하거나 같은 코드를 예제마다 복사하지 않는다. 공용 패키지는 `[tool.uv.build-backend] module-name`에 넣고, 명령이 필요 없으면 `[project.scripts]`에는 올리지 않는다. 여러 주차가 함께 쓰는 10~13주차 제어 코드만 저장소의 `tools/bleuno-control`에 둔다.
+- 여러 예제가 함께 쓰는 설정값·모델 ID·도우미 함수는 `src/` 안의 공용 패키지에 둔다(2026-10-16). 수업에서 학생이 배울 동작은 예제에서 직접 읽고 실행할 수 있게 쓴다. 공용 패키지는 `[tool.uv.build-backend] module-name`에 넣고, 명령이 필요 없으면 `[project.scripts]`에는 올리지 않는다. 여러 주차가 함께 쓰는 WlEno 제어 API의 원본은 `tools/wleno/control/`이다.
 - 5주차 `week05_langchain_basics/examples`를 예제 구조의 기준으로 삼는다(2026-10-29 사용자 지시). 주차의 `examples/`에 uv 프로젝트 하나와 `pyproject.toml`·`.python-version`·`uv.lock`을 두고, 예제별 `src/exNN_<주제>/__init__.py`의 `main()`을 `uv run exNN`으로 실행한다. 공용 코드는 `src/shared/`에 한 번만 두며 예제끼리 직접 import하지 않는다. `period1`~`period3`에는 해당 교시의 소스와 실행 순서를 안내하는 README만 둔다. 문서·평가셋·환경 설정·산출물은 한 프로젝트에서 이어 쓰며 교시마다 복사하거나 다시 생성하게 하지 않는다. 새 예제와 구조 개편에 이 기준을 적용한다.
 - 9주차 Streamlit 화면 예제는 `examples/`에서 `uv run streamlit run src/<예제>/app.py`로 직접 실행한다. 슬라이드와 실습지에도 학생이 수정할 `app.py` 경로를 명령에 표시한다.
 - 예제에 명령행 옵션(argparse)·`.env` 설정 계층·결과 JSON 저장·직접 만든 예외 클래스 같은 실무 앱 구조를 넣지 않는다(2026-11-05 사용자 지시, "커맨드라인 파라미터 남발 금지"). 바꿔 볼 값은 파일 맨 위의 대문자 상수(`TOP_K`, `CHUNK_SIZE` 등)로 두고 학생이 값을 고쳐 같은 명령을 다시 실행해 비교한다. 자료는 작위적인 수업 규칙 문서 대신 학생이 흥미를 느끼는 공유 저작물(예: 6주차 그리스·로마 신화 요약)을 교재용으로 새로 써서 `src/shared/data/`에 둔다. 저작권이 있는 소설 원문은 공개 교재에 넣지 않는다.
@@ -102,9 +102,9 @@ open_source_ai/
 | 슬라이드 장 수 | `scripts/render-site.mjs`의 `EXPECTED_SLIDES`, `scripts/check-site.mjs`의 `EXPECTED_SLIDES`와 `EXPECTED["open-source-ai"].slides`, `site/catalog.json` 과목 `summary` |
 | 덱 추가·삭제·이름 변경 | `site/catalog.json`의 chapters와 `formerIds`, 두 스크립트의 `EXPECTED_DECKS`와 과목 `decks` |
 | 시뮬레이터 실행 명령 | 10주차 6개 파일(README, `examples/README.md`, lab, walkthrough, slides 한영), 11주차 4개 파일(README, `examples/README.md`, lab, walkthrough), 12주차 `examples/period1/README.md`. `git grep -n "wleno/main.py" -- open_source_ai`로 찾는다 |
-| `tools/bleuno-control`의 함수·검증·평가·학습, `tools.json`, `control_cases.json` | 10~13주차 문서와 `src/shared`, `materials_plan.md` 10절, `weeks/README.md` 기본값 표, `ta_setup_guide.md` 10~13주차 표 |
+| `tools/wleno/control/`의 함수·검증·평가·학습, `tools.json`, `control_cases.json` | 10~13주차 문서와 `src/shared`, `materials_plan.md` 10절, `weeks/README.md` 기본값 표, `ta_setup_guide.md` 10~13주차 표 |
 | `tools/wleno`의 명령·응답·포트 | Android 11~15주차(`android_programming/iot_sim/lab.md`, `tools/wleno/android/`)도 같은 시뮬레이터를 쓴다. 혼자 바꾸지 않고 Android 담당 작업과 맞춘다 |
-| 생성 모델 기본값 | 기본값이 둘로 갈려 있다. 4~7·9~11·14주차와 특강 `chatbot_rag_finetune`의 `rag_bot`은 `qwen3.5:2b`, 1~3주차와 8주차 `period3/config.py`·두 `broken_project/report.py`·두 `make_broken_repo.ps1`은 초판 흐름의 `qwen3:8b`다(8주차 README·lab·slides는 `qwen3.5:2b`). 바꿀 때 같이 볼 곳: 각 주차 예제 상수, 5·6·9주차 `src/shared`와 8주차의 `OLLAMA_MODEL` 기본값, 4주차 `examples/period3/Modelfile`, 14주차 `examples/tests/test_evaluation.py`의 모델 이름 단언, `tools/bleuno-control/src/bleuno_control/models.py` 기본 인수, `weeks/README.md` 기본값 표, `ta_setup_guide.md`. 찾기: `git grep -n --untracked -e "qwen3.5:2b" -e "qwen3:8b" -- open_source_ai ':!open_source_ai/specials/project_delivery'` |
+| 생성 모델 기본값 | 기본값이 둘로 갈려 있다. 4~7·9~11·14주차와 특강 `chatbot_rag_finetune`의 `rag_bot`은 `qwen3.5:2b`, 1~3주차와 8주차 `period3/config.py`·두 `broken_project/report.py`·두 `make_broken_repo.ps1`은 초판 흐름의 `qwen3:8b`다(8주차 README·lab·slides는 `qwen3.5:2b`). 바꿀 때 같이 볼 곳: 각 주차 예제 상수, 5·6·9주차 `src/shared`와 8주차의 `OLLAMA_MODEL` 기본값, 4주차 `examples/period3/Modelfile`, 14주차 `examples/tests/test_evaluation.py`의 모델 이름 단언, `tools/wleno/control/models.py` 기본 인수, `weeks/README.md` 기본값 표, `ta_setup_guide.md`. 찾기: `git grep -n --untracked -e "qwen3.5:2b" -e "qwen3:8b" -- open_source_ai ':!open_source_ai/specials/project_delivery'` |
 | 12주차 학습 데이터·저장 이름 | 13주차 `src/shared`의 `MODELS_DIR`와 모델 파일 이름, `ta_setup_guide.md` 10~13주차 표 |
 | 14·15주차 평가 규칙 | 정본은 `evaluation_spec.md`다. `examples/src/shared/evaluation.py`, `examples/tests/test_evaluation.py`, `report_template.md`, 15주차 `assignment_rubric.md`·`final_review_rubric.md`·`presentation_rubric.md` |
 | 14주차 `student_bot`의 응답 계약·시스템 지시·요청 방식 | 특강 `chatbot_rag_finetune/examples/src/rag_bot`(같은 계약과 시스템 지시의 사본, 검색만 다르다), 특강 `examples/tests/test_rag_examples.py` |
@@ -118,16 +118,15 @@ open_source_ai/
 
 ## 검증 명령
 
-모두 저장소 루트에서 실행한다. 2026-11-18 작업 상태에서 아래 명령은 모두 통과했다.
+모두 저장소 루트에서 실행한다. WlEno 시뮬레이터와 제어 API의 단위 시험은 한 번에 실행한다.
 
 ```powershell
 # 1. Python 문법(모델·네트워크 불필요). 캐시를 저장소 밖에 써서 __pycache__/를 남기지 않는다
 $env:PYTHONPYCACHEPREFIX = "$env:TEMP\pycache-check"
-python -m compileall -q open_source_ai tools/bleuno-control tools/wleno
+python -m compileall -q open_source_ai tools/wleno
 
 # 2. 단위 시험(Ollama·Needle·시뮬레이터 불필요)
 python -B -m unittest discover -s tools/wleno/tests
-uv run --frozen --directory tools/bleuno-control python -B -m unittest discover -s tests
 uv run --frozen --directory open_source_ai/weeks/week14_chatbot_project/examples python -B -m unittest discover -s tests
 uv run --frozen --directory open_source_ai/specials/chatbot_rag_finetune/examples python -B -m unittest discover -s tests
 
@@ -139,8 +138,7 @@ npm test
 | 명령 | 통과 기준(2026-11-18 값) |
 |---|---|
 | `compileall` | 종료 코드 0 |
-| WlEno 시험 | 35개 OK |
-| `bleuno-control` 시험 | 15개 OK |
+| WlEno 시험 | 시뮬레이터와 제어 API 모두 OK(당시 각각 35개와 15개) |
 | 14주차 채점 도구 시험 | 28개 OK(2026-11-19 평가셋 v1.1 뒤) |
 | 특강 `chatbot_rag_finetune` 시험 | 89개 OK(2026-11-24) |
 | `npm run build` | 이 과목의 덱·장 수가 `scripts/check-site.mjs`의 `EXPECTED["open-source-ai"]`와 맞고 영문판도 같은 수여야 한다. `영문판 장수가 한국어판과 다릅니다` 경고가 이 과목에 없어야 한다(경고만 내고 빌드는 계속된다) |
@@ -148,7 +146,7 @@ npm test
 
 `uv run`은 해당 폴더에 `.venv/`를 만들며 이 폴더는 Git에서 제외된다. 여러 작업이 동시에 `npm run build`를 돌리면 `dist/`가 충돌하므로 한 번에 하나만 실행한다.
 
-시뮬레이터 연동은 손으로 확인한다. 터미널 A에서 `python tools/wleno/main.py --bind 127.0.0.1 --no-window`를 켜고, 터미널 B의 10주차 `examples/`에서 `uv sync` 뒤 `uv run ex01`에 `on 0`, `pwm 1 128`, `sensor`, `/bye`를 입력한 다음 HTTP 8080의 `GET /state`와 대조한다. Ollama는 필요 없다. 2026-11-18에는 이 절차 대신 `bleuno_control.Board`를 직접 연결해 재연결 뒤 LED 유지와 번호 4 거부만 확인했다.
+시뮬레이터 연동은 손으로 확인한다. 10주차 `examples/`에서 `uv sync --locked`를 실행한다. 터미널 A에서 `uv run wleno --bind 127.0.0.1 --no-window`를 켜고, 같은 폴더의 터미널 B에서 `uv run ex01`에 `on 0`, `pwm 1 128`, `sensor`, `/bye`를 입력한 다음 HTTP 8080의 `GET /state`와 대조한다. Ollama는 필요 없다. 2026-11-18에는 제어 API의 `Board`를 직접 연결해 재연결 뒤 LED 유지와 번호 4 거부를 확인했다.
 
 다음 확인은 무거워서 2026-11-18에 실행하지 않았다. 바꾼 범위에 해당하면 실행하고, 못 하면 보고에 미검증으로 적는다.
 

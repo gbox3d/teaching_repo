@@ -2,11 +2,11 @@
 
 ## 준비와 공통 기준
 
-Python 3.12, uv, 저장소 전체 clone, 수업 전 준비한 엔진·기본 모델·학습용 체크포인트를 사용한다. 실제 실행 위치는 `teaching_repo/open_source_ai/weeks/week12_control_lora/examples`다. 세 교시는 프로젝트 하나에서 이어 간다. `tools/bleuno-control`의 `src/bleuno_control` 로컬 의존성이 있으므로 주차 폴더만 따로 복사하지 않는다.
+Python 3.12, uv, 수업 전에 준비한 엔진·기본 모델·학습용 체크포인트를 사용한다. 실제 실행 위치는 `teaching_repo/open_source_ai/weeks/week12_control_lora/examples`다. 세 교시는 프로젝트 하나에서 이어 간다. `uv sync --locked`가 PyPI에서 `wleno[train]==0.1.0`과 학습 의존성을 설치한다.
 
 ```powershell
 Set-Location teaching_repo/open_source_ai/weeks/week12_control_lora/examples
-uv sync
+uv sync --locked
 ```
 
 의존성은 `cactus-compute[train]==4.2.0`이다. Metal·CUDA는 강의자가 확인한 환경을 사용한다. Mac arm64 CPU 실측은 이 실습지의 실측 절에서 확인한다. 다른 환경의 실행 시간을 보장하지 않는다. 설치·다운로드·엔진 준비는 수업 전에 마친다.

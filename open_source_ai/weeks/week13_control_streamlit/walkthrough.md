@@ -2,14 +2,14 @@
 
 문제와 실습 시간 배분은 [실습지](lab.md)가 기준이다. 이 문서는 실행 위치, 관찰 순서와 종료 방법을 설명한다. 소스와 교시별 실행 위치는 [예제 안내](examples/README.md)에서 확인한다.
 
-## 1. 전체 저장소와 환경 준비
+## 1. 예제와 실행 환경 준비
 
-`teaching_repo` 전체를 clone한 폴더를 연다. 로컬 의존성 `tools/bleuno-control`과 주차 `examples/`의 상대 위치를 유지한다. Python 3.12를 사용하고, 새 구조 생성 연습은 실습지의 별도 경로에서 한 번만 한다.
+주차 `examples/`에서 `uv sync --locked`로 PyPI의 `wleno[needle]==0.1.0`과 Streamlit을 설치한다. 12주차에서 만든 모델 파일은 원래 위치에 둔다. Python 3.12를 사용하고, 새 구조 생성 연습은 실습지의 별도 경로에서 한 번만 한다.
 
 ```sh
 # teaching_repo 루트에서
 cd open_source_ai/weeks/week13_control_streamlit/examples
-uv sync
+uv sync --locked
 ```
 
 `pyproject.toml`의 scripts가 [ex01_evaluate](examples/src/ex01_evaluate/__init__.py), [ex02_improve](examples/src/ex02_improve/__init__.py), [ex03_app](examples/src/ex03_app/__init__.py)의 `main()`에 연결되는지 읽는다. `uv_build`는 패키지를 설치하며 scripts는 실행 명령을 만든다. scripts를 고쳤다면 `uv sync`를 다시 실행한다.
@@ -32,7 +32,7 @@ uv sync
 
 ## 3. 시뮬레이터 연결 확인
 
-수업용 시뮬레이터를 먼저 실행한다. 공용 [Board](../../../tools/bleuno-control/src/bleuno_control/__init__.py)의 기본 주소는 TCP `127.0.0.1:8266`, HTTP `http://127.0.0.1:8080`이다. 명령 실행 전 초기 LED 상태를 정하고, `GET /state`가 실제로 돌려준 값으로 준비 상태를 확인한다.
+같은 `examples/`의 별도 터미널에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행한다. 공용 [Board](../../../tools/wleno/control/__init__.py)의 기본 주소는 TCP `127.0.0.1:8266`, HTTP `http://127.0.0.1:8080`이다. 명령 실행 전 초기 LED 상태를 정하고, `GET /state`가 실제로 돌려준 값으로 준비 상태를 확인한다.
 
 한 대화나 평가 세션은 TCP 연결 하나를 유지한다. `turn_on(index)`, `turn_off(index)`, `set_brightness(index, value)`, `read_environment()`만 허용한다. 인덱스는 정수 0~3, 밝기는 정수 0~255다. 인자 이름이 다르거나 값이 잘못되면 실행하지 않는다. 호출 목록 전체를 검사한 뒤 실행해 뒤쪽 오류로 앞쪽 호출만 실행되는 일을 막는다.
 

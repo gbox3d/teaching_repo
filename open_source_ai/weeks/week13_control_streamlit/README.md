@@ -22,14 +22,14 @@
 
 ## 준비와 실행
 
-Python 3.12와 uv를 사용한다. `teaching_repo` 전체를 clone한 작업 폴더에서 실습한다. `examples/`만 복사하면 `tools/bleuno-control`의 로컬 패키지 `bleuno_control`을 찾지 못한다.
+Python 3.12와 uv를 사용한다. 주차 `examples/`에서 `uv sync --locked`로 PyPI의 `wleno[needle]==0.1.0`과 Streamlit을 설치한다.
 
 수업 전 패키지·Cactus 엔진·기본 모델과 12주차 `tuned.cact`를 준비한다. 모델 다운로드는 실습 시간에 하지 않는다. 시뮬레이터의 TCP 제어와 HTTP 상태 조회가 모두 가능한지 확인한다. 준비된 파일이 없으면 실패한 준비 단계와 오류를 기록하고, 실행한 것처럼 결과를 채우지 않는다.
 
 ```sh
 # teaching_repo 루트에서
 cd open_source_ai/weeks/week13_control_streamlit/examples
-uv sync
+uv sync --locked
 uv run ex01
 uv run ex02
 uv run ex03
@@ -60,7 +60,7 @@ uv run ex03
 
 ## 비교와 개선의 기준
 
-기본 4bit·20층과 학습 4bit·20층을 비교한다. 배포 기본 2bit와 학습 4bit를 비교한 결과를 LoRA만의 효과로 설명하지 않는다. 공용 [control_cases.json](../../../tools/bleuno-control/src/bleuno_control/data/control_cases.json)의 16문항(한국어 8·영어 8, 호출 10·무호출 6)을 사용하고 도구 정의·생성 조건·문항별 대화 초기화도 맞춘다. 학습 원본 48개와 정확 문자열 중복은 없지만 의미까지 완전히 독립임을 증명하지는 않는다. 매 문항 초기 LED는 `[0, 64, 128, 255]`로 복원한다.
+기본 4bit·20층과 학습 4bit·20층을 비교한다. 배포 기본 2bit와 학습 4bit를 비교한 결과를 LoRA만의 효과로 설명하지 않는다. 공용 [control_cases.json](../../../tools/wleno/control/data/control_cases.json)의 16문항(한국어 8·영어 8, 호출 10·무호출 6)을 사용하고 도구 정의·생성 조건·문항별 대화 초기화도 맞춘다. 학습 원본 48개와 정확 문자열 중복은 없지만 의미까지 완전히 독립임을 증명하지는 않는다. 매 문항 초기 LED는 `[0, 64, 128, 255]`로 복원한다.
 
 함수 선택, 인자까지의 호출 일치, 실제 상태·함수 반환을 포함한 성공을 나눠 읽는다. 미실행·연결 실패를 성공으로 세거나 분모에서 조용히 빼지 않는다. 수치는 자신의 실행에서 관찰한 값만 적는다. 학습 loss 감소는 미학습 제어 성공과 다른 근거다.
 

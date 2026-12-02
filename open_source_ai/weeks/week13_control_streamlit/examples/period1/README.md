@@ -8,14 +8,14 @@
 
 ## 실행 위치와 명령
 
-`teaching_repo` 전체 clone의 `open_source_ai/weeks/week13_control_streamlit/examples`에서 실행한다. 이 `period1/` 폴더는 안내만 담는다.
+`open_source_ai/weeks/week13_control_streamlit/examples`에서 실행한다. 이 `period1/` 폴더는 안내만 담는다.
 
 ```sh
-uv sync
+uv sync --locked
 uv run ex01
 ```
 
-[ex01_evaluate](../src/ex01_evaluate/__init__.py)가 16문항을 순차 자동 처리한다. 대화 입력 반복이 아니다. 공용 도구·생성 조건은 [models.py](../../../../../tools/bleuno-control/src/bleuno_control/models.py), 초기 상태와 지표는 [evaluation.py](../../../../../tools/bleuno-control/src/bleuno_control/evaluation.py)에서 확인한다. 초기 LED `[0, 64, 128, 255]`를 매 문항 다시 설정하고 `GET /state`로 읽는다. 기본·학습 모델 모두 같은 미학습 문항과 독립 대화 조건을 사용한다.
+[ex01_evaluate](../src/ex01_evaluate/__init__.py)가 16문항을 순차 자동 처리한다. 대화 입력 반복이 아니다. 공용 도구·생성 조건은 [models.py](../../../../../tools/wleno/control/models.py), 초기 상태와 지표는 [evaluation.py](../../../../../tools/wleno/control/evaluation.py)에서 확인한다. 초기 LED `[0, 64, 128, 255]`를 매 문항 다시 설정하고 `GET /state`로 읽는다. 기본·학습 모델 모두 같은 미학습 문항과 독립 대화 조건을 사용한다.
 
 ## 관찰할 내용
 

@@ -1,10 +1,10 @@
-# 10주차 시뮬레이터 실습 · 0.1.0
+# 10주차 시뮬레이터 실습
 
 Python 수동 명령으로 LED를 제어한 뒤 Ollama의 함수 호출 제안과 실제 상태를 비교하는 예제다. 시뮬레이터와 제어 라이브러리는 `wleno` 0.1.0 패키지 하나로 설치한다.
 
 ## 다운로드와 설치
 
-1. [릴리스의 실습 ZIP](https://github.com/gbox3d/teaching_repo/releases/download/wleno-v0.1.0/week10-simulator-lab-0.1.0.zip)을 내려받아 압축을 푼다.
+1. [학생용 실습 ZIP](https://gbox3d.github.io/teaching_repo/open_source_ai/downloads/week10-simulator-lab.zip)을 내려받아 압축을 푼다.
 2. `week10-simulator-lab` 폴더를 연다. `pyproject.toml`, `uv.lock`, `src/`가 보이는 위치다.
 3. Python 3.12와 uv를 준비하고 이 폴더의 터미널에서 실행한다.
 
@@ -57,10 +57,16 @@ ex01을 끝낸 뒤 `uv run ex02`, 이어서 `uv run ex03`을 실행한다. ex02�
 | 경로 | 역할 |
 |---|---|
 | `src/ex01_manual/__init__.py` | 수동 입력과 함수 호출 연결 |
-| `src/ex02_tools/__init__.py` | 자연어 대화 |
-| `src/ex03_check/__init__.py` | 고정 평가 실행 |
-| `src/shared/__init__.py` | 모델 이름과 `predict()` |
+| `src/ex02_tools/__init__.py` | 자연어 입력, 도구 호출 실행, LED 상태 확인 |
+| `src/ex02_tools/ollama.http` | Ollama 연결 확인과 도구 호출 응답을 위한 REST Client 요청 |
+| `src/ex03_check/__init__.py` | `main()`에서 문항 파일을 읽고 `run_case()`에서 기대 호출·LED와 모델 제안·보드 관측값 비교 |
+| `src/ex03_check/report.py` | `summarize()`에서 문항별 결과를 모아 정확도와 추론 시간 집계 |
+| `src/shared/__init__.py` | Ollama에 보낼 도구 정의와 요청 본문 구성, 응답에서 함수 이름과 인자 읽기 |
 | `pyproject.toml` | `ex01`~`ex03`의 `main()` 연결과 `wleno==0.1.0` 의존성 |
+
+`uv run ex03`을 실행하면 설치된 문항 파일 `control_cases.json`의 위치가 표시된다. 그 파일을 열고 첫 문항의 `query`와 `calls`를 터미널의 **기대 호출**, **모델 제안**, **기대 LED**, **관측 LED**와 대조한다.
+
+모델에 보내는 데이터를 직접 살펴보려면 VS Code에서 REST Client(`humao.rest-client`)를 설치하고 `src/ex02_tools/ollama.http`를 연다. 실행 중인 Ollama 주소를 파일 첫 줄의 `baseUrl`에 적고, 두 요청 위의 **Send Request**를 차례로 누른다. 첫 요청이 HTTP 200과 버전을 반환하면, 두 번째 요청으로 `turn_on` 도구 하나와 사용자 문장을 JSON으로 보낸다. 파일에 지정한 `Content-Type: application/json`은 본문 형식을 알린다. 응답의 `message.tool_calls`에서 함수 이름과 인자를 확인하고 LED 번호를 바꿔 다시 보낸다. 이 실험에서는 모델의 제안까지 확인한다. 같은 문장을 `uv run ex02`에 입력하면 시뮬레이터에서 실행한 결과까지 볼 수 있다.
 
 제어 API는 `from wleno.control import Board`로 가져온다. 다음은 호출 형식이다. 터미널 A의 시뮬레이터가 실행 중이어야 한다.
 
@@ -88,6 +94,6 @@ uv add wleno
 
 ## 교재와 도움말
 
-[10주차 교재](https://github.com/gbox3d/teaching_repo/blob/wleno-v0.1.0/open_source_ai/weeks/week10_simulator_control/README.md) · [실습지](https://github.com/gbox3d/teaching_repo/blob/wleno-v0.1.0/open_source_ai/weeks/week10_simulator_control/lab.md) · [시뮬레이터 안내](https://github.com/gbox3d/teaching_repo/blob/wleno-v0.1.0/tools/wleno/README.md)
+[10주차 교재](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week10_simulator_control/README.md) · [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week10_simulator_control/lab.md) · [wleno.control 원본](https://github.com/gbox3d/teaching_repo/blob/main/tools/wleno/control/__init__.py) · [시뮬레이터 안내](https://github.com/gbox3d/teaching_repo/blob/main/tools/wleno/README.md)
 
 연결 오류가 나면 터미널 A의 실행 상태를 먼저 확인한다. 설치 오류가 나면 `pyproject.toml`과 `uv.lock`이 있는 폴더인지, 인터넷에 연결되어 있는지 확인한다. 모델 호출 오류는 Ollama 실행 상태와 `ollama list`를 확인한다. 시뮬레이터 옵션은 `uv run wleno --help`로 읽는다.

@@ -74,8 +74,8 @@ Record edits and reasons. Keep evaluation cases separate.
 
 ## Block 1, 12–16 min · The uv Project and Entry Points
 
-Clone the whole repository and run from this week's `examples/`.
-The local dependency in `tools/bleuno-control` requires the full tree.
+Run `uv sync --locked` in this week's `examples/`.
+PyPI's `wleno[train]` installs the simulator and training tools.
 
 `main()`: entry function, `[project.scripts]`: command mapping
 `uv_build`: package build/install, rerun `uv sync` after script edits

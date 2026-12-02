@@ -40,7 +40,7 @@ This week uses the baseline 2-bit engine.
 Python 3.12, one `examples/` project, `ex01`–`ex03`.
 Use `main()`, scripts, and `uv_build`. Sync after script changes.
 
-In a full clone, weekly `shared` imports `bleuno_control`.
+Run `uv sync --locked` to install `wleno[needle]` from PyPI.
 Prepare packages and model downloads before class.
 
 Keep the simulator running in another terminal.

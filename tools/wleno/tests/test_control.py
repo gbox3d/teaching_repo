@@ -1,14 +1,16 @@
 import io
 import json
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from bleuno_control import Board, load_cases, validate_calls
-from bleuno_control.evaluation import evaluate, expected_leds
-from bleuno_control.training import train, trained_path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from wleno.control import Board, load_cases, validate_calls
+from wleno.control.evaluation import evaluate, expected_leds
+from wleno.control.training import train, trained_path
 
 
 def call(name, **args):
@@ -124,7 +126,7 @@ class ControlTests(unittest.TestCase):
             return original(calls)
         board.execute = fail_on
         cases = [dict(id="1", query="on", calls=[call("turn_on", index=0)])]
-        with redirect_stdout(io.StringIO()), patch("bleuno_control.evaluation.time.perf_counter", side_effect=[10, 10.125]):
+        with redirect_stdout(io.StringIO()), patch("wleno.control.evaluation.time.perf_counter", side_effect=[10, 10.125]):
             rows, summary = evaluate(lambda q: cases[0]["calls"], board, cases)
         self.assertEqual(rows[0]["latency"], .125)
         self.assertEqual(summary["error_count"], 1)
@@ -162,7 +164,7 @@ class ControlTests(unittest.TestCase):
     def test_training_checks_eval_overlap_before_loading_dependencies(self):
         question = load_cases()[0]["query"]
         rows = [dict(query=f"train-{i}", answers=[]) for i in range(9)] + [dict(query=question, answers=[])]
-        with patch("pathlib.Path.read_text", return_value="\n".join(json.dumps(r) for r in rows)), patch("bleuno_control.training.load_cases", return_value=[dict(query=question)]):
+        with patch("pathlib.Path.read_text", return_value="\n".join(json.dumps(r) for r in rows)), patch("wleno.control.training.load_cases", return_value=[dict(query=question)]):
             with self.assertRaisesRegex(ValueError, "학습과 평가"):
                 train("unused.jsonl", "unused-output")
 

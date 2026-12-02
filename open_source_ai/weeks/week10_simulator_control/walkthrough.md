@@ -14,15 +14,16 @@
 
 ## 2교시 · 자연어 명령
 
-`uv run ex02`에서 `Turn on LED 0.`과 `0번 LED를 켜 줘.`를 각각 입력한다. `Set LED 1 brightness to 128.`과 온습도 읽기도 입력한다. 모델 제안의 함수 이름과 인수, Python 검증, 실제 상태를 나란히 적는다. `Set the temperature to 30 degrees.`는 없는 기능 요청이다. 모델이 호출을 잘못 만들더라도 센서 쓰기 기능을 추가하지 않는다.
-
-실제 동작을 확인하기 전에 모델의 완료 문장을 성공 증거로 쓰지 않는다. 다음 입력이 계속 가능한지 확인한 뒤 `/bye`로 끝낸다.
+1. 모델의 원본 응답을 먼저 보고 싶으면 VS Code의 REST Client에서 [ollama.http](examples/src/ex02_tools/ollama.http)를 연다. 연결 확인 후 `POST /api/chat` 위의 **Send Request**를 누른다. 응답의 `message.tool_calls`에서 `function.name`과 `function.arguments`를 찾고 시뮬레이터의 LED 상태를 확인한다. 여기까지는 모델에 질문만 보낸 상태다.
+2. 터미널 B에서 `uv run ex02`를 실행하고 `Turn on LED 0.`을 입력한다. [ex02](examples/src/ex02_tools/__init__.py)에서 `board_calls()`가 모델의 제안에서 이름과 인자를 꺼내고 `board.execute(calls)`가 보드에 명령을 보내는 위치를 찾는다. 출력의 `응답:`을 읽고 `LED:`의 첫 번째 값이 255인지 확인한다.
+3. `0번 LED를 켜 줘.`, `Set LED 1 brightness to 128.`, 온습도 읽기를 차례로 입력한다. 이어서 `Set the temperature to 30 degrees.`를 입력한다. 모델에 제공한 도구로는 온도를 읽을 수만 있다. 빈 호출 목록을 받았는지, 실제 상태가 어떻게 되었는지 적고 `/bye`로 끝낸다.
 
 ## 3교시 · 고정 평가
 
-`uv run ex03`을 실행한다. `ex03_check`는 `load_cases`로 공용 16문항을 읽고 `evaluation.evaluate`로 평가한다. LED 복원값은 `[0, 64, 128, 255]`이고 예열 1회는 점수·시간에서 제외한다. 추론 median·p95에 모델 준비나 장치 제어 시간이 섞이지 않는지 읽는다.
-
-같은 명령을 다시 실행해 문항별 차이를 기록한다. 함수 선택, 전체 호출 완전 일치, 제어 성공률, 무호출 오호출률을 구분한다. 틀린 입력을 직접 다시 넣으려면 `uv run ex02`를 실행한다. 결과가 모두 같아도 실제 근거를 적고 일반적인 성능 보장으로 확대하지 않는다.
+1. `uv run ex03`을 실행해 시작할 때 표시된 경로에서 `control_cases.json`을 연다. [ex03의 main()](examples/src/ex03_check/__init__.py)에서 16문항을 순서대로 넘기는 `for`문을 찾는다. 이어서 같은 파일의 `run_case(board, case)`에서 모델에 보내는 `query`와 채점에 사용하는 `calls`를 구분한다.
+2. 첫 문항은 “0번 LED를 켜 주세요”다. 시작 LED `[0, 64, 128, 255]`에 기대 호출 `turn_on(index=0)`을 적용하면 `[255, 64, 128, 255]`가 된다. 터미널에서 이 값과 **관측 LED**를 대조하고, **모델 제안**도 **기대 호출**과 일치하는지 확인한다. 같은 밝기를 `set_brightness(index=0, value=255)`로 만들었다면 함수 선택과 완전 일치에서 틀리고 제어 성공도 거짓이다.
+3. 온습도 문항은 센서의 기대값과 관측값을 비교한다. 무호출 문항은 기대 호출 `[]`에 대해 모델이 어떤 제안을 했는지 확인한다. 오류가 있으면 이유를 적고, 입력을 직접 재현할 때는 `uv run ex02`를 쓴다.
+4. [report.py](examples/src/ex03_check/report.py)의 요약과 문항별 출력 한 건을 연결해 설명한다. 같은 평가를 다시 실행해 결과를 비교한다. 예열은 집계에서 제외하며 추론 시간은 모델 호출 구간에서 잰다.
 
 ## 막혔을 때
 

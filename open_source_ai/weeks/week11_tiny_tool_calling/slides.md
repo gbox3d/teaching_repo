@@ -40,7 +40,7 @@ Needle3는 도구 호출을 제안하는 초소형 모델이다.
 Python 3.12, 한 `examples/` 프로젝트, `ex01`~`ex03`.
 `main()`·scripts·`uv_build`, 변경 뒤 `uv sync`.
 
-전체 clone에서 주차 `shared`가 `bleuno_control`을 import한다.
+`uv sync --locked`로 PyPI의 `wleno[needle]`을 설치한다.
 모델과 패키지 다운로드는 수업 전에 마친다.
 
 시뮬레이터는 별도 터미널에서 유지한다.

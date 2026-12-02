@@ -1,0 +1,41 @@
+@baseUrl = http://127.0.0.1:11434
+@model = qwen3.5:2b
+
+### 1. Ollama 연결 확인
+# VS Code REST Client(humao.rest-client)에서 각 요청 위의 Send Request를 누른다.
+# Ollama 주소가 다르면 위의 baseUrl을 바꾼다. HTTP 200과 version 값이 보이면 연결된 것이다.
+GET {{baseUrl}}/api/version
+Accept: application/json
+
+### 2. turn_on 도구 하나를 제공하고 모델의 제안 읽기
+# HTTP 200 응답의 message.tool_calls에서 function.name과 function.arguments를 확인한다.
+# 기대값은 turn_on과 {"index": 0}이다. tools의 정의와 모델이 채운 인자를 비교한다.
+POST {{baseUrl}}/api/chat
+Content-Type: application/json
+Accept: application/json
+
+{
+  "model": "{{model}}",
+  "messages": [
+    {"role": "user", "content": "0번 LED를 켜 줘."}
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "turn_on",
+        "description": "Turn on one LED. Use the explicitly stated LED index 0 to 3.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {"type": "integer", "minimum": 0, "maximum": 3}
+          },
+          "required": ["index"]
+        }
+      }
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {"temperature": 0, "num_predict": 256}
+}

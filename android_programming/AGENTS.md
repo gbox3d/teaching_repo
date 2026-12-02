@@ -7,10 +7,9 @@
 | 위치 | 내용 |
 |---|---|
 | `android_programming/` | 정규 15주(`weeks/`), 보존 특강(`specials/`), 특강용 BLE 자료(`bleuno/`), 수업 전 연결 점검(`iot_sim/lab.md`), 조교 설치 목록(`ta_setup_guide.md`) |
-| `tools/wleno/` | 11~15주에 쓰는 PC 시뮬레이터 WlEno, 학생용 AAR을 만드는 `android/` Gradle 프로젝트 |
-| `tools/bleuno-control/` | WlEno를 TCP로 제어·평가하는 Python 패키지. 오픈소스 AI 10~13주가 쓴다 |
+| `tools/wleno/` | 11~15주에 쓰는 PC 시뮬레이터 WlEno, 학생용 AAR을 만드는 `android/` Gradle 프로젝트, 오픈소스 AI 10~13주의 Python 제어 API `control/` |
 
-`tools/wleno/`와 `tools/bleuno-control/`은 오픈소스 AI 과목과 함께 쓴다. 두 폴더를 바꿀 때는 [오픈소스 AI 지침](../open_source_ai/AGENTS.md)도 지킨다. `site/catalog.json`과 `scripts/*.mjs`는 전 과목 공용이므로 Android 항목만 고친다.
+`tools/wleno/`는 오픈소스 AI 과목과 함께 쓴다. 이 폴더를 바꿀 때는 [오픈소스 AI 지침](../open_source_ai/AGENTS.md)도 지킨다. `site/catalog.json`과 `scripts/*.mjs`는 전 과목 공용이므로 Android 항목만 고친다.
 
 ## 먼저 읽을 문서
 
@@ -48,7 +47,7 @@
 | 주차 제목·산출물·순서 | `site/catalog.json`의 한·영 `title`·`description`, `weeks/README.md` 주차 목록, 과목 README 학습 흐름 표, `iot_sim/lab.md` 주차별 추가 기능 표, 1주 슬라이드의 15주 흐름·평가 표, 그 주를 번호나 내용으로 가리키는 다른 주차 문장(앞 주 슬라이드의 다음 수업 장, 4·7·8·9·12주의 과제·명령 안내). 번호는 아래 '바꾼 문자열이 남은 곳 찾기' 명령에 `-i`를 붙여 `N주`·`week N`을, 내용은 옛 제목을 찾는다 |
 | 11~15주 예제 파일 | 아래 사본 관계의 다른 주차, 그 줄을 인용한 walkthrough·slides·lab·`examples/README.md`, 다음 주차 README의 시작점. 13주 `day2`의 id·화면 문구·함수 이름이나 15주 `starter`의 TODO 번호를 바꾸면 15주 문제 은행(`examples/README.md`의 TODO 표, `bNN_*/README.md`의 할 일·힌트·이 문제의 값), `rubric.md`, `exam_structure.md`, 15주 slides·walkthrough·lab도 고친다 |
 | 14주 과제의 필수 기능·배점·제출물 | 14주 `project_brief.md`·`rubric.md`·README·walkthrough·lab·두 덱, 15주 README·두 덱·lab·walkthrough의 과제 제출 안내, 1·7주 슬라이드의 과제 소개. 웹 14주(`web_programming/weeks/week14_guestbook_project`)와 같은 짜임을 유지하므로 그쪽 지침도 확인한다 |
-| WlEno 동작·명령·포트·실행 명령 | `tools/wleno/README.md` 1·8·11절, `tools/wleno/tests/`, `tools/wleno/examples/*.http`, `tools/wleno/android/README.md`·`INSTALL.md`, 11~15주 문서, `iot_sim/lab.md`, `ta_setup_guide.md`, `bleuno/README.md` 10절, `tools/bleuno-control/`(README·`src`·`tests`), 오픈소스 AI 10~13주 |
+| WlEno 동작·명령·포트·실행 명령 | `tools/wleno/README.md` 1·8·11절, `tools/wleno/tests/`, `tools/wleno/examples/`의 `.http` 파일, `tools/wleno/android/README.md`·`INSTALL.md`, 11~15주 문서, `iot_sim/lab.md`, `ta_setup_guide.md`, `bleuno/README.md` 10절, `tools/wleno/control/`의 제어 API, 오픈소스 AI 10~13주 |
 | AAR 소스(`tools/wleno/android/src`) | `gradle.properties`의 `wlenoVersion`을 올리고 AAR을 다시 만들어 GitHub Release에 올린다. 파일 이름이 나오는 문서(`git grep -l --untracked "wleno-android-0.1.0"`)도 고친다. 릴리스 없이 소스만 고치면 학생 앱은 바뀌지 않는다 |
 | 특강 공통 클래스(`bleuno/src`) | `specials/legacy_week12~15`의 사본 7곳, 그 특강 walkthrough 부록의 전문, `bleuno/README.md`의 파일 표 |
 | 학생 실습 범위·채점 기준 | 비공개 짝 저장소의 해답·대본. 직접 고치지 못하면 보고에 적는다 |
@@ -80,10 +79,9 @@
 
 | 명령 | 통과 기준 | 확인 |
 |---|---|---|
-| `python -B -m unittest discover -s tools/wleno/tests` | `OK`(35개). 창 시험에는 Tkinter와 디스플레이가 필요하다 | 실행함 |
-| `uv run --frozen --project tools/bleuno-control python -B -m unittest discover -s tools/bleuno-control/tests` | `OK`(15개). `tools/bleuno-control/.venv`가 생긴다(Git 제외) | 실행함 |
+| `python -B -m unittest discover -s tools/wleno/tests` | 시뮬레이터·제어 API 시험 모두 `OK`. 창 시험에는 Tkinter와 디스플레이가 필요하다 | 당시에는 시뮬레이터 35개와 제어 API 15개를 각각 실행함 |
 | `python -B tools/wleno/main.py --help` | 옵션 목록 출력 | 실행함 |
-| `git diff --check HEAD -- android_programming tools/wleno tools/bleuno-control` | 종료 코드 0, 공백 오류 줄 없음. `CRLF will be replaced by LF` 경고는 작업 트리 줄바꿈 안내라 오류가 아니다 | 실행함 |
+| `git diff --check HEAD -- android_programming tools/wleno` | 종료 코드 0, 공백 오류 줄 없음. `CRLF will be replaced by LF` 경고는 작업 트리 줄바꿈 안내라 오류가 아니다 | 실행함 |
 | `npm run build` 뒤 `npm test` | 빌드 출력의 덱·장 수가 스크립트 상수와 같고 시험 통과 | 이 문서를 쓸 때는 실행하지 않았다. 같은 작업 트리에서 58개 덱·1,175장(Android 20개·378장)으로 통과한 기록이 있다 |
 | `tools/wleno/android`에서 `.\gradlew.bat packageDistribution`(macOS·Linux는 `sh ./gradlew packageDistribution`) | `dist/wleno-android-0.1.0.aar` 생성 | 실행하지 않았다(Android SDK 필요) |
 | 11~15주 예제 빌드 | Empty Views Activity 프로젝트에 예제와 AAR을 넣고 `assembleDebug` 성공 | 실행하지 않았다 |

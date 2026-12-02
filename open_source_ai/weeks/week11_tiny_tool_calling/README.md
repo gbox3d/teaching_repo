@@ -16,9 +16,9 @@
 
 Python 3.12와 `cactus-compute==4.2.0`을 사용한다. 수업 전에 패키지와 모델 다운로드를 마친다. Ollama 비교에는 10주차의 `qwen3.5:2b`를 사용한다. 지원 환경과 설치 결과는 실제 PC에서 확인한다.
 
-[실습지](lab.md)에서 Python 버전을 지정한 프로젝트 생성 구조를 확인한 뒤, `teaching_repo` 전체를 clone한 상태에서 주차의 `examples/`로 이동한다. 한 uv 프로젝트의 `main()` 세 개를 `[project.scripts]`에 연결한다. `uv_build`가 패키지를 설치하며 scripts 수정 뒤에는 `uv sync`가 필요하다.
+[실습지](lab.md)에서 Python 버전을 지정한 프로젝트 생성 구조를 확인한 뒤 주차의 `examples/`로 이동한다. 한 uv 프로젝트의 `main()` 세 개를 `[project.scripts]`에 연결한다. `uv_build`가 패키지를 설치하며 scripts 수정 뒤에는 `uv sync`가 필요하다.
 
-주차 `shared`가 공용 `bleuno_control`을 import하고, `[tool.uv.sources]`의 상대 path가 `tools/bleuno-control`을 가리킨다. 교시별로 프로젝트·자료·통신 코드를 복사하지 않는다. 비교할 모델 설정과 도구 설명은 소스의 상수에서 읽는다.
+주차 `shared`는 PyPI에서 설치한 `wleno.control`에서 보드 제어와 모델 호출 함수를 가져온다. `wleno[needle]`은 Needle 추론 엔진을 함께 설치한다. 교시별로 프로젝트·자료·통신 코드를 복사하지 않는다. 비교할 모델 설정과 도구 설명은 소스의 상수에서 읽는다.
 
 ## Needle의 반환과 실행 순서
 
@@ -30,10 +30,10 @@ Python 3.12와 `cactus-compute==4.2.0`을 사용한다. 수업 전에 패키지�
 
 ## 장치 검증과 비교 범위
 
-시뮬레이터는 저장소 루트의 별도 터미널에서 실행한다.
+주차 `examples/`의 별도 터미널에서 시뮬레이터를 실행한다.
 
 ```powershell
-python tools/wleno/main.py --bind 127.0.0.1
+uv run wleno --bind 127.0.0.1
 ```
 
 창 없는 검증에는 `--no-window`를 추가한다. TCP 8266 연결을 유지하고, HTTP 8080의 `GET /state`에서 실제 상태를 확인한다. `hello`·이벤트 행을 명령 응답으로 세지 않는다.

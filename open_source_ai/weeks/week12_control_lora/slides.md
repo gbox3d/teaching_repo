@@ -74,8 +74,8 @@ footer: "Needle3 툴 콜링 LoRA"
 
 ## 1교시 12–16분 · uv 프로젝트와 진입점
 
-전체 저장소 clone 후 주차 `examples/`에서 실행한다.
-로컬 의존성 `tools/bleuno-control` 때문에 예제만 복사하지 않는다.
+주차 `examples/`에서 `uv sync --locked`를 실행한다.
+PyPI의 `wleno[train]`이 시뮬레이터와 학습 도구를 설치한다.
 
 `main()`: 진입 함수, `[project.scripts]`: 명령 연결
 `uv_build`: 패키지 빌드·설치, scripts 변경 뒤 `uv sync`

@@ -19,7 +19,7 @@ python main.py
 | [Android 클라이언트 API](android/README.md) | `WlenoClient` 사용법 |
 | [RoomControl 연결 실습](../../android_programming/iot_sim/lab.md) | 주소 입력과 연결 점검 |
 | [HTTP 실습 예제](examples/README.md) | 연결 확인부터 LED·센서·입력 제어까지 실행하는 `.http` 요청 |
-| [AI 제어 도구](../bleuno-control/README.md) | TCP 명령 실행과 상태 검증 |
+| [Python 제어 API](control/README.md) | `wleno.control`의 소스, TCP 명령 실행과 상태 검증 |
 
 ## 1. 시뮬레이터가 대신하는 것
 
@@ -228,10 +228,10 @@ python main.py --no-window --no-tcp --no-udp
 
 ## 개발 검증
 
-`tools/wleno`에서 다음 명령으로 상태 전이, 프로토콜, 통신과 앱 통합 테스트를 실행한다.
+저장소 루트에서 다음 명령으로 시뮬레이터와 제어 API의 테스트를 함께 실행한다.
 
 ```powershell
-python -m unittest discover -s tests -v
+python -B -m unittest discover -s tools/wleno/tests -v
 ```
 
 실제 Tk 창을 사용하는 테스트는 디스플레이와 해당 Python의 Tkinter·Tcl/Tk가 있어야 수행한다. 실행 검증 환경은 Windows이며 macOS·Linux는 아직 검증하지 않았다.

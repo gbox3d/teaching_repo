@@ -28,11 +28,11 @@ uv run wleno --bind 127.0.0.1
 
 ## 공용 코드와 평가 자료
 
-각 예제는 `wleno.control`에서 필요한 공용 API를 직접 import한다. `Board`는 연결·제어·상태 읽기, `chat`은 반복 입력, `load_cases`는 고정 평가셋 로드를 담당한다. 주차 [shared](src/shared/__init__.py)에는 모델 이름과 `predict()`만 둔다. 모델 호출은 `wleno.control.models.ollama_predict`, 평가는 `wleno.control.evaluation.evaluate`에서 읽는다. 각 예제끼리 직접 import하지 않는다. 제어 코드의 원본은 [공용 제어 라이브러리](../../../../tools/bleuno-control/src/bleuno_control/__init__.py)에 있다.
+[ex02의 main()](src/ex02_tools/__init__.py)은 문장을 입력받고, Ollama가 반환한 `tool_calls`를 출력한 뒤 보드에서 실행한다. [shared](src/shared/__init__.py)의 `ask_ollama()`에서 모델에 보내는 `messages`와 `tools`를, `board_calls()`에서 함수 이름과 인자를 꺼내는 코드를 볼 수 있다. ex03의 `predict()`도 두 함수를 사용하므로 같은 요청 방식을 고정 문항에 적용한다. `from wleno.control import Board, http_json`의 원본은 [tools/wleno/control/__init__.py](../../../../tools/wleno/control/__init__.py)에 있다. 문항별 판정은 [ex03의 run_case()](src/ex03_check/__init__.py), 전체 결과 집계는 [report.py의 summarize()](src/ex03_check/report.py)에서 읽는다.
 
 새 프로젝트에 패키지만 설치할 때는 `uv add wleno`를 사용한다. 프로젝트 생성부터 실행까지는 [패키지 설치 안내](../distribution/README.md#새-프로젝트에서-패키지만-설치)를 따른다.
 
-공용 [control_cases.json](../../../../tools/bleuno-control/src/bleuno_control/data/control_cases.json)은 한글 8·영어 8, 호출 10·무호출 6의 16문항이다. 예열 1회는 집계에서 제외한다. 문항마다 LED를 `[0, 64, 128, 255]`로 복원하며 모델 추론 시간과 준비 시간을 분리한다. 지표 정의는 [실습지](../lab.md#고정-평가셋과-측정-기준)를 따른다.
+공용 [control_cases.json](../../../../tools/wleno/control/data/control_cases.json)은 한글 8·영어 8, 호출 10·무호출 6의 16문항이다. 예열 1회는 집계에서 제외한다. 문항마다 LED를 `[0, 64, 128, 255]`로 복원하며 모델 추론 시간과 준비 시간을 분리한다. 지표 정의는 [실습지](../lab.md#고정-평가셋과-측정-기준)를 따른다.
 
 ex02는 사용자가 입력한 문장을 모델에 보낸다. ex03은 파일의 `query`만 모델에 보내고 `calls`는 채점할 정답으로 보관한다. 예를 들어 `query`가 `0번 LED를 켜 주세요`이면 기대 호출은 `[{"name": "turn_on", "arguments": {"index": 0}}]`이다. 정답 호출을 모델 입력에 포함하지 않는다.
 

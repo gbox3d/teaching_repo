@@ -24,16 +24,16 @@
 
 Python 3.12와 uv를 사용한다. 수업 전 강의자가 엔진, 기본 `.cact`, 학습용 기본 체크포인트, 의존성을 준비한다. 최초 엔진·모델·체크포인트 다운로드와 환경 준비는 수업 전에 마친다. 의존성은 `cactus-compute[train]==4.2.0`이며 공식 cactus 학습·내보내기 컴포넌트를 사용한다. Metal·CUDA 선택은 강의자가 확인한 환경에 맞춘다. Mac arm64 CPU 실측은 아래 표에서 확인한다. 수업 전 자신의 환경에서 실행을 점검한다.
 
-처음 받는 경우 개인 작업 위치에서 저장소 전체를 clone한다. 이미 clone했다면 기존 작업을 보존하고 그 저장소를 사용한다.
+교재 예제를 처음 받는 경우 개인 작업 위치에서 저장소를 clone한다. 이미 clone했다면 기존 작업을 보존하고 그 저장소를 사용한다.
 
 ```powershell
 git clone https://github.com/gbox3d/teaching_repo.git
 Set-Location teaching_repo/open_source_ai/weeks/week12_control_lora/examples
-uv sync
+uv sync --locked
 uv run ex01
 ```
 
-`tools/bleuno-control`의 `src/bleuno_control`을 로컬 의존성으로 사용하므로 `examples/`만 복사하면 안 된다. 세 교시는 같은 `examples/` 프로젝트에서 이어 간다. `period1`~`period3`은 읽을 소스와 실행 순서를 알려 주는 문서 폴더다.
+`uv sync --locked`는 PyPI의 `wleno[train]==0.1.0`과 학습 의존성을 설치한다. 세 교시는 같은 `examples/` 프로젝트에서 이어 간다. `period1`~`period3`은 읽을 소스와 실행 순서를 알려 주는 문서 폴더다.
 
 대화에서는 한 명령을 입력하고 호출 제안을 읽은 뒤 다음 명령을 입력한다. 빈 입력은 건너뛰고 `/bye`로 종료한다. 입력창이 반복되는 것과 앞 대화를 기억하는 것은 다르다. 문맥 유지에는 이력 전달이 필요하다. 이번 주 제공 예제는 모델을 재사용하되 입력마다 이력을 초기화하므로 각 명령을 독립적으로 해석한다.
 

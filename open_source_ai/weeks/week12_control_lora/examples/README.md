@@ -2,18 +2,18 @@
 
 주차 `examples/`의 uv 프로젝트 하나를 세 교시가 함께 사용한다. `period1`~`period3`에는 실행 순서 안내만 둔다. 코드·학습 데이터·설정·산출물을 교시마다 복사하거나 새 프로젝트로 나누지 않는다.
 
-## 전체 저장소에서 실행
+## 주차 예제 실행
 
 Python 3.12를 사용한다. 처음 받는 경우 개인 작업 위치에서 다음을 실행한다. 이미 clone했다면 기존 저장소의 같은 위치로 이동한다.
 
 ```powershell
 git clone https://github.com/gbox3d/teaching_repo.git
 Set-Location teaching_repo/open_source_ai/weeks/week12_control_lora/examples
-uv sync
+uv sync --locked
 uv run ex01
 ```
 
-`tools/bleuno-control`의 `src/bleuno_control` 로컬 의존성 때문에 `examples/`만 복사하면 안 된다. 엔진·기본 추론 모델·학습용 체크포인트·학습 의존성은 수업 전에 준비한다. 수업의 의존성은 `cactus-compute[train]==4.2.0`이다. Metal·CUDA 등 다른 환경은 수업 전에 준비·점검한다. Mac arm64 CPU 실측은 [주차 안내](../README.md)에서 확인한다.
+`uv sync --locked`는 PyPI의 `wleno[train]==0.1.0`을 설치한다. 엔진·기본 추론 모델·학습용 체크포인트·학습 의존성은 수업 전에 준비한다. 학습 엔진은 `cactus-compute[train]==4.2.0`이다. Metal·CUDA 등 다른 환경은 수업 전에 준비·점검한다. Mac arm64 CPU 실측은 [주차 안내](../README.md)에서 확인한다.
 
 ## 교시별 명령과 결과
 

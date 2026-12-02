@@ -11,8 +11,7 @@
 | `android_programming/` | 모바일프로그래밍 15주, 옛 11~15주 보존 특강(`specials/legacy_week11~15_*`), 특강용 BLE 자료(`bleuno/`) | [android_programming/AGENTS.md](android_programming/AGENTS.md) |
 | `web_programming/` | 웹프로그래밍 15주, 특강 7개, 공용 자산(`shared/`), 수업 도구(`tools/`), 로컬 개편 기록(`reviews/`, Git 제외) | [web_programming/AGENTS.md](web_programming/AGENTS.md) |
 | `open_source_ai/` | 오픈소스 AI 응용 15주, 특강(`specials/`) | [open_source_ai/AGENTS.md](open_source_ai/AGENTS.md) |
-| `tools/wleno/` | LAN 시뮬레이터 WlEno와 Android AAR Gradle 프로젝트(`android/`). Android 11~15주와 오픈소스 AI 10~13주가 함께 쓴다 | Android 지침과 오픈소스 AI 지침 둘 다 |
-| `tools/bleuno-control/` | WlEno를 TCP로 제어·평가하는 Python 패키지(uv 프로젝트). 오픈소스 AI 10~13주가 쓴다 | 오픈소스 AI 지침(Android 지침도 범위에 넣는다) |
+| `tools/wleno/` | LAN 시뮬레이터, Python 제어 API(`control/`), Android AAR Gradle 프로젝트(`android/`). Android 11~15주와 오픈소스 AI 10~13주가 함께 쓴다 | Android 지침과 오픈소스 AI 지침 둘 다 |
 | `tools/github-classroom-pc-reset/` | 실습실 PC의 GitHub 로그인 정리 도구(모든 과목) | 폴더 `README.md` |
 | `site/`, `scripts/`, `package.json` | 도서관 원본(`catalog.json`, HTML·CSS·JS)과 빌드·검사 스크립트 | 이 파일의 [사이트 빌드와 검증](#사이트-빌드와-검증) |
 | `README.md`, `environment_baseline_template.md`, `ta_lab_setup_guide.md`, `_shared/` | 교재 색인과 공용 교재·학교 자료의 경계, 학기별 환경 기준표 양식, 조교 공통 설치 목록, 과목 공통 자산 승격 기준 | 이 파일 |
@@ -24,7 +23,7 @@
 ## 읽는 순서
 
 1. 이 파일
-2. 과목 폴더 안의 일을 맡으면 그 과목의 `AGENTS.md`. 공용 도구(`tools/wleno`, `tools/bleuno-control`)를 맡으면 Android와 오픈소스 AI 지침을 둘 다 읽는다.
+2. 과목 폴더 안의 일을 맡으면 그 과목의 `AGENTS.md`. 공용 도구 `tools/wleno`를 맡으면 Android와 오픈소스 AI 지침을 둘 다 읽는다.
 3. [_forAI/README.md](_forAI/README.md)의 순서대로 `inventory.md` → `memo.md` → `dev_log.md`(최근 항목) → `plan.md`
 4. 맡은 주차·특강·도구의 `README.md`
 
@@ -45,6 +44,7 @@ git grep -nIE --untracked '[A-Za-z]:[\\/](Users|works)|/(Users|home)/[A-Za-z]' -
 
 ## 공통 작성 규칙
 
+- 교재 구조는 수업 목표와 학생이 직접 읽고 실행할 코드를 기준으로 정한다. 수업 내용을 바꾸면 관련 예제·실습지·슬라이드를 함께 갱신한다. 이전 교재와의 호환은 사용자가 요구할 때 유지한다.
 - 모든 덱은 `slides.md`(한국어)와 `slides_en.md`(영어)를 같은 폴더에 둔다. 장 구분 `---`의 수와 순서, 코드 블록 수가 같아야 한다. 한쪽을 고치면 다른 쪽도 같은 작업에서 고친다.
 - 한국어 문서(README, walkthrough, lab, `_forAI`, 보고서)는 `korean-copy-style` 문서 규칙을 따른다. 해라체로 쓰고, 질문형 제목과 꾸밈말을 쓰지 않는다. 슬라이드 말투는 덱마다 다르므로 과목 지침과 그 덱의 기존 말투를 따른다. 검사기가 있는 환경이면 바꾼 문서에 돌린다.
 - 줄바꿈은 LF, 인코딩은 BOM 없는 UTF-8이다(`.gitattributes`의 `* text=auto eol=lf`). 작업 트리의 줄바꿈은 `git ls-files --eol -- <경로>`(추적 파일)와 `git ls-files --eol -o --exclude-standard -- <경로>`(새 파일)로 본다. 바꾸거나 만든 파일에 `w/crlf`·`w/mixed`가 없어야 한다.
@@ -75,14 +75,14 @@ npm test        # npm run check + scripts/deck-fit.test.mjs + npm run test:labs
 - 덱을 더하거나 이름을 바꾸면 `catalog.json`의 `chapters`. 이름을 바꾸면 옛 id를 `formerIds`에 남겨 옛 주소를 새 덱으로 넘긴다. `sourcePath`는 세 과목 모두 `weeks/`와 `specials/`를 이미 매핑하므로 새 폴더 종류를 만들 때만 고친다.
 - 웹 주차나 특강의 수를 바꾸면 `check-site.mjs`의 `checkCourseCatalog`에 고정된 웹 목차 기대값(주차 15개, 특강 7개). 이 검사는 `type`이 `week`인 덱이 목록 순서대로 `N주차`·`Week N` 라벨을 가졌는지도 본다.
 
-공용 도구(`tools/wleno`, `tools/bleuno-control`)와 과목 예제의 시험 명령은 과목 지침의 검증 절에 있다. 링크·앵커를 자동으로 검사하는 것은 빌드된 덱 HTML뿐이다. README·lab·walkthrough의 상대 링크와 `#앵커`는 바꾼 곳을 직접 확인한다.
+공용 도구 `tools/wleno`와 과목 예제의 시험 명령은 과목 지침의 검증 절에 있다. 링크·앵커를 자동으로 검사하는 것은 빌드된 덱 HTML뿐이다. README·lab·walkthrough의 상대 링크와 `#앵커`는 바꾼 곳을 직접 확인한다.
 
 ## 하지 말 것
 
 - 사용자가 요청하지 않은 commit, push, 브랜치 변경, stash, reset, checkout, restore를 하지 않는다.
 - 다른 세션이나 에이전트가 만든 커밋 안 된 변경을 되돌리거나 덮어쓰지 않는다. 작업을 시작할 때 `git status --porcelain` 결과를 저장소 밖에 저장하고, 끝낼 때 다시 비교해 맡은 파일만 바뀌었는지 본다.
 - 사용자가 요청하지 않으면 `_forAI/` 문서를 고치지 않는다. 대신 보고에 dev_log·plan·memo·inventory에 넣을 초안을 붙인다.
-- 공용 도구(`tools/wleno`, `tools/bleuno-control`)의 명령·응답·상태 규칙·모델 프롬프트를 한 과목 문서만 맞춰 바꾸지 않는다. Android 11~15주와 오픈소스 AI 10~13주 문서, 측정 기록을 같이 본다.
+- 공용 도구 `tools/wleno`의 명령·응답·상태 규칙·모델 프롬프트를 바꾸면 Android 11~15주와 오픈소스 AI 10~13주 문서, 측정 기록을 같이 본다.
 - 산출물을 커밋하지 않는다. `dist/`, `node_modules/`, `.venv/`, `__pycache__/`, `build/`(웹 예제 안의 `build/` 폴더는 예외), 실제 `.env`, `config.js`·`config.json`은 루트 `.gitignore`가 제외한다. Android `local.properties`는 `tools/wleno/android/.gitignore`만 제외하므로 다른 곳에서 만들었으면 커밋 전에 직접 뺀다.
 - 검증하면서 저장소에 흔적을 남기지 않는다. Python 시험은 `python -B`로, uv 검증은 `uv run --frozen`으로 돌린다. 임시 스크립트와 캡처는 저장소 밖에 둔다(웹 빌드는 `examples/` 아래의 추적 안 된 파일도 사이트로 복사한다).
 

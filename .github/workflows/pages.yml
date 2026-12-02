@@ -34,6 +34,15 @@ jobs:
       - name: Check generated site
         run: npm test
 
+      - name: Set up uv for the student lab
+        uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: "0.11.24"
+          enable-cache: false
+
+      - name: Build the week 10 student ZIP from this revision
+        run: python3 open_source_ai/weeks/week10_simulator_control/distribution/build.py --out-dir dist/open_source_ai/downloads
+
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
         with:

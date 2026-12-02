@@ -1,10 +1,10 @@
 # 11주차 따라하기
 
-[실습지](lab.md)의 준비를 마친 뒤 전체 clone 안의 `open_source_ai/weeks/week11_tiny_tool_calling/examples`에서 실행한다. Python 3.12, `cactus-compute==4.2.0`, Ollama의 `qwen3.5:2b`를 사용한다.
+[실습지](lab.md)의 준비를 마친 뒤 `open_source_ai/weeks/week11_tiny_tool_calling/examples`에서 실행한다. Python 3.12, `cactus-compute==4.2.0`, Ollama의 `qwen3.5:2b`를 사용한다.
 
 ## 준비 확인
 
-저장소 루트의 터미널 A에서 `python tools/wleno/main.py --bind 127.0.0.1`을 실행한다. 창 없는 검증에는 `--no-window`를 추가한다. 터미널 B는 주차 `examples/`에서 `uv sync`를 실행한다. 모델·패키지 최초 준비는 비교 측정 전에 마친다.
+주차 `examples/`에서 `uv sync --locked`를 실행한다. 터미널 A에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 켜고, 같은 폴더에서 터미널 B를 연다. 창 없는 검증에는 `--no-window`를 추가한다. 모델·패키지 최초 준비는 비교 측정 전에 마친다.
 
 ## 1교시 · Needle 명령 입력
 
@@ -30,7 +30,7 @@ Kev는 공식 카드로 영어 선택지 판단이라는 목적을 확인한다.
 
 | 증상 | 확인 순서 |
 |---|---|
-| 라이브러리 경로 오류 | 전체 clone 여부, source 상대 path, `uv sync` |
+| `wleno` 모듈을 찾을 수 없음 | 주차 `examples/`에서 `uv sync --locked` 후 `uv run ex01` 재실행 |
 | Needle 준비 실패 | Python·패키지 버전, 실행 환경 지원과 최초 다운로드 상태 |
 | 호출 목록이 비어 있음 | 요청을 수행할 도구가 있는지, 거부 문항인지, 실제 반환 내용 |
 | LED 상태가 예상과 다름 | 인수 검증, 연결·해제, 문항 초기 상태, `GET /state` |

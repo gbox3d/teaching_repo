@@ -4,12 +4,12 @@
 
 ## 시작 전 준비
 
-저장소 전체를 clone하고 Python 3.12·uv를 사용한다. 엔진, 기본 모델, 학습용 기본 체크포인트와 의존성은 수업 전에 준비한다. 주차 `examples/`만 복사하면 `tools/bleuno-control`의 `src/bleuno_control` 로컬 의존성을 찾을 수 없다.
+Python 3.12와 uv를 사용하고 엔진, 기본 모델, 학습용 기본 체크포인트와 의존성은 수업 전에 준비한다. 주차 `examples/`의 `uv sync --locked`가 PyPI에서 `wleno[train]==0.1.0`을 설치한다.
 
 ```powershell
 git clone https://github.com/gbox3d/teaching_repo.git
 Set-Location teaching_repo/open_source_ai/weeks/week12_control_lora/examples
-uv sync
+uv sync --locked
 ```
 
 이미 clone했다면 다시 만들지 않고 해당 `examples/`로 이동한다. 세 명령 모두 이 위치에서 실행한다. `period1`~`period3`으로 이동해 별도 환경을 만들지 않는다. 의존성은 `cactus-compute[train]==4.2.0`이며 Metal·CUDA 선택은 강의자가 확인한 환경을 따른다. Mac arm64 CPU 실측은 [주차 안내](README.md)에서 확인한다.
@@ -107,7 +107,7 @@ uv run ex03
 | 증상 | 다음 확인 |
 |---|---|
 | 명령을 찾을 수 없음 | 주차 `examples/`인지, `[project.scripts]`가 있는지, 수정 뒤 `uv sync`를 했는지 확인 |
-| 로컬 의존성 경로 없음 | 저장소 전체를 clone했는지, `tools/bleuno-control/src/bleuno_control`이 있는지 확인 |
+| `wleno` 모듈을 찾을 수 없음 | 주차 `examples/`에서 `uv sync --locked` 후 `uv run ex01` 재실행 |
 | 모델·엔진 다운로드 요청 | 수업 전 준비 상태를 확인하고 다운로드 시간을 학습 시간으로 기록하지 않음 |
 | 데이터 읽기 실패 | 실제 데이터 경로, JSONL 한 줄 구조와 인자 타입 확인 |
 | 학습 중 메모리·JAX 오류 | 실제 백엔드·상수·오류를 남기고 강의자가 검증한 환경과 대조 |
