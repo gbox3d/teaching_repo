@@ -28,7 +28,7 @@ uv run wleno --bind 127.0.0.1
 
 ## 공용 코드와 평가 자료
 
-[ex02의 main()](src/ex02_tools/__init__.py)은 문장을 입력받고, Ollama가 반환한 `tool_calls`를 출력한 뒤 보드에서 실행한다. [shared](src/shared/__init__.py)의 `ask_ollama()`에서 모델에 보내는 `messages`와 `tools`를, `board_calls()`에서 함수 이름과 인자를 꺼내는 코드를 볼 수 있다. ex03의 `predict()`도 두 함수를 사용하므로 같은 요청 방식을 고정 문항에 적용한다. `from wleno.control import Board, http_json`의 원본은 [tools/wleno/control/__init__.py](../../../../tools/wleno/control/__init__.py)에 있다. 문항별 판정은 [ex03의 run_case()](src/ex03_check/__init__.py), 전체 결과 집계는 [report.py의 summarize()](src/ex03_check/report.py)에서 읽는다.
+[ex02의 main()](src/ex02_tools/__init__.py)은 문장을 입력받고, Ollama가 반환한 `tool_calls`를 출력한 뒤 보드에서 실행한다. [shared](src/shared/__init__.py)의 `ask_ollama()`에서 모델에 보내는 `messages`와 `tools`를, `board_calls()`에서 함수 이름과 인자를 꺼내는 코드를 볼 수 있다. ex03이 호출하는 shared의 `predict()`도 두 함수를 사용하므로 같은 요청 방식을 고정 문항에 적용한다. `from wleno.control import Board, http_json`의 원본은 [tools/wleno/control/__init__.py](../../../../tools/wleno/control/__init__.py)에 있다. 문항별 판정은 [ex03의 run_case()](src/ex03_check/__init__.py), 전체 결과 집계는 [report.py의 summarize()](src/ex03_check/report.py)에서 읽는다.
 
 새 프로젝트에 패키지만 설치할 때는 `uv add wleno`를 사용한다. 프로젝트 생성부터 실행까지는 [패키지 설치 안내](../distribution/README.md#새-프로젝트에서-패키지만-설치)를 따른다.
 

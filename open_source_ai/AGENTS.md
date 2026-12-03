@@ -97,11 +97,11 @@ open_source_ai/
 
 | 바꾼 것 | 같이 고칠 곳 |
 |---|---|
-| 예제 코드, 실행 명령, 입력 방식 | 주차 `README.md`, `examples/README.md`, `examples/periodN/README.md`, `lab.md`, `walkthrough.md`의 코드·명령 인용, `slides.md`·`slides_en.md` |
+| 예제 코드, 실행 명령, 입력 방식 | 주차 `README.md`, `examples/README.md`, `examples/periodN/README.md`, `lab.md`, `walkthrough.md`의 코드·명령 인용, `slides.md`·`slides_en.md`. 10주차는 학생용 ZIP에 들어가는 `distribution/README.md`의 명령·파일 표와 `distribution/build.py`가 묶는 파일 목록도 맞춘다 |
 | `slides.md` 내용 | `slides_en.md`를 같은 장 수로 맞춘다. 비공개 대본의 구간 제목·분 범위도 바뀐다 |
 | 슬라이드 장 수 | `scripts/render-site.mjs`의 `EXPECTED_SLIDES`, `scripts/check-site.mjs`의 `EXPECTED_SLIDES`와 `EXPECTED["open-source-ai"].slides`, `site/catalog.json` 과목 `summary` |
 | 덱 추가·삭제·이름 변경 | `site/catalog.json`의 chapters와 `formerIds`, 두 스크립트의 `EXPECTED_DECKS`와 과목 `decks` |
-| 시뮬레이터 실행 명령 | 10주차 6개 파일(README, `examples/README.md`, lab, walkthrough, slides 한영), 11주차 4개 파일(README, `examples/README.md`, lab, walkthrough), 12주차 `examples/period1/README.md`. `git grep -n "wleno/main.py" -- open_source_ai`로 찾는다 |
+| 시뮬레이터 실행 명령 | 10주차 7개 파일(README, `distribution/README.md`, `examples/README.md`, lab, walkthrough, slides 한영), 11주차 4개 파일(README, `examples/README.md`, lab, walkthrough), 12주차 `examples/period1/README.md`, 13주차 walkthrough. `git grep -n "uv run wleno" -- open_source_ai`로 찾는다 |
 | `tools/wleno/control/`의 함수·검증·평가·학습, `tools.json`, `control_cases.json` | 10~13주차 문서와 `src/shared`, `materials_plan.md` 10절, `weeks/README.md` 기본값 표, `ta_setup_guide.md` 10~13주차 표 |
 | `tools/wleno`의 명령·응답·포트 | Android 11~15주차(`android_programming/iot_sim/lab.md`, `tools/wleno/android/`)도 같은 시뮬레이터를 쓴다. 혼자 바꾸지 않고 Android 담당 작업과 맞춘다 |
 | 생성 모델 기본값 | 기본값이 둘로 갈려 있다. 4~7·9~11·14주차와 특강 `chatbot_rag_finetune`의 `rag_bot`은 `qwen3.5:2b`, 1~3주차와 8주차 `period3/config.py`·두 `broken_project/report.py`·두 `make_broken_repo.ps1`은 초판 흐름의 `qwen3:8b`다(8주차 README·lab·slides는 `qwen3.5:2b`). 바꿀 때 같이 볼 곳: 각 주차 예제 상수, 5·6·9주차 `src/shared`와 8주차의 `OLLAMA_MODEL` 기본값, 4주차 `examples/period3/Modelfile`, 14주차 `examples/tests/test_evaluation.py`의 모델 이름 단언, `tools/wleno/control/models.py` 기본 인수, `weeks/README.md` 기본값 표, `ta_setup_guide.md`. 찾기: `git grep -n --untracked -e "qwen3.5:2b" -e "qwen3:8b" -- open_source_ai ':!open_source_ai/specials/project_delivery'` |
