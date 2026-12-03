@@ -19,8 +19,8 @@ def build(out_dir):
     files = {name: examples / name for name in (".python-version", "pyproject.toml", "uv.lock")}
     files["README.md"] = WEEK / "distribution" / "README.md"
     files["LICENSE"] = WEEK.parents[2] / "LICENSE"
-    request_file = "src/ex02_tools/ollama.http"
-    files[request_file] = examples / request_file
+    for name in ("src/ex02_tools/ollama.http", "src/ex02_tools/.env.sample"):
+        files[name] = examples / name
     for path in (examples / "src").rglob("*.py"):
         files[path.relative_to(examples).as_posix()] = path
 

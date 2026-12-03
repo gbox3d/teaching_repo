@@ -18,7 +18,7 @@ footer: "Python functions and Ollama tool calls"
 Manual commands and natural language use different forms.
 The LED action and validation rules stay the same.
 
-Shared control functions let us change the input method.
+Both examples use the same rules for LED indices and brightness.
 We begin with direct Python control.
 
 ---
@@ -107,9 +107,10 @@ Lab: 30 minutes. Break: 10 minutes.
 
 ## 0–3 min · Natural language and call proposals
 
-“Turn on LED 0.”
+Copy `.env.sample` to `.env` in `src/ex02_tools/`.
+Check `WLENO_HTTP_PORT=8081`. The user asks “Turn on LED 0.”
 
-The model proposes `turn_on` with `index=0`.
+The model proposes `turn_on` with `index=0` and `port=8081`.
 Python validates the arguments and executes an allowed function.
 Then it reads the actual state.
 
@@ -123,37 +124,34 @@ Read the body that `ask_ollama()` sends in `src/shared/__init__.py`.
 
 | `POST /api/chat` field | What the model receives |
 |---|---|
-| `messages` | Control rules and the current request |
+| `messages` | Control rules and port in `system`, LED or sensor request in `user` |
 | `tools` | Names, descriptions, and schemas for four functions |
 
-`turn_on` takes an integer `index` from 0 to 3. The sensor tool is read-only.
+`turn_on` takes an LED `index` from 0 to 3 and a WlEno HTTP `port`.
+The system message and `port` enum both use the port from `.env`.
 
 ---
 
 ## 6–9 min · Read Ollama’s tool calls
 
-Run `uv run ex02` and enter `Turn on LED 0.`.
+Start WlEno with `--http 8081`. Run `uv run ex02` and enter “Turn on LED 0.”
 
-```python
-message = ask_ollama(question, tools=TOOLS)
-tool_calls = message.get("tool_calls", [])
-calls = board_calls(tool_calls)
+```json
+{"name":"turn_on","arguments":{"index":0,"port":8081}}
 ```
 
-Find `function.name` and `function.arguments` in the printed `tool_calls`.
-Expect `turn_on` and `{"index": 0}`.
+Compare the expected proposal above with `function` in the printed `tool_calls`.
+Start the runner with `uv run ex02 --serve` for the [REST Client exercise](examples/period2/README.md).
 
 ---
 
 ## 9–12 min · Validation before execution
 
-`board.execute(calls)` checks the entire list first.
-It checks function names, required and extra arguments, types, and ranges.
+`execute_tools()` checks every call’s name, arguments, and port against the startup configuration.
 
-After validation, `turn_on` with `index=0` sends `on 0` over TCP.
-`응답:` is the simulator reply. `LED:` shows brightness read by `board.state()`.
-
-An empty list skips the command. The program still reads the LEDs.
+After validation, it sends `POST /leds` to `127.0.0.1:8081`.
+The body `{"indices":[0],"brightness":255}` turns on LED 0.
+One REST Client chat request returns the proposal and the resulting brightness in `state.leds`.
 
 ---
 
@@ -177,15 +175,15 @@ Repeated input and retained conversation are different.
 Distinguish “Turn it off” from “Turn off LED 0.”
 Evaluation items do not rely on earlier conversation.
 
-Device connection state and model history are separate.
+Each request uses the port from the same startup configuration.
 
 ---
 
 ## 18–20 min · Period 2 lab
 
-Enter requests in `uv run ex02`.
+In `uv run ex02`, enter “Turn on LED 0.” and then “Turn off LED 0.”
 
-Compare valid, out-of-range, and unsupported requests.
+Check that brightness changes from 255 to 0. Compare out-of-range and unsupported requests.
 Record actual responses to Korean and English inputs.
 Separate success text from state agreement.
 
@@ -212,7 +210,8 @@ The loop in `main()` sends each of the 16 cases to `run_case(board, case)`.
 }
 ```
 
-Only `query` goes to the model. Compare its proposal with the answer in `calls`.
+Restart WlEno on its default ports. Evaluation uses the shared tools without `port`.
+Only `query` goes to the model. Use `calls` to score its proposal.
 
 ---
 
@@ -256,7 +255,7 @@ The six no-call cases expect `[]`. A proposed call counts as a false call
 even if Python blocks its execution.
 
 Read the proposal and the reason for any error in the `ex03` output.
-Enter the same sentence in `uv run ex02` to see which tool the model picks again.
+Set `.env` to the current port (8080), then try the same request in `uv run ex02`.
 Cases with errors still count toward the total of 16.
 
 ---
@@ -266,7 +265,7 @@ Cases with errors still count toward the total of 16.
 Run the same 16 cases twice.
 Record accuracy metrics and inference median/p95 separately.
 
-Reproduce one failure in `ex02`.
+Enter the same request in `ex02` and compare the function and arguments in both proposals.
 If all pass, explain one case's call and state evidence.
 
 Lab: 30 minutes. Break: 10 minutes.

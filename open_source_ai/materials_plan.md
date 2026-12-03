@@ -204,12 +204,15 @@ open_source_ai/
 대상은 [`tools/wleno`](../tools/wleno/README.md)이다.
 자연어 요청을 `turn_on(index)`, `turn_off(index)`, `set_brightness(index, value)`,
 `read_environment()` 같은 짧은 함수로 연결한다. 이 함수들은 공용 제어 코드에 구현했다.
-실제 시뮬레이터 명령은 TCP의 `on`, `off`, `pwm`, `dht11`이다.
+`Board`를 쓰는 예제의 시뮬레이터 명령은 TCP의 `on`, `off`, `pwm`, `dht11`이다.
 
-LED 제어는 TCP 연결을 유지한 채 실행한다. 연결·해제는 LED 상태를 유지하며
+`Board`는 TCP 연결을 유지한 채 LED를 제어한다. 연결·해제는 LED 상태를 유지하며
 함수 호출마다 새 연결을 만들지 않는다. HTTP `GET /state`는 결과 확인에,
 `POST /set`은 평가할 온습도 조건을 만드는 데 쓴다.
 센서 값을 바꾸는 평가 도구와 모델에 제공할 제어 함수를 구분한다.
+
+10주차 2교시는 `.env`에 지정한 WlEno HTTP 포트를 시스템 메시지로 전달한다.
+Python은 모델이 반환한 `port`와 도구 인자를 검증한 뒤 같은 포트의 `POST /leds`와 `GET /state`를 사용한다.
 
 LED 번호 0~3과 밝기 0~255를 함수에서 검사하고, 등록된 함수만 실행한다.
 WlEno는 범위 밖 LED 번호를 오류로 거부한다. 유효한 명령의 `ok` 응답은 요청 수락을 뜻하므로

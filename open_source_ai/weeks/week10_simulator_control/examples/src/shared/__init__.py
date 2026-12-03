@@ -12,12 +12,12 @@ SYSTEM_PROMPT = (
 )
 
 
-def ask_ollama(question, *, tools):
+def ask_ollama(question, *, tools, system_prompt=SYSTEM_PROMPT):
     """현재 문장과 도구의 이름·설명·인자 명세를 POST /api/chat으로 보낸다."""
     request = {
         "model": MODEL,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": question},
         ],
         "tools": [{"type": "function", "function": tool} for tool in tools],
@@ -39,6 +39,6 @@ def board_calls(tool_calls):
 
 
 def predict(question):
-    """ex03은 ex02와 같은 요청으로 얻은 호출 목록을 정답과 비교한다."""
+    """ex03은 고정 평가셋의 도구 명세로 얻은 호출 목록을 정답과 비교한다."""
     message = ask_ollama(question, tools=TOOLS)
     return board_calls(message.get("tool_calls", []))

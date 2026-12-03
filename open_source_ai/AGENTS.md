@@ -47,7 +47,7 @@ open_source_ai/
 - 10~13주차는 `uv sync --locked`로 PyPI의 `wleno`와 주차별 의존성을 설치한다. 10주차 저장소 예제와 학생용 ZIP은 같은 `pyproject.toml`과 `uv.lock`을 쓴다. 실습 ZIP에는 예제 소스·설정·안내를 넣는다. 13주차는 12주차 `examples/models/`의 학습 결과를 읽는다.
 - 10주차 학생용 ZIP은 주차 폴더에서 `uv run --python 3.12 python distribution/build.py --out-dir dist`로 만든다. `wleno` 패키지 자체의 새 버전을 게시할 때는 저장소 루트에서 `uv build tools --out-dir dist`로 wheel과 소스 배포판을 만든다.
 - 특강 `chatbot_rag_finetune`은 uv 프로젝트가 둘이다. `examples/`(명령 `ex04`~`ex07`)는 14주차 예제 프로젝트를 `[tool.uv.sources]`의 상대 경로로 설치하고, `finetune/`(명령 `prepare`·`ft01`·`ft02`)은 7주차와 같은 torch·transformers·peft 버전을 쓴다. `ex06`의 학습 예시는 특강 루트의 `outputs/sft/`에 생기고, 학습·변환 산출물과 `finetune/tools/llama.cpp/`는 특강 루트의 `.gitignore`로 막는다.
-- 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행하고 `from wleno.control import Board`로 연결한다. 기본 TCP 포트는 8266, HTTP 포트는 8080이다. 창을 쓰려면 Tkinter가 필요하다.
+- 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행한다. `Board`의 기본 포트는 명령용 TCP 8266과 상태 조회용 HTTP 8080이다. 10주차 2교시는 WlEno HTTP API로 도구를 실행한다. `src/ex02_tools/.env.sample`을 같은 폴더의 `.env`로 복사하고 `WLENO_HTTP_PORT`를 시뮬레이터의 `--http` 값에 맞춘다. Python과 REST Client는 이 포트를 시스템 메시지로 전달한다. 10주차 REST Client는 `uv run ex02 --serve`로 실행한 로컬 실행기(기본 8765)에 채팅 요청을 보내고 `state.leds`로 실행 결과를 확인한다. 창을 쓰려면 Tkinter가 필요하다.
 
 주차 폴더 이름 `weekNN_<영문 주제>`가 콘텐츠 ID다. `site/catalog.json`의 chapter `id`와 비공개 대본·해답 폴더도 같은 이름을 쓴다. 이름을 바꾸면 catalog의 `formerIds`에 옛 이름을 넣어 옛 슬라이드 주소를 살린다(2026-11-13 10~15주차 폴더 이름 변경 사례).
 

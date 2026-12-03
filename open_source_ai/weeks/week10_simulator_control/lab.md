@@ -29,9 +29,9 @@ uv run wleno --bind 127.0.0.1
 
 창 없이 확인할 때만 `--no-window`를 추가한다. 시뮬레이터는 켜 둔다. 터미널 B도 같은 프로젝트 폴더에서 연다. 이후 세 교시의 `uv run ex01`~`uv run ex03`은 모두 터미널 B에서 실행한다. `period1`~`period3`로 이동하지 않는다.
 
-각 예제는 [wleno.control](../../../tools/wleno/control/__init__.py)에서 보드 제어 함수를 가져온다. `src/shared/__init__.py`에는 ex02와 ex03이 함께 쓰는 Ollama 요청과 도구 호출 변환 코드가 있다. ZIP과 checkout 모두 `pyproject.toml`의 `wleno==0.1.0`을 PyPI에서 설치하므로 첫 설치에는 인터넷 연결이 필요하다.
+`ex01`·`ex03`은 [wleno.control](../../../tools/wleno/control/__init__.py)의 `Board`를 사용한다. `ex02`에서는 [HTTP 도구](examples/src/ex02_tools/wleno_http.py)가 WlEno를 제어한다. 세 예제 모두 PyPI의 `wleno==0.1.0`을 설치하므로 첫 설치에는 인터넷 연결이 필요하다.
 
-브라우저에서 `http://127.0.0.1:8080/state`를 연다. TCP 8266은 명령을 보내는 연결이고 HTTP 8080은 상태를 읽는 주소다. 연결 직후의 `hello`와 중간 이벤트는 명령 응답에서 제외한다. TCP 연결을 새로 만들거나 끊어도 LED 상태는 유지된다. 제어 전후 상태를 확인한다.
+1교시에는 브라우저에서 `http://127.0.0.1:8080/state`를 연다. TCP 8266은 명령을 보내는 연결이고 HTTP 8080은 상태를 읽는 주소다. 연결 직후의 `hello`와 중간 이벤트는 명령 응답에서 제외한다. TCP 연결을 새로 만들거나 끊어도 LED 상태는 유지된다. 제어 전후 상태를 확인한다.
 
 ex01에는 Ollama가 필요 없다. ex02·ex03을 실행하기 전에 Ollama를 켜고 `ollama list`에서 `qwen3.5:2b`를 확인한다. 모델이 없을 때는 수업 전에 `ollama pull qwen3.5:2b`로 준비한다.
 
@@ -50,35 +50,41 @@ ex01에는 Ollama가 필요 없다. ex02·ex03을 실행하기 전에 Ollama를 
 4. 온습도 출력과 `/state`의 현재 값을 비교한다. 창의 센서 슬라이더를 움직였다면 다시 읽는다. 센서를 읽는 함수에는 값을 바꾸는 인수가 없다.
 5. 빈 줄 뒤에도 입력을 계속 받는지 확인하고 `/bye`로 끝낸다. 종료 전과 종료 뒤 LED 상태가 다른 이유를 적는다.
 
-기록 항목: 입력, 실행한 함수·인수, 응답, 실제 상태, 예상과 다른 점. 같은 제어 함수를 수동 입력과 모델 입력에서 재사용하면 검증 기준을 한곳에서 유지할 수 있다는 점을 자기 말로 설명한다.
+기록 항목: 입력, 실행한 함수·인수, 응답, 실제 상태, 예상과 다른 점. LED 번호와 밝기의 검증 기준을 자기 말로 설명한다.
 
 ## 2교시 실습 · Ollama 호출 제안
 
 | 실습 구간 | 활동 |
 |---|---|
-| 0–5분 | `uv run ex02` 실행, 도구 이름·인수 예상 |
+| 0–5분 | `.env` 준비, `uv run ex02` 실행, 도구 이름·인수 예상 |
 | 5–15분 | 자연어 명령을 반복 입력하고 호출 제안·상태 대조 |
 | 15–23분 | 범위 밖 입력과 없는 기능을 요청해 처리 확인 |
 | 23–30분 | 실패 한 건 재현 또는 성공 근거 설명 |
 
-먼저 [ex02의 입력 반복문](examples/src/ex02_tools/__init__.py)에서 `ask_ollama()`를 찾는다. [shared의 요청 본문](examples/src/shared/__init__.py)에서 Ollama에 보낼 문장(`messages`)과 함수 명세(`tools`)를 확인한다. 첫 입력 뒤 `tool_calls:`에 출력된 함수 이름과 인자를 기록하고, `응답:`과 `LED:`에서 보드가 수행한 동작을 확인한다.
+2교시를 처음 시작할 때 프로젝트 폴더에서 설정 파일을 만든다.
 
-다음 문장을 차례로 입력한다.
+```powershell
+Copy-Item src/ex02_tools/.env.sample src/ex02_tools/.env
+```
+
+`src/ex02_tools/.env`에서 `WLENO_HTTP_PORT=8081`을 확인한다. 1교시의 WlEno를 종료하고 터미널 A에서 `uv run wleno --bind 127.0.0.1 --http 8081`을 실행한다. 터미널 B에서는 `uv run ex02`를 실행한다. [입력 반복문](examples/src/ex02_tools/__init__.py)에서 포트를 `system` 메시지에, 사용자의 명령을 `user` 메시지에 넣는 부분을 찾는다. [도구 정의](examples/src/ex02_tools/wleno_http.py)에서 `index`와 `port`가 어떻게 선언되는지 확인한다.
+
+아래 문장을 차례로 입력한다. `tool_calls`의 함수 이름과 인자에 이어 WlEno의 응답과 상태를 읽는다. Python은 제안에 따라 켜기와 끄기를 자동으로 실행한다. [REST Client 실습](examples/period2/README.md#rest-client에서-제안과-실행-비교)에서는 `uv run ex02 --serve`를 켜고 `user` 문장을 바꿔 같은 채팅 요청을 한 번씩 보낸다. 응답의 `tool_calls`, `results`, `state.leds`에서 제안과 실행 뒤 상태를 확인한다.
 
 ```text
-Turn on LED 0.
+0번 LED를 켜 줘.
+0번 LED를 꺼 줘.
 Set LED 1 brightness to 128.
-Turn off LED 0.
-Read the temperature and humidity.
+온습도를 읽어 줘.
 Turn on LED 4.
 Set the temperature to 30 degrees.
 ```
 
-각 유효 입력 뒤 다음 질문을 받는지 확인한다. 위 영어 입력과 같은 의미의 한국어 입력도 비교한다. 고정 평가셋에는 한글 8문항과 영어 8문항이 함께 들어 있다. 직접 추가한 입력은 고정 평가셋 점수와 구분한다.
+첫 두 요청 뒤 0번 LED 밝기가 255, 0 순서인지 확인한다. 각 유효 입력 뒤 다음 질문을 받는지 확인한다. 같은 의미의 영어 입력과 한국어 입력을 비교한다. 고정 평가셋에는 한글 8문항과 영어 8문항이 함께 들어 있다. 직접 추가한 입력은 고정 평가셋 점수와 구분한다.
 
 도구 목록은 네 함수뿐이다. Python은 함수 이름, 인수 이름·개수, 정수 여부와 범위를 검사한다. LED 4나 센서 쓰기 요청이 들어와도 허용 범위를 넓히지 않는다. 모델이 잘못된 호출을 제안했지만 Python이 막았다면 “호출 선택 실패·실행 차단”으로 구분한다.
 
-요청 하나를 골라 `function.name`, `function.arguments`, 실행 뒤 LED 밝기를 한 줄에 기록한다. 보드 연결을 유지한 채 `/state`로 관찰값을 확인한다.
+요청 하나를 골라 `function.name`, `function.arguments`에 들어간 `port`와 LED 번호, 실행 뒤 밝기를 기록한다. `http://127.0.0.1:8081/state`에서 관찰값을 확인한다. 다른 포트를 사용한다면 `.env`의 값과 WlEno의 `--http` 값, 상태 조회 주소를 맞춘다.
 
 ## 3교시 실습 · 같은 입력 반복 검증
 
@@ -87,9 +93,9 @@ Set the temperature to 30 degrees.
 | 0–5분 | 고정 평가셋의 입력·예상 호출·거부 항목 읽기 |
 | 5–15분 | `uv run ex03`을 실행해 문항별 결과와 시간 확인 |
 | 15–23분 | 같은 평가셋을 다시 실행하고 차이 비교 |
-| 23–30분 | 틀린 문항을 `ex02`에서 재현하고 기록 정리 |
+| 23–30분 | 틀린 문장을 `ex02`에 다시 입력하고 두 제안 비교 |
 
-모델은 2교시와 같은 `qwen3.5:2b`다. [ex03의 main()](examples/src/ex03_check/__init__.py)에서 문항을 한 개씩 꺼내는 `for`문을 찾는다. 같은 파일의 `run_case(board, case)`에서 `query`만 모델에 보내는 줄과 `calls`를 기준으로 채점하는 줄을 찾는다. [report.py](examples/src/ex03_check/report.py)는 판정이 끝난 문항들의 점수와 시간을 집계한다.
+WlEno를 종료하고 `uv run wleno --bind 127.0.0.1`로 다시 실행한다. 3교시는 기본 TCP 8266과 HTTP 8080을 쓴다. 모델은 2교시와 같은 `qwen3.5:2b`이며 고정 평가용 공용 도구에는 `port` 인자가 없다. [ex03의 main()](examples/src/ex03_check/__init__.py)에서 문항을 한 개씩 꺼내는 `for`문을 찾는다. 같은 파일의 `run_case(board, case)`에서 `query`만 모델에 보내는 줄과 `calls`를 기준으로 채점하는 줄을 찾는다. [report.py](examples/src/ex03_check/report.py)는 판정이 끝난 문항들의 점수와 시간을 집계한다.
 
 첫 문항 “0번 LED를 켜 주세요”의 기대 호출은 `turn_on(index=0)`이다. 정상 실행의 기대 LED는 `[255, 64, 128, 255]`다. 모델이 대신 `set_brightness(index=0, value=255)`를 제안한다고 가정해 보자. 관측 LED는 같지만 기대 함수와 다르므로 완전 일치와 제어 성공은 모두 거짓이다. 실제 실행에서는 다음 표에 터미널에 뜬 값을 기록한다.
 
@@ -100,7 +106,7 @@ Set the temperature to 30 degrees.
 
 함수 선택과 전체 호출 완전 일치를 구분한다. 이름·인수·순서가 모두 맞아야 완전 일치다. 실제 상태와 무호출 문항의 오호출도 별도로 집계한다. 통신·모델 오류로 수행하지 못한 문항은 이유를 남기고 성공에 포함하지 않는다.
 
-모두 맞았다면 입력 하나의 함수·인수·상태를 연결해 설명한다. 실패가 있다면 함수 선택, 인수, 검증, 연결, 상태 관찰 중 어느 단계인지 나누고 다음 확인 방법을 적는다. 실습 뒤 10분은 휴식이다.
+평가 문장을 `ex02`에서 비교할 때는 현재 WlEno 포트에 맞게 `.env`를 `WLENO_HTTP_PORT=8080`으로 바꾸고 `uv run ex02`를 실행한다. 모두 맞았다면 입력 하나의 함수·인수·상태를 연결해 설명한다. 실패가 있다면 함수 선택, 인수, 검증, 연결, 상태 관찰 중 어느 단계인지 나누고 다음 확인 방법을 적는다. 실습 뒤 10분은 휴식이다.
 
 ## 고정 평가셋과 측정 기준
 

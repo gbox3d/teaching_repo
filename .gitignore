@@ -19,6 +19,7 @@ config.js
 .env
 .env.*
 !.env.example
+!/open_source_ai/weeks/week10_simulator_control/examples/src/ex02_tools/.env.sample
 localfiles/
 /web_programming/**/.local/
 

@@ -1,36 +1,50 @@
-@baseUrl = http://127.0.0.1:11434
+@runnerUrl = http://127.0.0.1:8765
 @model = qwen3.5:2b
+# 같은 폴더의 .env.sample을 .env로 복사하고 WLENO_HTTP_PORT를 시뮬레이터의 HTTP 포트에 맞춘다.
+@wlenoPort = {{$dotenv WLENO_HTTP_PORT}}
 
-### 1. Ollama 연결 확인
-# VS Code REST Client(humao.rest-client)에서 각 요청 위의 Send Request를 누른다.
-# Ollama 주소가 다르면 위의 baseUrl을 바꾼다. HTTP 200과 version 값이 보이면 연결된 것이다.
-GET {{baseUrl}}/api/version
-Accept: application/json
-
-### 2. turn_on 도구 하나를 제공하고 모델의 제안 읽기
-# HTTP 200 응답의 message.tool_calls에서 function.name과 function.arguments를 확인한다.
-# 기대값은 turn_on과 {"index": 0}이다. tools의 정의와 모델이 채운 인자를 비교한다.
-POST {{baseUrl}}/api/chat
+### LED 켜기·끄기 실행
+# Ollama와 WlEno를 켠 뒤 examples 터미널에서 실행해 둔다: uv run ex02 --serve
+# user의 문장을 바꾸고 이 요청의 Send Request를 한 번 누른다.
+# 응답의 tool_calls에서 선택한 함수를, state.leds에서 실행 후 밝기를 확인한다.
+POST {{runnerUrl}}/api/chat
 Content-Type: application/json
 Accept: application/json
 
 {
   "model": "{{model}}",
   "messages": [
+    {"role": "system", "content": "The local WlEno simulator listens on HTTP port {{wlenoPort}}. For a request to turn an LED on, call turn_on. For a request to turn an LED off, call turn_off. Use the explicitly requested LED index (0 to 3) and the configured integer port. If the request is ambiguous or unsupported, do not call a tool."},
     {"role": "user", "content": "0번 LED를 켜 줘."}
   ],
   "tools": [
     {
       "type": "function",
       "function": {
-        "name": "turn_on",
-        "description": "Turn on one LED. Use the explicitly stated LED index 0 to 3.",
+        "name": "turn_off",
+        "description": "Turn off the requested LED (끄기).",
         "parameters": {
           "type": "object",
           "properties": {
-            "index": {"type": "integer", "minimum": 0, "maximum": 3}
+            "index": {"type": "integer", "minimum": 0, "maximum": 3},
+            "port": {"type": "integer", "enum": [{{wlenoPort}}], "description": "WlEno HTTP port specified in the system message."}
           },
-          "required": ["index"]
+          "required": ["index", "port"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "turn_on",
+        "description": "Turn on the requested LED (켜기).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "index": {"type": "integer", "minimum": 0, "maximum": 3},
+            "port": {"type": "integer", "enum": [{{wlenoPort}}], "description": "WlEno HTTP port specified in the system message."}
+          },
+          "required": ["index", "port"]
         }
       }
     }
@@ -39,3 +53,7 @@ Accept: application/json
   "think": false,
   "options": {"temperature": 0, "num_predict": 256}
 }
+
+### 현재 밝기 다시 조회 (선택)
+GET http://127.0.0.1:{{wlenoPort}}/state
+Accept: application/json
