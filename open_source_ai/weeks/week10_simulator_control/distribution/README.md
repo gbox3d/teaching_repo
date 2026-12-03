@@ -28,7 +28,7 @@ LED·온습도를 표시하는 창이 열린다. Tkinter 창을 사용할 수 �
 uv run wleno --bind 127.0.0.1 --no-window
 ```
 
-같은 PC에서 TCP `127.0.0.1:8266`으로 제어하고 HTTP `127.0.0.1:8080`으로 상태를 읽는다. 기본 포트가 사용 중이면 먼저 같은 시뮬레이터를 중복 실행했는지 확인한다. 종료는 창 닫기 또는 `Ctrl+C`다.
+같은 PC에서 TCP `127.0.0.1:8266`으로 제어하고 HTTP `127.0.0.1:8080`으로 상태를 읽는다. 기본 포트가 사용 중이면 먼저 같은 시뮬레이터를 중복 실행했는지 확인한다. 예제가 접속하는 포트는 `src/shared/__init__.py`의 `WLENO_TCP_PORT`와 `WLENO_HTTP_URL`에 있다. 시뮬레이터를 다른 포트로 켰다면 이 두 값을 맞춘다. 종료는 창 닫기 또는 `Ctrl+C`다.
 
 ## 터미널 B · 세 예제
 
@@ -72,7 +72,7 @@ ex01을 끝낸 뒤 `uv run ex02`, 이어서 `uv run ex03`을 실행한다. ex02�
 ```python
 from wleno.control import Board
 
-with Board() as board:
+with Board(port=8266, http_url="http://127.0.0.1:8080") as board:
     board.execute([{"name": "turn_on", "arguments": {"index": 0}}])
     print(board.state()["leds"])
 ```

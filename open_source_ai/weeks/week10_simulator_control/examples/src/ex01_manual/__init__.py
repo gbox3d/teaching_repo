@@ -1,10 +1,12 @@
 from wleno.control import Board
 
+from shared import WLENO_HTTP_URL, WLENO_TCP_PORT
+
 
 def main():
     print("명령: on 0 / off 0 / pwm 1 128 / sensor. 종료: /bye")
     try:
-        board = Board()
+        board = Board(port=WLENO_TCP_PORT, http_url=WLENO_HTTP_URL)
     except (ValueError, OSError, RuntimeError) as error:
         print("연결 오류:", error)
         print("시뮬레이터 실행 상태를 확인하고 프로그램을 다시 실행하세요.")

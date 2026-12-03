@@ -3,6 +3,9 @@ from wleno.control.models import TOOLS
 
 MODEL = "qwen3.5:2b"
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
+# ex01~ex03이 접속하는 WlEno 시뮬레이터. 시뮬레이터를 다른 포트로 켰다면 이 두 값을 바꾼다.
+WLENO_TCP_PORT = 8266  # 명령 전송
+WLENO_HTTP_URL = "http://127.0.0.1:8080"  # GET /state로 상태 확인
 SYSTEM_PROMPT = (
     "Use only the provided LED tools. LED indices are 0 to 3 and brightness is 0 to 255. "
     "Never guess missing indices or values. Unsupported, ambiguous, or invalid requests "

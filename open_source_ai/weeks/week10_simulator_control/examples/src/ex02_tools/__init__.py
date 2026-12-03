@@ -4,13 +4,13 @@ import json
 
 from wleno.control import Board
 
-from shared import TOOLS, ask_ollama, board_calls
+from shared import TOOLS, WLENO_HTTP_URL, WLENO_TCP_PORT, ask_ollama, board_calls
 
 
 def main():
     print("도구:", ", ".join(tool["name"] for tool in TOOLS))
     print("제어 요청을 입력하세요. /bye 또는 Ctrl+C로 종료합니다.")
-    with Board() as board:
+    with Board(port=WLENO_TCP_PORT, http_url=WLENO_HTTP_URL) as board:
         while True:
             try:
                 question = input("요청> ").strip()

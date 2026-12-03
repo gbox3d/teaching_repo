@@ -6,7 +6,7 @@ from time import perf_counter
 from wleno.control import DATA_DIR, Board, validate_calls
 from wleno.control.evaluation import INITIAL_LEDS, expected_leds
 
-from shared import predict
+from shared import WLENO_HTTP_URL, WLENO_TCP_PORT, predict
 
 from .report import print_summary, summarize
 
@@ -78,7 +78,7 @@ def main():
     for case in cases:
         validate_calls(case["calls"])
 
-    with Board() as board:
+    with Board(port=WLENO_TCP_PORT, http_url=WLENO_HTTP_URL) as board:
         # 예열은 모델에만 한 번 요청한다. 보드 실행과 점수 집계는 다음 반복문에서 시작한다.
         try:
             predict("Turn on LED 0")

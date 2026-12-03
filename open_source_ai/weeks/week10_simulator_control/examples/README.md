@@ -38,6 +38,6 @@ ex02는 사용자가 입력한 문장을 모델에 보낸다. ex03은 파일의 
 
 ## 실행 결과 확인
 
-TCP 8266 연결을 유지한 채 HTTP 8080의 `GET /state`를 읽는다. `hello`·이벤트 행은 명령 응답에서 제외한다. 연결·해제는 LED 상태를 유지한다. 제어 전후 상태를 기록한다.
+TCP 8266 연결을 유지한 채 HTTP 8080의 `GET /state`를 읽는다. 세 예제가 접속하는 포트는 [shared](src/shared/__init__.py)의 `WLENO_TCP_PORT`(8266)와 `WLENO_HTTP_URL`(`http://127.0.0.1:8080`)에 있다. 시뮬레이터를 다른 포트로 켰다면 이 두 값을 바꾸고 같은 명령을 다시 실행한다. `hello`·이벤트 행은 명령 응답에서 제외한다. 연결·해제는 LED 상태를 유지한다. 제어 전후 상태를 기록한다.
 
 함수는 `turn_on(index)`, `turn_off(index)`, `set_brightness(index, value)`, `read_environment()` 네 개다. 번호 0~3·밝기 0~255의 정수만 허용하고 불리언은 거부한다. 센서 값을 바꾸는 `POST /set`은 모델 도구가 아니다.
