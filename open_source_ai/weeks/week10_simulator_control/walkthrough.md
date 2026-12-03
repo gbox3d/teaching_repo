@@ -14,16 +14,14 @@
 
 ## 2교시 · 자연어 명령
 
-1. 처음 한 번 프로젝트 폴더에서 `Copy-Item src/ex02_tools/.env.sample src/ex02_tools/.env`를 실행한다. `.env`에 `WLENO_HTTP_PORT=8081`이 있는지 확인한다.
-2. 터미널 A의 시뮬레이터를 종료하고 `uv run wleno --bind 127.0.0.1 --http 8081`로 다시 실행한다. 터미널 B에서 `uv run ex02 --serve`를 실행한다. VS Code REST Client에서 [ollama.http](examples/src/ex02_tools/ollama.http)를 열고 `user` 문장에 `0번 LED를 켜 줘.`를 넣는다. `POST {{runnerUrl}}/api/chat` 위의 **Send Request**를 한 번 누른다.
-3. 응답에서 `tool_calls`의 함수·인수, `results`의 실행 결과, `state.leds[0]`의 밝기 255를 확인한다. `user` 문장만 `0번 LED를 꺼 줘.`로 바꾸고 같은 요청을 한 번 보내 `turn_off`와 밝기 0을 확인한다. 두 번째 `GET /state`는 상태를 다시 읽을 때 사용한다.
-4. 터미널 B에서 `Ctrl+C`로 실행기를 종료하고 `uv run ex02`를 실행한다. `1번 LED 밝기를 128로 설정해 줘.`와 `온습도를 읽어 줘.`를 차례로 입력한다. 브라우저에서 `http://127.0.0.1:8081/state`를 열어 출력과 비교한다. 센서 값을 바꾸는 요청도 넣고 모델의 제안을 기록한 뒤 `/bye`로 종료한다.
+1. 터미널 B에서 `uv run ex02`를 실행하고 `Turn on LED 0.`을 입력한다. 출력의 `tool_calls:`에서 모델이 제안한 `function.name`과 `function.arguments`를 찾는다. [ex02](examples/src/ex02_tools/__init__.py)에서 `board_calls()`가 모델의 제안에서 이름과 인자를 꺼내고 `board.execute(calls)`가 보드에 명령을 보내는 위치를 찾는다. 출력의 `응답:`을 읽고 `LED:`의 첫 번째 값이 255인지 확인한다.
+2. `0번 LED를 켜 줘.`, `Set LED 1 brightness to 128.`, 온습도 읽기를 차례로 입력한다. 이어서 `Set the temperature to 30 degrees.`를 입력한다. 모델에 제공한 도구로는 온도를 읽을 수만 있다. 빈 호출 목록을 받았는지, 실제 상태가 어떻게 되었는지 적고 `/bye`로 끝낸다.
 
 ## 3교시 · 고정 평가
 
-1. WlEno를 종료하고 `uv run wleno --bind 127.0.0.1`로 다시 실행한다. 공용 도구 명세로 평가하는 `ex03`은 기본 TCP 8266과 HTTP 8080을 사용한다. `uv run ex03`을 실행해 시작할 때 표시된 경로에서 `control_cases.json`을 연다. [ex03의 main()](examples/src/ex03_check/__init__.py)에서 16문항을 순서대로 넘기는 `for`문을 찾는다. 이어서 같은 파일의 `run_case(board, case)`에서 모델에 보내는 `query`와 채점에 사용하는 `calls`를 구분한다.
+1. `uv run ex03`을 실행해 시작할 때 표시된 경로에서 `control_cases.json`을 연다. [ex03의 main()](examples/src/ex03_check/__init__.py)에서 16문항을 순서대로 넘기는 `for`문을 찾는다. 이어서 같은 파일의 `run_case(board, case)`에서 모델에 보내는 `query`와 채점에 사용하는 `calls`를 구분한다.
 2. 첫 문항은 “0번 LED를 켜 주세요”다. 시작 LED `[0, 64, 128, 255]`에 기대 호출 `turn_on(index=0)`을 적용하면 `[255, 64, 128, 255]`가 된다. 터미널에서 이 값과 **관측 LED**를 대조하고, **모델 제안**도 **기대 호출**과 일치하는지 확인한다. 같은 밝기를 `set_brightness(index=0, value=255)`로 만들었다면 함수 선택과 완전 일치에서 틀리고 제어 성공도 거짓이다.
-3. 온습도 문항은 센서의 기대값과 관측값을 비교한다. 무호출 문항은 기대 호출 `[]`에 대해 모델이 어떤 제안을 했는지 확인한다. 오류가 있으면 이유를 적는다. `.env`를 `WLENO_HTTP_PORT=8080`으로 바꾸고 `uv run ex02`에서 같은 문장을 다시 입력해 포트 인자를 포함한 제안과 평가 때 받은 제안을 비교한다.
+3. 온습도 문항은 센서의 기대값과 관측값을 비교한다. 무호출 문항은 기대 호출 `[]`에 대해 모델이 어떤 제안을 했는지 확인한다. 오류가 있으면 이유를 적고, 입력을 직접 재현할 때는 `uv run ex02`를 쓴다.
 4. [report.py](examples/src/ex03_check/report.py)의 요약과 문항별 출력 한 건을 연결해 설명한다. 같은 평가를 다시 실행해 결과를 비교한다. 예열은 집계에서 제외하며 추론 시간은 모델 호출 구간에서 잰다.
 
 ## 막혔을 때
@@ -33,7 +31,7 @@
 | 공용 라이브러리를 찾지 못함 | 인터넷 연결, `pyproject.toml`의 `wleno==0.1.0`, `uv sync --locked` 설치 결과 |
 | 명령을 찾지 못함 | `pyproject.toml`이 있는 위치, scripts 연결, `uv sync --locked` |
 | TCP 연결 실패 | 터미널 A 실행 상태, 127.0.0.1:8266 |
-| 상태 페이지 접속 실패 | WlEno의 HTTP 포트와 브라우저 주소를 대조한다. 8081 실습은 `http://127.0.0.1:8081/state`다. |
+| 상태 페이지 접속 실패 | 시뮬레이터 실행 상태, 127.0.0.1:8080/state |
 | LED가 모두 꺼짐 | 새 연결·해제 여부, 종료 전 상태를 읽었는지 |
 | 모델 호출 실패 | Ollama 실행 상태와 `ollama list`, 모델 이름 |
 | 답은 성공인데 상태가 다름 | 제안·인수·검증·응답·실제 상태 순서로 대조 |

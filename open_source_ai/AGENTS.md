@@ -47,7 +47,7 @@ open_source_ai/
 - 10~13주차는 `uv sync --locked`로 PyPI의 `wleno`와 주차별 의존성을 설치한다. 10주차 저장소 예제와 학생용 ZIP은 같은 `pyproject.toml`과 `uv.lock`을 쓴다. 실습 ZIP에는 예제 소스·설정·안내를 넣는다. 13주차는 12주차 `examples/models/`의 학습 결과를 읽는다.
 - 10주차 학생용 ZIP은 주차 폴더에서 `uv run --python 3.12 python distribution/build.py --out-dir dist`로 만든다. `wleno` 패키지 자체의 새 버전을 게시할 때는 저장소 루트에서 `uv build tools --out-dir dist`로 wheel과 소스 배포판을 만든다.
 - 특강 `chatbot_rag_finetune`은 uv 프로젝트가 둘이다. `examples/`(명령 `ex04`~`ex07`)는 14주차 예제 프로젝트를 `[tool.uv.sources]`의 상대 경로로 설치하고, `finetune/`(명령 `prepare`·`ft01`·`ft02`)은 7주차와 같은 torch·transformers·peft 버전을 쓴다. `ex06`의 학습 예시는 특강 루트의 `outputs/sft/`에 생기고, 학습·변환 산출물과 `finetune/tools/llama.cpp/`는 특강 루트의 `.gitignore`로 막는다.
-- 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행한다. `Board`의 기본 포트는 명령용 TCP 8266과 상태 조회용 HTTP 8080이다. 10주차 2교시는 WlEno HTTP API로 도구를 실행한다. `src/ex02_tools/.env.sample`을 같은 폴더의 `.env`로 복사하고 `WLENO_HTTP_PORT`를 시뮬레이터의 `--http` 값에 맞춘다. Python과 REST Client는 이 포트를 시스템 메시지로 전달한다. 10주차 REST Client는 `uv run ex02 --serve`로 실행한 로컬 실행기(기본 8765)에 채팅 요청을 보내고 `state.leds`로 실행 결과를 확인한다. 창을 쓰려면 Tkinter가 필요하다.
+- 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행하고 `from wleno.control import Board`로 연결한다. 기본 TCP 포트는 8266, HTTP 포트는 8080이다. 창을 쓰려면 Tkinter가 필요하다.
 
 주차 폴더 이름 `weekNN_<영문 주제>`가 콘텐츠 ID다. `site/catalog.json`의 chapter `id`와 비공개 대본·해답 폴더도 같은 이름을 쓴다. 이름을 바꾸면 catalog의 `formerIds`에 옛 이름을 넣어 옛 슬라이드 주소를 살린다(2026-11-13 10~15주차 폴더 이름 변경 사례).
 
@@ -164,6 +164,7 @@ npm test
 - 모델 태그가 같은 빌드를 계속 가리킨다고 가정하지 않는다. 2026-09-03에 `qwen3:4b`가 생각 전용 빌드를 가리켜 `"think": false`가 무시된 일이 있었다. 생각 모드, 도구 호출, 컨텍스트 길이 같은 태그 의존 동작은 `ollama show`나 레지스트리 digest로 확인한다.
 - 버전에 따라 바뀌는 CLI 명령 이름을 본문에 고정하지 않는다. Python API로 쓰거나 `--help`로 확인하게 한다.
 - 10~13주차 문서에 연결·해제가 LED를 초기화한다는 옛 시뮬레이터 동작을 다시 쓰지 않는다. 시뮬레이터의 `ok` 응답만으로 제어 성공을 판정하지 않는다.
+- 10주차 2교시에 `.http`(REST Client) 실습, 도구 호출을 대신 실행하는 로컬 서버(`ex02 --serve`), 도구의 `port` 인자, `.env` 포트 설정을 다시 넣지 않는다(2026-12-03 사용자 지시로 커밋 `72e7b03`을 되돌리고 `ollama.http`를 삭제). 도구 호출은 모델이 제안하고 프로그램이 실행한다. REST Client는 응답 값을 붙여 넣기만 하므로 `turn_on`·`turn_off`라는 이름을 켜기·끄기 실행으로 바꾸지 못한다. 제안과 실행은 `uv run ex02`의 `tool_calls:`·`응답:`·`LED:` 출력으로 확인하고, 실행은 `wleno.control`의 `Board.execute()`에 맡긴다.
 - 이전 10~13주차 원고(`specials/project_delivery/`)의 설정 방식과 제출 조건을 새 정규 과제에 적용하지 않는다.
 - 기말 성적을 성능 80%·보고서 20% 같은 통합 비율로 바꾸지 않는다.
 - 공용 교재에 학교명·분반·학수번호·실제 날짜·성적 비율·LMS 이름을 넣지 않는다. 루브릭은 100점 상대 배점만 둔다. 14·15주차의 원광대학교 소개 챗봇과 이 챗봇을 다루는 특강 `chatbot_rag_finetune`은 사용자 지시에 따른 예외다.

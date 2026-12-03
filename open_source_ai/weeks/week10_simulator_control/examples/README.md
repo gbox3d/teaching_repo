@@ -28,7 +28,7 @@ uv run wleno --bind 127.0.0.1
 
 ## 공용 코드와 평가 자료
 
-[ex02의 main()](src/ex02_tools/__init__.py)은 Ollama에 현재 문장과 도구 명세를 보내고 제안된 호출을 출력한다. [wleno_http.py](src/ex02_tools/wleno_http.py)는 도구 인자를 검사한 뒤 설정한 `port`에 HTTP 요청을 보낸다. ex02와 REST Client는 `src/ex02_tools/.env`의 `WLENO_HTTP_PORT`를 시스템 메시지에 넣는다. REST Client로 실습할 때는 `uv run ex02 --serve`를 켜고 `POST http://127.0.0.1:8765/api/chat`을 보낸다. 응답에서 `tool_calls`, `results`, `state.leds`를 비교한다. ex03은 [shared](src/shared/__init__.py)의 `predict()`로 공용 도구 정의를 보내며, 평가 결과는 [run_case()](src/ex03_check/__init__.py)와 [summarize()](src/ex03_check/report.py)에서 읽는다.
+[ex02의 main()](src/ex02_tools/__init__.py)은 문장을 입력받고, Ollama가 반환한 `tool_calls`를 출력한 뒤 보드에서 실행한다. [shared](src/shared/__init__.py)의 `ask_ollama()`에서 모델에 보내는 `messages`와 `tools`를, `board_calls()`에서 함수 이름과 인자를 꺼내는 코드를 볼 수 있다. ex03의 `predict()`도 두 함수를 사용하므로 같은 요청 방식을 고정 문항에 적용한다. `from wleno.control import Board, http_json`의 원본은 [tools/wleno/control/__init__.py](../../../../tools/wleno/control/__init__.py)에 있다. 문항별 판정은 [ex03의 run_case()](src/ex03_check/__init__.py), 전체 결과 집계는 [report.py의 summarize()](src/ex03_check/report.py)에서 읽는다.
 
 새 프로젝트에 패키지만 설치할 때는 `uv add wleno`를 사용한다. 프로젝트 생성부터 실행까지는 [패키지 설치 안내](../distribution/README.md#새-프로젝트에서-패키지만-설치)를 따른다.
 
@@ -38,6 +38,6 @@ ex02는 사용자가 입력한 문장을 모델에 보낸다. ex03은 파일의 
 
 ## 실행 결과 확인
 
-`ex01`·`ex03`은 TCP 8266으로 명령을 보내고 HTTP 8080의 `GET /state`로 결과를 확인한다. 2교시를 처음 시작할 때 `Copy-Item src/ex02_tools/.env.sample src/ex02_tools/.env`로 설정 파일을 만든다. 예시 값 `WLENO_HTTP_PORT=8081`에 맞춰 터미널 A에서 `uv run wleno --bind 127.0.0.1 --http 8081`을, 터미널 B에서 `uv run ex02`를 실행한다. `0번 LED를 켜 줘.`에 이어 `0번 LED를 꺼 줘.`를 입력한다. `http://127.0.0.1:8081/state`의 `leds[0]`이 차례로 255와 0인지 확인한다. 3교시로 넘어갈 때는 시뮬레이터를 기본 포트로 다시 실행한다.
+TCP 8266 연결을 유지한 채 HTTP 8080의 `GET /state`를 읽는다. `hello`·이벤트 행은 명령 응답에서 제외한다. 연결·해제는 LED 상태를 유지한다. 제어 전후 상태를 기록한다.
 
 함수는 `turn_on(index)`, `turn_off(index)`, `set_brightness(index, value)`, `read_environment()` 네 개다. 번호 0~3·밝기 0~255의 정수만 허용하고 불리언은 거부한다. 센서 값을 바꾸는 `POST /set`은 모델 도구가 아니다.

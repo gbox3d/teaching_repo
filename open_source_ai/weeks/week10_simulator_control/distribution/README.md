@@ -28,7 +28,7 @@ LED·온습도를 표시하는 창이 열린다. Tkinter 창을 사용할 수 �
 uv run wleno --bind 127.0.0.1 --no-window
 ```
 
-1·3교시에는 TCP `127.0.0.1:8266`으로 제어하고 HTTP `127.0.0.1:8080`으로 상태를 읽는다. 기본 포트가 사용 중이면 먼저 같은 시뮬레이터를 중복 실행했는지 확인한다. 종료는 창 닫기 또는 `Ctrl+C`다.
+같은 PC에서 TCP `127.0.0.1:8266`으로 제어하고 HTTP `127.0.0.1:8080`으로 상태를 읽는다. 기본 포트가 사용 중이면 먼저 같은 시뮬레이터를 중복 실행했는지 확인한다. 종료는 창 닫기 또는 `Ctrl+C`다.
 
 ## 터미널 B · 세 예제
 
@@ -40,14 +40,6 @@ uv run ex01
 
 `on 0`, `pwm 1 128`, `off 0`, `sensor`를 한 줄씩 입력한다. 프로그램의 응답·LED 상태 출력과 시뮬레이터 창을 비교한다. `ex01`에는 Ollama가 필요 없다. 빈 줄은 건너뛰며 `/bye`로 종료한다. 프로그램을 종료해도 시뮬레이터의 LED 상태는 유지된다.
 
-2교시를 처음 시작할 때 프로젝트 폴더에서 설정 파일을 만든다.
-
-```powershell
-Copy-Item src/ex02_tools/.env.sample src/ex02_tools/.env
-```
-
-`src/ex02_tools/.env`의 `WLENO_HTTP_PORT=8081`을 확인한다. 실제 `.env`는 Git과 배포 ZIP에서 제외한다. 1교시 시뮬레이터를 종료하고 터미널 A에서 `uv run wleno --bind 127.0.0.1 --http 8081`을 실행한다. 터미널 B에서 `uv run ex02`를 실행한다. `0번 LED를 켜 줘.`와 `0번 LED를 꺼 줘.`를 차례로 입력한다. 제안된 함수가 `turn_on`, `turn_off`이고 인수가 `{"index":0,"port":8081}`이면 Python이 자동으로 실행한다. 첫 번째 LED 밝기가 255에서 0으로 바뀌는지 확인한다. 다른 포트를 쓰려면 `.env`의 값과 WlEno의 `--http` 값을 맞춘다. 3교시 평가 전에는 WlEno를 종료하고 기본 포트로 다시 실행한다.
-
 `ex02`·`ex03`에는 실행 중인 Ollama와 `qwen3.5:2b`가 필요하다. `ollama list`로 확인하고, 모델이 없으면 실습 전에 `ollama pull qwen3.5:2b`로 준비한다.
 
 | 명령 | 하는 일 | 입력·종료 |
@@ -56,7 +48,7 @@ Copy-Item src/ex02_tools/.env.sample src/ex02_tools/.env
 | `uv run ex02` | 자연어에서 함수 호출을 제안하고 검증 후 실행 | `Turn on LED 0.` 또는 `0번 LED를 켜 줘.`. `/bye` 종료 |
 | `uv run ex03` | 고정 16문항의 호출과 실제 상태 평가 | 별도 입력 없이 평가 후 종료 |
 
-ex01을 끝낸 뒤 ex02로 자연어 제어를 실습하고 ex03으로 평가한다. ex02는 사용자가 입력한 문장을 모델에 보낸다. ex03은 정해진 문항의 `query`만 모델에 보내고, `calls`는 채점할 정답으로 보관한다. 틀린 문항을 직접 다시 입력하려면 ex02를 사용한다. 모델의 완료 문장만으로 성공을 판단하지 않고 호출한 함수·인수·실제 상태를 비교한다.
+ex01을 끝낸 뒤 `uv run ex02`, 이어서 `uv run ex03`을 실행한다. ex02는 사용자가 입력한 문장을 모델에 보낸다. ex03은 정해진 문항의 `query`만 모델에 보내고, `calls`는 채점할 정답으로 보관한다. 틀린 문항을 직접 다시 입력하려면 ex02를 사용한다. 모델의 완료 문장만으로 성공을 판단하지 않고 호출한 함수·인수·실제 상태를 비교한다.
 
 ## 읽고 수정할 코드
 
@@ -65,11 +57,7 @@ ex01을 끝낸 뒤 ex02로 자연어 제어를 실습하고 ex03으로 평가한
 | 경로 | 역할 |
 |---|---|
 | `src/ex01_manual/__init__.py` | 수동 입력과 함수 호출 연결 |
-| `src/ex02_tools/.env.sample` | 2교시 Python과 REST Client가 함께 읽을 `.env`의 견본 |
 | `src/ex02_tools/__init__.py` | 자연어 입력, 도구 호출 실행, LED 상태 확인 |
-| `src/ex02_tools/wleno_http.py` | 설정한 포트로 도구 정의 구성, 인자 검사, WlEno HTTP로 LED 제어와 온습도 조회 |
-| `src/ex02_tools/server.py` | 채팅 요청을 받아 Ollama의 도구 호출을 검증·실행하고 WlEno 상태를 반환 |
-| `src/ex02_tools/ollama.http` | 로컬 실행기에 채팅 요청을 보내 LED를 제어하고 응답에서 실제 상태를 읽는 REST Client 예제 |
 | `src/ex03_check/__init__.py` | `main()`에서 문항 파일을 읽고 `run_case()`에서 기대 호출·LED와 모델 제안·보드 관측값 비교 |
 | `src/ex03_check/report.py` | `summarize()`에서 문항별 결과를 모아 정확도와 추론 시간 집계 |
 | `src/shared/__init__.py` | Ollama에 보낼 도구 정의와 요청 본문 구성, 응답에서 함수 이름과 인자 읽기 |
@@ -77,11 +65,9 @@ ex01을 끝낸 뒤 ex02로 자연어 제어를 실습하고 ex03으로 평가한
 
 `uv run ex03`을 실행하면 설치된 문항 파일 `control_cases.json`의 위치가 표시된다. 그 파일을 열고 첫 문항의 `query`와 `calls`를 터미널의 **기대 호출**, **모델 제안**, **기대 LED**, **관측 LED**와 대조한다.
 
-REST Client를 사용할 때는 터미널 B의 대화를 `/bye`로 마치고 `uv run ex02 --serve`를 실행한다. 기본 실행기 주소는 `http://127.0.0.1:8765`다. 8765가 사용 중이면 `uv run ex02 --serve --port 8766`으로 실행하고 `src/ex02_tools/ollama.http`의 `@runnerUrl`도 `http://127.0.0.1:8766`으로 바꾼다. Ollama는 11434에서 호출 제안을 만들고, WlEno는 `.env`에 지정한 포트에서 장치를 제어한다.
+모델에 보내는 데이터는 `src/shared/__init__.py`의 `ask_ollama()`에서 읽는다. 모델이 돌려준 제안은 `uv run ex02`의 `tool_calls:` 출력에서, 시뮬레이터에서 실행한 결과는 이어지는 `응답:`과 `LED:` 출력에서 확인한다.
 
-VS Code REST Client에서 `src/ex02_tools/ollama.http`를 연다. `user` 문장에 `0번 LED를 켜 줘.`를 넣고 첫 요청 `POST {{runnerUrl}}/api/chat`의 **Send Request**를 한 번 누른다. 응답에서 `tool_calls`의 함수와 인수, `results`의 실행 결과, `state.leds[0]`의 밝기 255를 확인한다. `user` 문장만 `0번 LED를 꺼 줘.`로 바꿔 같은 요청을 보내면 `turn_off`와 밝기 0을 확인할 수 있다. 두 번째 `GET /state`는 WlEno 상태를 다시 읽을 때 쓴다. `Ctrl+C`로 실행기를 종료한다.
-
-`ex01`과 `ex03`은 `wleno.control.Board`의 TCP 제어 API를 사용한다. 다음은 기본 포트로 실행한 시뮬레이터에 연결하는 예다.
+제어 API는 `from wleno.control import Board`로 가져온다. 다음은 호출 형식이다. 터미널 A의 시뮬레이터가 실행 중이어야 한다.
 
 ```python
 from wleno.control import Board
@@ -109,4 +95,4 @@ uv add wleno
 
 [10주차 교재](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week10_simulator_control/README.md) · [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week10_simulator_control/lab.md) · [wleno.control 원본](https://github.com/gbox3d/teaching_repo/blob/main/tools/wleno/control/__init__.py) · [시뮬레이터 안내](https://github.com/gbox3d/teaching_repo/blob/main/tools/wleno/README.md)
 
-ex02가 설정 안내와 함께 종료되면 `src/ex02_tools/.env`를 만들고 포트 값을 확인한다. 연결 오류가 나면 터미널 A의 WlEno가 같은 포트에서 실행 중인지 확인한다. 설치 오류가 나면 `pyproject.toml`과 `uv.lock`이 있는 폴더인지, 인터넷에 연결되어 있는지 확인한다. 모델 호출 오류는 Ollama 실행 상태와 `ollama list`를 확인한다. 시뮬레이터 옵션은 `uv run wleno --help`로 읽는다.
+연결 오류가 나면 터미널 A의 실행 상태를 먼저 확인한다. 설치 오류가 나면 `pyproject.toml`과 `uv.lock`이 있는 폴더인지, 인터넷에 연결되어 있는지 확인한다. 모델 호출 오류는 Ollama 실행 상태와 `ollama list`를 확인한다. 시뮬레이터 옵션은 `uv run wleno --help`로 읽는다.

@@ -179,7 +179,7 @@ ollama list
 
 | 주차 | 수업 전 준비 | 확인할 안내 |
 |---|---|---|
-| 10 | `qwen3.5:2b`, 1·3교시는 TCP 8266·HTTP 8080. 2교시는 `src/ex02_tools/.env`의 `WLENO_HTTP_PORT`를 시뮬레이터 HTTP 포트에 맞춘다(샘플 8081). REST Client 실습은 `uv run ex02 --serve`로 실행기를 켠다(기본 8765). | [10주 예제](weeks/week10_simulator_control/examples/README.md) |
+| 10 | `qwen3.5:2b`, 시뮬레이터의 TCP 8266·HTTP 8080, 직접 제어와 Ollama 호출 | [10주 예제](weeks/week10_simulator_control/examples/README.md) |
 | 11 | `cactus-compute==4.2.0`, Needle 가중치·엔진을 먼저 받아 추론 확인 | [11주 예제](weeks/week11_tiny_tool_calling/examples/README.md) |
 | 12 | `cactus-compute[train]==4.2.0`, 체크포인트 다운로드와 실제 학습·복원 확인 | [12주 예제](weeks/week12_control_lora/examples/README.md) |
 | 13 | 12주차의 `baseline.cact`·`tuned.cact`, Streamlit 8501과 연결·해제 확인 | [13주 예제](weeks/week13_control_streamlit/examples/README.md) |
