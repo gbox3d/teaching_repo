@@ -10,7 +10,7 @@ uv run ex02
 
 ### Ollama에 보내는 도구 명세
 
-[ask_ollama()](../src/shared/__init__.py)는 매 입력마다 `POST /api/chat`으로 현재 문장과 네 도구의 명세를 보낸다. 예를 들어 `turn_on`의 명세에는 필요한 인자 이름 `index`와 허용 범위(정수 0~3)가 있다. 모델은 이 설명을 읽고 어떤 도구를 어떤 인자로 호출할지 고른다. [Ollama 도구 호출 문서](https://docs.ollama.com/capabilities/tool-calling)
+[ask_ollama()](../src/shared/__init__.py)는 매 입력마다 `POST /api/chat`으로 현재 문장과 네 도구의 명세를 보낸다. 예를 들어 `turn_on`의 명세에는 필요한 인자 이름 `index`와 허용 범위(정수 0~3)가 있다. 모델은 이 설명을 읽고 어떤 도구를 어떤 인자로 호출할지 고른다. 네 도구의 이름·설명·인자 범위 원문은 [tools.json](../../../../../tools/wleno/control/data/tools.json)에 있다. 설치된 `wleno` 패키지에서는 `uv run ex03`이 처음에 표시하는 `control_cases.json`과 같은 폴더에 있다. [Ollama 도구 호출 문서](https://docs.ollama.com/capabilities/tool-calling)
 
 ### 한 문장이 LED를 켜기까지
 

@@ -65,7 +65,7 @@ ex01을 끝낸 뒤 `uv run ex02`, 이어서 `uv run ex03`을 실행한다. ex02�
 
 `uv run ex03`을 실행하면 설치된 문항 파일 `control_cases.json`의 위치가 표시된다. 그 파일을 열고 첫 문항의 `query`와 `calls`를 터미널의 **기대 호출**, **모델 제안**, **기대 LED**, **관측 LED**와 대조한다.
 
-모델에 보내는 데이터는 `src/shared/__init__.py`의 `ask_ollama()`에서 읽는다. 모델이 돌려준 제안은 `uv run ex02`의 `tool_calls:` 출력에서, 시뮬레이터에서 실행한 결과는 이어지는 `응답:`과 `LED:` 출력에서 확인한다.
+모델에 보내는 데이터는 `src/shared/__init__.py`의 `ask_ollama()`에서 읽는다. 네 도구의 이름·설명·인자 범위 원문은 설치된 `wleno` 패키지의 `tools.json`이다. `uv run ex03`이 처음에 표시하는 `control_cases.json`과 같은 폴더에 있다([저장소의 원본](https://github.com/gbox3d/teaching_repo/blob/main/tools/wleno/control/data/tools.json)). 모델이 돌려준 제안은 `uv run ex02`의 `tool_calls:` 출력에서, 시뮬레이터에서 실행한 결과는 이어지는 `응답:`과 `LED:` 출력에서 확인한다.
 
 제어 API는 `from wleno.control import Board`로 가져온다. 다음은 호출 형식이다. 터미널 A의 시뮬레이터가 실행 중이어야 한다.
 
