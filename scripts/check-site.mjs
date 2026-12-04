@@ -5,11 +5,11 @@ import { runInNewContext } from "node:vm";
 import { isDeepStrictEqual } from "node:util";
 
 const EXPECTED_DECKS = 61;
-const EXPECTED_SLIDES = 1235;
+const EXPECTED_SLIDES = 1226;
 const EXPECTED = {
   android: { slug: "android", decks: 20, slides: 377, status: "published" },
   web: { slug: "webprg", decks: 22, slides: 393, status: "published" },
-  "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 465, status: "published" },
+  "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 456, status: "published" },
 };
 const BLOB = "https://github.com/gbox3d/teaching_repo/blob/main";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

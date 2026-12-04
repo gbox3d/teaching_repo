@@ -64,8 +64,8 @@ Mock exams A and B cover weeks 1–4. Whether licenses, HF, or RAG are included 
 
 ## 6–9 min · Rules: Allowed Material, AI Tools, Submission
 
-- Allowed material: public course materials, your own repository, official docs — scope is finalized by the exam notice.
-- AI tools: allowed scope and how to disclose their use follow the school's official documents.
+- Allowed material: open book — public course materials, your own repository, official docs and web search.
+- AI tools: allowed (forbidden: talking with other people, sharing screens or files).
 - Submission: the designated files + your final commit id + a short note (what and why).
 - Instructions are the same for everyone; there are no individual hints that amount to answers.
 - Student code and scores are never published to a public repository.

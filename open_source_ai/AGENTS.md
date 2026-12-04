@@ -26,7 +26,8 @@ open_source_ai/
 ├─ weeks/weekNN_<주제>/     정규 15주
 └─ specials/
    ├─ huggingface_hub/, pytorch_basics/    사이트에 올린 선택 특강
-   ├─ chatbot_rag_finetune/               사이트에 올린 기말 챗봇 개선 특강(평가·RAG·파인튜닝·추론 버그 잡기, 4교시)
+   ├─ chatbot_rag_finetune/               이전 기말 챗봇 개선 특강(평가·RAG·LoRA·추론 버그 잡기, 4교시). 2026-12-04 사이트에서 내리고 보존한다
+   ├─ chatbot_finetune/                   사이트에 올린 기말 챗봇 파인튜닝 키트 특강(문항 점검·LoRA 학습·등록·평가, 3교시)
    ├─ reasoning_tips/                     팁엔트릭엔 추론, 독립 복습 자료
    └─ project_delivery/                    이전 10~13주차 원고 보존(사이트 미등록)
 ```
@@ -47,9 +48,10 @@ open_source_ai/
 - 10~13주차는 `uv sync --locked`로 PyPI의 `wleno`와 주차별 의존성을 설치한다. 10주차 저장소 예제와 학생용 ZIP은 같은 `pyproject.toml`과 `uv.lock`을 쓴다. 실습 ZIP에는 예제 소스·설정·안내를 넣는다. 13주차는 12주차 `examples/models/`의 학습 결과를 읽는다.
 - 10주차 학생용 ZIP은 주차 폴더에서 `uv run --python 3.12 python distribution/build.py --out-dir dist`로 만든다. `wleno` 패키지 자체의 새 버전을 게시할 때는 저장소 루트에서 `uv build tools --out-dir dist`로 wheel과 소스 배포판을 만든다.
 - 특강 `chatbot_rag_finetune`은 uv 프로젝트가 둘이다. `examples/`(명령 `ex04`~`ex07`)는 14주차 예제 프로젝트를 `[tool.uv.sources]`의 상대 경로로 설치하고, `finetune/`(명령 `prepare`·`ft01`·`ft02`)은 7주차와 같은 torch·transformers·peft 버전을 쓴다. `ex06`의 학습 예시는 특강 루트의 `outputs/sft/`에 생기고, 학습·변환 산출물과 `finetune/tools/llama.cpp/`는 특강 루트의 `.gitignore`로 막는다.
+- 특강 `chatbot_finetune`은 uv 프로젝트가 `examples/` 하나다(명령 `prepare`·`ex01`~`ex04`·`chat`). 폴더만 복사해도 돌도록 14주차 프로젝트를 경로로 설치하지 않고 `src/shared/`에 14주차 `shared` 패키지의 사본을 둔다. 학습·변환·등록·평가 절차는 `src/botkit/`, 학생이 고치는 하네스는 `src/student_bot/`, 학생이 늘리는 학습·검증 문항은 `examples/data/`에 있다. 모델 이름은 하네스의 `MODEL` 한 줄에서만 정한다. 공용 패키지가 셋인 것, 문항이 `src/shared/data/` 밖에 있는 것, `prepare`·`chat` 명령은 5주차 규격의 예외다(2026-12-03 사용자 지시). 내려받은 모델·변환기와 학습 산출물(`models/`, `outputs/`, `tools/llama.cpp/`)은 `examples/.gitignore`로 막는다.
 - 10~13주차는 각 실습 프로젝트에서 `uv run wleno --bind 127.0.0.1`로 시뮬레이터를 실행하고 `from wleno.control import Board`로 연결한다. 기본 TCP 포트는 8266, HTTP 포트는 8080이다. 창을 쓰려면 Tkinter가 필요하다.
 
-주차 폴더 이름 `weekNN_<영문 주제>`가 콘텐츠 ID다. `site/catalog.json`의 chapter `id`와 비공개 대본·해답 폴더도 같은 이름을 쓴다. 이름을 바꾸면 catalog의 `formerIds`에 옛 이름을 넣어 옛 슬라이드 주소를 살린다(2026-11-13 10~15주차 폴더 이름 변경 사례).
+주차 폴더 이름 `weekNN_<영문 주제>`가 콘텐츠 ID다. `site/catalog.json`의 chapter `id`와 비공개 대본·해답 폴더도 같은 이름을 쓴다. 이름을 바꾸면 catalog의 `formerIds`에 옛 이름을 넣어 옛 슬라이드 주소를 살린다(2026-11-13 10~15주차 폴더 이름 변경 사례). 사이트에서 내린 덱을 대신하는 새 덱에도 옛 id를 넣어 옛 주소를 새 덱으로 넘긴다(2026-12-04 `chatbot_rag_finetune` → `chatbot_finetune`).
 
 ## 수업과 예제 작성 규칙
 
@@ -66,7 +68,8 @@ open_source_ai/
 - 2026-11-13 승인에 따라 10~13주차는 시뮬레이터 제어, 초소형 툴 호출 모델, 로컬 LoRA 학습·저장·복원, 제어 평가와 Streamlit 앱으로 연결한다. 공용 TCP 연결·검증·평가는 `wleno.control`에서 가져온다. 모델의 호출 제안과 실제 실행을 분리하고, 명령의 응답과 함께 시뮬레이터 상태로 성공을 확인한다. 학습 전후에는 같은 모델·깊이·양자화·입력 조건을 적용한다.
 - WlEno(프로토콜 2.0.0)는 TCP 연결·해제 때 LED·센서 상태를 초기화하지 않고, 범위 밖 번호·밝기를 오류로 거부한다. 비교할 초기 상태(문항마다 LED `[0, 64, 128, 255]`)는 명령으로 맞추고 `GET /state`로 확인한다. 모델 도구는 `turn_on`·`turn_off`·`set_brightness`·`read_environment` 네 개이며 센서 값을 바꾸는 `POST /set`은 모델에 주지 않는다.
 - 정규 앱이 동작한 뒤 남는 시간에 얼굴·이미지 임베딩 유사도, 음성 인식·출력, 약 1B급 소형 모델, 다른 생성 방식 중 하나를 선택해 소개한다. 실제 입출력을 확인하는 시연으로 구성하고 모든 선택 주제를 필수 실습에 덧붙이지 않는다.
-- 기말과제는 기존 발표 점수를 챗봇의 AI 성능 평가 점수로 대체하고, 레포트 점수는 개발 내용을 정리한 보고서로 별도 평가한다(2026-11-12 사용자 지시). 기존 성적 반영 비율을 유지하며 임의의 통합 비율을 만들지 않는다. 14주차에 과제 규칙·공개 평가세트·평가 도구를 제공하고, 제출 버전은 같은 규격의 비공개 문항으로 평가한다. 이번 공개 적용 과제의 대상은 원광대학교 소개 챗봇이며 실제 강좌 배점·마감·학생 자료와 비공개 정답은 학교 저장소에 둔다.
+- 기말과제는 기존 발표 점수를 챗봇의 AI 성능 평가 점수로 대체하고, 레포트 점수는 개발 내용을 정리한 보고서로 별도 평가한다(2026-11-12 사용자 지시). 기존 성적 반영 비율을 유지하며 임의의 통합 비율을 만들지 않는다. 14주차에 과제 규칙·공개 평가세트·평가 도구를 제공하고, 제출 버전은 같은 규격의 비공개 문항으로 평가한다. 이번 공개 적용 과제의 대상은 원광대학교 소개 챗봇이며 실제 마감·학생 자료와 비공개 정답은 학교 저장소에 둔다(배점은 공개 문서에 써도 된다).
+- 기말과제용 특강 `chatbot_finetune`은 학습·병합·GGUF 변환·Ollama 등록·채점을 라이브러리(`botkit`)에 두고, 학생은 학습 문항을 모아 점수를 올리는 데 집중한다(2026-12-03 사용자 지시). 하네스(프롬프트·검색·후처리)와 양자화는 선택이다. 기준 장비는 VRAM 8GB GPU다(실습실 최소 사양). 한 교시는 문항 고치기 → 검사 → 학습 → 평가의 한 바퀴로 짠다. 제출은 모델을 Hugging Face나 Ollama에 올려 교수자가 내려받게 하고, 하네스는 GitHub 저장소와 commit ID로 받는다(2026-12-04 사용자 결정, 정본은 14주차 `assignment_brief.md`). 허용 모델 크기와 마감은 강좌 공지로 넘긴다.
 
 예제 코드
 
@@ -76,7 +79,7 @@ open_source_ai/
 - 5주차 `week05_langchain_basics/examples`를 예제 구조의 기준으로 삼는다(2026-10-29 사용자 지시). 주차의 `examples/`에 uv 프로젝트 하나와 `pyproject.toml`·`.python-version`·`uv.lock`을 두고, 예제별 `src/exNN_<주제>/__init__.py`의 `main()`을 `uv run exNN`으로 실행한다. 공용 코드는 `src/shared/`에 한 번만 두며 예제끼리 직접 import하지 않는다. `period1`~`period3`에는 해당 교시의 소스와 실행 순서를 안내하는 README만 둔다. 문서·평가셋·환경 설정·산출물은 한 프로젝트에서 이어 쓰며 교시마다 복사하거나 다시 생성하게 하지 않는다. 새 예제와 구조 개편에 이 기준을 적용한다.
 - 9주차 Streamlit 화면 예제는 `examples/`에서 `uv run streamlit run src/<예제>/app.py`로 직접 실행한다. 슬라이드와 실습지에도 학생이 수정할 `app.py` 경로를 명령에 표시한다.
 - 예제에 명령행 옵션(argparse)·`.env` 설정 계층·결과 JSON 저장·직접 만든 예외 클래스 같은 실무 앱 구조를 넣지 않는다(2026-11-05 사용자 지시, "커맨드라인 파라미터 남발 금지"). 바꿔 볼 값은 파일 맨 위의 대문자 상수(`TOP_K`, `CHUNK_SIZE` 등)로 두고 학생이 값을 고쳐 같은 명령을 다시 실행해 비교한다. 자료는 작위적인 수업 규칙 문서 대신 학생이 흥미를 느끼는 공유 저작물(예: 6주차 그리스·로마 신화 요약)을 교재용으로 새로 써서 `src/shared/data/`에 둔다. 저작권이 있는 소설 원문은 공개 교재에 넣지 않는다.
-- `uv.lock`은 3·4주차 일부 교시와 5·6·7·9~14주차, 특강 `chatbot_rag_finetune`의 `examples/`·`finetune/`에 커밋되어 있다. 의존성을 바꿀 때만 `uv lock`으로 갱신하고, 검증할 때는 `--frozen`이나 `--locked`로 lock을 바꾸지 않는다.
+- `uv.lock`은 3·4주차 일부 교시와 5·6·7·9~14주차, 특강 `chatbot_rag_finetune`의 `examples/`·`finetune/`, 특강 `chatbot_finetune`의 `examples/`에 커밋되어 있다. 의존성을 바꿀 때만 `uv lock`으로 갱신하고, 검증할 때는 `--frozen`이나 `--locked`로 lock을 바꾸지 않는다.
 - 코드 변경 시 README·실습지·따라하기·슬라이드의 실행 및 입력 안내도 맞춘다. 실제 입력, 응답, 다음 입력, 종료 흐름을 검증하고 확인하지 못한 실행 결과는 단정하지 않는다.
 
 ### LangChain 터미널 예제와 추론 복습
@@ -107,7 +110,13 @@ open_source_ai/
 | 생성 모델 기본값 | 기본값이 둘로 갈려 있다. 4~7·9~11·14주차와 특강 `chatbot_rag_finetune`의 `rag_bot`은 `qwen3.5:2b`, 1~3주차와 8주차 `period3/config.py`·두 `broken_project/report.py`·두 `make_broken_repo.ps1`은 초판 흐름의 `qwen3:8b`다(8주차 README·lab·slides는 `qwen3.5:2b`). 바꿀 때 같이 볼 곳: 각 주차 예제 상수, 5·6·9주차 `src/shared`와 8주차의 `OLLAMA_MODEL` 기본값, 4주차 `examples/period3/Modelfile`, 14주차 `examples/tests/test_evaluation.py`의 모델 이름 단언, `tools/wleno/control/models.py` 기본 인수, `weeks/README.md` 기본값 표, `ta_setup_guide.md`. 찾기: `git grep -n --untracked -e "qwen3.5:2b" -e "qwen3:8b" -- open_source_ai ':!open_source_ai/specials/project_delivery'` |
 | 12주차 학습 데이터·저장 이름 | 13주차 `src/shared`의 `MODELS_DIR`와 모델 파일 이름, `ta_setup_guide.md` 10~13주차 표 |
 | 14·15주차 평가 규칙 | 정본은 `evaluation_spec.md`다. `examples/src/shared/evaluation.py`, `examples/tests/test_evaluation.py`, `report_template.md`, 15주차 `assignment_rubric.md`·`final_review_rubric.md`·`presentation_rubric.md` |
-| 14주차 `student_bot`의 응답 계약·시스템 지시·요청 방식 | 특강 `chatbot_rag_finetune/examples/src/rag_bot`(같은 계약과 시스템 지시의 사본, 검색만 다르다), 특강 `examples/tests/test_rag_examples.py` |
+| 14주차 `student_bot`의 응답 계약·시스템 지시·요청 방식 | 특강 `chatbot_rag_finetune/examples/src/rag_bot`(같은 계약과 시스템 지시의 사본, 검색만 다르다), 특강 `examples/tests/test_rag_examples.py`. 특강 `chatbot_finetune/examples/src/student_bot`(같은 계약·시스템 지시·검색·요청 값의 사본. `MODEL` 기본값과 `messages()`·`postprocess()`로 나눈 것만 다르다), 그 특강의 `examples/tests/test_harness.py` |
+| 14주차 `examples/src/shared`의 `__init__.py`·`evaluation.py`·`worker.py`, `data/README.md`·`corpus.json`·`public_questions.json`·`public_answers.json` | 특강 `chatbot_finetune/examples/src/shared`의 같은 파일(내용이 같은 사본). 원본을 고친 작업에서 다시 복사하고 그 특강의 `examples/tests/test_official_copy.py`로 대조한다. `botkit`이 부르는 이름(`evaluate`, `validate_dataset`, `normalize`, `shared.worker.main`, `chat`)과 특강 문서의 문서 수(5개)·준비 120초·문항당 30초, `examples/data/README.md`의 '참고 자료가 바뀔 때' 표도 맞춘다 |
+| 특강 `chatbot_finetune`의 하네스 이름(`MODEL`·`TOP_K`·`SYSTEM_PROMPT`, `retrieve()`·`messages()`·`postprocess()`·`answer()`) | `botkit/worker.py`(`MODEL`을 바꿔 끼운다), `botkit/harness.py`(`MODEL` 줄을 글자로 읽는다), `botkit/data.py`의 `sft_rows`, 그 특강 `examples/tests/`의 `test_harness.py`와 `test_evaluation.py`(가짜 하네스), 특강 `README.md`·`lab.md`·`slides.md`·`slides_en.md`, `examples/README.md`, `period1`~`period3` 안내 |
+| 특강 `chatbot_finetune`의 명령(`prepare`·`ex01`~`ex04`·`chat`), 예제 상수(`EPOCHS`·`LEARNING_RATE`, `COMPARE_WITH`·`QUESTION_SET`, `QUANTIZATION`), `botkit`의 출력 문구(검사 줄, `[1/5]`~`[5/5]` 단계 줄, 실패 종류 표, 비교 표, 기록할 값, 멈출 때의 안내 문장) | 특강 `README.md`, `examples/README.md`(명령·상수 표, 막히는 곳 표), `period1`~`period3` 안내, `examples/data/README.md`, `lab.md`, `slides.md`·`slides_en.md`, 그 특강의 `examples/tests/` |
+| 특강 `chatbot_finetune`의 학습 값(`botkit/training.py`의 기본 모델 revision, 변환기 commit, rank·대상 층·누적·토큰 한도)과 lock의 버전 | 특강 `examples/README.md`의 '학습 설정의 근거' 표와 '기준 PC 실측'(기준 PC에서 다시 잰다), `slides.md`·`slides_en.md` |
+| 14주차 `assignment_brief.md`의 제출물·최종 평가 절차(모델은 Hugging Face·Ollama, 하네스는 GitHub) | 14주차 `report_template.md` 머리말, 특강 `chatbot_finetune`의 `examples/README.md` '제출 준비', 특강 `README.md` '과제와의 관계', `examples/period3/README.md`, `lab.md` 3교시 힌트 7, `slides.md`·`slides_en.md` 마지막 장 |
+| 특강 `chatbot_finetune`의 예시 문항(`examples/data/`) | `examples/data/README.md`의 문항 수·문항 id·'참고 자료가 바뀔 때' 표, 특강 문서의 '40문항·학습 예시 39건·`train-25` 제외', 기존 특강 `chatbot_rag_finetune/examples/src/lab_shared/data`(같은 문항이고 검증 문항의 id만 `mine`→`valid`로 다르다) |
 | 14주차 `shared/worker.py`의 워커 통신 규칙 | 특강 `examples/src/lab_shared/worker.py`(같은 규칙을 따르고 실행할 봇 이름을 받는다), 특강 `examples/tests/test_lab_shared.py` |
 | 14주차 `shared/evaluation.py`의 시간 제한·함수, `shared/data`(참고 자료 `corpus.json`, 공개 20문항) | 특강 `ex04`~`ex07`과 `examples/tests/`, `lab_shared/data/README.md`, 특강 `walkthrough.md`·`lab.md`·`slides.md`·`slides_en.md`·`period2` 안내의 문서 수(5개)·`n/16`·준비 질문 120초·3–6분 예시 |
 | 특강 `rag_bot`의 상수 이름(`MODEL`·`TOP_K`·`MIN_SCORE` 등)과 요청 값(`"think": False`, `"num_predict": 512`), `answer()`·`rank()`·`retrieve()`·`messages()`, `SYSTEM_PROMPT` | 특강 `examples/debugging.md`의 버그 심기 표, `ex05_search`·`ex06_make_sft`, 특강 `walkthrough.md`·`lab.md`·`slides.md`·`slides_en.md`, `period2`~`period4` 안내 |
@@ -123,12 +132,13 @@ open_source_ai/
 ```powershell
 # 1. Python 문법(모델·네트워크 불필요). 캐시를 저장소 밖에 써서 __pycache__/를 남기지 않는다
 $env:PYTHONPYCACHEPREFIX = "$env:TEMP\pycache-check"
-python -m compileall -q open_source_ai tools/wleno
+python -m compileall -q -x '[\\/](\.venv|llama\.cpp)[\\/]' open_source_ai tools/wleno
 
 # 2. 단위 시험(Ollama·Needle·시뮬레이터 불필요)
 python -B -m unittest discover -s tools/wleno/tests
 uv run --frozen --directory open_source_ai/weeks/week14_chatbot_project/examples python -B -m unittest discover -s tests
 uv run --frozen --directory open_source_ai/specials/chatbot_rag_finetune/examples python -B -m unittest discover -s tests
+uv run --frozen --directory open_source_ai/specials/chatbot_finetune/examples python -B -m unittest discover -s tests
 
 # 3. 사이트(Node.js 24 이상). 슬라이드·catalog를 바꿨을 때
 npm run build
@@ -141,6 +151,7 @@ npm test
 | WlEno 시험 | 시뮬레이터와 제어 API 모두 OK(당시 각각 35개와 15개) |
 | 14주차 채점 도구 시험 | 28개 OK(2026-11-19 평가셋 v1.1 뒤) |
 | 특강 `chatbot_rag_finetune` 시험 | 89개 OK(2026-11-24) |
+| 특강 `chatbot_finetune` 시험 | 94개 OK, 건너뜀 0개(2026-12-04). torch가 든 가상 환경이 필요하다(처음 실행하면 약 4.3GB를 받는다) |
 | `npm run build` | 이 과목의 덱·장 수가 `scripts/check-site.mjs`의 `EXPECTED["open-source-ai"]`와 맞고 영문판도 같은 수여야 한다. `영문판 장수가 한국어판과 다릅니다` 경고가 이 과목에 없어야 한다(경고만 내고 빌드는 계속된다) |
 | `npm test` | 사이트 검사, 슬라이드 맞춤 시험, 실습 시험 모두 통과 |
 
@@ -148,11 +159,12 @@ npm test
 
 시뮬레이터 연동은 손으로 확인한다. 10주차 `examples/`에서 `uv sync --locked`를 실행한다. 터미널 A에서 `uv run wleno --bind 127.0.0.1 --no-window`를 켜고, 같은 폴더의 터미널 B에서 `uv run ex01`에 `on 0`, `pwm 1 128`, `sensor`, `/bye`를 입력한 다음 HTTP 8080의 `GET /state`와 대조한다. Ollama는 필요 없다. 2026-11-18에는 제어 API의 `Board`를 직접 연결해 재연결 뒤 LED 유지와 번호 4 거부를 확인했다.
 
-다음 확인은 무거워서 2026-11-18에 실행하지 않았다. 바꾼 범위에 해당하면 실행하고, 못 하면 보고에 미검증으로 적는다.
+다음 확인은 무거워서 기본 검증에 넣지 않는다(2026-11-18 검증에서도 실행하지 않았다). 바꾼 범위에 해당하면 실행하고, 못 하면 보고에 미검증으로 적는다.
 
 - 10주차 Ollama `qwen3.5:2b` 툴 호출(`uv run ex02`, `ex03`)
 - 11~13주차 `cactus-compute==4.2.0`·Needle 가중치 설치와 추론, 12주차 `uv run ex02` 학습(Mac M1 Max CPU에서 약 339.4초 기록), 13주차 Streamlit 앱(8501)
 - 7주차 PyTorch 학습·병합과 GGUF 변환
+- 특강 `chatbot_finetune`의 `uv run prepare`·`ex02`·`ex03`·`ex04`·`chat`(2026-12-03에 기준 PC Windows 11·RTX 5060 8GB·Ollama 0.40.17에서 끝까지 확인. `botkit/training.py`·`evaluation.py`·하네스를 고치면 다시 돌린다. 등록한 모델과 `examples/outputs/`는 확인 뒤 지운다)
 - `ruff check --select E9,F63,F7,F82`(8주차 `broken_project` 두 폴더 제외)
 
 ## 하지 말 것
@@ -167,7 +179,10 @@ npm test
 - 10주차 2교시에 `.http`(REST Client) 실습, 도구 호출을 대신 실행하는 로컬 서버(`ex02 --serve`), 도구의 `port` 인자, `.env` 포트 설정을 다시 넣지 않는다(2026-12-03 사용자 지시로 커밋 `72e7b03`을 되돌리고 `ollama.http`를 삭제). 도구 호출은 모델이 제안하고 프로그램이 실행한다. REST Client는 응답 값을 붙여 넣기만 하므로 `turn_on`·`turn_off`라는 이름을 켜기·끄기 실행으로 바꾸지 못한다. 제안과 실행은 `uv run ex02`의 `tool_calls:`·`응답:`·`LED:` 출력으로 확인하고, 실행은 `wleno.control`의 `Board.execute()`에 맡긴다.
 - 이전 10~13주차 원고(`specials/project_delivery/`)의 설정 방식과 제출 조건을 새 정규 과제에 적용하지 않는다.
 - 기말 성적을 성능 80%·보고서 20% 같은 통합 비율로 바꾸지 않는다.
-- 공용 교재에 학교명·분반·학수번호·실제 날짜·성적 비율·LMS 이름을 넣지 않는다. 루브릭은 100점 상대 배점만 둔다. 14·15주차의 원광대학교 소개 챗봇과 이 챗봇을 다루는 특강 `chatbot_rag_finetune`은 사용자 지시에 따른 예외다.
+- 공용 교재에 학교명·분반·학수번호·실제 날짜·LMS 이름을 넣지 않는다. 루브릭은 100점 상대 배점으로 쓰고, 성적 비율과 실제 배점은 써도 된다(2026-12-04 이교수님이 금지 규정을 삭제함). 시험은 다른 과목과 같이 오픈북이고 AI 도구를 쓸 수 있다(루트 지침). 14·15주차의 원광대학교 소개 챗봇과 이 챗봇을 다루는 특강 `chatbot_rag_finetune`·`chatbot_finetune`은 사용자 지시에 따른 예외다. 예외는 과제 대상의 이름까지이고 분반·마감·LMS 이름은 이 특강들에도 쓰지 않는다.
+- 특강 `chatbot_finetune`의 `examples/src/shared`(14주차 사본)를 직접 고치지 않는다. 14주차 원본을 고치고 다시 복사한다.
+- 특강 `chatbot_finetune`에서 채점하는 프로세스(`botkit.evaluation`과 그것을 부르는 쪽)가 `student_bot`을 import하게 만들지 않는다. 정답을 든 프로세스에서 학생 코드가 실행된다. 하네스는 워커(`botkit.worker`)와 학습 예시 만들기(`sft_rows`)에서만 실행한다.
+- 특강 `chatbot_finetune`의 공개 문서에 측정 점수, 실패한 문항 id, 교수자의 채점 실행 절차를 적지 않는다. 제출 방식은 14주차 과제 안내와 같게 쓴다. 모델 이름을 하네스의 `MODEL` 밖의 상수로 다시 두지 않는다.
 - 전역 `pip install`과 수업 시간 중 모델 다운로드를 안내하지 않는다.
 - `.env`, 토큰, 학습 산출물(`models/`, `adapters/`, `outputs/`), 7주차 GGUF 변환 때 주차 폴더 아래에 clone하는 `tools/llama.cpp/`를 커밋하지 않는다.
 - 8주차 `examples/mock_exam/broken_project`와 `examples/period1/broken_project`의 `pyproject.toml`은 모의 실기용으로 일부러 깨뜨린 파일이다. 고치지 않는다.

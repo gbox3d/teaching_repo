@@ -172,6 +172,8 @@ ollama list
 
 태그 용량은 재배포될 때 바뀐다. 배포 직전 <https://ollama.com/library/qwen3/tags>에서 다시 확인하고 확인 일자를 환경 기준표에 적는다.
 
+기말 챗봇 파인튜닝 특강을 진행하는 실습실은 PC마다 특강 `examples/`에서 `uv sync --locked`와 `uv run prepare`를 수업 전에 끝낸다. 기준 PC(2026-12-03)에서 가상 환경은 4.4GB, 기본 모델은 약 1GB였고, 모델 하나를 등록할 때마다 `examples/outputs/`와 Ollama 저장소에 약 1GB씩 든다. 기준 장비는 VRAM 8GB GPU다. 절차와 실측은 [특강 예제 안내](specials/chatbot_finetune/examples/README.md#설치와-수업-전-준비)에 있다.
+
 ## 10~13주차 제어 실습 준비
 
 2026-11-13 개편 예제는 주차별 `examples/` 하나에서 실행한다. Python 3.12와 `uv.lock`을 제공한다.

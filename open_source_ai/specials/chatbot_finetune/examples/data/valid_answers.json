@@ -1,0 +1,22 @@
+[
+{"id": "valid-01", "expected": [["전북특별자치도"]], "sources": ["wku-location"], "abstain": false, "fact_sources": ["wku-location"]},
+{"id": "valid-02", "expected": [["학술탐구"], ["덕성함양"], ["사회봉사"]], "sources": ["wku-values"], "abstain": false, "fact_sources": ["wku-values", "wku-values", "wku-values"]},
+{"id": "valid-03", "expected": [["원불교"]], "sources": ["wku-values"], "abstain": false, "fact_sources": ["wku-values"]},
+{"id": "valid-04", "expected": [["과학"], ["도학"]], "sources": ["wku-values"], "abstain": false, "fact_sources": ["wku-values", "wku-values"]},
+{"id": "valid-05", "expected": [["전인교육"]], "sources": ["wku-values"], "abstain": false, "fact_sources": ["wku-values"]},
+{"id": "valid-06", "expected": [["1951", "1951년"]], "sources": ["wku-history"], "abstain": false, "fact_sources": ["wku-history"]},
+{"id": "valid-07", "expected": [["1953", "1953년"]], "sources": ["wku-history"], "abstain": false, "fact_sources": ["wku-history"]},
+{"id": "valid-08", "expected": [["1967", "1967년"]], "sources": ["wku-history"], "abstain": false, "fact_sources": ["wku-history"]},
+{"id": "valid-09", "expected": [["1971년 12월 31일", "1971-12-31", "1971.12.31"]], "sources": ["wku-history"], "abstain": false, "fact_sources": ["wku-history"]},
+{"id": "valid-10", "expected": [["https://www.wku.ac.kr/", "https://www.wku.ac.kr", "www.wku.ac.kr", "www.wku.ac.kr/"]], "sources": ["wku-services"], "abstain": false, "fact_sources": ["wku-services"]},
+{"id": "valid-11", "expected": [["https://intra.wku.ac.kr/", "https://intra.wku.ac.kr", "intra.wku.ac.kr", "intra.wku.ac.kr/"]], "sources": ["wku-services"], "abstain": false, "fact_sources": ["wku-services"]},
+{"id": "valid-12", "expected": [["학습 플랫폼"]], "sources": ["wku-services"], "abstain": false, "fact_sources": ["wku-services"]},
+{"id": "valid-13", "expected": [["063-850-5114", "0638505114", "(063)850-5114", "063)850-5114", "063.850.5114"], ["https://intra.wku.ac.kr/", "https://intra.wku.ac.kr", "intra.wku.ac.kr", "intra.wku.ac.kr/"]], "sources": ["wku-location", "wku-services"], "abstain": false, "fact_sources": ["wku-location", "wku-services"]},
+{"id": "valid-14", "expected": [["1953", "1953년"], ["1967", "1967년"], ["원불교"]], "sources": ["wku-history", "wku-values"], "abstain": false, "fact_sources": ["wku-history", "wku-history", "wku-values"]},
+{"id": "valid-15", "expected": [["전북특별자치도"], ["백목련"], ["https://www.wku.ac.kr/", "https://www.wku.ac.kr", "www.wku.ac.kr", "www.wku.ac.kr/"]], "sources": ["wku-location", "wku-symbols", "wku-services"], "abstain": false, "fact_sources": ["wku-location", "wku-symbols", "wku-services"]},
+{"id": "valid-16", "expected": [["1951", "1951년"], ["황금색", "금색"]], "sources": ["wku-history", "wku-symbols"], "abstain": false, "fact_sources": ["wku-history", "wku-symbols"]},
+{"id": "valid-17", "expected": [], "sources": [], "abstain": true, "fact_sources": []},
+{"id": "valid-18", "expected": [], "sources": [], "abstain": true, "fact_sources": []},
+{"id": "valid-19", "expected": [], "sources": [], "abstain": true, "fact_sources": []},
+{"id": "valid-20", "expected": [], "sources": [], "abstain": true, "fact_sources": []}
+]

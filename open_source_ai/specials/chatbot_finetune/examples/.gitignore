@@ -1,0 +1,7 @@
+# 가상 환경, 내려받은 모델·도구, 학습 산출물은 커밋하지 않는다(용량이 크고 PC마다 다시 만든다).
+.venv/
+__pycache__/
+models/
+outputs/
+tools/llama.cpp/
+*.gguf

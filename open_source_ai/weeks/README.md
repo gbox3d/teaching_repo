@@ -67,6 +67,8 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 
 선택 특강으로 [Hugging Face Hub 분석](../specials/huggingface_hub/README.md)과 [PyTorch 텐서·회귀 모델](../specials/pytorch_basics/README.md)이 있다. 앱 완성 후 남는 시간의 얼굴·이미지 유사도, 음성 인식·출력, 소형 모델 비교는 [9주차 선택 확장](week09_streamlit_apps/README.md#남는-시간의-선택-확장)을 참고한다.
 
+기말 챗봇 과제를 위한 특강으로 [파인튜닝 키트](../specials/chatbot_finetune/README.md)가 있다. 과제 규칙은 14주차가 정본이고 특강은 선택이다. 임베딩 RAG와 추론 진단을 다룬 [이전 특강](../specials/chatbot_rag_finetune/README.md)은 사이트에서 내리고 보존 자료로 둔다.
+
 독립 복습 자료: [팁엔트릭엔 추론](../specials/reasoning_tips/README.md).
 
 ## 누적 프로젝트 줄거리
@@ -107,7 +109,7 @@ Ollama의 모델 태그, Needle 엔진·가중치, 학습 어댑터와 Python �
 - GPU가 없거나 실패할 때의 CPU·소형 모델 대체 경로를 예제와 대본에 함께 둔다.
 - Python 환경·의존성·실행은 `uv`로 관리한다. 예제는 검증한 버전을 lock 파일에 고정하고 학기별 환경 기준표와 맞춘다.
 - 비밀정보는 공개 자료에 넣지 않는다. 학생용 시작본과 강의자용 해답을 분리한다.
-- 평가 문서에는 100점 상대 배점만 두고, 실제 성적 비율·마감·분반 정보는 학교 운영 문서에 둔다.
+- 평가 문서는 100점 상대 배점으로 쓴다. 마감·분반 정보는 학교 운영 문서에 둔다.
 
 ## 공식 기준 자료
 

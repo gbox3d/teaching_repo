@@ -24,6 +24,8 @@ LangChain, 임베딩·RAG, PEFT/LoRA 경량 파인튜닝, Streamlit 앱,
 - 시뮬레이터 제어·학습: [10주차 시작](weeks/week10_simulator_control/README.md), [WlEno 제어 API](../tools/wleno/control/README.md)
 - 제작 계획과 품질 검수 기준: [`materials_plan.md`](materials_plan.md)
 - 기말 챗봇 과제와 공개 평가: [14주차 안내](weeks/week14_chatbot_project/README.md)
+- 기말 챗봇 특강: [파인튜닝 키트(데이터로 점수 올리기)](specials/chatbot_finetune/README.md)
+- 보존 자료: [이전 기말 챗봇 특강(평가·RAG·LoRA·추론 진단)](specials/chatbot_rag_finetune/README.md)
 - 과목별 설치 프로그램: [`ta_setup_guide.md`](ta_setup_guide.md)
 - uv 설치·갱신·Python 환경·`uv run` 실습: [`uv_guide.md`](uv_guide.md)
 - GitHub 소스 배포와 `.gitignore` 주의사항: [`github_distribution.md`](github_distribution.md)
@@ -39,7 +41,7 @@ LangChain, 임베딩·RAG, PEFT/LoRA 경량 파인튜닝, Streamlit 앱,
 
 ## 학교 적용
 
-- 학교명·분반·실제 배점·시험·마감·LMS 정보는 학교 폴더에서 관리한다.
+- 학교명·분반·시험 일시·마감·LMS 정보는 학교 폴더에서 관리한다.
 - 학교별 표지와 일정은 배포본에서 적용하고 공용 원고에 직접 넣지 않는다.
 - 루브릭의 배점은 100점 상대 배점이며, 실제 성적 비율은 학교 운영 문서가 정한다.
 - 강의 대본과 실습 해답은 강의자가 별도 관리한다(비공개).
