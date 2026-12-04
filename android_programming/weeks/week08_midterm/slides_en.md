@@ -171,7 +171,7 @@ Problems  2–4 bank problems with changed values     Time    30–60 min (start
 Range     up to the week covered in class            Submit  LMS answer box — code · screenshots · explanation
 ```
 
-- What you may look at (course materials, your project, official docs) and whether AI tools are allowed follow the notice.
+- Open book: course materials, your project, search and AI tools are all allowed. Grading also counts your code, explanation and attempts.
 - Problems are independent. **If stuck for long, move on.**
 - Even if unfinished, submit code, screenshots, and what you tried. Partial credit exists.
 - Questions: wording, submission, failures only. Answers go to **everyone as one notice**.
@@ -228,7 +228,7 @@ A PC that fails here moves seats **before the exam**. Leave the emulator running
 
 [Day 2 exam](lab.md#2일차--중간고사-60분-가운데-공지한-시간) · [Walkthrough](walkthrough.md#2일차)
 
-1. Arrange your browser tabs as the notice says.
+1. Open the materials, your project and any AI tools you will use.
 2. When the problems appear, note the time. The first 3 minutes are for reading and marking values.
 3. The last 5 minutes are for tidying and submitting. Stop editing before then.
 
@@ -240,6 +240,6 @@ A PC that fails here moves seats **before the exam**. Leave the emulator running
 
 Every screen so far has been an **Activity**.
 
-In Week 9, **App Components Compared: Service and Fragment**, we compare Service, BroadcastReceiver, and ContentProvider side by side with Activity, and you add a Service and a Fragment yourself.
+In Week 9, **Service: Work Without a Screen**, we compare Service, BroadcastReceiver, and ContentProvider side by side with Activity, and you add a Service that runs without a screen.
 
 The project is announced in week 12 and you present your plan in week 14. It is also judged by showing the app working and explaining your code — the same way you practiced in this exam.

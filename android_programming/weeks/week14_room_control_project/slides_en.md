@@ -81,7 +81,7 @@ The scene button calls `send` in order inside its listener. Rewrite the table wi
 
 Capture the app and the WlEno window together in one image.
 
-Record a 2–3 minute demo video with both windows in view. The final demo is scored from the video.
+Record a 2–3 minute demo video with both windows in view. The final demo is scored from the video: -1 outside 2–3 minutes, 0 with no video.
 
 Keep names, student IDs, and other personal data off the screen.
 

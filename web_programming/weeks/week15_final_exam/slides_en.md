@@ -90,6 +90,8 @@ Check your assigned test guestbook and initial records.
 Do not use practice data or another student’s test data.
 Read the same tag and entry ID to verify the result.
 
+Open book: materials, search and AI tools are allowed.
+
 ---
 
 # Day 2 · 5–10 min — Proposed points

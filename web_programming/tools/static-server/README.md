@@ -81,7 +81,7 @@ $env:HOST="0.0.0.0"; node server.mjs
 
 ### 서버 코드의 수업 범위
 
-정적 서버는 제공 도구이며 5주 학생 구현 과제가 아니다. 방명록 데이터 요청은 12·13주에 [준비된 API](../guestbook-api/README.md)를 사용하고, 서버 구축은 Supabase·홈 IoT 특강에서 다룬다.
+정적 서버는 제공 도구이며 5주 학생 구현 과제가 아니다. 방명록 데이터 요청은 12·13주와 14주 2차 과제에서 [준비된 API](../guestbook-api/README.md)를 사용하고, 서버 구축은 Supabase·홈 IoT 특강에서 다룬다.
 
 이 도구는 `.env`를 자동으로 읽지 않는다. REST Client 설정 파일인 `.env`·`.env.*`와 `.git`·`.local`·`localfiles` 경로는 HTTP로 제공하지 않는다. 공개 설정 견본 `.env.example`은 받을 수 있다. 화면·API의 설정을 읽는 주체는 각 예제 README에서 구분한다.
 

@@ -41,7 +41,7 @@
 - VS Code, Chrome(DevTools), Git (`git --version` 으로 확인)
 - Node.js 24 LTS(권장). `node -v` 로 확인한다. [server.mjs](../../tools/static-server/server.mjs) 를 이번 주 폴더 맨 위에 받아 `node server.mjs` 로 실행한다([사용 안내](../../tools/static-server/README.md)). Node 가 없는 PC 는 파일을 두 번 눌러 연다. 다만 F12 › Network 의 Status 번호(`200`·`404`)는 서버로 연 주소나 공개 주소에서만 보인다
 - GitHub 로그인과 `web-week08` 저장소는 수업 전에 준비한다. w02 연습의 push는 수업 뒤에 확인한다
-- 1~7주 실습지. 은행 문제마다 제목 아래 줄의 출처 링크가 그 주 실습지의 제출 절이다. 시험 중에 볼 수 있는 것은 분반 공지를 따른다
+- 1~7주 실습지. 은행 문제마다 제목 아래 줄의 출처 링크가 그 주 실습지의 제출 절이다. 시험은 오픈북이라 이 자료와 인터넷 검색·AI 도구를 모두 쓸 수 있다
 - 채점 기준을 미리 읽는다: [채점표](rubric.md) · [시험 구조](exam_structure.md)
 - 화면 캡처 단축키: Windows **Win+Shift+S**, macOS **⌘+Shift+4**
 - 공개 저장소·공개 페이지·캡처에 실명·학번·전화번호·실제 이메일을 넣지 않는다. 예시는 `student01`, `student01@example.com` 이다
@@ -71,7 +71,7 @@
 | A HTML | [3주차 실습 제출](../week03_semantic_html/lab.md#제출--캡처-한-장) | [w03_second_page](examples/w03_second_page/) 새 페이지와 링크로 오가기 | 두 번째 페이지와 상대 경로 링크 | 10분 |
 | B CSS | [4주차 실습 제출](../week04_responsive_css/lab.md#제출--캡처-한-장) | [w04_box_style](examples/w04_box_style/) 상자 꾸미기와 글자 가운데 | 배경색·글자색·테두리·padding, flex column 으로 가운데 | 10분 |
 | B CSS | [4주차 실습 제출](../week04_responsive_css/lab.md#제출--캡처-한-장) | [w05_box_position](examples/w05_box_position/) 틀 안의 상자를 지정 위치에 | `justify-content`·`align-items` 로 상단 중앙·하단 우측 같은 위치 | 10분 |
-| C JavaScript·DOM | [6주차 실습 제출](../week06_dom_events/lab.md#제출--캡처-한-장) | [w06_click_text](examples/w06_click_text/) 버튼을 누르면 글자와 횟수가 바뀐다 | `querySelector`·`addEventListener`·`textContent`·`let` 변수 | 10분 |
+| C JavaScript·DOM | [6주차 실습 제출](../week06_dom_events/lab.md#수업-뒤-업로드) | [w06_click_text](examples/w06_click_text/) 버튼을 누르면 글자와 횟수가 바뀐다 | `querySelector`·`addEventListener`·`textContent`·`let` 변수 | 10분 |
 | D W3.CSS | [7주차 실습 제출](../week07_form_input/lab.md#제출--캡처-한-장) | [w07_form_line](examples/w07_form_line/) W3.CSS로 방명록 꾸미기 | CDN 연결·카드·입력·버튼·목록 클래스 | 10분 |
 
 문제 이름을 누르면 문제 문장(시작 파일·할 일·확인할 것·힌트·이 문제의 값·받기와 올리기)과 시작 파일이 보인다. 은행 전체 목록은 [examples/README.md](examples/README.md)다.

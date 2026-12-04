@@ -141,7 +141,7 @@ No presentation slides are needed. Open only the one-page plan and the running s
 | Final demo (video) | 9 | The six required features, 1.5 each |
 | README report | 6 | How to run, features and screenshots, code, problems solved, 1.5 each |
 
-Edit and delete that do not work yet cost no plan points. A guestbook that does not run on the Pages URL is not penalized either.
+Edit and delete that do not work yet cost no plan points. A guestbook that does not run on the Pages URL is not penalized either. A video outside 2–3 minutes loses 1 point; no video scores 0 for the final demo.
 
 ---
 
@@ -154,7 +154,7 @@ Edit and delete that do not work yet cost no plan points. A guestbook that does 
 | `README.md` version 2 | Public URL, how to run, features with three screenshots, code, problems solved |
 | Demo video | 2–3 min: three pages, menu and home buttons on Pages; the four guestbook features on localhost. Not in the repository |
 
-Keep `config.json`, `.env` and the publishable key out of the repository. The deadline is Week 15, Day 2.
+Keep `config.json`, `.env` and the publishable key out of the repository and the video. The deadline is Week 15, Day 2.
 
 ---
 

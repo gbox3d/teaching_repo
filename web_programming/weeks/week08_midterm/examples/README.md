@@ -15,7 +15,7 @@
 | A HTML (4점) | [w03_second_page](w03_second_page/) 새 페이지와 링크로 오가기 | [3주차 실습 제출](../../week03_semantic_html/lab.md#제출--캡처-한-장) | 10분 |
 | B CSS (4점) | [w04_box_style](w04_box_style/) 상자 꾸미기와 글자 가운데 | [4주차 실습 제출](../../week04_responsive_css/lab.md#제출--캡처-한-장) | 10분 |
 | B CSS (4점) | [w05_box_position](w05_box_position/) 틀 안의 상자를 지정 위치에 | [4주차 실습 제출](../../week04_responsive_css/lab.md#제출--캡처-한-장) | 10분 |
-| C JavaScript·DOM (5점) | [w06_click_text](w06_click_text/) 버튼을 누르면 글자가 바뀌고 횟수가 늘어난다 | [6주차 실습 제출](../../week06_dom_events/lab.md#제출--캡처-한-장) | 10분 |
+| C JavaScript·DOM (5점) | [w06_click_text](w06_click_text/) 버튼을 누르면 글자가 바뀌고 횟수가 늘어난다 | [6주차 실습 제출](../../week06_dom_events/lab.md#수업-뒤-업로드) | 10분 |
 | D W3.CSS (3점) | [w07_form_line](w07_form_line/) W3.CSS로 방명록 꾸미기 | [7주차 실습 제출](../../week07_form_input/lab.md#제출--캡처-한-장) | 10분 |
 
 1일차 필수 연습은 선택 문항 하나(10분)와 w06 또는 w07 하나(10분)다. 마지막 10분에는 재현·캡처·설명·미완료 기록을 정리한다. 나머지 문항은 수업 밖 선택 연습이다. 파일·저장소는 사전에 준비하고 연습 결과는 수업 뒤에 올린다. 시험 폴더로 7주차 사이트를 덮어쓰지 않는다.

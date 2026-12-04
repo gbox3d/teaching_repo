@@ -35,4 +35,4 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 
 15주, 주 2회 90분을 기준으로 한다. 일반 수업은 설명·시연 30분과 실습 60분으로 구성한다. 8주 중간고사, 14주 2일차 계획안 발표, 15주 기말 실기·과제 제출은 유지한다.
 
-학교명·분반·실제 배점·시험·마감·LMS 정보는 학교별 자료에서 관리한다. 정규 11~15주차는 `targetSdk 36`을 기준으로 하며 빌드 설정은 [공통 코드 안내](../tools/wleno/android/README.md)를 따른다. 그 밖의 학기별 환경은 [기준표](../environment_baseline_template.md)에 기록한다.
+학교명·분반·시험 일시·마감·LMS 정보는 학교별 자료에서 관리한다. 정규 11~15주차는 `targetSdk 36`을 기준으로 하며 빌드 설정은 [공통 코드 안내](../tools/wleno/android/README.md)를 따른다. 그 밖의 학기별 환경은 [기준표](../environment_baseline_template.md)에 기록한다.

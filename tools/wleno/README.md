@@ -64,7 +64,7 @@ Windows에서 실행을 검증했다. macOS·Linux 실행은 아직 검증하지
 
 ```powershell
 python main.py
-python main.py --name WlEno_0423
+python main.py --name WlEno_07
 python main.py --no-window
 python main.py --no-tcp --no-udp
 python main.py --no-http
@@ -122,7 +122,7 @@ LED 0~3은 밝기 `0~255`를 표시한다. `0`은 꺼짐, `255`는 최대 밝기
 
 RoomControl의 [시뮬레이터 주소]에 주소를 넣고 [제어 시작]을 누른다. 11주차 1일차는 연결 상태를 확인하고, 2일차부터는 연결 후 제어 화면을 연다. 정규 화면에는 UDP 검색이 필요 없다. 외부 인터넷 접속은 이 LAN 실습의 범위에 포함하지 않는다.
 
-선택 UDP 검색은 `bleuno?`를 보내 이름과 TCP 포트를 받는다. 기존 BLE 특강의 이름 필터를 사용하는 경우에만 `--name ESP32_BLE_0423`처럼 지정한다. TCP가 비활성화되어 응답의 `port`가 `null`이면 TCP 연결 대상이 아니다.
+선택 UDP 검색은 `bleuno?`를 보내 이름과 TCP 포트를 받는다. 기존 BLE 특강의 이름 필터를 사용하는 경우에만 `--name ESP32_BLE_07`처럼 지정한다. TCP가 비활성화되어 응답의 `port`가 `null`이면 TCP 연결 대상이 아니다.
 
 ## 7. Windows 방화벽
 
@@ -177,7 +177,7 @@ LED 번호는 정수 `0~3`, 전체 지정은 `-1`이다. 밝기는 정수 `0~255
 
 ## 9. 수업에서 여럿이 쓸 때
 
-학생 한 명당 자기 PC에서 WlEno 한 개를 실행한다. 이름을 구분하려면 `python main.py --name WlEno_0423`처럼 학번 뒤 네 자리를 붙인다. 같은 번호가 있으면 이니셜을 덧붙인다. 여러 앱이 한 WlEno에 연결하면 같은 보드 상태를 함께 바꾸므로 창 제목과 로그에서 접속 대상을 확인한다.
+학생 한 명당 자기 PC에서 WlEno 한 개를 실행한다. 이름을 구분하려면 `python main.py --name WlEno_07`처럼 실습실 자리 번호를 붙인다. 이름은 창 제목과 화면 머리글에 나와 캡처와 시연 영상에 찍히므로 이름·학번은 넣지 않는다. 여러 앱이 한 WlEno에 연결하면 같은 보드 상태를 함께 바꾸므로 창 제목과 로그에서 접속 대상을 확인한다.
 
 HTTP는 기본 `127.0.0.1` 바인드를 유지한다. `--http-bind 0.0.0.0`으로 바꾸면 LAN의 다른 프로그램도 HTTP 제어 요청을 보낼 수 있다. Android TCP 연결을 위해 HTTP 바인드를 바꿀 필요는 없다.
 

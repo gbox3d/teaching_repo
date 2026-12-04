@@ -134,7 +134,7 @@ Read the problems and mark the values that differ from the bank.
 
 If a value is in the XML, edit the XML first.
 
-Allowed materials and time follow the announcement. No implementation hints are given.
+Open book: materials, search and AI tools are allowed. Time follows the announcement. No implementation hints are given.
 
 ---
 

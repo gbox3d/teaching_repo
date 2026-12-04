@@ -38,7 +38,7 @@ publishable key가 아직 없는 프로젝트는 같은 **Settings › API Keys*
 
 수업 API 기본 주소는 `https://esoqbcwgzjtwcqszwvin.supabase.co`다. 브라우저에 쓰는 [공개 키](#공개-키-확인)와 등록된 태그를 [학생용 안내](student-guide.md)와 함께 배부한다. 학생마다 키를 생성할 필요가 없다. 강의자의 DB 비밀번호와 서버용 secret key는 학생 실습에 사용하지 않는다.
 
-- 13주에는 HTML 옆에 `config.example.json`을 `config.json`으로 복사하고 URL·공개 키·태그를 넣는다. [정규 수업 CRUD](../../weeks/week13_guestbook_crud/examples/README.md)
+- 13주와 14주 2차 과제에는 HTML 옆에 `config.example.json`을 `config.json`으로 복사하고 URL·공개 키·태그를 넣는다. [정규 수업 CRUD](../../weeks/week13_guestbook_crud/examples/README.md)
 - `config.example.js`를 쓰는 기존 예제는 파일에서 태그를 설정하고, 처음 열 때 공개 키를 입력한다. [방학 특강 예제](../../specials/supabase_guestbook/examples/README.md)
 - VS Code REST Client(`humao.rest-client`)에서는 각 예제의 `.env.example`을 `.env`로 복사한 뒤 세 값을 입력한다. `requests.http`에서 **Send Request**를 누른다.
 

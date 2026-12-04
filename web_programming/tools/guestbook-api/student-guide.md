@@ -1,7 +1,7 @@
 # 학생용 공용 방명록 API 사용 안내
 
 강의자가 준비한 서버에 `fetch`로 글을 저장하고 읽는다. 학생은 Supabase 계정이나 SQL이 필요 없다.
-12주 필수 예제는 키 없이 공개 API에 GET 요청을 보낸다. 이 안내는 12주 선택 방명록과 13주 방명록 CRUD, 15주 REST 문항에 사용한다. 화면은 학생이 만든 HTML·JavaScript가 담당한다.
+12주 필수 예제는 키 없이 공개 API에 GET 요청을 보낸다. 이 안내는 12주 선택 방명록과 13주 방명록 CRUD, 14주 2차 과제의 방명록, 15주 REST 문항에 사용한다. 화면은 학생이 만든 HTML·JavaScript가 담당한다.
 아래 01~07은 Supabase 구축 특강의 예제 번호다. 01 접속, 02 안내, 03 조회, 04 저장, 05 수정·삭제, 06 통합 실험, 07 완성 방명록 순서다.
 
 강의자가 [about-help.sql](about-help.sql)을 공용 서버에 적용했으며 2026-11-14에 about·help GET 200과 응답 1행·6행을 확인했다.
@@ -48,7 +48,7 @@ config.json
 각 단계의 `requests.http`를 먼저 실행한다. VS Code의 REST Client 확장을 설치하고 해당 폴더에 `.env`가 없으면 `.env.example`을 복사한다.
 `.env`에 배부받은 공개 키를 넣고 요청 위의 **Send Request**를 누른다. `.env`는 `.http`와 같은 폴더에 둔다.
 이 요청에는 Node 정적 서버가 필요 없다. 성공한 요청을 확인한 뒤 같은 폴더의 `index.html`과 `app.js`로 이동한다.
-브라우저는 같은 폴더의 `config.json`(13주) 또는 `config.example.js`를 읽는다. REST Client의 `.env`는 별도로 설정한다.
+브라우저는 같은 폴더의 `config.json`(13주, 14주 2차 과제) 또는 `config.example.js`를 읽는다. REST Client의 `.env`는 별도로 설정한다.
 
 | 단계 | 요청 파일 | API 요청과 응답 |
 |---|---|---|

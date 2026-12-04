@@ -123,12 +123,12 @@ Problems  one each from A–D, four in total     Time    60 min (start and end i
 Range     up to the week covered in class            Submit  LMS answer box or repository web-week08/exam/
 ```
 
-- What you may look at (course site, your files, MDN) and whether AI tools are allowed follow the notice.
+- Open book: the course site, your files, search and AI tools are all allowed.
 - Problems are independent. **If you are stuck for long, move to the next problem.**
 - Even if unfinished, submit the code, screenshots, and what you tried (error messages). Partial credit exists.
 - Questions: only wording, file location, submission, and failures. We do not say whether code is right.
 
-**The rules fit on one notice. Read it again before you start.**
+**Times and submission are on one notice. Read it again before you start.**
 
 ---
 
