@@ -141,7 +141,7 @@ No presentation slides are needed. Open only the one-page plan and the running s
 | Final demo (video) | 9 | The six required features, 1.5 each |
 | README report | 6 | How to run, features and screenshots, code, problems solved, 1.5 each |
 
-Edit and delete that do not work yet cost no plan points. A guestbook that does not run on the Pages URL is not penalized either. A video outside 2–3 minutes loses 1 point; no video scores 0 for the final demo.
+Edit and delete that do not work yet cost no plan points. A guestbook that does not run on the Pages URL is not penalized either. A video outside 2–3 minutes loses 1 point; no video scores 0 for the final demo. Showing the three pages, menu and home buttons only on localhost, or a Pages URL that does not open, loses 0.5 points.
 
 ---
 
