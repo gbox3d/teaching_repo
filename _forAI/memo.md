@@ -34,11 +34,11 @@
 
 오픈소스 AI 응용 예제의 교재 검증용 기본값이다. 실제 학기 값은 `environment_baseline_template.md`로 확정한다. 새 예제는 파일 맨 위 대문자 상수로 두고(2026-11-05 결정), 5·6·9주차 `src/shared`와 8주차 `period3/config.py`·두 `broken_project/report.py`는 아직 `OLLAMA_MODEL` 환경변수로 기본값을 바꿀 수 있다.
 
-| 값 | 기본값 | 쓰는 곳(2026-11-18) |
+| 값 | 기본값 | 쓰는 곳(2026-12-04) |
 |---|---|---|
-| 생성 모델 | `qwen3.5:2b` | 4~7·9~11·14주차 예제, 8주차 문서(README·lab·slides)와 period2·mock_exam 과제, 5·6·9주차 `src/shared`의 `OLLAMA_MODEL` 기본값, `tools/bleuno-control/src/bleuno_control/models.py`, `weeks/README.md` 기본값 표 |
+| 생성 모델 | `qwen3.5:2b` | 4~7·9~11·14주차 예제, 8주차 문서(README·lab·slides)와 period2·mock_exam 과제, 5·6·9주차 `src/shared`의 `OLLAMA_MODEL` 기본값, `tools/wleno/control/models.py`, `weeks/README.md` 기본값 표 |
 | 생성 모델(초판 흐름) | `qwen3:8b`(CPU 대체 `qwen3:0.6b`) | 1~3주차 문서·예제, 8주차 `examples/period3`·두 `broken_project`·두 `make_broken_repo.ps1`, `ta_setup_guide.md`(두 모델을 모두 적음). 8주차는 두 모델이 섞여 있다(`plan.md`) |
-| 11~13주차 작은 모델 | Needle 3, `cactus-compute==4.2.0` | 11~13주차 `examples/`, `tools/bleuno-control` |
+| 11~13주차 작은 모델 | Needle 3, `cactus-compute==4.2.0` | 11~13주차 `examples/`, `tools/wleno/control` |
 | Ollama 주소 | `http://localhost:11434`(10주차는 `http://127.0.0.1:11434`) | 각 주차 상수와 `OLLAMA_HOST` 기본값 |
 | Ollama 임베딩 | `bge-m3` | 2·6·8·9주차 |
 | Hugging Face 텍스트 | `Qwen/Qwen2.5-0.5B-Instruct` | 1·2·7주차 |
@@ -59,7 +59,7 @@
 
 ## 런타임 구조 메모
 
-- `site/catalog.json`이 덱 목록의 단일 기준이다. 새 주차·특강을 공개하려면 `catalog.json`에 chapter를 추가하고 두 스크립트의 `EXPECTED_*` 상수를 빌드 결과로 갱신한다. 웹 주차·특강의 수를 바꾸면 `check-site.mjs` `checkCourseCatalog`의 목차 기대값(주차 15개, 특강 6개)도 고친다(`9202f5d`). `sourcePath`는 세 과목 모두 `weeks/`·`specials/`를 매핑하므로 새 폴더 종류가 아니면 고치지 않는다.
+- `site/catalog.json`이 덱 목록의 단일 기준이다. 새 주차·특강을 공개하려면 `catalog.json`에 chapter를 추가하고 두 스크립트의 `EXPECTED_*` 상수를 빌드 결과로 갱신한다. 웹 주차·특강의 수를 바꾸면 `check-site.mjs` `checkCourseCatalog`의 목차 기대값(주차 15개, 특강 7개)도 고친다(`9202f5d`, 7개는 `f5bc829`). `sourcePath`는 세 과목 모두 `weeks/`·`specials/`를 매핑하므로 새 폴더 종류가 아니면 고치지 않는다.
 - 슬라이드 수는 렌더된 HTML의 `<svg data-marpit-svg>` 개수로 센다. 원고의 `---` 줄 수와 다를 수 있으니(frontmatter 구분자 포함) 최종 값은 `npm run build` 출력으로 확정한다.
 - `render-site.mjs`는 원고의 `<br>`(줄 끝)을 Markdown 줄바꿈 `\`로, `<code>`를 백틱으로 바꾼 뒤 남은 raw HTML이 있으면 빌드를 실패시킨다. `slides_en.md`에도 같은 규칙이 적용된다.
 - 상대 `.md` 링크는 GitHub blob URL로 바뀌므로 원고에서 `lab.md#앵커` 링크를 써도 된다. 빌드는 대상 파일이 있는지 보지 않는다. 앵커 규칙은 GitHub 스타일(공백→`-`, 특수문자 제거, `—`가 빠지면 `--`가 남는다)이다.
@@ -68,10 +68,12 @@
 
 ## 동작 규칙
 
-- 공용 교재에 학교명·분반·학수번호·실제 날짜·성적 비율·LMS 이름을 넣지 않는다. 오픈소스 AI 14·15주차의 원광대학교 소개 챗봇은 사용자 지시에 따른 예외다.
-- 루브릭 배점 체계는 과목 관례를 따른다. 오픈소스 AI는 100점 상대 배점이다. Android는 8주 20점, 13주 30점(계획안 10, 시연 12, 보고서 8), 15주 20점이고, 웹은 8주 20점, 9주 10점, 15주 20점(구현 15, URL 재현·구술 5)이다. 어느 과목도 학교 성적 반영 비율은 넣지 않는다.
+- 공용 교재에 학교명·분반·학수번호·실제 날짜·LMS 이름을 넣지 않는다. 과제·시험 배점과 성적 비율은 써도 된다(2026-12-04 이교수님이 금지 규정을 삭제함, 루트 지침). 학교명의 예외는 오픈소스 AI 14·15주차의 원광대학교 소개 챗봇이다(사용자 지시).
+- 서버 주소 금지의 예외로 웹 수업용 Supabase 프로젝트 주소는 써도 된다(2026-12-04 결정, 키 값은 제외).
+- 루브릭 배점 체계는 과목 관례를 따른다. 오픈소스 AI는 100점 상대 배점이다. Android는 8주 20점, 14주 과제 30점(계획안 10, 최종 시연 영상 12, 보고서 8), 15주 20점이다. 웹은 8주 20점, 9주 1차 과제 10점, 2차 과제 20점(14주 계획안 5, 15주 최종 제출 15 = 시연 영상 9 + README 6), 15주 기말 20점(구현 15, URL 재현·구술 5)이다. 두 과목 모두 영상이 2~3분을 벗어나면 최종 시연에서 1점을 빼고, 영상이 없으면 최종 시연은 0점이다(2026-12-04 결정).
+- 모든 과목의 시험은 오픈북이고 AI 도구를 쓸 수 있다. 금지는 다른 사람과 대화하거나 화면·파일을 주고받는 일뿐이다. 채점은 정답보다 답을 만든 과정을 중요하게 본다(2026-12-04 이교수님 결정, 규칙 문장은 루트 지침). 지금 채점표는 결과 비중이 커서 시험 문서에는 채점표에 있는 부분 점수만 적었다. 비중 조정은 plan 공용 11번에 있다.
 - 소프트웨어 정확 버전을 본문에 고정하지 않는다. 버전은 `environment_baseline_template.md`를 학기용으로 복사해 확정한다. 웹의 W3.CSS CDN 4.1.0처럼 과목 지침이 고정한 주소는 예외다.
-- 전역 `pip install`을 쓰지 않는다. 오픈소스 AI 예제는 uv 프로젝트이고 `uv.lock`을 커밋한다. WlEno 시뮬레이터는 Python 3.10 이상 표준 라이브러리로 돈다. `tools/pyproject.toml`이 `tools/wleno`와 `tools/bleuno-control`을 PyPI 패키지 `wleno`로 묶고, 10주차는 그 패키지를 uv로 설치한다(`b3f25da`, `d0ad054`).
+- 전역 `pip install`을 쓰지 않는다. 오픈소스 AI 예제는 uv 프로젝트이고 `uv.lock`을 커밋한다. WlEno 시뮬레이터는 Python 3.10 이상 표준 라이브러리로 돈다. `tools/pyproject.toml`이 `tools/wleno`(제어 API `tools/wleno/control` 포함)를 PyPI 패키지 `wleno`로 묶고, 10~13주차는 그 패키지를 uv로 설치한다(`b3f25da`, `d0ad054`, `5be35f1`).
 - 환경 설정은 `.env.example`·`config.example.json`에 자리표시자로 제공하고 실제 `.env`·`config.json`은 제외한다. Supabase의 브라우저용 publishable key 값은 파일에 쓰지 않고 secret key·DB 비밀번호도 포함하지 않는다. 학생용 starter와 강의자용 해답을 물리적으로 분리한다.
 - 모델 다운로드는 실습 시간에 하지 않는다(사전 캐시).
 - 강의 대본(`lecture_script.md`)과 해답(`lab_solution.md`)은 `univ_scoring_works/teaching_materials_private/`에 둔다. 대본의 구간 제목·분 범위는 공개 `slides.md`와 같아야 한다.
@@ -82,11 +84,11 @@
 
 1. 줄바꿈·인코딩: `git ls-files --eol`(새 파일은 `-o --exclude-standard`를 붙인다)에 `w/crlf`가 없고 BOM이 없으며 파일 끝 개행이 1개인가.
 2. 실행 산출물: `.ruff_cache/`, `__pycache__/`, `outputs/`, `.venv/`, `models/`, `dist/`가 포함되지 않았는가.
-3. 금지 문자열: 학교명(과목 지침의 예외 제외), 분반, 학수번호, 성적 비율(%), 토큰·키, 작업 PC 절대 경로, 서버·장비 주소.
+3. 금지 문자열: 학교명(과목 지침의 예외 제외), 분반, 학수번호, 토큰·키, 작업 PC 절대 경로, 서버·장비 주소(웹 수업용 Supabase 주소는 예외). 성적 비율은 2026-12-04부터 금지 문자열이 아니다.
 4. 시간 구조: 정규 주차는 과목별 시간 기준을 따른다. 오픈소스 AI는 설명 0–20분·실습 0–30분의 연속성을 확인한다. 연구 특강에는 고정 시간 검사를 적용하지 않는다.
 5. Marp 제약: `theme: default` 덱당 1회, raw HTML은 줄 끝 `<br>`·`<code>`·주석만.
 6. 링크: 모든 상대 링크의 대상 파일과 `#앵커`가 실제로 있는가(문서 링크는 자동 검사가 없다).
-7. 코드: `python -m compileall`(`PYTHONPYCACHEPREFIX`를 저장소 밖 폴더로 두고)이 통과하고 `ruff check --select E9,F63,F7,F82`가 깨끗한가(8주차 `broken_project` 두 곳 제외). 웹 JS는 `node --check`. 14주 React 예제의 인라인 JSX는 `node --check`가 보지 못하므로 브라우저 Console로 본다(과목 지침 검증 절).
+7. 코드: `python -m compileall`(`PYTHONPYCACHEPREFIX`를 저장소 밖 폴더로 두고)이 통과하고 `ruff check --select E9,F63,F7,F82`가 깨끗한가(8주차 `broken_project` 두 곳 제외). 웹 JS는 `node --check`. 특강 `spa_todo_react`(옛 14주) React 예제의 인라인 JSX는 `node --check`가 보지 못하므로 브라우저 Console로 본다(과목 지침 검증 절).
 8. 루브릭: 배점 합계가 문서에 적힌 총점과 같은가.
 9. 대본: `lecture_script.md`의 구간 제목·분 범위가 같은 주차 `slides.md`와 일치하는가.
 10. 사이트: `npm run build`와 `npm test`가 통과하고 덱·슬라이드 수 상수가 맞는가.
@@ -101,7 +103,7 @@
 - 모델 태그가 가리키는 빌드가 그대로일 것이라고 가정하는 일. 태그에 의존하는 동작(생각 모드 on/off, 도구 호출, 컨텍스트 길이)을 가르칠 때는 레지스트리 digest나 `ollama show`로 실제 빌드를 확인한다.
 - 학생용 실습지(`lab.md`)에 실측 결과를 정답처럼 적는 일. 실습지에는 예상·관찰 표와 힌트만 두고, 실측과 정답은 비공개 `lab_solution.md`에 둔다.
 - 측정하지 않은 실행시간·VRAM·tokens/s를 사실처럼 적는 일. 확인할 수 없으면 자리표시자와 "기준 PC 실측값으로 채운다"로 둔다.
-- 공용 도구(`tools/wleno`, `tools/bleuno-control`)의 동작이나 모델 프롬프트를 바꾸고 한 과목 문서만 고치는 일. 이전 측정표를 바뀐 코드의 결과처럼 두는 일도 같다.
+- 공용 도구(`tools/wleno`와 제어 API `tools/wleno/control`)의 동작이나 모델 프롬프트를 바꾸고 한 과목 문서만 고치는 일. 이전 측정표를 바뀐 코드의 결과처럼 두는 일도 같다.
 - 공개 보고서·증거 스크립트에 작업 PC 절대 경로나 세션 상태(어느 포트에서 실행 중)를 남기는 일(2026-11-18 웹 개편 기록에 남은 사례가 있다).
 - 학생이 읽는 흐름을 제공 코드가 가로채게 만드는 일. C01의 설정 패널은 제출 이벤트를 받아 학생 함수를 콜백으로 부르고 전역 값을 실행 중에 바꿔, 호출부 10개 파일에 설정 변경 대비 검사(`settingsVersion`)가 87줄 퍼졌다(2026-11-22 삭제). 제공 코드는 값을 준비하는 데서 멈추고 요청 → `await` → 화면 반영은 학생 파일에 그대로 보이게 한다.
 - 공개 키(publishable key)를 숨길 수 있는 비밀처럼 설명하거나, 반대로 아무 데나 퍼뜨리는 일. 브라우저 코드가 쓰는 키라 숨길 수 없다. 2026-11-25 `bd02eaa`부터 편집 키가 없어 이 키 하나로 모든 태그의 글을 수정·삭제할 수 있다. 값은 파일과 공개 문서에 쓰지 않고 수업 기간에만 배부한다.
@@ -122,12 +124,12 @@
 
 ## 웹 REST와 Supabase 운영
 
-- 정규 12주는 타이머와 키 없는 공개 API GET(할 일·환율·타로·공휴일, 선택 기온), 13주는 방명록 CRUD(POST → GET → PATCH → DELETE)다(`bd02eaa`). 14주는 REST를 쓰지 않는다. `bd02eaa`의 14주(태그와 글 번호를 바꿔 수정·삭제한 뒤 다시 조회)가 13주 2일차와 겹쳐 `3d6597c`에서 서버 없는 할 일 목록(상태로 다시 그리기, hash 필터, React 소개)으로 바꿨다. 결정 기록과 CDN 버전은 [과목 지침의 결정 사항](../web_programming/AGENTS.md#결정-사항)에, 전체 주소는 `web_programming/ta_setup_guide.md`와 14주 `examples/README.md`의 외부 파일 절에 있다. 15주는 누적 문제은행 복습과 개인 실기를 유지하고, 문제은행의 `w14_rest_edit`(PATCH·DELETE)는 13주 2일차 범위로 남는다. 레포트는 별도 공지하며 14주 검사 주차를 되살리지 않는다.
+- 정규 12주는 타이머와 키 없는 공개 API GET(할 일·환율·타로·공휴일, 선택 기온), 13주는 방명록 CRUD(POST → GET → PATCH → DELETE)다(`bd02eaa`). 14주는 2차 과제 주다(`f5bc829`). 13주 완성본에 자기 홈·내 정보를 넣은 사이트를 만들고, 최종 시연은 Pages(세 페이지·메뉴·홈 버튼)와 localhost(방명록 네 기능)를 담은 2~3분 시연 영상으로 채점한다(`3c7e24c`). 그 전 14주였던 서버 없는 할 일 목록(상태로 다시 그리기, hash 필터, React 소개, `3d6597c`)은 특강 `spa_todo_react`로 옮겼고, CDN 세 주소는 그 특강 `examples/README.md`와 `web_programming/ta_setup_guide.md`에 있다. 결정 기록은 [과목 지침의 결정 사항](../web_programming/AGENTS.md#결정-사항)에 있다. 15주는 누적 문제은행 기말과 2차 과제 최종 제출이고, 문제은행의 `w14_rest_edit`(PATCH·DELETE)는 13주 2일차 범위다.
 - 강의자가 준비한 서버를 학생 계정 없이 호출한다. Supabase 계정·SQL·키 등록은 구축 연구 특강의 담당자 작업이다. 특강 분량·회차·총시간은 제한하지 않는다.
 - 브라우저 설정은 두 방식이 함께 있다.
   - 13주(`bd02eaa`): `load-config.js`가 같은 폴더의 `config.json`을 `fetch`로 읽고 주소·공개 키·`BOOK_ID`를 검사한다. 파일이 없으면(404) 복사 안내를, JSON 문법이나 값이 틀리면 확인 안내를 `#config-status`에 쓴다. `config.json`은 Git 제외이고 사이트 빌드도 복사하지 않으므로, 코드상 Pages의 13주 화면은 복사 안내에서 멈춘다.
   - 12주 선택 방명록·15주 REST 문항·hash SPA 04·Supabase 특강 01~07(2026-11-22 결정, `8cc49ea`. 14주 사본은 `3d6597c`에서 지웠다): 주소와 `BOOK_ID`는 `config.example.js`에 둔다. 키가 없을 때 `prompt`로 한 번 묻고 localStorage의 `API_PUBLIC_KEY`에 저장한다. 취소·빈 칸이면 저장하지 않고(요청은 401) 새로고침하면 다시 묻는다. **공개 키 지우기**(`id="key-clear-button"`, 동작은 `config.example.js`가 붙인다)는 키를 지우고 새로고침한다. 같은 키 이름을 쓰므로 같은 출처에서는 한 번만 넣는다. 화면 설정 패널(`shared/api-settings.js`)은 없앴다.
-- 13주(`config.json`)와 12주 선택 방명록·15주 REST 문항(`config.example.js`와 묻는 창)의 설정 방식이 다르다. 14주는 `3d6597c`부터 REST를 쓰지 않는다. 맞출지는 plan 웹 18번에 있다.
+- 13주(`config.json`)와 12주 선택 방명록·15주 REST 문항(`config.example.js`와 묻는 창)의 설정 방식이 다르다. 14주 2차 과제는 13주 완성본의 `config.json` 방식을 그대로 쓴다. 맞출지는 plan 웹 18번에 있다.
 - localStorage는 출처마다 따로다. 다른 브라우저, 포트가 다른 localhost, `127.0.0.1`과 `localhost`, Pages 주소, 휴대폰에서는 처음 열 때 다시 묻는다. 학기마다 키를 바꾸면 localStorage 쪽 학생은 **공개 키 지우기** 뒤 새 키를 넣고, 13주 학생은 `config.json`을 고친다. 저장소 파일은 고치지 않는다. 2026-11-22 확인한 Supabase 공식 문서에는 publishable key의 삭제·교체 절차가 적혀 있지 않다(secret key만 적혀 있다). 대시보드 Settings > API Keys에서 직접 확인한다.
 - 공용 API 주소는 `web_programming/tools/guestbook-api/README.md`와 각 예제의 `config.example.js`·`config.example.json`·`.env.example`에 있다. 2026-11-22 이전 커밋의 특강 `config.example.js`와 walkthrough에는 공개 키 값이 들어 있었다(Git 기록에 남는다). 2026-11-14에 공용 서버에서 확인한 태그는 `student01`, `student02`다. 새 프로젝트의 `schema.sql`은 student01~30을 등록하지만, 기존 공용 프로젝트의 등록 현황은 SQL Editor에서 확인한다.
 - `book_id`는 수업용 글을 구분하는 태그이고 학생 인증이 아니다. 2026-11-25 `bd02eaa`부터 편집 키가 없고, 공용 공개 키를 가진 사람은 모든 태그의 글을 작성·조회·수정·삭제할 수 있다. 예제는 PATCH·DELETE 주소에 `book_id`와 `id`를 함께 넣어 한 행을 지정한다.
@@ -157,8 +159,8 @@ REST Client의 `{{$dotenv ...}}`는 `.http`와 같은 폴더의 `.env`를 읽는
 
 `tools/wleno`는 Android 11~15주와 오픈소스 AI 10~13주가 함께 쓰는 PC 시뮬레이터다. 명령·응답·이벤트의 정본은 `tools/wleno/README.md` 1·8절이다. 아래는 프로토콜 2.0.0(`543ab2e`) 기준이다.
 
-- 배포(`b3f25da`, 2026-11-25): PyPI 패키지 `wleno` 0.1.0이 시뮬레이터(`wleno`, 명령 `wleno`)와 제어 라이브러리(`wleno.control` = `tools/bleuno-control/src/bleuno_control`)를 함께 담는다. 선택 의존성은 `needle`·`train`(`cactus-compute==4.2.0`)이다. 패키지 버전과 프로토콜 버전(2.0.0)은 따로 센다. 릴리스 `wleno-v0.1.0`과 PyPI 게시가 성공했다.
-- 패키지에 든 두 폴더를 고치면 PyPI에 올린 0.1.0과 저장소 코드가 달라진다. 10주차는 PyPI 판을 쓰고 Android 문서와 11~13주는 저장소 코드를 쓴다. 동작을 바꿀 때 새 버전 게시와 10주 lock 갱신을 함께 정한다.
+- 배포(`b3f25da`, 2026-11-25): PyPI 패키지 `wleno` 0.1.0이 시뮬레이터(`wleno`, 명령 `wleno`)와 제어 라이브러리(`wleno.control` = `tools/wleno/control`. `5be35f1`에서 `tools/bleuno-control/src/bleuno_control`을 옮겼다)를 함께 담는다. 선택 의존성은 `needle`·`train`(`cactus-compute==4.2.0`)이다. 패키지 버전과 프로토콜 버전(2.0.0)은 따로 센다. 릴리스 `wleno-v0.1.0`과 PyPI 게시가 성공했다.
+- `tools/wleno`를 고치면 PyPI에 올린 0.1.0과 저장소 코드가 달라진다. 오픈소스 AI 10~13주는 PyPI 판을 쓰고 Android 문서는 저장소 코드(`tools/wleno`에서 `python main.py`)를 쓴다. 동작을 바꿀 때 새 버전 게시와 10~13주 lock 갱신을 함께 정한다.
 
 - 서비스: TCP 8266(명령 한 줄, JSON 한 줄 응답), UDP 8267(`bleuno?` 검색, 선택), HTTP `127.0.0.1:8080`(API). 기본 이름은 `WlEno_SIM1`이다. 보존 특강의 이름 필터를 쓸 때만 `--name ESP32_BLE_…`처럼 바꾼다.
 - 연결 직후 `{"event":"hello",…}` 한 줄을 먼저 보낸다. 입력 이벤트에는 `sequence`가 붙는다.
