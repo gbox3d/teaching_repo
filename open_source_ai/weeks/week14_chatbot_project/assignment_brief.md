@@ -47,7 +47,7 @@ RAG, 파인튜닝, 프롬프트, 검색·분류 알고리즘을 자유롭게 조
 ## 제출물
 
 1. 하네스와 실행 안내: GitHub 저장소 URL과 제출 commit ID. 저장소에는 `pyproject.toml`, `uv.lock`, Python 버전, `answer(question)`을 가진 `student_bot`, 검색 자료, 실행 안내를 둔다. `student_bot`은 아래 2번에서 내려받을 이름으로 Ollama에 요청한다.
-2. 모델: 하네스가 부르는 모델마다 교수자가 내려받을 이름과 대조 값. Hugging Face에 올렸으면 저장소 ID·revision(commit)·GGUF 파일 이름과 그 파일의 sha256, Ollama에 올렸으면 `<사용자>/<모델>:<태그>` 이름과 `ollama list`의 ID를 적는다. 공개 모델을 그대로 쓰면 그 이름(예: `qwen3.5:2b`)과 ID를 적는다.
+2. 모델: 하네스가 부르는 모델마다 교수자가 내려받을 이름과 대조 값. Hugging Face에 올렸으면 저장소 ID·revision(commit)·GGUF 파일 이름과 그 파일의 sha256, Ollama(ollama.com)에 올렸으면 `<사용자>/<모델>:<태그>` 이름과 GGUF 파일의 sha256을 적는다. Ollama의 ID는 올리고 받으면 바뀌므로 대조 값으로 쓰지 않는다. 받은 모델의 파일 sha256은 `ollama show --modelfile <이름>`의 `FROM` 줄에서 확인한다. Hugging Face 저장소는 공개로 둔다(비공개 저장소는 Ollama로 받을 수 없다). 공개 모델을 그대로 쓰면 그 이름(예: `qwen3.5:2b`)을 적는다.
 3. 개발 보고서: [양식](report_template.md)에 따라 구현 내용, 변경 이유, 전후 평가, 실패 사례, 출처와 AI 도구 사용 내역을 작성한다.
 4. 공개 평가 결과: 전체 문항의 답변·점수·오류가 보이는 터미널 기록과 실행 조건. 보고서의 수치가 이 기록과 맞아야 한다.
 

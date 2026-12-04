@@ -30,6 +30,8 @@ chatbot_finetune/
 └─ examples/                  uv 프로젝트 하나. 이 폴더만 복사해도 실행된다
    ├─ pyproject.toml, uv.lock, .python-version, .gitignore
    ├─ README.md               예제 안내. 설치와 수업 전 준비, 명령과 상수, 기준 PC 실측, 막히는 곳
+   ├─ submission.md           제출 안내. 모델 올리기(Hugging Face·Ollama), 모델 카드, 하네스를 GitHub에 올리기
+   ├─ model_card_template.md  모델 카드 양식
    ├─ period1/ ~ period3/     교시별 안내
    ├─ data/                   학생이 고치는 문항
    │  ├─ README.md            문항 형식과 작성 규칙

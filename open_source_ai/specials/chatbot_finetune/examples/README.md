@@ -164,15 +164,13 @@ Windows 11, Intel Core Ultra 9 285, RTX 5060 8GB, Ollama 0.40.17, Python 3.12.13
 
 ## 제출 준비
 
-제출 방식의 정본은 14주차 [과제 안내](../../../weeks/week14_chatbot_project/assignment_brief.md#제출물)다. 모델은 Hugging Face나 Ollama에 올려 교수자가 내려받게 하고, 하네스는 GitHub 저장소로 낸다. 마감과 허용 모델 크기는 강좌 공지를 따른다.
+제출 방식의 정본은 14주차 [과제 안내](../../../weeks/week14_chatbot_project/assignment_brief.md#제출물)다. 모델은 Hugging Face나 Ollama(ollama.com)에 올려 교수자가 내려받게 하고, 하네스는 GitHub 저장소로 낸다. 마감과 허용 모델 크기는 강좌 공지를 따른다. 기준 PC에서 실제로 올리고 내려받아 다시 잰 순서는 [제출 안내](submission.md)에 있다.
 
-1. 낼 모델을 고른다. 그 모델을 만든 `ex02`의 '기록할 값'에서 GGUF 파일, GGUF sha256, Ollama ID를 찾는다.
-2. 모델을 올린다. 둘 가운데 하나를 쓴다.
-   - Hugging Face: huggingface.co에 모델 저장소를 만들고 `outputs/<이름>/<이름>.gguf` 파일 하나를 올린다(웹 화면의 파일 올리기, 또는 `huggingface_hub`의 `HfApi().upload_file`). 내려받을 이름은 `hf.co/<사용자>/<저장소>`다.
-   - Ollama: ollama.com 계정에 이 PC의 Ollama 키를 등록하고, `ollama cp <이름> <사용자>/<이름>`으로 이름을 붙인 뒤 `ollama push <사용자>/<이름>`으로 올린다. 내려받을 이름은 `<사용자>/<이름>:latest`처럼 태그까지 붙인 이름이다(태그 없이 올리면 `latest`가 붙는다). 키 등록 방법은 Ollama 버전에 따라 다르므로 ollama.com의 안내와 `ollama --help`로 확인한다.
-3. 내려받아 다시 잰다. `ollama pull <내려받을 이름>`으로 받은 뒤 하네스의 `MODEL`을 그 이름으로 바꾸고, `COMPARE_WITH`에 학습한 이름을 넣어 `uv run ex03`을 실행한다. 두 모델의 줄이 같은 점수인지 본다. Hugging Face에서 받은 모델은 Ollama가 채팅 형식을 GGUF에서 다시 읽으므로 이 확인을 빼지 않는다. 받은 파일이 올린 파일과 같은지는 `ollama show --modelfile <내려받을 이름>`의 `FROM` 줄 끝에 있는 sha256이 '기록할 값'의 GGUF sha256과 같은지로 본다. `ollama cp`로 붙인 이름은 Ollama ID가 원래 모델과 같다.
-4. 하네스를 올린다. `MODEL`이 내려받을 이름인 상태로 이 폴더를 GitHub 저장소에 올리고, 제출할 commit의 ID를 적는다. `.gitignore`가 `.venv/`, `models/`, `tools/llama.cpp/`, `outputs/`를 막는다. 제출 뒤에 다시 학습하려면 `MODEL`을 새 이름(예: `"wku-lora-04"`)으로 바꾼다.
-5. 제출할 값을 모은다. 저장소 URL과 commit ID, 내려받을 이름, 대조 값이다. 대조 값은 14주 과제 안내의 제출물 2번을 따른다(Hugging Face면 revision·GGUF 파일 이름·GGUF sha256, Ollama면 태그까지 붙인 이름과 `ollama list`의 ID). 마감 뒤에는 올린 모델을 바꾸지 않는다.
+1. 낼 모델을 고르고 `ex02`의 '기록할 값'에서 GGUF 파일과 GGUF sha256을 찾는다. 대조 값은 GGUF sha256이다. Ollama ID는 올리고 받으면 바뀐다.
+2. [모델 카드 양식](model_card_template.md)을 `outputs/<이름>/README.md`로 복사해 채운다.
+3. 모델과 카드를 올린다. Hugging Face면 공개 모델 저장소에 GGUF와 `README.md`를 올리고, 내려받을 이름은 `hf.co/<사용자>/<저장소>`다. Ollama면 `ollama cp`로 `<사용자>/<모델 이름>`을 붙여 `ollama push`로 올리고 카드는 ollama.com의 모델 페이지에서 붙인다.
+4. `ollama pull <내려받을 이름>`으로 받아 `ollama show --modelfile`의 sha256을 대조하고, 하네스의 `MODEL`을 그 이름으로 바꿔 `uv run ex03`으로 같은 점수인지 본다.
+5. `MODEL`이 내려받을 이름인 상태로 이 폴더를 GitHub 저장소에 올리고 commit ID를 적는다. `.gitignore`가 `.venv/`, `models/`, `tools/llama.cpp/`, `outputs/`를 막는다.
 
 ## 막히는 곳
 

@@ -3,7 +3,7 @@
 작성자 / 팀:
 제출 commit ID:
 공개 평가 규격 버전:
-모델을 내려받을 이름(Hugging Face 저장소·revision 또는 Ollama 이름)과 대조 값(sha256 또는 ID) / 실행 환경:
+모델을 내려받을 이름(Hugging Face 저장소·revision 또는 Ollama 이름)과 GGUF sha256 / 실행 환경:
 
 ## 1. 만들고자 한 기능
 
