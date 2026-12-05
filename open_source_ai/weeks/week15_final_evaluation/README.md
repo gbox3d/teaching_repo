@@ -30,7 +30,7 @@
 
 - 1~14주 실습에 쓴 환경: Git(2.23 이상), uv, uv가 관리하는 Python 3.12, Ollama, VS Code, PowerShell.
 - 미리 받아 둘 모델: `qwen3.5:2b`, `bge-m3`, CPU 대체용 `qwen3:0.6b`. 수업 중에는 모델을 받지 않는다.
-- 문항 하나가 uv 프로젝트 하나다. 연습할 문항 폴더마다 `uv sync --locked`를 한 번 돌려 uv 캐시를 채운다. 시험 슬롯은 은행 문항과 같은 lock을 쓰므로 시험 때 `--offline`으로 설치된다. 실습실 PC는 조교가 미리 채워 둔다.
+- 문항 하나가 uv 프로젝트 하나다(`w02_merge_conflict_mix`만 PowerShell·Git 스크립트 문항이라 uv를 쓰지 않는다). 연습할 문항 폴더마다 `uv sync --locked`를 한 번 돌려 uv 캐시를 채운다. 시험 슬롯은 은행 문항과 같은 lock을 쓰므로 시험 때 `--offline`으로 설치된다. 실습실 PC는 조교가 미리 채워 둔다.
 - GitHub 계정. 2교시에 공개 저장소 `osa-week15`를 만든다. 시험 때는 로그인 없이 clone하고, 끝 push 때 Git Credential Manager 창에서 한 번 로그인한다.
 - 시험 PC에서 인터넷 검색과 AI 도구가 열리는지 확인한다.
 

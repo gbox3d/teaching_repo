@@ -1,0 +1,18 @@
+[project]
+name = "osa-week15-w07-adapter-inspect"
+version = "0.1.0"
+description = "LoRA 어댑터 파일에서 r·scale·원소 수 읽기"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+exam = "w07_inspect:main"
+make-adapter = "w07_inspect.make_adapter:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.9"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["w07_inspect"]
