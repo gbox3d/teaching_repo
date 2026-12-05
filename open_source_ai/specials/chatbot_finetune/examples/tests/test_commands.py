@@ -78,17 +78,28 @@ class TrainCommandTests(RunsTestCase):
         text = run_command(commands.train, "unknown", "문항", "더함")
         self.mocks["require_ready"].assert_called_once_with("wku-run-01")
         self.mocks["train"].assert_called_once_with("wku-run-01", ["예시"])
-        self.mocks["measure"].assert_called_once_with("wku-run-01", SETS)
+        self.mocks["measure"].assert_called_once_with("wku-run-01", SETS, detailed=False)
         result = runs.load("run-01")
         self.assertEqual(result["note"], "unknown 문항 더함")
         self.assertEqual(result["gguf"], self.gguf)
         self.assertEqual(result["training"]["skipped"], ["train-25: 검색 결과에 wku-symbols 없음"])
         self.assertIn("run-01 시작: 모델 wku-run-01, 메모 unknown 문항 더함", text)
-        self.assertIn("| [run-01](run-01/README.md) | unknown 문항 더함 |", text)
-        self.assertIn("===== run-00 → run-01 =====", text)
-        self.assertIn("오름 [valid-01] fact 0.00 → 100.00", text)
-        self.assertIn("기록: runs/run-01/", text)
+        self.assertIn("학습 완료: run-01 (wku-run-01)", text)
+        self.assertIn("valid: 100.00/100 (run-00 대비 +100.00)", text)
+        self.assertIn("상세 결과: runs/run-01/README.md", text)
+        self.assertIn("자세한 비교: uv run compare 0 1", text)
+        self.assertNotIn("실패 종류 표", text)
+        self.assertNotIn("===== run-00 → run-01 =====", text)
+        self.assertEqual(result["sets"], self.mocks["measure"].return_value)
+        self.assertIn("| [run-01](run-01/README.md) | unknown 문항 더함 |",
+                      (runs.RUNS_DIR / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(runs.next_run(), "run-02")
+
+        # 검증 문항을 바꾼 다음 run에는 이전 평균과의 차이를 붙이지 않는다.
+        self.mocks["measure"].return_value["valid"]["results"][0]["question"] = "바뀐 검증 질문"
+        text = run_command(commands.train, "검증 문항 변경")
+        self.assertIn("valid: 100.00/100 (평가 문항 변경)", text)
+        self.assertIn("public: 50.00/100 (run-01 대비 +0.00)", text)
 
     def test_errors_in_the_evaluation_sets_stop_before_training(self):
         self.mocks["load_eval_sets"].side_effect = SystemExit("valid 문항의 오류를 고친 뒤 다시 실행하세요.")
@@ -219,8 +230,7 @@ class PrepareCommandTests(RunsTestCase):
                    mock.patch.object(training, "ROOT", self.root),
                    mock.patch.object(commands, "load_eval_sets", return_value=SETS),
                    mock.patch.object(commands, "check_harness"),
-                   mock.patch.object(commands, "ollama_version", return_value="0.0.0"),
-                   mock.patch.object(commands, "registered_models", return_value={"wku-base:latest": "f5a93861a550"}))
+                   mock.patch.object(commands, "ollama_version", return_value="0.0.0"))
         for patcher in patches:
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -229,14 +239,18 @@ class PrepareCommandTests(RunsTestCase):
         reports = {"valid": report([row("valid-01", 0.0)]), "public": report([row("public-01", 50.0)])}
         with mock.patch.object(commands, "measure", return_value=reports) as measure:
             text = run_command(commands.prepare)
-            measure.assert_called_once_with("wku-base", SETS)
-            self.assertIn("[4/4] 기준 기록: run-00", text)
-            self.assertIn("Ollama 모델 wku-base (ID f5a93861a550), 기준 기록 runs/run-00", text)
+            measure.assert_called_once_with("wku-base", SETS, detailed=False)
+            self.assertIn("[4/4] 기준 모델 평가와 기록: run-00", text)
+            self.assertIn("준비 완료: wku-base", text)
+            self.assertIn("상세 결과: runs/run-00/README.md", text)
+            self.assertIn("다음: uv run check", text)
+            self.assertNotIn("실험 표", text)
             result = runs.load("run-00")
             self.assertIsNone(result["training"])
             self.assertEqual(result["gguf"]["file"], "wku-base.gguf")
+            self.assertEqual(result["sets"], reports)
             text = run_command(commands.prepare)
-            self.assertIn("이미 있습니다: runs/run-00", text)
+            self.assertIn("기존 기록 사용: runs/run-00/", text)
             measure.assert_called_once()
 
 

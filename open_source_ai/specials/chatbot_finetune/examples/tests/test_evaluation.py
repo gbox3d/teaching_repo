@@ -134,8 +134,7 @@ class GradingProcessTests(unittest.TestCase):
             report = evaluation.evaluate_model("wku-run-01", QUESTIONS, ANSWERS)
         self.assertEqual(report, {"ok": True, "loaded_models": ["wku-run-01:latest"]})
         unload_models.assert_called_once_with()
-        self.assertIn("qwen3.5:2b", output.getvalue())
-        self.assertNotIn("경고", output.getvalue())
+        self.assertEqual(output.getvalue(), "")
         self.assertEqual(evaluate.call_args.kwargs["worker_command"][-3:], ["-m", "botkit.worker", "wku-run-01"])
 
     def test_warns_when_the_harness_called_another_model(self):
@@ -157,6 +156,31 @@ class GradingProcessTests(unittest.TestCase):
 
 
 class EvalSetTests(unittest.TestCase):
+    def test_compact_progress_keeps_the_same_complete_report(self):
+        from test_runs import report, row as result_row
+
+        expected = report([result_row("q-1", 0.0), result_row("q-2", 100.0)])
+
+        def evaluate_model(model, questions, answers, on_result):
+            for result in expected["results"]:
+                on_result(result)
+            return expected
+
+        for detailed in (False, True):
+            with self.subTest(detailed=detailed), \
+                    mock.patch.object(evaluation, "evaluate_model", side_effect=evaluate_model), \
+                    contextlib.redirect_stdout(io.StringIO()) as output:
+                actual = evaluation.measure("wku-base", {"valid": (QUESTIONS, ANSWERS)}, detailed=detailed)
+                self.assertIs(actual["valid"], expected)
+                text = output.getvalue()
+                if detailed:
+                    self.assertIn("[q-1]", text)
+                    self.assertIn("실패 종류 표", text)
+                else:
+                    self.assertIn("valid 2문항 평가 중 .. 완료", text)
+                    self.assertNotIn("[q-1]", text)
+                    self.assertNotIn("실패 종류 표", text)
+
     def test_both_sets_are_checked_and_loaded(self):
         sets = evaluation.load_eval_sets()
         self.assertEqual(list(sets), list(evaluation.EVAL_SETS))

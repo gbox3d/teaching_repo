@@ -187,6 +187,12 @@ def fit(rows: list[dict], adapter_dir: Path, epochs: int, learning_rate: float, 
     from peft import LoraConfig, get_peft_model
     from transformers import (AutoModelForCausalLM, AutoTokenizer, DataCollatorForSeq2Seq, Trainer,
                               TrainingArguments, set_seed)
+    from transformers.trainer_callback import ProgressCallback
+
+    class TrainingProgress(ProgressCallback):
+        # 학습 진행 막대를 표시하고 매번 딕셔너리로 찍히는 내부 통계는 생략한다.
+        def on_log(self, args, state, control, logs=None, **kwargs):
+            pass
 
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     if device != "cuda":
@@ -209,14 +215,13 @@ def fit(rows: list[dict], adapter_dir: Path, epochs: int, learning_rate: float, 
     if device == "cuda":
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()
-    model.print_trainable_parameters()
     trainer_dir = adapter_dir.parent / "trainer"
     trainer = Trainer(
         model=model,
         args=TrainingArguments(
             output_dir=str(trainer_dir), num_train_epochs=epochs,
             per_device_train_batch_size=1, gradient_accumulation_steps=ACCUMULATION,
-            learning_rate=learning_rate, logging_steps=max(1, steps // 6),  # 문항이 늘어도 loss 줄 수는 비슷하다.
+            learning_rate=learning_rate, logging_strategy="no", disable_tqdm=False,
             save_strategy="no", report_to="none", seed=SEED,
             use_cpu=device == "cpu", dataloader_pin_memory=False,
             optim="adamw_torch", bf16=dtype == torch.bfloat16,
@@ -225,6 +230,8 @@ def fit(rows: list[dict], adapter_dir: Path, epochs: int, learning_rate: float, 
         # 길이를 64토큰 단위로 맞춘다. 길이가 제각각이면 GPU 메모리 조각이 쌓여 step이 많을 때 VRAM을 넘긴다.
         data_collator=DataCollatorForSeq2Seq(tokenizer, label_pad_token_id=-100, pad_to_multiple_of=64),
     )
+    trainer.remove_callback(ProgressCallback)
+    trainer.add_callback(TrainingProgress)
     result = trainer.train()
     model.save_pretrained(adapter_dir)
     label_adapter(adapter_dir)
@@ -316,7 +323,7 @@ def train(name: str, rows: list[dict]) -> dict:
     started = time.perf_counter()
     stats = fit(rows, run_dir / "adapter", EPOCHS, LEARNING_RATE, RANK, MAX_LENGTH)
     seconds = time.perf_counter() - started
-    print(f"학습 {seconds:.1f}초 (모델 읽기 포함)", flush=True)
+    print(f"학습 {seconds:.1f}초 (모델 읽기 포함), 평균 loss {stats['loss']:.4f}", flush=True)
     gguf = build(name, run_dir / "adapter")
     return {"examples": len(rows), "epochs": EPOCHS, "learning_rate": LEARNING_RATE, "rank": RANK,
             "max_length": MAX_LENGTH, **stats, "seconds": round(seconds, 1), "gguf": gguf_record(gguf)}

@@ -38,11 +38,9 @@ def evaluate_model(model: str, questions: list, answers: list, on_result=None) -
     같은 형식의 다른 문항(예: 강의자의 비공개 문항)도 이 함수에 그대로 넣어 잰다.
     이 프로세스는 하네스를 import하지 않는다. 하네스는 워커 프로세스 안에서만 실행된다."""
     try:
-        unloaded = unload_models()  # 모델을 새로 올린 상태에서 재야 실행마다 조건이 같다.
+        unload_models()  # 모델을 새로 올린 상태에서 재야 실행마다 조건이 같다.
     except OSError:
-        unloaded = []  # Ollama에 연결하지 못하면 문항마다 실행 오류로 기록된다.
-    if unloaded:
-        print(f"같은 상태에서 재려고 Ollama에 올라가 있던 모델을 내렸습니다: {', '.join(unloaded)}", flush=True)
+        pass  # Ollama에 연결하지 못하면 문항마다 실행 오류로 기록된다.
     command = [sys.executable, "-u", "-m", "botkit.worker", model]
     report = evaluate(questions, answers, worker_command=command, on_result=on_result)
     # 평가 전에 모델을 모두 내렸으므로, 지금 올라가 있는 모델이 하네스가 실제로 부른 모델이다.
@@ -57,16 +55,25 @@ def evaluate_model(model: str, questions: list, answers: list, on_result=None) -
     return report
 
 
-def measure(model: str, sets: dict[str, tuple[list, list]]) -> dict[str, dict]:
-    """model을 세트마다 같은 하네스로 잰다. 문항 줄, 세트 요약, 실패 종류 표를 출력하고 세트 이름 → 채점 결과를 돌려준다."""
-    print(f"모델 준비: 워커 시작마다 최대 {WARMUP_TIMEOUT:g}초, 준비 질문은 점수에서 제외합니다. "
-          f"평가: 문항당 최대 {QUESTION_TIMEOUT:g}초입니다.", flush=True)
+def measure(model: str, sets: dict[str, tuple[list, list]], *, detailed: bool = True) -> dict[str, dict]:
+    """세트 이름 → 채점 결과를 돌려준다. prepare·train에서는 진행과 요약만 표시한다."""
+    if detailed:
+        print(f"모델 준비: 워커 시작마다 최대 {WARMUP_TIMEOUT:g}초, 준비 질문은 점수에서 제외합니다. "
+              f"평가: 문항당 최대 {QUESTION_TIMEOUT:g}초입니다.", flush=True)
     reports = {}
     for name, (questions, answers) in sets.items():
-        print(f"\n===== {model} · {name} {len(questions)}문항 =====", flush=True)
-        reports[name] = evaluate_model(model, questions, answers, on_result=print_result)
-        print_summary(reports[name])
-        print_failures(reports[name])
+        if detailed:
+            print(f"\n===== {model} · {name} {len(questions)}문항 =====", flush=True)
+        else:
+            print(f"  {name} {len(questions)}문항 평가 중 ", end="", flush=True)
+        on_result = print_result if detailed else lambda _row: print(".", end="", flush=True)
+        reports[name] = evaluate_model(model, questions, answers, on_result=on_result)
+        if detailed:
+            print_summary(reports[name])
+            print_failures(reports[name])
+        else:
+            errors = sum(row["status"] != "ok" for row in reports[name]["results"])
+            print(f" 완료 (평균 {reports[name]['mean_score']:.2f}/100, 오류 {errors}건)", flush=True)
     return reports
 
 

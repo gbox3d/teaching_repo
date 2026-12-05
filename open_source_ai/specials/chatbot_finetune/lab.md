@@ -26,7 +26,7 @@ uv run train "예시 문항 그대로"
 
 `train`은 LoRA 학습 → 병합 → GGUF 변환 → Ollama 등록 → 평가와 기록을 차례로 실행한다. 학습 중에는 [하네스](examples/src/student_bot/__init__.py)의 `retrieve()`, `messages()`, `answer()`, `postprocess()`를 읽는다. 이 실습에서 수정하는 파일은 `data/train_questions.json`과 `data/train_answers.json`이다.
 
-끝나면 `runs/README.md`의 실험 표와 `run-00 → run-01` 비교를 읽는다. `run-00`은 학습 전 기준이고 `run-01`은 제공된 문항으로 학습한 결과다.
+끝나면 `runs/README.md`의 실험 표를 열고 `uv run compare 0 1`로 학습 전후를 비교한다. `run-00`은 학습 전 기준이고 `run-01`은 제공된 문항으로 학습한 결과다.
 
 ## 2. 실패 원인 하나 고르기
 

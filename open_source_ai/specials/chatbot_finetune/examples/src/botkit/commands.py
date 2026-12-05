@@ -15,7 +15,7 @@ from botkit import runs, training
 from botkit.data import SETS, check as check_set, counts, coverage, load_set, sft_rows
 from botkit.evaluation import EVAL_SETS, load_eval_sets, measure
 from botkit.harness import check_harness, harness_digest, harness_model
-from botkit.ollama import fetch, model_sha256, registered_models, require_ollama, tagged
+from botkit.ollama import fetch, model_sha256, require_ollama, tagged
 from shared import configure_utf8
 
 SHOW_WIDTH = 300  # check가 보여 주는 학습 예시의 메시지는 이 글자 수까지만 보인다.
@@ -28,32 +28,23 @@ def ollama_version() -> str:
         return "확인 못 함"
 
 
-def print_table() -> None:
-    print("\n실험 표 (runs/README.md)")
-    for line in runs.table_lines():
-        print(line)
-
-
 def prepare() -> None:
     """수업 전에 한 번 실행한다. 끝난 단계는 건너뛰므로 중간에 끊겨도 다시 실행하면 이어진다."""
     configure_utf8()
     gguf = training.prepare_base()
-    print(f"[4/4] 기준 기록: {runs.BASE_RUN} (학습 전 모델 {training.BASE_NAME}을 {', '.join(EVAL_SETS)}로 잰다)",
-          flush=True)
+    print(f"[4/4] 기준 모델 평가와 기록: {runs.BASE_RUN}", flush=True)
     if runs.BASE_RUN in runs.runs():
-        print(f"이미 있습니다: runs/{runs.BASE_RUN}. 다시 재려면 그 폴더를 지우고 uv run prepare를 실행하세요.")
+        print(f"  기존 기록 사용: runs/{runs.BASE_RUN}/")
     else:
         snapshot = runs.read_snapshot()
         sets = load_eval_sets()
         check_harness()
-        reports = measure(training.BASE_NAME, sets)
+        reports = measure(training.BASE_NAME, sets, detailed=False)
         runs.record(runs.BASE_RUN, note="학습 전 기본 모델", snapshot=snapshot, reports=reports,
                     gguf=training.gguf_record(gguf), harness=harness_digest(), ollama=ollama_version())
-        print_table()
-    print(f"\n준비 완료: 기본 모델 {training.BASE_DIR.name}, 변환기 {training.CONVERTER_COMMIT[:7]}, "
-          f"Ollama 모델 {training.BASE_NAME} (ID {registered_models()[tagged(training.BASE_NAME)]}), "
-          f"기준 기록 runs/{runs.BASE_RUN}")
-    print("다음: data/의 학습 문항을 고치고 uv run check → uv run train \"무엇을 바꿨는지\" 순서로 진행합니다.")
+    print(f"\n준비 완료: {training.BASE_NAME}")
+    print(f"상세 결과: runs/{runs.BASE_RUN}/README.md")
+    print("다음: uv run check")
 
 
 def check() -> None:
@@ -118,22 +109,29 @@ def train() -> None:
     stats = training.train(name, rows)
     print(f"[6/6] 평가와 기록: {', '.join(EVAL_SETS)}", flush=True)
     try:
-        reports = measure(name, sets)
+        reports = measure(name, sets, detailed=False)
     except KeyboardInterrupt:
         raise SystemExit(f"\n평가를 멈췄습니다. {run} 기록은 남기지 않았습니다. uv run train을 다시 실행하면 "
                          f"같은 {run}으로 처음부터 다시 합니다.") from None
     gguf = stats.pop("gguf")
     folder = runs.record(run, note=note, snapshot=snapshot, reports=reports, gguf=gguf,
                          harness=harness_digest(), ollama=ollama_version(), training={**stats, "skipped": skipped})
-    print_table()
     before = runs.previous(run)
+    previous = runs.load(before)["sets"] if before else {}
+    print(f"\n학습 완료: {run} ({name})")
+    for set_name, report in reports.items():
+        prior = previous.get(set_name)
+        change = ""
+        if prior:
+            if runs.signature(prior) == runs.signature(report):
+                change = f" ({before} 대비 {report['mean_score'] - prior['mean_score']:+.2f})"
+            else:
+                change = " (평가 문항 변경)"
+        print(f"  {set_name}: {report['mean_score']:.2f}/100{change}")
+    print(f"상세 결과: runs/{folder.name}/README.md")
     if before:
-        runs.print_comparison(before, run)
-    print(f"\n기록: runs/{folder.name}/ (README.md 모델 카드, result.json 전체 결과, data/ 문항 사본)")
-    print("다음: 실패한 문항을 보고 data/의 학습 문항을 고친 뒤 uv run check → uv run train \"메모\". "
-          "대화로 확인: uv run chat. 다른 두 run 비교: uv run compare <run> <run>.")
-    print(f"run마다 GGUF {gguf['bytes'] / 1e9:.1f}GB가 outputs/와 Ollama에 하나씩 남습니다. 쓰지 않는 run은 "
-          "ollama rm wku-run-NN과 Remove-Item -Recurse -Force outputs/wku-run-NN으로 지웁니다(runs/의 기록은 남깁니다).")
+        print(f"자세한 비교: uv run compare {runs.run_number(before)} {runs.run_number(run)}")
+    print(f"대화: uv run chat {runs.run_number(run)}")
 
 
 def compare() -> None:
