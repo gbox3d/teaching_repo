@@ -37,7 +37,7 @@ chatbot_finetune/
 ├─ README.md, lab.md, slides.md, slides_en.md
 ├─ .gitignore                 교재 저장소에서 examples/runs/를 막는다. 템플릿 저장소로 옮기지 않는다
 └─ examples/                  과제 틀. uv 프로젝트 하나이고 이 폴더만 복사해도 실행된다
-   ├─ pyproject.toml, uv.lock, .python-version, .gitignore
+   ├─ pyproject.toml, uv.lock, .python-version, .gitignore, .gitattributes(LF 줄바꿈)
    ├─ LICENSE                 저작권 안내. 과제 틀로 기말과제 저장소를 만들어 쓰는 것을 허용한다
    ├─ README.md               과제 틀 안내. 한 바퀴, 고치는 곳, 설치와 준비, 명령과 출력, run 기록, 막히는 곳
    ├─ submission.md           제출 안내. 모델 카드, 모델 올리기(Hugging Face·Ollama), verify, 저장소를 GitHub에 올리기
