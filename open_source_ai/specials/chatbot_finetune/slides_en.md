@@ -24,7 +24,7 @@ Complete one training and comparison workflow in a single lecture.
 | Compare responses and scores | Ollama registration → evaluation → records |
 | Select a run to submit | Verify the file and scores with `verify` |
 
-The final assignment uses this template.
+The chatbot project uses this template.
 The harness retrieves documents, builds messages, calls the model, and processes the reply.
 
 ---

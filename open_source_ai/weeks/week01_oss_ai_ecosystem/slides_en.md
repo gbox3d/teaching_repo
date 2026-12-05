@@ -64,7 +64,7 @@ Each block: 20 min explanation & demo + 30 min hands-on lab + 10 min break
 | Ch.1 Open source collaboration and local AI basics | 1–4 | Project 1: collaborative repo + Ollama client |
 | Ch.2 Using and analyzing public AI models | 5–8 | Project 2: license analysis + RAG, occasional hands-on checks |
 | Ch.3 Model adaptation and service implementation | 9–12 | Project 3: LoRA experiment log + service beta |
-| Ch.4 Open source quality and release | 13–15 | Project 4: release package, final exam, final presentation |
+| Ch.4 Open source quality and release | 13–15 | Chatbot project (assignment presentation and final assignment), Week 15 final exam |
 
 Weeks without a project have no submission. Instead, **each week's lab results accumulate in your personal repository.** The exact weights and deadlines follow the school's course documents.
 

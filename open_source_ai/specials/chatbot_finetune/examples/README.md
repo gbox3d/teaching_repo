@@ -1,8 +1,8 @@
 # 원광대학교 소개 챗봇 과제 틀
 
-기말과제 챗봇을 학습 데이터로 개선하는 과제 틀이다. 학생은 `data/`의 학습 문항만 고치고 `uv run train "메모"`를 실행한다. 이 명령 하나가 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 차례로 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준 결과를 보여 준다. 문항을 고쳐 다시 학습하기를 되풀이하면 `runs/`에 실험 기록이 쌓이고, 이 기록이 보고서의 실험 표가 된다.
+챗봇 과제에서 원광대학교 소개 챗봇을 학습 데이터로 개선하는 틀이다. 학생은 `data/`의 학습 문항만 고치고 `uv run train "메모"`를 실행한다. 이 명령 하나가 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 차례로 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준 결과를 보여 준다. 문항을 고쳐 다시 학습하기를 되풀이하면 `runs/`에 실험 기록이 쌓이고, 이 기록이 보고서의 실험 표가 된다.
 
-기말과제는 모두 이 틀로 한다(필수). [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 자기 저장소를 만들고, 그 저장소를 clone한 폴더에서 [설치와 준비](#설치와-준비)부터 한다. 과제 규칙의 정본은 14주차 [과제 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md)와 [평가 명세](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/evaluation_spec.md)다. 한 강의에서 첫 run 만들기 → 학습 문항 수정 → 재학습과 비교를 실습한다. 순서는 [특강 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/README.md)와 [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/lab.md)에 있다.
+챗봇 과제는 모두 이 틀로 한다(필수). [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 자기 저장소를 만들고, 그 저장소를 clone한 폴더에서 [설치와 준비](#설치와-준비)부터 한다. 과제 규칙의 정본은 14주차 [과제 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md)와 [평가 명세](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/evaluation_spec.md)다. 한 강의에서 첫 run 만들기 → 학습 문항 수정 → 재학습과 비교를 실습한다. 순서는 [특강 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/README.md)와 [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/lab.md)에 있다.
 
 ## 한 바퀴
 

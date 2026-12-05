@@ -787,13 +787,13 @@
         {
           "id": "week15_final_evaluation",
           "label": "15주차",
-          "title": "AI 성능 평가와 개발 보고서",
-          "description": "발표 점수를 비공개 AI 성능 평가로 대체하고 개발 보고서를 별도로 평가합니다.",
+          "title": "기말고사 문제은행",
+          "description": "1~14주 실습을 문제은행으로 연습하고, 같은 문제를 값만 바꿔 개인 시험으로 봅니다.",
           "type": "week",
           "en": {
             "label": "Week 15",
-            "title": "AI Performance and Development Report",
-            "description": "Replace the presentation score with private AI performance evaluation and assess the development report separately."
+            "title": "Final Exam Problem Bank",
+            "description": "Practice the weeks 1–14 lab problems in the bank, then take an individual exam with the same problems and changed values."
           },
           "formerIds": [
             "week15_final_presentation"

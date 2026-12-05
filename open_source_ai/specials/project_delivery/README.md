@@ -11,4 +11,4 @@
 | 12 | FastAPI·Gradio와 서비스 배포 | [README](week12_ai_service_deploy/README.md) |
 | 13 | 테스트·CI·보안·코드리뷰 | [README](week13_test_ci_security/README.md) |
 
-현재 수업은 [주차별 색인](../../weeks/README.md)을 따른다. 이 자료의 옛 발표·팀 구성·릴리스 요구는 현재 기말과제 규칙을 대신하지 않는다.
+현재 수업은 [주차별 색인](../../weeks/README.md)을 따른다. 이 자료의 옛 발표·팀 구성·릴리스 요구는 현재 챗봇 과제와 기말고사 규칙을 대신하지 않는다.

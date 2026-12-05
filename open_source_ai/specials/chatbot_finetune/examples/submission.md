@@ -1,6 +1,6 @@
 # 제출 안내: 모델 올리기·모델 카드·저장소 올리기
 
-기말과제는 모델을 Hugging Face나 Ollama(ollama.com)에 올려 교수자가 내려받게 하고, 과제 틀로 만든 자기 저장소(고친 학습 문항, `runs/`의 기록, `MODEL` 줄)는 GitHub로 낸다. 제출 방식의 정본은 14주차 과제 안내의 [제출물](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md#제출물)이고, 마감은 강좌 공지를 따른다. 올리기와 내려받기는 기준 PC(Windows 11, Ollama 0.40.21)에서 2026-12-04에 실제로 해 본 순서다. 웹 화면의 버튼 이름은 사이트가 바뀌면 달라질 수 있다.
+챗봇 과제는 모델을 Hugging Face나 Ollama(ollama.com)에 올려 교수자가 내려받게 하고, 과제 틀로 만든 자기 저장소(고친 학습 문항, `runs/`의 기록, `MODEL` 줄)는 GitHub로 낸다. 제출 방식의 정본은 14주차 과제 안내의 [제출물](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md#제출물)이고, 마감은 강좌 공지를 따른다. 올리기와 내려받기는 기준 PC(Windows 11, Ollama 0.40.21)에서 2026-12-04에 실제로 해 본 순서다. 웹 화면의 버튼 이름은 사이트가 바뀌면 달라질 수 있다.
 
 순서는 낼 run 고르기 → 모델 카드 준비 → 모델 올리기(Hugging Face나 Ollama 가운데 하나) → 내려받아 `uv run verify`로 확인 → 저장소를 GitHub에 올리기 → 제출할 값 모으기다.
 

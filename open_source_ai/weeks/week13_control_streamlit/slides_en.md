@@ -304,4 +304,4 @@ Follow the lab's detailed timing. Record which items you could not run.
 Disconnect control and stop the Streamlit server.
 
 Week 14 introduces the final chatbot's public evaluation specification.
-Keep the Week 12 control-model assignment separate from the Week 15 WKU introduction chatbot final.
+Keep the Week 12 control-model assignment separate from the WKU introduction chatbot project.

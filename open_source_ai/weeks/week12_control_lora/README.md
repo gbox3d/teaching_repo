@@ -103,7 +103,7 @@ TCP 연결은 대화·세션 동안 한 번 유지한다. 연결을 해제해도
 
 [실습지](lab.md), [따라하기](walkthrough.md), [예제 안내](examples/README.md), [한국어 슬라이드](slides.md), [영어 슬라이드](slides_en.md)를 사용한다. 강의 대본과 해답은 강의자 비공개 자료다.
 
-[3차 종합과제](assignment_brief.md)는 작은 제어 모델의 데이터 수정·LoRA 저장·복원·전후 비교를 평가한다. [정성 루브릭](assignment_rubric.md)을 함께 읽는다. 15주차 원광대학교 소개 챗봇 기말과제와는 다른 과제이며 배점·마감은 학교 운영 문서를 따른다.
+[3차 종합과제](assignment_brief.md)는 작은 제어 모델의 데이터 수정·LoRA 저장·복원·전후 비교를 평가한다. [정성 루브릭](assignment_rubric.md)을 함께 읽는다. 원광대학교 소개 챗봇 과제와는 다른 과제이며 배점·마감은 학교 운영 문서를 따른다.
 
 13주차에는 같은 호출 계약으로 시뮬레이터 제어를 평가하고 오류를 개선한 뒤 Streamlit 화면에 연결한다. 이전 서비스 배포 자료는 `open_source_ai/specials/project_delivery/`에 보존되어 있다.
 

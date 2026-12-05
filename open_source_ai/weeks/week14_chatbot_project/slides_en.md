@@ -23,30 +23,30 @@ Each block: 20 min explanation/demo + 30 min lab + 10 min break
 | 2 | 20 public items and scoring | Baseline evaluation and failure review |
 | 3 | One change and evidence | Reevaluate and record before/after |
 
-Practice scoring in the single Week 14 project. The final task uses the assignment template.
-Performance and report grades stay separate.
+Practice scoring in the single Week 14 project. The chatbot project uses the assignment template.
+The assignment presentation (AI Q&A) and the final assignment (development report) are graded separately.
 
 ---
 
 <!-- _class: lead -->
 
 # Block 1 · 20 min Explanation
-## Final task and chatbot run
+## Chatbot project rules and chatbot run
 
 ---
 
 ## 0–3 min · Two separate grade components
 
-Everyone must do the final task in the same [assignment template](https://github.com/gbox3d/wku-chatbot-template).
+Everyone must do the chatbot project in the same [assignment template](https://github.com/gbox3d/wku-chatbot-template).
 Change only the training data to improve the Wonkwang University chatbot. The same scorer measures it.
 
 | Grade component | Evidence |
 |---|---|
-| Presentation score | AI performance on hidden questions in Week 15 |
-| Report score | A development report on training items and runs |
+| Assignment presentation (10 pts) | AI Q&A score on hidden questions after the deadline (`10 × S / 100`) |
+| Final assignment (20 pts) | A development report on training items and runs (100-point rubric scaled to 20) |
 
-Apply the existing presentation and report weights separately.
-Speaking skill and presentation duration earn no points. School points and deadlines will be announced.
+The final exam is a separate test in the Week 15 class.
+Speaking skill and presentation duration earn no points. The course notice sets the deadline.
 
 ---
 
@@ -104,7 +104,7 @@ Inspect the initial project command and the structure it creates.
 uv init --package --python 3.12 --vcs none wku-bot
 ```
 
-This week uses the supplied `examples/` project. The final-task template has the same uv layout.
+This week uses the supplied `examples/` project. The chatbot-project template has the same uv layout.
 Locate `.python-version`, `pyproject.toml`, `src/`, and `uv.lock`.
 `main()` starts a command. `uv_build` builds the package for installation.
 Run `uv sync` again after changing `[project.scripts]`.
@@ -139,7 +139,7 @@ Work for 30 minutes, then take a 10-minute break. Next, evaluate the same functi
 | `unknown` | 4 | Abstention when the documents cannot answer |
 
 The public dataset and evaluation tool are provided together for practice.
-Week 15 uses hidden questions with the same tool and conditions.
+After the deadline, hidden questions are scored with the same tool and conditions.
 Hidden questions and answers are not included in the course materials.
 
 ---
@@ -238,7 +238,7 @@ ex03  Improvement run  ─┘
 `ex03` checks the same function with repeated terminal input.
 In this week's practice, change one element: `TOP_K` or the prompt in `src/student_bot/__init__.py`.
 Improve how questions use documents rather than memorizing answers by public item ID.
-In the final-task template, leave the harness (`student_bot`) as is and change only the training data.
+In the chatbot-project template, leave the harness (`student_bot`) as is and change only the training data.
 
 ---
 
@@ -251,7 +251,7 @@ In the final-task template, leave the harness (`student_bot`) as is and change o
 | The bot invents information outside the documents | Abstain when evidence is absent |
 
 Choose one failure. Record the code location and expected effect first.
-Keep model and evaluation settings fixed. Each final-task run also changes one thing at a time.
+Keep model and evaluation settings fixed. Each chatbot-project run also changes one thing at a time.
 
 ---
 
@@ -294,7 +294,7 @@ Write the final [report](report_template.md) from your template work and run rec
 - Submitted run, reproduction, sources, AI use: `verify` output, help and checks
 
 This week's notes are practice, and public scores are for development.
-Hidden evaluation sets the presentation score next week. The report is graded separately.
+Hidden questions set the assignment presentation score after the deadline. The report sets the final assignment score separately.
 
 ---
 
@@ -304,5 +304,5 @@ Hidden evaluation sets the presentation score next week. The report is graded se
 2. Rerun the same 20 questions with `ex02` and keep both results.
 3. Note the reason and remaining failures. Compare them with sections 4–5 of the [report template](report_template.md).
 
-Work for 30 minutes, then take a 10-minute break. The final task uses the template from the special lecture.
-Week 15 uses the same tool for hidden final evaluation and completes the report.
+Work for 30 minutes, then take a 10-minute break. The chatbot project uses the template from the special lecture.
+Week 15 is the final exam (weeks 1–14 problem bank). The chatbot is scored after the deadline.

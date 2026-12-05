@@ -293,7 +293,7 @@ Record before/after calls on the same unseen cases and analyze causes.
 Attempts, specific questions, and verification also provide evidence.
 
 Full marks require the requested results and accurate explanations.
-University notices set points and deadlines. This differs from the Week 15 chatbot final.
+University notices set points and deadlines. This differs from the chatbot project.
 
 ---
 
