@@ -20,7 +20,7 @@
 과제는 모두 같은 [과제 틀](https://github.com/gbox3d/wku-chatbot-template)로 한다. 과제 틀은 필수다.
 과제 틀 저장소에서 Use this template → Create a new repository로 자기 저장소를 만들고,
 [과제 틀 안내](../../specials/chatbot_finetune/examples/README.md#설치와-준비)대로 설치와 준비(`uv run prepare`)를 한다.
-쓰는 법은 [특강](../../specials/chatbot_finetune/README.md)의 세 교시에서 익힌다.
+쓰는 법은 [특강](../../specials/chatbot_finetune/README.md) 한 강의에서 익힌다.
 특강을 실습실 PC의 과제 틀 폴더에서 했다면 그 폴더의 `data/`와 `runs/`를 자기 저장소로 옮겨 이어 간다([제출 안내](../../specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 저장소는 하나만 만들어 그 저장소로 낸다.
 
 과제 틀의 기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`), 학습 설정, 하네스(검색·시스템 지시·후처리), 채점 도구는 모두에게 같다.

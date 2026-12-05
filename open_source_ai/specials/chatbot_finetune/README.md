@@ -1,24 +1,26 @@
 # 특강: 기말 챗봇 파인튜닝(데이터로 점수 올리기)
 
-14주차 원광대학교 소개 챗봇을 학습 데이터로 개선하는 과제 틀(`examples/`)의 사용법을 세 교시에 익히는 특강이다. 기말과제는 모두 이 과제 틀로 한다(필수). 7주차 LoRA와 14주차 채점기를 배운 뒤에 듣는다. 학생은 `examples/data/`의 학습 문항만 고치고 `uv run train "메모"`를 실행한다. 이 명령이 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준다. 문항을 바꿔 run을 되풀이하면서 어떤 데이터가 점수를 어떻게 바꾸는지 기록으로 확인한다. 학습·변환·등록·채점은 과제 틀의 라이브러리 `botkit`이 맡고, 채점에는 14주차 채점기를 그대로 쓴다.
+14주차 원광대학교 소개 챗봇을 학습 데이터로 개선하는 과제 틀(`examples/`)의 사용법을 한 강의에서 익히는 특강이다. 기말과제는 모두 이 과제 틀로 한다(필수). 7주차 LoRA와 14주차 채점기를 배운 뒤에 듣는다. 학생은 `examples/data/`의 학습 문항만 고치고 `uv run train "메모"`를 실행한다. 이 명령이 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준다. 학습·변환·등록·채점은 과제 틀의 라이브러리 `botkit`이 맡고, 채점에는 14주차 채점기를 그대로 쓴다.
 
 ## 목표
 
-- 과제 틀로 run 한 바퀴(`check` → `train`)를 돌고 실험 표, run 기록, 앞 run과의 비교를 읽는다.
-- 실패 종류 하나를 겨냥해 학습 문항을 바꾸고 run을 다시 만들어 앞 run과 견준다.
-- 학습 문항을 고치거나 빼서 run을 더 만들고, 낼 run을 골라 `verify`로 제출 전 확인을 한다.
+- 예시 데이터로 첫 run을 만들고 학습 전 기준 기록과 비교한다.
+- 실패 종류 하나를 겨냥해 학습 문항을 바꾸고, 다음 run의 점수와 응답 변화를 설명한다.
+- 제출할 run을 고르고 모델을 올린 뒤 `verify`로 기록과 대조한다.
 
-## 세 교시 흐름
+## 강의 흐름
 
-| 교시 | 주제 | 명령 | 안내 |
-|---|---|---|---|
-| 1 | 과제 틀 한 바퀴: run 하나 만들고 읽기 | `check`, `train`, `chat` | [1교시](examples/period1/README.md) |
-| 2 | 실패 종류에서 학습 문항 바꾸기 | `check`와 `train`을 두 번, `compare` | [2교시](examples/period2/README.md) |
-| 3 | 문항을 바꿔 견주고 낼 run 고르기 | `compare`, `check`, `train`, `verify` | [3교시](examples/period3/README.md) |
+| 순서 | 활동 | 명령·자료 |
+|---|---|---|
+| 1 | 예시 데이터 검사와 첫 run 만들기 | `check`, `train "예시 문항 그대로"` |
+| 2 | 실패한 문항의 정답·실제 응답·근거 문서 읽기 | `runs/run-01/README.md`, `chat 1` |
+| 3 | 학습 문항을 한 방향으로 고치고 다시 학습하기 | `check`, `train "바꾼 내용과 이유"` |
+| 4 | 두 run을 비교하고 다음 실험 정하기 | `compare 1 2` |
+| 5 | 제출할 run과 모델 확인하기 | [제출 안내](examples/submission.md), `verify` |
 
-교시마다 설명 20분, 실습 30분, 휴식 10분이다. 30분 실습은 [실습지](lab.md)에, 수업 전 준비(`uv sync --locked`와 `uv run prepare`)는 [과제 틀 안내](examples/README.md#설치와-준비)에 있다. 의존성과 모델은 수업 전에 받아 두고 수업 중에는 내려받지 않는다.
+실습 순서는 [실습지](lab.md)에, 수업 전 준비(`uv sync --locked`와 `uv run prepare`)는 [과제 틀 안내](examples/README.md#설치와-준비)에 있다. 의존성과 모델은 수업 전에 받아 둔다.
 
-한 바퀴는 학습 문항 고치기 → `uv run check` → `uv run train "무엇을 바꿨는지"` → 비교 읽기다. 1교시는 문항을 그대로 두고 돌아 첫 run(`run-01`)을 만든다. 2교시는 학습에서 빠진 문항 고치기(`run-02`)와 실패 종류를 겨냥한 문항 더하기(`run-03`)를 한 run씩 돈다. 3교시는 점수가 내린 문항을 보고 문항을 고치거나 빼서 `run-04`를 만들고, 실험 표에서 낼 run을 고른다. 한 run에서는 한 가지만 바꾼다. 여러 가지를 한꺼번에 바꾸면 점수 차이가 어느 변화에서 왔는지 가를 수 없다.
+한 강의에서 첫 run과 수정한 run을 비교하는 과정까지 익힌다. 수업 뒤에는 같은 바퀴를 반복하며 기말과제의 실험 기록을 쌓는다. 한 run에서는 한 가지만 바꾼다. 여러 가지를 한꺼번에 바꾸면 점수 차이가 어느 변화에서 왔는지 가를 수 없다.
 
 학생이 고치는 곳은 `data/`의 학습 문항이고, 제출할 때 하네스의 `MODEL` 한 줄을 내려받을 이름으로 바꾼다. 학습 설정과 하네스의 나머지는 그대로 둔다. 명령행 옵션과 `.env`는 없고, 명령 뒤에 적는 것은 `train`의 메모, `compare`·`chat`의 run 번호, `chat`에 줄 수 있는 Ollama 모델 이름뿐이다. 명령과 출력은 [과제 틀 안내](examples/README.md#명령)에, 오류 문구별로 볼 곳은 같은 문서의 [막히는 곳](examples/README.md#막히는-곳)에 있다.
 
@@ -26,7 +28,7 @@
 
 과제 틀은 `examples/` 폴더 하나이고, 이 폴더만 복사해도 실행된다. 학생에게는 이 폴더를 옮긴 GitHub 템플릿 저장소 <https://github.com/gbox3d/wku-chatbot-template>로 나눠 준다. 학생은 템플릿 저장소의 Use this template → Create a new repository로 자기 저장소를 만들어 쓰고, 학습 문항과 `runs/`의 기록을 그 저장소에 커밋한 뒤 그 저장소의 URL과 commit ID를 제출한다. 교재의 `examples/`를 고치면 템플릿 저장소에도 같은 내용을 올린다.
 
-실습실 PC에는 수업 전에 템플릿 저장소를 ZIP으로 받아 풀고 `prepare`까지 끝낸 폴더를 둔다([조교 안내](../../ta_setup_guide.md)). 학생은 세 교시를 그 폴더에서 하고, 수업이 끝나면 그 폴더의 `data/`와 `runs/`를 복사해 간다. 공용 PC에는 GitHub 로그인을 남기지 않는다. 이어 갈 PC에서 과제 틀로 만든 자기 저장소를 clone하고, 복사해 온 두 폴더를 그 안에 넣어 commit·push한다([제출 안내](examples/submission.md#5-저장소를-github에-올리기)). 그다음 그 폴더에서 `uv sync --locked`와 `uv run prepare`를 실행해 이어 간다. `runs/run-00/`이 이미 있으므로 `prepare`는 기준 기록을 다시 재지 않는다. 실습실에서 학습한 run의 모델을 낼 수도 있으면 커밋되지 않는 `outputs/wku-run-NN/`도 복사해 가서 같은 자리에 넣고, 그 폴더에서 `ollama create wku-run-NN -f Modelfile`로 다시 등록한다.
+실습실 PC에는 수업 전에 템플릿 저장소를 ZIP으로 받아 풀고 `prepare`까지 끝낸 폴더를 둔다([조교 안내](../../ta_setup_guide.md)). 학생은 특강 실습을 그 폴더에서 하고, 수업이 끝나면 그 폴더의 `data/`와 `runs/`를 복사해 간다. 공용 PC에는 GitHub 로그인을 남기지 않는다. 이어 갈 PC에서 과제 틀로 만든 자기 저장소를 clone하고, 복사해 온 두 폴더를 그 안에 넣어 commit·push한다([제출 안내](examples/submission.md#5-저장소를-github에-올리기)). 그다음 그 폴더에서 `uv sync --locked`와 `uv run prepare`를 실행해 이어 간다. `runs/run-00/`이 이미 있으므로 `prepare`는 기준 기록을 다시 재지 않는다. 실습실에서 학습한 run의 모델을 낼 수도 있으면 커밋되지 않는 `outputs/wku-run-NN/`도 복사해 가서 같은 자리에 넣고, 그 폴더에서 `ollama create wku-run-NN -f Modelfile`로 다시 등록한다.
 
 교재 저장소에서는 특강 폴더의 `.gitignore`가 `examples/runs/`를 막는다. 시연하며 만든 run 기록이 교재에 섞이지 않게 하려는 것이다. 템플릿 저장소로는 `examples/` 안의 파일만 옮기므로, 학생 저장소에서는 `runs/`가 커밋된다.
 
@@ -41,7 +43,6 @@ chatbot_finetune/
    ├─ LICENSE                 저작권 안내. 과제 틀로 기말과제 저장소를 만들어 쓰는 것을 허용한다
    ├─ README.md               과제 틀 안내. 한 바퀴, 고치는 곳, 설치와 준비, 명령과 출력, run 기록, 막히는 곳
    ├─ submission.md           제출 안내. 모델 카드, 모델 올리기(Hugging Face·Ollama), verify, 저장소를 GitHub에 올리기
-   ├─ period1/ ~ period3/     교시별 안내
    ├─ data/                   학생이 고치는 문항
    │  ├─ README.md            문항 형식과 작성 규칙
    │  ├─ train_questions.json, train_answers.json   학습 문항(예시 40문항). 한 줄에 문항 하나
@@ -95,9 +96,9 @@ uv, Git(2.37 이상), Ollama를 설치해 둔다. `prepare`·`train`·`chat`·`v
 
 ## 완료 기준
 
-- 1교시에 문항을 그대로 둔 첫 run(`run-01`)을 만들고, 잃은 점수가 가장 큰 실패 종류와 문항 하나를 적었다.
-- 2교시에 학습에서 빠진 문항을 고친 run과 실패 종류를 겨냥해 문항을 더한 run을 만들고, 두 run의 비교에서 겨냥한 종류와 점수가 내린 문항을 적었다.
-- 3교시에 문항을 고치거나 빼서 run을 하나 더 만들고, 낼 run을 골라 `verify`로 GGUF 대조와 다시 잰 점수를 확인했다.
+- 예시 데이터로 첫 run을 만들고 학습 전 기준과 비교했다.
+- 학습 문항을 한 방향으로 수정한 뒤 새 run의 점수와 응답 변화를 설명했다.
+- 다음 실험에서 바꿀 것과 모델 업로드·`verify`·저장소 제출의 순서를 설명할 수 있다.
 - 평가 문항(검증 문항, 공개 20문항)을 학습 문항에 넣지 않았다.
 
 자료: [실습지](lab.md) · [과제 틀 안내](examples/README.md) · [제출 안내](examples/submission.md) · [문항 작성 규칙](examples/data/README.md) · [슬라이드](slides.md) · [영문 슬라이드](slides_en.md)

@@ -598,7 +598,7 @@
       "description": "Ollama·LangChain·RAG·LoRA·Streamlit에서 초소형 모델의 시뮬레이터 제어와 챗봇 성능 평가로 이어지는 15주 과정입니다.",
       "status": "published",
       "accent": "#bc8cff",
-      "summary": "15개 주차 · 특강 3개 · 복습 자료 1개 · 456장",
+      "summary": "15개 주차 · 특강 3개 · 복습 자료 1개 · 446장",
       "sourceUrl": "https://github.com/gbox3d/teaching_repo/tree/main/open_source_ai",
       "chapters": [
         {
@@ -827,12 +827,12 @@
           "id": "chatbot_finetune",
           "label": "특강",
           "title": "기말 챗봇 파인튜닝: 데이터로 점수 올리기",
-          "description": "기말과제에 쓰는 과제 틀(필수)의 사용법을 익히는 3교시 특강입니다. 학습·변환·등록·채점·기록은 과제 틀이 맡고, 학습 문항만 바꿔 run을 견주며 원광대학교 소개 챗봇의 점수를 올립니다.",
+          "description": "기말과제에 쓰는 과제 틀(필수)의 사용법을 한 강의에서 익히는 특강입니다. 학습·변환·등록·채점·기록은 과제 틀이 맡고, 학습 문항만 바꿔 run을 견주며 원광대학교 소개 챗봇의 점수를 올립니다.",
           "type": "special",
           "en": {
             "label": "Special",
             "title": "Fine-Tuning the Final Chatbot: Raising the Score with Data",
-            "description": "A three-block special on the assignment template required for the final project. The template handles training, conversion, registration, scoring and records, and you change only the training questions and compare runs to raise the WKU introduction chatbot's score."
+            "description": "A single-lecture special on the assignment template required for the final project. The template handles training, conversion, registration, scoring and records, and you change only the training questions and compare runs to raise the WKU introduction chatbot's score."
           },
           "formerIds": [
             "chatbot_rag_finetune"

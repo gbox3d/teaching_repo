@@ -65,7 +65,7 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 
 ## 기말과제는 과제 틀로 한다
 
-기말 챗봇 과제는 모두 [파인튜닝 과제 틀](../specials/chatbot_finetune/README.md)로 한다(필수). 학생은 [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 자기 저장소를 만들고 학습 문항만 바꿔 run을 견준다. 과제 틀 쓰는 법은 특강 세 교시에서 익히고, 과제 규칙의 정본은 [14주차 과제 안내](week14_chatbot_project/assignment_brief.md)다.
+기말 챗봇 과제는 모두 [파인튜닝 과제 틀](../specials/chatbot_finetune/README.md)로 한다(필수). 학생은 [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 자기 저장소를 만들고 학습 문항만 바꿔 run을 견준다. 과제 틀 쓰는 법은 한 강의의 특강에서 익히고, 과제 규칙의 정본은 [14주차 과제 안내](week14_chatbot_project/assignment_brief.md)다.
 
 ## 선택 자료
 
