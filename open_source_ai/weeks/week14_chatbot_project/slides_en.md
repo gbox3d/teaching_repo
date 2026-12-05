@@ -21,9 +21,10 @@ Each block: 20 min explanation/demo + 30 min lab + 10 min break
 |---|---|---|
 | 1 | Task rules, input and response | Run the baseline chatbot |
 | 2 | 20 public items and scoring | Baseline evaluation and failure review |
-| 3 | One change and evidence | Reevaluate and draft the report |
+| 3 | One change and evidence | Reevaluate and record before/after |
 
-Keep using the single Week 14 project. Performance and report grades stay separate.
+Practice scoring in the single Week 14 project. The final task uses the assignment template.
+Performance and report grades stay separate.
 
 ---
 
@@ -36,12 +37,13 @@ Keep using the single Week 14 project. Performance and report grades stay separa
 
 ## 0–3 min · Two separate grade components
 
-Build a chatbot that introduces Wonkwang University and evaluate it with the shared tool.
+Everyone must do the final task in the same [assignment template](https://github.com/gbox3d/wku-chatbot-template).
+Change only the training data to improve the Wonkwang University chatbot. The same scorer measures it.
 
 | Grade component | Evidence |
 |---|---|
 | Presentation score | AI performance on hidden questions in Week 15 |
-| Report score | A separately assessed development report |
+| Report score | A development report on training items and runs |
 
 Apply the existing presentation and report weights separately.
 Speaking skill and presentation duration earn no points. School points and deadlines will be announced.
@@ -102,7 +104,7 @@ Inspect the initial project command and the structure it creates.
 uv init --package --python 3.12 --vcs none wku-bot
 ```
 
-Class work continues in the single supplied `examples/` project.
+This week uses the supplied `examples/` project. The final-task template has the same uv layout.
 Locate `.python-version`, `pyproject.toml`, `src/`, and `uv.lock`.
 `main()` starts a command. `uv_build` builds the package for installation.
 Run `uv sync` again after changing `[project.scripts]`.
@@ -234,8 +236,9 @@ ex03  Improvement run  ─┘
 ```
 
 `ex03` checks the same function with repeated terminal input.
-Change one element: `TOP_K` or the prompt in `src/student_bot/__init__.py`.
+In this week's practice, change one element: `TOP_K` or the prompt in `src/student_bot/__init__.py`.
 Improve how questions use documents rather than memorizing answers by public item ID.
+In the final-task template, leave the harness (`student_bot`) as is and change only the training data.
 
 ---
 
@@ -248,7 +251,7 @@ Improve how questions use documents rather than memorizing answers by public ite
 | The bot invents information outside the documents | Abstain when evidence is absent |
 
 Choose one failure. Record the code location and expected effect first.
-Keep model and evaluation settings fixed. A new UI or framework is optional.
+Keep model and evaluation settings fixed. Each final-task run also changes one thing at a time.
 
 ---
 
@@ -283,14 +286,15 @@ Record unchanged or lower scores too. Do not invent measurements.
 
 ## 15–18 min · Evidence for the development report
 
-Fill the [report template](report_template.md) with evidence from the lab.
+Write the final [report](report_template.md) from your template work and run records (`runs/`).
 
-- Baseline and changes: the file and behavior you modified
-- Before/after values, failures, and choices: linked to actual output
-- Reproduction, sources, and AI use: commands, documents, assistance and checks
+- Training items: which facts, from which documents, in which wording
+- Flow: retrieve → messages → model → postprocess, as in this week's `student_bot`
+- Runs and failures: from `runs/README.md` and each run's record
+- Submitted run, reproduction, sources, AI use: `verify` output, help and checks
 
-The public score is practice evidence. Hidden evaluation determines the presentation score next week.
-The development report receives a separate report grade.
+This week's notes are practice, and public scores are for development.
+Hidden evaluation sets the presentation score next week. The report is graded separately.
 
 ---
 
@@ -298,7 +302,7 @@ The development report receives a separate report grade.
 
 1. Change one part of the answer function and check it with `ex03`.
 2. Rerun the same 20 questions with `ex02` and keep both results.
-3. Record the reason, remaining limits, reproduction steps, and AI use in the report.
+3. Note the reason and remaining failures. Compare them with sections 4–5 of the [report template](report_template.md).
 
-Work for 30 minutes, then take a 10-minute break.
+Work for 30 minutes, then take a 10-minute break. The final task uses the template from the special lecture.
 Week 15 uses the same tool for hidden final evaluation and completes the report.

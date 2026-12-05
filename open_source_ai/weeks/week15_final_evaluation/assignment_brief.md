@@ -11,7 +11,8 @@
 | 과제 요구사항과 최종 제출 | [과제 안내](../week14_chatbot_project/assignment_brief.md) |
 | 평가 함수·평가셋 구성·산식·허용 별칭·환경 | [평가 명세](../week14_chatbot_project/evaluation_spec.md) |
 | 개발 내용과 실험 결과 작성 | [개발 레포트 양식](../week14_chatbot_project/report_template.md) |
-| 프로젝트 준비와 공개 평가 실행 | [공개 평가 도구 안내](../week14_chatbot_project/examples/README.md) |
+| 과제 틀의 설치·준비와 학습·평가 명령 | [과제 틀 안내](../../specials/chatbot_finetune/examples/README.md) |
+| 모델 올리기·`verify`·저장소 제출 순서 | [제출 안내](../../specials/chatbot_finetune/examples/submission.md) |
 
 ## 두 평가 축과 기존 배점
 
@@ -24,9 +25,9 @@
 
 ## 준비에서 최종평가까지
 
-1. 14주차에 공개한 자료와 평가 규칙을 읽고 공개 도구로 기준 구현을 확인한다.
-2. 구현을 개선하며 같은 조건의 전후 결과, 선택 이유, 실패·수정·검증 과정을 레포트에 기록한다.
-3. 과제 정본이 정한 방법과 마감에 프로그램과 개발 레포트를 제출한다.
+1. 14주차에 공개한 자료와 평가 규칙을 읽는다. [과제 틀](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 자기 저장소를 만들고 `uv sync --locked`와 `uv run prepare`로 준비한다. `prepare`는 학습 전 모델의 기준 기록 `runs/run-00`을 만든다.
+2. 학습 문항을 고치고 `uv run check`로 검사한 뒤 `uv run train "무엇을 바꿨는지"`로 run을 만든다. `uv run compare`로 run을 견주며 이를 되풀이하고, run마다 바꾼 학습 문항과 결과, 실패와 다음에 바꾼 것을 레포트에 기록한다.
+3. 고른 run의 모델을 Hugging Face나 Ollama에 올리고, 하네스의 `MODEL`을 내려받을 이름으로 바꿔 `uv run verify`로 확인한다. 이 상태로 저장소를 push하고, 과제 정본이 정한 방법과 마감에 저장소 URL과 commit ID, 모델 이름과 GGUF sha256, 개발 레포트를 제출한다.
 4. 15주차에 평가자가 확정 제출본을 같은 환경·같은 규격의 비공개 문항으로 평가한다. 공개 점수는 개선용이며 최종 성능 점수와 혼합하지 않는다.
 5. 평가자는 개발 레포트를 별도로 읽고 성능 결과와 함께 학교 배점에 맞춰 검토한다.
 

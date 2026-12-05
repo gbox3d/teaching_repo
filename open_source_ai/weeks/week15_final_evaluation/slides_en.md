@@ -20,10 +20,10 @@ Each block: 20 min explanation/demo + 30 min lab + 10 min break
 | Block | 20 min explanation | 30 min lab |
 |---|---|---|
 | 1 | Submission and public results | Public check and settings review |
-| 2 | Hidden evaluation procedure | Evaluation and implementation notes |
+| 2 | Hidden evaluation procedure | Evaluation and processing-flow notes |
 | 3 | Report evidence and criteria | Complete the report and submission check |
 
-Keep using the single Week 14 project. Performance and report grades stay separate.
+Keep using your assignment-template repository. Performance and report grades stay separate.
 
 ---
 
@@ -39,7 +39,7 @@ Keep using the single Week 14 project. Performance and report grades stay separa
 | Grade component | Evidence this week |
 |---|---|
 | Presentation score | Submitted chatbot's AI performance on hidden questions |
-| Report score | Implementation, changes, and verification in the development report |
+| Report score | Training items, run experiments, and verification in the development report |
 
 Apply the existing presentation and report weights separately.
 Speaking skill and presentation duration earn no points.
@@ -56,23 +56,23 @@ Apply Week 14's [evaluation specification](../week14_chatbot_project/evaluation_
 - Fixed documents, model, generation settings, evaluator, and normalization
 - Final questions and answers stay private
 
-`uv run evaluate` is an alias for public practice evaluation.
-Running it as a student does not complete the hidden final evaluation.
+`train` and `verify` measure only the validation items and the 20 public questions.
+Running them as a student does not complete the hidden final evaluation.
 
 ---
 
 ## 7–11 min · Submission and execution settings
 
-The evaluator must run the same files that the report describes.
+The evaluator must get the same commit and model that the report names.
 
 | Check | Evidence to retain |
 |---|---|
-| Code | Submission identifier and edits to `student_bot.answer` |
-| Project | Python 3.12, `pyproject.toml`, `uv.lock` |
-| Evaluation settings | Fixed document, evaluator, model, and generation versions |
+| Code | Repository URL and commit ID; only the `MODEL` line changes in the code |
+| Project | Python 3.12, `pyproject.toml`, `uv.lock` (unchanged from the template) |
+| Model | Download name and GGUF sha256 (`verify`'s values to submit) |
 | Execution | Returned fields and errors for a given input |
 
-Keep the submitted code unchanged during final evaluation. Record environment issues for the instructor.
+Do not change the submitted commit or the uploaded model during final evaluation. Record environment issues for the instructor.
 
 ---
 
@@ -84,38 +84,37 @@ Review the original structure. Do not reinitialize the existing directory.
 uv init --package --python 3.12 --vcs none wku-bot
 ```
 
-Continue using the same project in Week 14's `examples/` directory.
-Check `.python-version`, `src/`, `pyproject.toml`, and `uv.lock`.
-Scripts map commands to `main()`. `uv_build` installs the package.
-Use `uv sync --frozen` for reproduction, or `uv sync` after script changes.
+This week, use your assignment-template repository.
+Compare its `.python-version`, `src/`, `pyproject.toml`, and `uv.lock` with the structure above.
+Scripts map commands to functions in `botkit.commands`. `uv_build` installs the package.
+Install with `uv sync --locked`. Do not edit these files (except the `MODEL` line).
 
 ---
 
 ## 15–18 min · Public check before final evaluation
 
-Run inside the same project.
+Set the harness's `MODEL` to the name of the model you pulled with `ollama pull` before class, then run inside your repository.
 
 ```sh
-uv sync --frozen
-uv run ex03
-uv run ex02
+uv run verify
+uv run chat <download-name>
 ```
 
-Check repeated questions, empty input, exit, and return format.
-Compare the public results with Week 14 and record the submission identifier.
+Check repeated questions, empty input, `/bye` exit, and return format.
+Compare `verify`'s output with the run record and note the values to submit.
 Student PC speed is not a grade component. Report response time and the environment.
 
 ---
 
 ## 18–20 min · Block 1 lab handoff
 
-Continue with the [Week 14 run guide](../week14_chatbot_project/examples/README.md).
+Continue with the [template guide](../../specials/chatbot_finetune/examples/README.md) and the [submission guide](../../specials/chatbot_finetune/examples/submission.md).
 
-1. Check the code and environment files you will submit.
-2. Rerun public evaluation and associate the results with that submission.
+1. Check the run to submit, the `MODEL` line, and the environment files.
+2. Rerun public evaluation with `verify` and associate the results with that submission.
 3. Record the command, message, and stage of any execution error.
 
-Work for 30 minutes, then take a 10-minute break. Final evaluation uses this submission.
+Work for 30 minutes, then take a 10-minute break. The next block runs the final evaluation on this same submission.
 
 ---
 
@@ -130,7 +129,7 @@ Work for 30 minutes, then take a 10-minute break. Final evaluation uses this sub
 
 The evaluator applies the same tool to the fixed submission.
 
-1. Check the code and fixed environment.
+1. Check the submitted commit, the model sha256, and the fixed environment.
 2. Pass hidden questions one at a time to `student_bot.answer`.
 3. Score format, facts, sources, and abstention using the same rules.
 4. Retain item scores, the overall mean, and execution status.
@@ -145,7 +144,7 @@ Students may explain the procedure. Speaking skill and duration earn no points.
 | Fixed element | Rule |
 |---|---|
 | Input and evidence | Same dataset version and five document summaries |
-| Execution | Same evaluator, model, generation settings, and environment |
+| Execution | Same evaluator, harness, generation settings, and environment |
 | Matching | Same aliases, NFKC, whitespace rules, and timeout |
 | Aggregation | Arithmetic mean of every item, including zeros |
 
@@ -218,10 +217,10 @@ Compare the [report template](../week14_chatbot_project/report_template.md) with
 
 | Report criterion | Points | Evidence |
 |---|---:|---|
-| Purpose and design | 25 | Question/data scope and choices |
-| Implementation understanding | 25 | Processing flow and code you checked |
-| Improvement experiments | 30 | Baseline, changes, same-condition results |
-| Limits, reproduction, sources | 20 | Limits, commands, sources and AI use |
+| Purpose and design | 25 | Question/data scope and training-item criteria |
+| Implementation understanding | 25 | Template's flow, code locations, and output |
+| Improvement experiments | 30 | Baseline run, changed training items, before/after results |
+| Limits, reproduction, sources | 20 | Submitted run, `verify`, limits, sources and AI use |
 
 This is the report's own /100 rubric. Existing school report points still apply.
 It is separate from performance. Length and speaking skill are not criteria.
@@ -232,11 +231,11 @@ It is separate from performance. Length and speaking skill are not criteria.
 
 | Change | Before | After | Evidence |
 |---|---|---|---|
-| Logic you changed | Measured value | Measured value | Output from the same public evaluation |
+| Training items you changed (run note) | Measured value | Measured value | `runs/README.md` and `compare` output |
 
-Name the baseline, edited file/function, and reason first.
+Name the baseline run, the changed training items, and the reason first.
 Check affected items and results by type as well as the overall mean.
-State whether questions, documents, model, and generation settings were fixed.
+A score marked `*` means the evaluation items changed, so do not compare it directly.
 Mark unmeasured cells as “not measured” and explain why.
 
 ---
@@ -256,7 +255,7 @@ Use public failure examples. Do not copy hidden answers into the report.
 
 ## 11–15 min · Reproduction, sources, and AI use
 
-- Reproduction: submission, Python 3.12, dependencies, commands, actual results
+- Reproduction: submitted run, `verify` result, Python/uv/Ollama versions, and GPU
 - Sources: supplied document IDs and official URLs, plus other references
 - AI use: tool, assisted files/scope, and your edits and checks
 
@@ -271,7 +270,7 @@ If no AI tool was used, say so. Exclude secret keys and personal information.
 | Submission | What to check |
 |---|---|
 | Chatbot and performance evaluation | Link to final results and any unfinished state |
-| Development report | Baseline, edits, values, failures, reasons, reproduction, sources, AI use |
+| Development report | Baseline run, changed items, values, failures, reasons, reproduction, sources, AI use |
 
 Report and presentation grades use their respective evidence separately.
 Apply the existing presentation and report weights separately.
@@ -281,9 +280,9 @@ Check the official announcement for points, deadlines, and submission routes.
 
 ## 18–20 min · Block 3 lab handoff
 
-1. Complete the report with actual changes, results, failures, and reasons.
+1. Complete the report with changed training items, run results, failures, and reasons.
 2. Check commands, sources, AI assistance, and your own verification.
-3. Confirm that code, results, and report describe the same submission.
+3. Confirm that the report's submitted run and model sha256 match the `runs/` record.
 
 Keep unmeasured values and pending evaluation states explicit.
 Submit according to the school's official announcement. Finish with a 10-minute break after the 30-minute lab.

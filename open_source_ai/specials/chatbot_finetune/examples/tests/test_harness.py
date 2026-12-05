@@ -48,13 +48,13 @@ class HarnessTests(unittest.TestCase):
         opener.open.side_effect = lambda request, timeout: io.BytesIO(
             json.dumps({"message": {"content": reply}}).encode("utf-8"))
         with mock.patch.object(student_bot, "build_opener", return_value=opener), \
-                mock.patch.object(student_bot, "MODEL", "wku-lora-99"):
+                mock.patch.object(student_bot, "MODEL", "wku-run-99"):
             response = student_bot.answer(QUESTION)
         self.assertEqual(shared.validate_response(response)["answers"], ["익산시"])
         request = opener.open.call_args.args[0]
         body = json.loads(request.data.decode("utf-8"))
         self.assertEqual(request.full_url, student_bot.OLLAMA_URL)
-        self.assertEqual(body["model"], "wku-lora-99")
+        self.assertEqual(body["model"], "wku-run-99")
         self.assertEqual(body["messages"], student_bot.messages(QUESTION, student_bot.retrieve(QUESTION)))
         self.assertEqual((body["stream"], body["think"], body["options"]["temperature"]), (False, False, 0))
 
@@ -80,16 +80,16 @@ class HarnessFileTests(unittest.TestCase):
         self.assertRegex(harness.harness_digest(), r"^[0-9a-f]{12}$")
 
     def test_model_line_is_read_without_running_the_file(self):
-        with self.fake('raise RuntimeError("실행되면 안 된다")\nMODEL = "wku-lora-09"\n'):
-            self.assertEqual(harness.harness_model(), "wku-lora-09")
+        with self.fake('raise RuntimeError("실행되면 안 된다")\nMODEL = "wku-run-09"\n'):
+            self.assertEqual(harness.harness_model(), "wku-run-09")
 
     def test_last_model_line_wins_like_python(self):
-        with self.fake('MODEL = "wku-lora-01"\nMODEL = "wku-lora-02"\n'):
-            self.assertEqual(harness.harness_model(), "wku-lora-02")
+        with self.fake('MODEL = "wku-run-01"\nMODEL = "wku-run-02"\n'):
+            self.assertEqual(harness.harness_model(), "wku-run-02")
 
     def test_harness_saved_with_bom_is_read(self):
-        with self.fake('\ufeffMODEL = "wku-lora-03"\n'):
-            self.assertEqual(harness.harness_model(), "wku-lora-03")
+        with self.fake('\ufeffMODEL = "wku-run-03"\n'):
+            self.assertEqual(harness.harness_model(), "wku-run-03")
 
     def test_missing_model_line_and_syntax_error_stop_with_guidance(self):
         with self.fake("TOP_K = 3\n"), self.assertRaisesRegex(SystemExit, 'MODEL = "이름" 줄이 없습니다'):
@@ -123,6 +123,14 @@ class HarnessFileTests(unittest.TestCase):
             unix = harness.harness_digest()
         with self.fake('MODEL = "a"\r\nTOP_K = 3\r\n'):
             self.assertEqual(harness.harness_digest(), unix)
+
+    def test_digest_ignores_the_model_value(self):
+        with self.fake('MODEL = "wku-base"\nTOP_K = 3\n'):
+            base = harness.harness_digest()
+        with self.fake('MODEL = "hf.co/u/r"  # 제출할 이름\nTOP_K = 3\n'):
+            self.assertEqual(harness.harness_digest(), base)
+        with self.fake('MODEL = "wku-base"\nTOP_K = 4\n'):
+            self.assertNotEqual(harness.harness_digest(), base)
 
 
 if __name__ == "__main__":

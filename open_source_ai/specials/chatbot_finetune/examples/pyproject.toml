@@ -1,7 +1,7 @@
 [project]
-name = "osa-special-chatbot-kit"
-version = "0.1.0"
-description = "기말 챗봇 파인튜닝 키트: 문항 점검, LoRA 학습·등록, 14주차 채점기로 비교"
+name = "wku-chatbot-template"
+version = "0.2.0"
+description = "기말 챗봇 과제 틀: 학습 문항을 고쳐 LoRA 학습·평가·run 비교를 되풀이한다"
 requires-python = ">=3.12,<3.14"
 # torch·transformers·peft·accelerate는 7주차 uv.lock과 같은 버전이다.
 # sentencepiece·protobuf는 7주차 GGUF 변환 명령이 그 실행에만 넣던 패키지다. 변환기를 이 프로젝트의 Python으로 실행하므로 여기에 둔다.
@@ -15,12 +15,12 @@ dependencies = [
 ]
 
 [project.scripts]
-prepare = "botkit.training:prepare"
-ex01 = "ex01_data:main"
-ex02 = "ex02_train:main"
-ex03 = "ex03_evaluate:main"
-ex04 = "ex04_quantize:main"
-chat = "shared:chat"
+prepare = "botkit.commands:prepare"
+check = "botkit.commands:check"
+train = "botkit.commands:train"
+compare = "botkit.commands:compare"
+chat = "botkit.commands:chat"
+verify = "botkit.commands:verify"
 
 [build-system]
 requires = ["uv_build>=0.8,<0.9"]
@@ -28,7 +28,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 # shared는 14주차 shared 패키지의 사본이다. shared/data/*.json도 패키지 자료로 함께 설치된다.
-module-name = ["botkit", "shared", "student_bot", "ex01_data", "ex02_train", "ex03_evaluate", "ex04_quantize"]
+module-name = ["botkit", "shared", "student_bot"]
 
 # CUDA용 PyTorch 설치 파일의 저장소. 7주차와 같은 cu128이다.
 [[tool.uv.index]]

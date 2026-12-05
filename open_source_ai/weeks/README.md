@@ -63,11 +63,15 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 | 14 | 4장 | 기말 챗봇 과제와 공개 성능 평가 | 공개 평가세트·도구, 개선 실험, 개발 보고서 | [`week14_chatbot_project`](week14_chatbot_project) |
 | 15 | 4장 종합 | AI 성능 평가와 개발 보고서 | 발표 항목을 비공개 성능 평가로 대체, 레포트 별도 평가 | [`week15_final_evaluation`](week15_final_evaluation) |
 
+## 기말과제는 과제 틀로 한다
+
+기말 챗봇 과제는 모두 [파인튜닝 과제 틀](../specials/chatbot_finetune/README.md)로 한다(필수). 학생은 [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 자기 저장소를 만들고 학습 문항만 바꿔 run을 견준다. 과제 틀 쓰는 법은 특강 세 교시에서 익히고, 과제 규칙의 정본은 [14주차 과제 안내](week14_chatbot_project/assignment_brief.md)다.
+
 ## 선택 자료
 
 선택 특강으로 [Hugging Face Hub 분석](../specials/huggingface_hub/README.md)과 [PyTorch 텐서·회귀 모델](../specials/pytorch_basics/README.md)이 있다. 앱 완성 후 남는 시간의 얼굴·이미지 유사도, 음성 인식·출력, 소형 모델 비교는 [9주차 선택 확장](week09_streamlit_apps/README.md#남는-시간의-선택-확장)을 참고한다.
 
-기말 챗봇 과제를 위한 특강으로 [파인튜닝 키트](../specials/chatbot_finetune/README.md)가 있다. 과제 규칙은 14주차가 정본이고 특강은 선택이다. 임베딩 RAG와 추론 진단을 다룬 [이전 특강](../specials/chatbot_rag_finetune/README.md)은 사이트에서 내리고 보존 자료로 둔다.
+임베딩 RAG와 추론 진단을 다룬 [이전 특강](../specials/chatbot_rag_finetune/README.md)은 사이트에서 내리고 보존 자료로 둔다.
 
 독립 복습 자료: [팁엔트릭엔 추론](../specials/reasoning_tips/README.md).
 

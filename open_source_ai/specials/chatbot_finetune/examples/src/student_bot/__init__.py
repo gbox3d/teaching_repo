@@ -1,6 +1,7 @@
 """하네스. 질문 하나를 받아 검색 → 메시지 → 모델 호출 → 후처리 순서로 응답을 만든다.
 응답 계약·시스템 지시·검색은 14주차 기준 봇과 같다. 학습 예시도 이 파일의 retrieve·messages로 만든다.
-그래서 TOP_K나 SYSTEM_PROMPT를 바꾸면 모델이 받는 입력이 달라지므로 ex02로 다시 학습한다."""
+과제에서 고치는 곳은 제출할 때의 MODEL 한 줄뿐이다. 검색·시스템 지시·후처리는 모두에게 같으므로 그대로 둔다.
+MODEL 줄 밖이 과제 틀과 다른 제출은 교수자가 따로 확인한다(14주차 과제 안내의 최종 평가 절차)."""
 
 import json
 import re
@@ -9,9 +10,9 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from shared import DATA_DIR
 
-# 지금 만들고 쓰는 모델의 이름. ex02가 이 이름으로 학습해 Ollama에 등록하고, ex03과 chat이 이 모델에 묻는다.
-# 다시 학습할 때는 wku-lora-02처럼 새 이름으로 바꾼다. 이름을 정하는 곳은 여기 한 줄이다.
-MODEL = "wku-lora-01"
+# 교수자가 내려받아 채점할 모델의 이름. 제출 전에 이 한 줄을 바꾼다(예: "hf.co/<사용자>/<저장소>").
+# train·chat은 이 값을 쓰지 않고 run마다 정한 이름(wku-run-NN)을 끼우고, compare는 기록만 읽는다. verify와 채점이 이 값을 쓴다.
+MODEL = "wku-base"
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 TOP_K = 3
 REQUEST_TIMEOUT = 120  # 첫 모델 준비를 허용한다. 채점기는 문항당 30초를 적용한다.
@@ -61,7 +62,7 @@ def messages(question: str, documents: list[dict]) -> list[dict]:
 
 
 def postprocess(content: str) -> object:
-    """모델이 쓴 글을 응답 계약의 사전으로 바꾼다. 후처리를 더하려면 이 함수를 고친다."""
+    """모델이 쓴 글을 JSON으로 읽어 응답 계약의 사전으로 돌려준다. 읽지 못하면 원문을 그대로 돌려준다."""
     try:
         return json.loads(content)
     except json.JSONDecodeError:

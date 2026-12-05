@@ -4,6 +4,7 @@
 import ast
 import hashlib
 import os
+import re
 import subprocess
 import sys
 from importlib.util import find_spec
@@ -34,8 +35,10 @@ def harness_model() -> str:
 
 
 def harness_digest() -> str:
-    """하네스 파일 내용의 sha256 앞 12자리. 어느 하네스로 학습하고 쟀는지 기록할 때 쓴다. 줄바꿈 방식은 구분하지 않는다."""
+    """하네스 파일 내용의 sha256 앞 12자리. 어느 하네스로 학습하고 쟀는지 기록할 때 쓴다.
+    줄바꿈 방식과 MODEL 줄의 값은 구분하지 않는다. MODEL은 제출할 때 바꾸는 줄이라 하네스를 고친 것으로 보지 않는다."""
     text = harness_path().read_text(encoding="utf-8")
+    text = re.sub(r"(?m)^MODEL\s*=.*$", 'MODEL = ""', text)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 

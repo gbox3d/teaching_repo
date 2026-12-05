@@ -3,20 +3,34 @@
 
 import json
 import sys
-from datetime import datetime
 
 from botkit.data import check, load_set
-from botkit.harness import check_harness, harness_digest
-from botkit.ollama import fetch, loaded_models, registered_models, tagged, unload_models
-from shared import configure_utf8
+from botkit.ollama import loaded_models, tagged, unload_models
 from shared.evaluation import QUESTION_TIMEOUT, WARMUP_TIMEOUT, evaluate
 
-RESPONSE_WIDTH = 160  # 문항별 응답·오류와 실패한 문항의 질문은 이 글자 수까지만 보여 준다.
+RESPONSE_WIDTH = 160  # 터미널에서 문항별 응답·오류와 실패한 문항의 질문은 이 글자 수까지만 보여 준다.
+EVAL_SETS = ("valid", "public")  # run마다 재는 문항 세트. valid는 data/의 검증 문항, public은 14주차 공개 20문항
 
 # 실패 종류. 표는 이 순서로 출력한다.
 STATUS_KINDS = {"timeout": "시간 초과", "error": "실행 오류", "invalid_response": "형식 오류"}
 KINDS = (*STATUS_KINDS.values(), "답변 불가인데 답함", "답할 수 있는데 거절",
          "사실 누락·불필요한 답", "출처 누락·불필요한 출처")
+
+
+def load_eval_sets() -> dict[str, tuple[list, list]]:
+    """잴 문항 세트를 읽고 검사한다. 오류가 있으면 학습·평가를 시작하기 전에 멈춘다."""
+    sets = {}
+    for name in EVAL_SETS:
+        try:
+            errors, warnings = check(name)
+            sets[name] = load_set(name)
+        except ValueError as exc:
+            raise SystemExit(f"{name} 문항 오류: {exc}") from None
+        for message in errors + warnings:
+            print(" ", message)
+        if errors:
+            raise SystemExit(f"{name} 문항의 오류를 고친 뒤 다시 실행하세요. uv run check로 먼저 확인할 수 있습니다.")
+    return sets
 
 
 def evaluate_model(model: str, questions: list, answers: list, on_result=None) -> dict:
@@ -41,6 +55,19 @@ def evaluate_model(model: str, questions: list, answers: list, on_result=None) -
               f"(올라가 있는 모델: {', '.join(report['loaded_models']) or '없음'}). "
               "하네스의 answer()가 부를 때마다 전역 MODEL을 읽는지 확인하세요.", flush=True)
     return report
+
+
+def measure(model: str, sets: dict[str, tuple[list, list]]) -> dict[str, dict]:
+    """model을 세트마다 같은 하네스로 잰다. 문항 줄, 세트 요약, 실패 종류 표를 출력하고 세트 이름 → 채점 결과를 돌려준다."""
+    print(f"모델 준비: 워커 시작마다 최대 {WARMUP_TIMEOUT:g}초, 준비 질문은 점수에서 제외합니다. "
+          f"평가: 문항당 최대 {QUESTION_TIMEOUT:g}초입니다.", flush=True)
+    reports = {}
+    for name, (questions, answers) in sets.items():
+        print(f"\n===== {model} · {name} {len(questions)}문항 =====", flush=True)
+        reports[name] = evaluate_model(model, questions, answers, on_result=print_result)
+        print_summary(reports[name])
+        print_failures(reports[name])
+    return reports
 
 
 def lost_points(row: dict) -> dict[str, float]:
@@ -73,7 +100,29 @@ def failure_table(results: list) -> list[tuple[str, list, float]]:
     return [(kind, ids[kind], lost[kind]) for kind in KINDS]
 
 
+def failure_lines(report: dict) -> list[str]:
+    """실패 종류 표의 마크다운 줄. 터미널과 run 기록의 README.md가 같은 표를 쓴다."""
+    total = report["total"]
+    lines = ["| 종류 | 문항 수 | 문항 id | 잃은 점수 합 | 전체 평균에서 빠진 점수 |", "|---|---:|---|---:|---:|"]
+    for kind, ids, lost in failure_table(report["results"]):
+        lines.append(f"| {kind} | {len(ids)} | {', '.join(ids) or '-'} | {lost:.2f} | {lost / total:.2f} |")
+    return lines
+
+
+def expected_text(gold: dict) -> str:
+    """정답을 응답과 같은 모양으로 줄여 쓴다. 사실마다 첫 번째 허용 표현만 보인다."""
+    if gold["abstain"]:
+        return "답변 불가"
+    return json.dumps({"answers": [group[0] for group in gold["expected"]], "sources": gold["sources"]},
+                      ensure_ascii=False)
+
+
+def response_text(row: dict) -> str:
+    return json.dumps(row["response"], ensure_ascii=False)
+
+
 def shorten(text: str) -> str:
+    text = " ".join(text.split())
     return text if len(text) <= RESPONSE_WIDTH else text[:RESPONSE_WIDTH] + "..."
 
 
@@ -83,14 +132,11 @@ def print_result(row: dict) -> None:
     print(f"[{row['id']}] {row['category']}  점수 {row['score']:.2f}  status={row['status']}"
           f"  실패: {failures or '없음'}")
     if lost:  # 실패한 문항은 질문과 정답도 보여 준다. 같은 질문을 uv run chat에 넣어 다시 볼 때 쓴다.
-        gold = row["gold"]
-        expected = "답변 불가" if gold["abstain"] else json.dumps(
-            {"answers": [group[0] for group in gold["expected"]], "sources": gold["sources"]}, ensure_ascii=False)
-        print("    질문", shorten(" ".join(row["question"].split())))
-        print("    정답", shorten(expected))
-    print("    응답", shorten(json.dumps(row["response"], ensure_ascii=False)), flush=True)
+        print("    질문", shorten(row["question"]))
+        print("    정답", shorten(expected_text(row["gold"])))
+    print("    응답", shorten(response_text(row)), flush=True)
     if row["error"]:
-        print("    오류", shorten(" ".join(row["error"].split())), flush=True)
+        print("    오류", shorten(row["error"]), flush=True)
 
 
 def print_summary(report: dict) -> None:
@@ -105,75 +151,8 @@ def print_summary(report: dict) -> None:
 def print_failures(report: dict) -> None:
     total = report["total"]
     print(f"\n실패 종류 표 (전체 평균에서 빠진 점수 = 잃은 점수 합 / 전체 {total}문항)")
-    print("| 종류 | 문항 수 | 문항 id | 잃은 점수 합 | 전체 평균에서 빠진 점수 |")
-    print("|---|---:|---|---:|---:|")
-    missing = 0.0
-    for kind, ids, lost in failure_table(report["results"]):
-        missing += lost / total
-        print(f"| {kind} | {len(ids)} | {', '.join(ids) or '-'} | {lost:.2f} | {lost / total:.2f} |")
+    for line in failure_lines(report):
+        print(line)
+    missing = sum(lost for _, _, lost in failure_table(report["results"])) / total
     mean = report["mean_score"]
     print(f"빠진 점수 합 {missing:.2f} + 전체 평균 {mean:.2f} = {missing + mean:.2f}")
-
-
-def print_comparison(set_name: str, reports: dict[str, dict]) -> None:
-    total = next(iter(reports.values()))["total"]
-    print(f"\n비교 표 ({set_name} {total}문항, 100점 만점)")
-    print("| 모델 | 전체 | fact | composite | unknown | 형식 오류 문항 |")
-    print("|---|---:|---:|---:|---:|---:|")
-    for model, report in reports.items():
-        means = [report["mean_score"]] + [report["categories"][name]["mean_score"]
-                                         for name in ("fact", "composite", "unknown")]
-        cells = " | ".join("-" if mean is None else f"{mean:.2f}" for mean in means)
-        invalid = sum(row["status"] == "invalid_response" for row in report["results"])
-        print(f"| {model} | {cells} | {invalid} |")
-
-
-def print_record(set_name: str, reports: dict[str, dict], digests: dict[str, str]) -> None:
-    print("\n기록할 값")
-    print(f"- 실행 시각: {datetime.now():%Y-%m-%d %H:%M}")
-    print(f"- 문항 세트: {set_name}")
-    print(f"- 하네스: src/student_bot/__init__.py (sha256 {harness_digest()})")
-    for model, report in reports.items():
-        print(f"- {model}: 전체 평균 {report['mean_score']:.2f}, Ollama ID {digests[model]}")
-    try:
-        print(f"- Ollama 버전: {fetch('/api/version')['version']}")
-    except OSError as exc:
-        print(f"- Ollama 버전: 확인 못 함 ({type(exc).__name__})")
-
-
-def compare(models: list[str], set_name: str) -> dict[str, dict]:
-    """모델마다 같은 하네스·같은 문항 세트로 재고 실패 종류 표와 비교 표를 출력한다. 모델 이름 → 채점 결과를 돌려준다."""
-    configure_utf8()
-    try:
-        questions, answers = load_set(set_name)
-        errors, warnings = check(set_name)
-    except ValueError as exc:
-        raise SystemExit(f"평가 시작 오류: {exc}") from None
-    print(f"문항 세트 {set_name}: {len(questions)}문항, 검사 오류 {len(errors)}건, 경고 {len(warnings)}건")
-    for message in errors + warnings:
-        print(" ", message)
-    if errors:
-        raise SystemExit("오류를 고친 뒤 다시 실행하세요. 평가는 시작하지 않았습니다.")
-    registered = registered_models()
-    digests = {}
-    for model in models:
-        if tagged(model) not in registered:
-            raise SystemExit(f"Ollama에 없는 모델입니다: {model}. ollama list로 이름을 확인하세요. "
-                             "wku-base는 uv run prepare가, 학습한 모델은 uv run ex02가 등록합니다.")
-        digests[model] = registered[tagged(model)]
-    check_harness()
-    print(f"모델 준비: 워커 시작마다 최대 {WARMUP_TIMEOUT:g}초, 준비 질문은 점수에서 제외합니다.")
-    print(f"평가: 문항당 최대 {QUESTION_TIMEOUT:g}초입니다.", flush=True)
-    reports = {}
-    try:
-        for model in dict.fromkeys(models):  # 같은 이름이 두 번 있어도 한 번만 잰다.
-            print(f"\n===== {model} =====", flush=True)
-            reports[model] = evaluate_model(model, questions, answers, on_result=print_result)
-            print_summary(reports[model])
-            print_failures(reports[model])
-    except KeyboardInterrupt:
-        print("\n평가 중단: 워커 종료 완료. 비교 표는 출력하지 않습니다.")
-        return reports
-    print_comparison(set_name, reports)
-    print_record(set_name, reports, digests)
-    return reports

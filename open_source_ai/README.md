@@ -24,7 +24,7 @@ LangChain, 임베딩·RAG, PEFT/LoRA 경량 파인튜닝, Streamlit 앱,
 - 시뮬레이터 제어·학습: [10주차 시작](weeks/week10_simulator_control/README.md), [WlEno 제어 API](../tools/wleno/control/README.md)
 - 제작 계획과 품질 검수 기준: [`materials_plan.md`](materials_plan.md)
 - 기말 챗봇 과제와 공개 평가: [14주차 안내](weeks/week14_chatbot_project/README.md)
-- 기말 챗봇 특강: [파인튜닝 키트(데이터로 점수 올리기)](specials/chatbot_finetune/README.md)
+- 기말 챗봇 과제 틀(필수): [특강 안내(데이터만 바꿔 점수 올리기)](specials/chatbot_finetune/README.md), [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)
 - 보존 자료: [이전 기말 챗봇 특강(평가·RAG·LoRA·추론 진단)](specials/chatbot_rag_finetune/README.md)
 - 과목별 설치 프로그램: [`ta_setup_guide.md`](ta_setup_guide.md)
 - uv 설치·갱신·Python 환경·`uv run` 실습: [`uv_guide.md`](uv_guide.md)

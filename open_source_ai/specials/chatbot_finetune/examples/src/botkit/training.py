@@ -1,5 +1,5 @@
-"""수업 전 준비(prepare)와 학습 → 병합 → GGUF 변환 → Ollama 등록(train).
-7주차의 LoRA 학습·병합과 GGUF 변환·등록 절차를 함수로 묶었다.
+"""기본 모델 준비(prepare_base)와 학습 → 병합 → GGUF 변환 → Ollama 등록(train).
+7주차의 LoRA 학습·병합과 GGUF 변환·등록 절차를 함수로 묶었다. 명령의 순서와 출력은 botkit.commands에 있다.
 torch·transformers·peft는 쓰는 함수 안에서 불러온다. 조건이 맞지 않으면 무거운 모듈을 읽기 전에 멈춘다."""
 
 import gc
@@ -15,15 +15,19 @@ import time
 from pathlib import Path
 
 from botkit.data import ROOT, check, load_set, sft_rows
-from botkit.harness import harness_digest
-from botkit.ollama import OLLAMA_HOST, registered_models, require_ollama, tagged, unload_models
-from shared import configure_utf8
+from botkit.ollama import OLLAMA_HOST, require_ollama, unload_models
+
+# 학습 설정. 과제는 데이터만 바꿔 비교하므로 이 값은 그대로 둔다. 바꾸면 run 기록에 함께 남는다.
+EPOCHS = 3  # 학습 예시 전체를 몇 번 볼지
+LEARNING_RATE = 2e-4
+RANK = 16  # LoRA rank. lora_alpha는 그 두 배다.
+MAX_LENGTH = 1024  # 학습 예시 하나의 토큰 한도. 넘으면 자르지 않고 멈춘다.
 
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"  # 같은 파일을 받도록 Hugging Face commit을 고정한다.
 BASE_DIR = ROOT / "models" / "Qwen2.5-0.5B-Instruct"  # prepare가 받는 기본 모델. 학습·병합·변환이 함께 쓴다.
 BASE_NAME = "wku-base"  # 학습 전 모델을 Ollama에 등록하는 이름
-OUTPUTS_DIR = ROOT / "outputs"  # 이름마다 폴더 하나: 학습 예시, 어댑터, GGUF, Modelfile
+OUTPUTS_DIR = ROOT / "outputs"  # 모델 이름마다 폴더 하나: 학습 예시, 어댑터, GGUF, Modelfile
 CONVERTER_DIR = ROOT / "tools" / "llama.cpp"
 CONVERTER_URL = "https://github.com/ggml-org/llama.cpp.git"
 CONVERTER_COMMIT = "ccd360f060a0f17b87ee0d4c5d91ee84cfdff484"  # 7주차와 같은 변환기
@@ -31,7 +35,6 @@ SEED = 42
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 ACCUMULATION = 4  # 학습 예시 4건마다 가중치를 한 번 고친다(1 step).
 NAME_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]*")
-QUANTIZATIONS = ("f16", "q8_0")  # 고정한 변환기가 바로 만들 수 있는 형식
 FREE_SPACE = 4 * 10**9  # 실행 중에 병합 폴더(약 2GB)와 GGUF(약 1GB)가 함께 있다.
 # 변환기 폴더에는 읽기 전용 파일이 있어 -Force 없이 지우면 일부가 남는다.
 REMOVE_CONVERTER = "Remove-Item -Recurse -Force tools/llama.cpp 명령으로 폴더를 지우고 uv run prepare를 다시 실행하세요."
@@ -113,29 +116,32 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def prepare() -> None:
-    """수업 전에 한 번 실행한다. 끝난 단계는 건너뛰므로 중간에 끊겨도 다시 실행하면 이어진다."""
-    configure_utf8()
+def prepare_base() -> Path:
+    """uv run prepare의 [1/4]~[3/4]. 기본 모델과 변환기를 받고 학습 전 모델을 등록한다. 그 GGUF 경로를 돌려준다.
+    끝난 단계는 건너뛰므로 중간에 끊겨도 다시 실행하면 이어진다."""
     require_ollama()
     from huggingface_hub import snapshot_download
 
-    print(f"[1/3] 기본 모델 받기: {MODEL_ID} ({REVISION[:7]})", flush=True)
+    print(f"[1/4] 기본 모델 받기: {MODEL_ID} ({REVISION[:7]})", flush=True)
     # 공개 모델이라 토큰이 필요 없다. token=False면 PC에 저장된 Hugging Face 토큰 파일을 읽지 않는다.
     snapshot_download(MODEL_ID, revision=REVISION, local_dir=BASE_DIR, token=False)
     # 받다 끊긴 뒤 Hub에 연결되지 않으면 오류 없이 넘어간다. 가중치 없는 모델을 변환하지 않게 여기서 멈춘다.
     if not (BASE_DIR / "model.safetensors").exists():
         raise SystemExit("기본 모델을 다 받지 못했습니다. 인터넷 연결을 확인하고 uv run prepare를 다시 실행하세요.")
-    print(f"[2/3] GGUF 변환기 받기: llama.cpp {CONVERTER_COMMIT[:7]}", flush=True)
+    print(f"[2/4] GGUF 변환기 받기: llama.cpp {CONVERTER_COMMIT[:7]}", flush=True)
     fetch_converter()
-    print(f"[3/3] 학습 전 모델을 GGUF로 바꿔 등록: {BASE_NAME}", flush=True)
+    print(f"[3/4] 학습 전 모델을 GGUF로 바꿔 등록: {BASE_NAME}", flush=True)
     gguf = OUTPUTS_DIR / BASE_NAME / f"{BASE_NAME}.gguf"
     if not gguf.exists():
         gguf.parent.mkdir(parents=True, exist_ok=True)
         convert(BASE_DIR, gguf, "f16")
     register(BASE_NAME, gguf)
-    print(f"준비 완료: 기본 모델 {BASE_DIR.name}, 변환기 {CONVERTER_COMMIT[:7]}, "
-          f"Ollama 모델 {BASE_NAME} (ID {registered_models()[tagged(BASE_NAME)]})")
-    print("uv run ex01부터 시작하세요.")
+    return gguf
+
+
+def gguf_record(gguf: Path) -> dict:
+    """run 기록에 남기는 GGUF 정보. 경로는 프로젝트 폴더 기준이라 이 PC의 폴더 이름이 남지 않는다."""
+    return {"file": gguf.relative_to(ROOT).as_posix(), "bytes": gguf.stat().st_size, "sha256": file_sha256(gguf)}
 
 
 def training_rows() -> tuple[list[dict], list[str]]:
@@ -149,7 +155,7 @@ def training_rows() -> tuple[list[dict], list[str]]:
     for message in errors + warnings:
         print(" ", message)
     if errors:
-        raise SystemExit("오류를 고친 뒤 다시 실행하세요. uv run ex01로 먼저 확인할 수 있습니다.")
+        raise SystemExit("오류를 고친 뒤 다시 실행하세요. uv run check로 먼저 확인할 수 있습니다.")
     rows, skipped = sft_rows(questions, answers)
     for line in skipped:
         print("  제외", line)
@@ -171,7 +177,7 @@ def tokenize(rows: list[dict], tokenizer, max_length: int) -> list[dict]:
     lengths = [len(example["input_ids"]) for example in examples]
     print(f"토큰 수 최소 {min(lengths)}, 최대 {max(lengths)} (한도 {max_length})")
     if max(lengths) > max_length:
-        raise SystemExit("한도보다 긴 학습 예시가 있습니다. student_bot의 TOP_K나 SYSTEM_PROMPT 길이를 줄이세요.")
+        raise SystemExit("한도보다 긴 학습 예시가 있습니다. 질문이나 정답이 너무 긴 학습 문항을 줄이고, 하네스를 고쳤다면 되돌리세요.")
     return examples
 
 
@@ -260,48 +266,45 @@ def merge(adapter_dir: Path, merged_dir: Path) -> None:
     tokenizer.save_pretrained(merged_dir)
 
 
-def build(name: str, adapter_dir: Path, quantization: str = "f16") -> Path:
-    """저장한 어댑터로 병합 → GGUF 변환 → Ollama 등록을 차례로 한다. GGUF 파일 경로를 돌려준다."""
-    configure_utf8()
-    if quantization not in QUANTIZATIONS:
-        raise SystemExit(f"quantization은 {', '.join(QUANTIZATIONS)} 중 하나여야 합니다: {quantization!r}")
+def build(name: str, adapter_dir: Path) -> Path:
+    """저장한 어댑터로 병합 → f16 GGUF 변환 → Ollama 등록을 차례로 한다. GGUF 파일 경로를 돌려준다."""
     run_dir = OUTPUTS_DIR / name
     run_dir.mkdir(parents=True, exist_ok=True)
     merged_dir = run_dir / "merged"
     gguf = run_dir / f"{name}.gguf"
-    print("[3/5] 병합", flush=True)
+    print("[3/6] 병합", flush=True)
     started = time.perf_counter()
     try:
         merge(adapter_dir, merged_dir)
         print(f"병합 {time.perf_counter() - started:.1f}초", flush=True)
-        print(f"[4/5] GGUF 변환 ({quantization})", flush=True)
+        print("[4/6] GGUF 변환 (f16)", flush=True)
         started = time.perf_counter()
-        convert(merged_dir, gguf, quantization)
+        convert(merged_dir, gguf, "f16")
     finally:
         shutil.rmtree(merged_dir, ignore_errors=True)  # 병합 폴더(약 2GB)는 변환이 끝나면 지운다.
     print(f"GGUF 변환 {time.perf_counter() - started:.1f}초: {gguf.stat().st_size / 1e6:.0f} MB", flush=True)
-    print(f"[5/5] Ollama 등록: {name}", flush=True)
+    print(f"[5/6] Ollama 등록: {name}", flush=True)
     started = time.perf_counter()
-    register(name, gguf)
+    register(name, gguf)  # 같은 이름이 남아 있으면(기록 전에 끊긴 run) 새 파일로 바뀐다.
     print(f"Ollama 등록 {time.perf_counter() - started:.1f}초", flush=True)
     return gguf
 
 
-def train(name: str, *, epochs: int = 3, learning_rate: float = 2e-4, rank: int = 16, max_length: int = 1024) -> Path:
-    """data/의 학습 문항으로 LoRA를 학습하고 name으로 Ollama에 등록한다. GGUF 파일 경로를 돌려준다."""
-    configure_utf8()
+def require_ready(name: str) -> None:
+    """학습을 시작할 수 있는지 무거운 모듈을 읽기 전에 확인한다."""
     if not NAME_PATTERN.fullmatch(name):
         raise SystemExit(f"이름은 영문 소문자·숫자로 시작하고 영문 소문자·숫자·점·밑줄·하이픈만 씁니다: {name!r}")
     if not (BASE_DIR / "model.safetensors").exists() or not (CONVERTER_DIR / "convert_hf_to_gguf.py").exists():
         raise SystemExit("기본 모델이나 GGUF 변환기가 없습니다. 먼저 uv run prepare를 실행하세요.")
-    if tagged(name) in require_ollama():
-        raise SystemExit(f"이미 Ollama에 등록된 이름입니다: {name}. student_bot의 MODEL을 새 이름으로 바꾸세요"
-                         f"(예: 끝 번호를 올린다). 같은 이름으로 다시 만들려면 먼저 ollama rm {name} 명령으로 지웁니다.")
+    require_ollama()
     if shutil.disk_usage(ROOT).free < FREE_SPACE:
-        raise SystemExit("디스크 여유 공간이 4GB보다 적습니다. 쓰지 않는 모델을 ollama rm으로 지우고 "
-                         "outputs/ 아래의 그 이름 폴더를 지운 뒤 다시 실행하세요.")
-    print("[1/5] 학습 문항 검사와 학습 예시 만들기", flush=True)
-    rows, skipped = training_rows()
+        raise SystemExit("디스크 여유 공간이 4GB보다 적습니다. 쓰지 않는 run의 모델을 지운 뒤 다시 실행하세요"
+                         "(ollama rm wku-run-NN, Remove-Item -Recurse -Force outputs/wku-run-NN). runs/의 기록은 지우지 않습니다.")
+
+
+def train(name: str, rows: list[dict]) -> dict:
+    """학습 예시로 LoRA를 학습하고 name으로 Ollama에 등록한다. run 기록에 넣을 학습 정보를 돌려준다.
+    부르기 전에 require_ready(name)로 조건을 확인한다."""
     run_dir = OUTPUTS_DIR / name
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "train.jsonl").write_text(
@@ -309,22 +312,11 @@ def train(name: str, *, epochs: int = 3, learning_rate: float = 2e-4, rank: int 
     loaded = unload_models()
     if loaded:
         print(f"학습과 VRAM을 나눠 쓰지 않도록 Ollama에 올라가 있던 모델을 내렸습니다: {', '.join(loaded)}")
-    print("[2/5] LoRA 학습", flush=True)
+    print("[2/6] LoRA 학습", flush=True)
     started = time.perf_counter()
-    stats = fit(rows, run_dir / "adapter", epochs, learning_rate, rank, max_length)
-    print(f"학습 {time.perf_counter() - started:.1f}초 (모델 읽기 포함)", flush=True)
+    stats = fit(rows, run_dir / "adapter", EPOCHS, LEARNING_RATE, RANK, MAX_LENGTH)
+    seconds = time.perf_counter() - started
+    print(f"학습 {seconds:.1f}초 (모델 읽기 포함)", flush=True)
     gguf = build(name, run_dir / "adapter")
-    folder = run_dir.relative_to(ROOT).as_posix()  # 기록에는 프로젝트 폴더 기준 경로를 쓴다.
-    print("\n기록할 값")
-    print(f"- 등록한 모델: {name} (Ollama ID {registered_models()[tagged(name)]})")
-    print(f"- 기본 모델: {MODEL_ID}@{REVISION[:7]}")
-    print(f"- 하네스: src/student_bot/__init__.py (sha256 {harness_digest()})")
-    print(f"- 학습 예시: {len(rows)}건(제외 {len(skipped)}건)")
-    print(f"- 설정: {epochs} epoch({stats['steps']} step), 학습률 {learning_rate:g}, rank {rank}, 장치 {stats['device']}")
-    print(f"- 평균 loss: {stats['loss']:.4f}")
-    print(f"- GGUF 파일: {folder}/{gguf.name}")
-    print(f"- GGUF sha256: {file_sha256(gguf)}")
-    print(f"- 어댑터: {folder}/adapter")
-    print(f"- 학습 예시 파일: {folder}/train.jsonl")
-    print(f"다음: uv run ex03으로 잰다. 대화는 uv run chat. 지울 때는 ollama rm {name} 뒤 {folder} 폴더를 지운다.")
-    return gguf
+    return {"examples": len(rows), "epochs": EPOCHS, "learning_rate": LEARNING_RATE, "rank": RANK,
+            "max_length": MAX_LENGTH, **stats, "seconds": round(seconds, 1), "gguf": gguf_record(gguf)}

@@ -172,7 +172,7 @@ ollama list
 
 태그 용량은 재배포될 때 바뀐다. 배포 직전 <https://ollama.com/library/qwen3/tags>에서 다시 확인하고 확인 일자를 환경 기준표에 적는다.
 
-기말 챗봇 파인튜닝 특강을 진행하는 실습실은 PC마다 특강 `examples/`에서 `uv sync --locked`와 `uv run prepare`를 수업 전에 끝낸다. 기준 PC(2026-12-03)에서 가상 환경은 4.4GB, 기본 모델은 약 1GB였고, 모델 하나를 등록할 때마다 `examples/outputs/`와 Ollama 저장소에 약 1GB씩 든다. 기준 장비는 VRAM 8GB GPU다. 절차와 실측은 [특강 예제 안내](specials/chatbot_finetune/examples/README.md#설치와-수업-전-준비)에 있다.
+기말 챗봇 파인튜닝 특강을 진행하는 실습실은 PC마다 과제 틀 폴더를 두고, 그 폴더에서 `uv sync --locked`와 `uv run prepare`를 수업 전에 끝낸다. 과제 틀은 템플릿 저장소 <https://github.com/gbox3d/wku-chatbot-template>를 ZIP으로 받아 풀거나 교재 저장소의 특강 `examples/`를 복사해 둔다. 템플릿 저장소를 clone한 폴더는 origin이 템플릿 저장소를 가리켜 학생이 그대로 push할 수 없다. 학생은 수업이 끝나면 그 폴더의 `data/`와 `runs/`를 복사해 가서, 과제 틀로 만든 자기 저장소를 clone한 폴더에 넣어 올린다([제출 안내](specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 실습실에서 학습한 run의 모델을 낼 학생은 커밋되지 않는 `outputs/wku-run-NN/`도 복사해 간다. 실습실 PC에는 학생의 GitHub 로그인을 남기지 않는다. `prepare`는 학습 전 모델 `wku-base`를 Ollama에 등록하고 기준 기록 `runs/run-00/`을 만든다. 기준 PC(2026-12-03)에서 가상 환경은 4.4GB, 기본 모델은 약 1GB였고, `train`으로 run을 하나 만들 때마다 `outputs/`와 Ollama 저장소에 약 1GB씩 든다. 기준 장비는 VRAM 8GB GPU다. 절차와 실측은 [과제 틀 안내](specials/chatbot_finetune/examples/README.md#설치와-준비)에 있다.
 
 ## 10~13주차 제어 실습 준비
 

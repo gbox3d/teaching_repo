@@ -54,7 +54,7 @@ class TokenizeTests(unittest.TestCase):
 
 
 class TrainGuardTests(unittest.TestCase):
-    """train()이 무거운 모듈을 읽기 전에 멈추는 조건."""
+    """require_ready()가 무거운 모듈을 읽기 전에 멈추는 조건과, 학습·변환·등록의 순서."""
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -75,11 +75,11 @@ class TrainGuardTests(unittest.TestCase):
     def test_bad_name(self):
         for name in ("Wku Lora", "wku/lora", "-wku", ""):
             with self.subTest(name=name), self.assertRaisesRegex(SystemExit, "이름은 영문 소문자"):
-                training.train(name)
+                training.require_ready(name)
 
     def test_missing_base_model_or_converter(self):
         with self.assertRaisesRegex(SystemExit, "먼저 uv run prepare"):
-            training.train("wku-lora-01")
+            training.require_ready("wku-run-01")
 
     def test_interrupted_download_counts_as_missing(self):
         """prepare가 끊기면 config.json만 있고 가중치 파일은 없을 수 있다."""
@@ -87,37 +87,50 @@ class TrainGuardTests(unittest.TestCase):
         (training.BASE_DIR / "model.safetensors").unlink()
         (training.BASE_DIR / "config.json").write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(SystemExit, "먼저 uv run prepare"):
-            training.train("wku-lora-01")
+            training.require_ready("wku-run-01")
 
-    def test_name_already_registered_in_ollama(self):
+    def test_name_left_by_an_unrecorded_run_does_not_stop(self):
+        """기록 전에 끊긴 run의 모델이 Ollama에 남아 있으면 다음 학습이 같은 이름으로 바꿔 등록한다."""
         self.prepared()
-        with mock.patch.object(training, "require_ollama", return_value={"wku-lora-01:latest": "f" * 12}), \
-                mock.patch.object(training, "training_rows") as training_rows, \
-                self.assertRaisesRegex(SystemExit, "이미 Ollama에 등록된 이름입니다: wku-lora-01"):
-            training.train("wku-lora-01")
-        training_rows.assert_not_called()
+        with mock.patch.object(training, "require_ollama", return_value={"wku-run-01:latest": "f" * 12}):
+            training.require_ready("wku-run-01")
 
     def test_ollama_problem_stops_before_training(self):
         self.prepared()
         with mock.patch.object(training, "require_ollama", side_effect=SystemExit("Ollama에 연결하지 못했습니다")), \
-                mock.patch.object(training, "training_rows") as training_rows, \
                 self.assertRaisesRegex(SystemExit, "Ollama에 연결하지 못했습니다"):
-            training.train("wku-lora-01")
-        training_rows.assert_not_called()
+            training.require_ready("wku-run-01")
 
     def test_low_disk_space_stops_before_training(self):
         self.prepared()
         usage = mock.Mock(free=10**9)
         with mock.patch.object(training, "require_ollama", return_value={}), \
                 mock.patch.object(training.shutil, "disk_usage", return_value=usage), \
-                mock.patch.object(training, "training_rows") as training_rows, \
                 self.assertRaisesRegex(SystemExit, "디스크 여유 공간이 4GB보다 적습니다"):
-            training.train("wku-lora-01")
-        training_rows.assert_not_called()
+            training.require_ready("wku-run-01")
 
-    def test_unknown_quantization(self):
-        with self.assertRaisesRegex(SystemExit, "quantization은 f16, q8_0 중 하나"):
-            training.build("wku-lora-01", self.folder / "adapter", "q4_k_m")
+    def test_train_returns_what_the_run_record_needs(self):
+        stats = {"device": "cuda", "steps": 30, "loss": 0.12}
+
+        def fake_build(name, adapter_dir):
+            gguf = training.OUTPUTS_DIR / name / f"{name}.gguf"
+            gguf.write_bytes(b"gguf")
+            return gguf
+
+        rows = [ROW] * 5
+        with mock.patch.object(training, "ROOT", self.folder), \
+                mock.patch.object(training, "unload_models", return_value=[]), \
+                mock.patch.object(training, "fit", return_value=stats) as fit, \
+                mock.patch.object(training, "build", side_effect=fake_build), quiet():
+            result = training.train("wku-run-01", rows)
+        run_dir = training.OUTPUTS_DIR / "wku-run-01"
+        fit.assert_called_once_with(rows, run_dir / "adapter", training.EPOCHS, training.LEARNING_RATE,
+                                    training.RANK, training.MAX_LENGTH)
+        self.assertEqual(len((run_dir / "train.jsonl").read_text(encoding="utf-8").splitlines()), 5)
+        self.assertEqual(result["gguf"], {"file": "outputs_dir/wku-run-01/wku-run-01.gguf", "bytes": 4,
+                                          "sha256": hashlib.sha256(b"gguf").hexdigest()})
+        self.assertEqual((result["examples"], result["epochs"], result["steps"], result["loss"]),
+                         (5, training.EPOCHS, 30, 0.12))
 
     def test_data_errors_stop_before_training(self):
         with mock.patch.object(training, "check", return_value=(["[train-01] 오류"], [])), quiet(), \
@@ -140,8 +153,8 @@ class TrainGuardTests(unittest.TestCase):
                 mock.patch.object(training, "convert", side_effect=SystemExit("실패한 명령")), \
                 mock.patch.object(training, "register") as register, quiet(), \
                 self.assertRaisesRegex(SystemExit, "실패한 명령"):
-            training.build("wku-lora-01", self.folder / "adapter")
-        self.assertFalse((training.OUTPUTS_DIR / "wku-lora-01" / "merged").exists())
+            training.build("wku-run-01", self.folder / "adapter")
+        self.assertFalse((training.OUTPUTS_DIR / "wku-run-01" / "merged").exists())
         register.assert_not_called()
 
     def test_build_converts_registers_and_cleans_up(self):
@@ -154,11 +167,11 @@ class TrainGuardTests(unittest.TestCase):
         with mock.patch.object(training, "merge", side_effect=fake_merge), \
                 mock.patch.object(training, "convert", side_effect=fake_convert) as convert, \
                 mock.patch.object(training, "register") as register, quiet():
-            gguf = training.build("wku-lora-01-q80", self.folder / "adapter", "q8_0")
-        run_dir = training.OUTPUTS_DIR / "wku-lora-01-q80"
-        self.assertEqual(gguf, run_dir / "wku-lora-01-q80.gguf")
-        self.assertEqual(convert.call_args.args[2], "q8_0")
-        register.assert_called_once_with("wku-lora-01-q80", gguf)
+            gguf = training.build("wku-run-01", self.folder / "adapter")
+        run_dir = training.OUTPUTS_DIR / "wku-run-01"
+        self.assertEqual(gguf, run_dir / "wku-run-01.gguf")
+        self.assertEqual(convert.call_args.args[2], "f16")
+        register.assert_called_once_with("wku-run-01", gguf)
         self.assertFalse((run_dir / "merged").exists())
 
 
@@ -174,7 +187,7 @@ class PrepareTests(unittest.TestCase):
                 mock.patch.object(training, "fetch_converter") as fetch_converter, \
                 mock.patch.object(training, "convert") as convert, quiet(), \
                 self.assertRaisesRegex(SystemExit, "기본 모델을 다 받지 못했습니다"):
-            training.prepare()
+            training.prepare_base()
         download.assert_called_once()
         fetch_converter.assert_not_called()
         convert.assert_not_called()
@@ -220,13 +233,13 @@ class ToolTests(unittest.TestCase):
         self.assertFalse((self.folder / "README.md").exists())
 
     def test_register_writes_modelfile_next_to_gguf(self):
-        gguf = self.folder / "wku-lora-01.gguf"
+        gguf = self.folder / "wku-run-01.gguf"
         gguf.write_bytes(b"gguf")
         with mock.patch.object(training, "run_tool") as run_tool:
-            training.register("wku-lora-01", gguf)
+            training.register("wku-run-01", gguf)
         self.assertEqual((self.folder / "Modelfile").read_text(encoding="utf-8"),
-                         "FROM ./wku-lora-01.gguf\nPARAMETER temperature 0\n")
-        run_tool.assert_called_once_with(["ollama", "create", "wku-lora-01", "-f", "Modelfile"], cwd=self.folder)
+                         "FROM ./wku-run-01.gguf\nPARAMETER temperature 0\n")
+        run_tool.assert_called_once_with(["ollama", "create", "wku-run-01", "-f", "Modelfile"], cwd=self.folder)
 
     def test_convert_writes_partial_file_then_renames(self):
         gguf = self.folder / "model.gguf"

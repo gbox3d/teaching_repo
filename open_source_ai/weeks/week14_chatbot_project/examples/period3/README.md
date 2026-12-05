@@ -17,4 +17,4 @@ uv run evaluate
 uv run python -m unittest discover -s tests -v
 ```
 
-자동 테스트 통과와 실제 모델의 점수 향상은 별도 결과다. 상세 활동과 제출 기준은 [실습지](../../lab.md)를 따른다.
+자동 테스트 통과와 실제 모델의 점수 향상은 별도 결과다. 상세 활동과 완료 기준은 [실습지](../../lab.md)를 따른다.

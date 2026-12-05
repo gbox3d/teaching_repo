@@ -2,6 +2,8 @@
 
 한 uv 프로젝트에서 원광대학교 소개 챗봇을 실행하고, 공개 20문항으로 개선 전후를 비교한다. 학생이 수정하는 파일은 [student_bot](src/student_bot/__init__.py) 하나다. 공개 질문·정답과 채점기는 그대로 두고 검색 방식이나 프롬프트를 고친다.
 
+이 프로젝트는 14주차 수업에서 채점 방식을 익히는 연습용이며, 기말과제에 이어 쓰거나 제출하지 않는다. 기말과제는 모두 같은 [과제 틀](https://github.com/gbox3d/wku-chatbot-template)로 하며, 과제 틀의 하네스는 고치지 않고 학습 데이터만 바꾼다. 시작과 준비는 [과제 틀 안내](../../../specials/chatbot_finetune/examples/README.md#설치와-준비)를 따른다.
+
 | 교시 | 안내 | 진입점 | 실행 |
 |---|---|---|---|
 | 1 | [자료 검색과 대화](period1/README.md) | [ex01_chat](src/ex01_chat/__init__.py) | `uv run ex01` |
@@ -144,4 +146,4 @@ uv run python -m unittest discover -s tests -v
 
 v1.1은 `uv run evaluate`로 측정했다. 두 측정은 공개 문항과 채점 규격이 다르므로 챗봇 개선 전후의 비교에는 같은 버전으로 실행한 결과를 사용한다. 11월 13일의 기록 환경은 macOS arm64, Ollama 0.40.14, 모델 ID `dfaf2605162e`, `TOP_K=3`, temperature 0이었다. Windows의 프로세스 정리 동작은 실제 Windows 환경에서 추가 확인이 필요하다.
 
-실습 순서와 과제 제출 안내는 [주차 실습지](../lab.md)를 따른다. [Ollama 채팅 API](https://docs.ollama.com/api/chat)와 [uv 빌드 백엔드](https://docs.astral.sh/uv/concepts/build-backend/)는 사용한 API와 패키징 방식의 공식 문서다.
+실습 순서는 [주차 실습지](../lab.md)를 따른다. 기말과제의 제출물은 [과제 안내](../assignment_brief.md#제출물)에, 올리는 순서는 과제 틀의 [제출 안내](../../../specials/chatbot_finetune/examples/submission.md)에 있다. [Ollama 채팅 API](https://docs.ollama.com/api/chat)와 [uv 빌드 백엔드](https://docs.astral.sh/uv/concepts/build-backend/)는 사용한 API와 패키징 방식의 공식 문서다.

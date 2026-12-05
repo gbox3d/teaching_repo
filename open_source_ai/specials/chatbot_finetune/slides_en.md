@@ -7,43 +7,44 @@ paginate: true
 <!-- _class: lead -->
 
 # Block 1 · 20 min talk
-## One Lap of the Kit: Check, Train, Evaluate
+## One Lap of the Template: Make and Read One Run
 
 ---
 
 ## 0–3 min · The Task
 
-Edit questions → check with `ex01` → (new `MODEL` name) → train and register with `ex02` → evaluate with `ex03` → pick the next questions to add from the failure-kind table.
+Edit training questions → `uv run check` → `uv run train "memo"` → read the comparison → edit again.
 
-This sequence is one lap of the kit (the uv project in `examples/`). In this block, run one lap with the provided questions and `MODEL` unchanged. Compare the model before training (`wku-base`, registered in the pre-class setup) with the first model (`wku-lora-01`) on the same validation questions, and pick the one failure kind with the most lost points. The first model and the first failure-kind table carry over to Blocks 2 and 3 as the baseline for comparison.
+This sequence is one lap of the assignment template (the uv project in `examples/`), and one lap is one run. In this block, leave the questions as they are and run one lap to make the first run (`run-01`). Compare it with the baseline record made in the pre-class setup (`run-00`, the model before training), and pick the one failure kind with the most lost points.
 
-Week 14's `uv run ex02` and `uv run evaluate` (public evaluation) are `uv run ex03` with `QUESTION_SET = "public"` in this kit, and Week 14's `uv run ex01` (chat) is `uv run chat`. This kit's `ex01` and `ex02` share only their names with Week 14 and do different jobs.
+`run-01` and its record carry over to Blocks 2 and 3 as the baseline for comparison. The final assignment must be done with this template. It repeats the same lap, and the report is written from the records collected in `runs/`.
 
 ---
 
-## 3–6 min · What Students Edit and What the Kit Handles
+## 3–6 min · Students Edit the Training Questions
 
-| What students edit | What the kit handles |
+| What students do | What the template handles |
 |---|---|
-| Training questions in `data/` (the main work) | `ex01`: check the questions, preview the training examples |
-| `EPOCHS`, `LEARNING_RATE`; `MODEL` in the harness | `ex02`: training → merge → GGUF conversion → registration |
-| `COMPARE_WITH`, `QUESTION_SET` | `ex03`: scoring with the Week 14 evaluator, failure-kind table |
+| Edit the training questions in `data/` (the main work) | `check`: check the questions, preview the training examples |
+| Write what changed as the memo of `train` | `train`: training → registration → scoring → record → comparison |
+| Read the comparison and decide the next questions | `compare`, `chat`: compare records, chat |
+| At submission, change the `MODEL` line in the harness | `verify`: match the uploaded model against the run record |
 
-The harness is the code around the model (retrieval → building messages → model call → post-processing), kept in a single file (`src/student_bot/__init__.py`). Its `MODEL` is the name of the model you are building and using now. The rest of the harness and quantization are optional.
+Leave the training settings (`EPOCHS` and others) and the harness (retrieval → building messages → model call → post-processing) as they are. Only when the data alone changes can you say that a score difference came from the data.
 
-Do not edit the library `src/botkit/` or `src/shared/`, the copy of Week 14's package (evaluator, reference material). There are no command-line options and no `.env`. Edit the constants at the top of the source and run the same command again.
+Do not edit the library `src/botkit/` or `src/shared/`, the copy of Week 14's package (evaluator, reference material). There are no command-line options and no `.env`. The only things you type after a command are the memo for `train`, run numbers for `compare` and `chat`, and an Ollama model name for `chat`.
 
 ---
 
-## 6–9 min · Three Question Sets and One Question
+## 6–9 min · Three Question Sets and the Run Records
 
 | Set | Location | Questions | Used for |
 |---|---|---|---|
-| `train` | `data/` | 40 sample questions | `ex02` training |
-| `valid` | `data/` | 20 sample questions | Default for `ex03` evaluation; kept out of training |
-| `public` | `src/shared/data/` | 20 | Copy of Week 14's 20 public questions; not edited |
+| `train` | `data/` | 40 sample questions | Training; students edit it |
+| `valid` | `data/` | 20 sample questions | Scored in every run; kept out of training |
+| `public` | `src/shared/data/` | 20 | Scored in every run; copy of Week 14's 20 public questions |
 
-Each set is a pair of a question file and an answer file, such as `train_questions.json` and `train_answers.json`. In `data/`, one question is one line in the question file (`id`, `category`, `question`) plus the line with the same `id` in the answer file (`expected`, `sources`, `abstain`, `fact_sources`).
+When `train` finishes, `runs/run-NN/` holds the model card (`README.md`), the full results (`result.json`), and a copy of the training and validation questions at that time (`data/`), and the experiment table in `runs/README.md` gains a row. The run's model is registered with Ollama as `wku-run-NN`.
 
 All three sets share the same format, and the categories are `fact`, `composite`, and `unknown`. Final performance is measured on hidden questions of the same format with the same evaluator (Week 14 assignment brief).
 
@@ -64,71 +65,74 @@ A question whose retrieval results lack a source document is left out of trainin
 
 ---
 
-## 12–15 min · One ex02 Command Runs Five Stages
+## 12–15 min · One train Command Runs Six Stages
 
 ```text
-[1/5] 학습 문항 검사와 학습 예시 만들기
-[2/5] LoRA 학습
-[3/5] 병합
-[4/5] GGUF 변환 (f16)
-[5/5] Ollama 등록: wku-lora-01
+run-01 시작: 모델 wku-run-01, 메모 sample questions as is
+[1/6] 문항 검사와 학습 예시 만들기
+[2/6] LoRA 학습
+[3/6] 병합
+[4/6] GGUF 변환 (f16)
+[5/6] Ollama 등록: wku-run-01
+[6/6] 평가와 기록: valid, public
 ```
 
-The block above shows the output format (stage title lines only). `[1/5]` checks the training questions and builds the training examples. `uv run ex02` runs Week 7's training (`학습`), merge (`병합`), GGUF conversion (`변환`), and registration (`등록`) in one command. It trains the base model `Qwen/Qwen2.5-0.5B-Instruct` under the harness's `MODEL` name, registers it with Ollama, and ends with the "values to record" (`기록할 값`).
+The block above shows the output format (stage title lines only). `uv run train` runs Week 7's training (`학습`), merge (`병합`), GGUF conversion (`변환`), and registration (`등록`), followed by scoring with the Week 14 evaluator and recording (`평가와 기록`), in one command. The run number is the one after the largest number in `runs/`.
 
-At the start, it checks the name format, the base model and converter, Ollama, and 4 GB of free disk space. If a check fails, it prints a message and stops. The baseline is an NVIDIA GPU with 8 GB of VRAM; without a GPU, training runs slowly on the CPU. Measured values are in the examples guide under [Reference PC Measurements](examples/README.md#기준-pc-실측).
+At the start, it checks the base model and converter, Ollama, and 4 GB of free disk space. If a check fails, it prints a message and stops. The baseline is an NVIDIA GPU with 8 GB of VRAM; without a GPU, training runs slowly on the CPU. Measured values are in the template guide under [Reference PC Measurements](examples/README.md#기준-pc-실측).
 
 ---
 
-## 15–18 min · ex03 Swaps Only the Model in the Same Harness
+## 15–18 min · The Comparison with the Previous Run Comes Right Away
 
 ```text
-===== wku-base =====
-[valid-xx] fact  점수 n  status=…  실패: …
-    질문 …
-    정답 …
-    응답 …
+===== run-00 → run-01 =====
+학습 문항: 바뀐 것 없음
+| 세트 | 범주 | run-00 | run-01 | 차이 |
+| valid | 전체 | n | n | +n |
+valid 문항별: 오름 n, 내림 n, 같음 n
+  내림 [valid-xx] fact n → n
+      질문 …
+  오름 [valid-xx] composite n → n
 ```
 
-The block above shows the output format (`점수` = score, `실패` = failure). For each model, the question lines, the means, and the failure-kind table repeat, and the comparison table and the "values to record" (`기록할 값`) come at the end. The `질문` (question) and `정답` (expected answer) lines appear only for failed questions. A response with a broken format still appears as written on the `응답` (response) line.
-
-`uv run ex03` scores the models in `COMPARE_WITH = ["wku-base"]` and the harness's `MODEL` in turn on the questions of `QUESTION_SET = "valid"`. `answer()` reads the global `MODEL` on every call, so the worker swaps only this value. Retrieval, system instructions, post-processing, and the Week 14 evaluator (30 seconds per question, 120 seconds for warm-up) are the same for every model.
+The block above shows the output format (selected lines; `학습 문항` = training questions, `바뀐 것 없음` = no change, `오름` = up, `내림` = down, `같음` = same). The set and category table shows both runs' means and the difference, and the per-question lines list the questions whose score changed. A question that went down also shows the question, the expected answer, and both runs' responses. The failure-kind table and the responses of failed questions are in `runs/run-01/README.md`. Scoring plugs only the run's model name into the harness; retrieval, system instructions, post-processing, and the Week 14 evaluator (30 seconds per question, 120 seconds for warm-up) are the same for every run.
 
 ---
 
 ## 18–20 min · Lab Handoff
 
-1. `uv run ex01`: read the question counts per set, the excluded question, and the first training example.
-2. `uv run ex02`: run it with the questions and `MODEL` unchanged. While it runs, read the harness and the `ex02` source.
-3. `uv run ex03`: score `wku-base` and `wku-lora-01`, then pick the failure kind with the most lost points and one of its questions.
-4. `uv run chat`: ask that question again. Copy the "values to record" (`기록할 값`) of `ex02` and `ex03` to the record sheet.
+1. `uv run check`: read the question counts per set, the excluded question, and the first training example.
+2. `uv run train "sample questions as is"`: run it with the questions unchanged. While it runs, read the four functions of the harness.
+3. Read the experiment table and the `run-00` → `run-01` comparison, then in `runs/run-01/README.md` pick the failure kind with the most lost points and one of its questions.
+4. `uv run chat`: ask that question again. Fill in the prediction and observation table.
 
-Run the commands in `examples/`, where `pyproject.toml` is. Do not download models during class ([pre-class setup](examples/README.md#설치와-수업-전-준비)). `chat` does not send earlier turns to the model. It skips empty lines and ends with `/bye` or Ctrl+C.
+Run the commands in the template root, where `pyproject.toml` is. Do not download models during class ([pre-class setup](examples/README.md#설치와-준비)). `chat` does not send earlier turns to the model. It skips empty lines and ends with `/bye` or Ctrl+C.
 
-[Block 1 lab](lab.md#1교시--키트-한-바퀴-점검학습평가). Lab: 30 minutes; break: 10 minutes.
+[Block 1 lab](lab.md#1교시--과제-틀-한-바퀴-run-하나-만들고-읽기). Lab: 30 minutes; break: 10 minutes.
 
 ---
 
 <!-- _class: lead -->
 
 # Block 2 · 20 min talk
-## Adding Training Questions from Failure Kinds
+## Changing Training Questions from Failure Kinds
 
 ---
 
 ## 0–3 min · The Task
 
-Failure-kind table → one kind to target → add training questions → `ex01` → new `MODEL` name → `ex02` → `ex03`.
+Failure-kind table → one kind to target → change training questions → `check` → `train` → read the comparison.
 
-Target the one kind with the most lost points in the failure-kind table from Block 1, add training questions for it, and build the second model, `wku-lora-02`. Compare `wku-base`, `wku-lora-01`, and `wku-lora-02`, all scored on the same validation questions. What you decide is the failure kind to target and the questions to add.
+In this block you make two runs. `run-02` only fixes the question of `train-25`, which was left out of training, and `run-03` adds at least three training questions aimed at the failure kind you picked in Block 1. Change one thing per run so that you can tell which change a score difference came from.
 
-The questions you added, the reasons for adding them, and the comparison table of the three models carry over to Block 3.
+In the comparison of the two runs, read whether the points lost to the targeted kind went down and whether any question's score dropped. Block 3 starts from that result.
 
 ---
 
 ## 3–6 min · Split Lost Points into Seven Kinds
 
-| `ex03` label | Meaning | Lost points counted |
+| Label | Meaning | Lost points counted |
 |---|---|---|
 | `시간 초과` | Timeout (`status=timeout`) | 100 |
 | `실행 오류` | Run error (`status=error`) | 100 |
@@ -138,13 +142,13 @@ The questions you added, the reasons for adding them, and the comparison table o
 | `사실 누락·불필요한 답` | Answer F1 below 1 (missing or extra facts) | 80 − `answer_points` |
 | `출처 누락·불필요한 출처` | Source F1 below 1 (missing or extra sources) | 20 − `source_points` |
 
-If no fact is correct, all the lost points go to `사실 누락·불필요한 답`. In the failure-kind table of `ex03`, the seven rows of "points taken from the overall mean" (`전체 평균에서 빠진 점수`) add up to 100 minus the overall mean.
+If no fact is correct, all the lost points go to `사실 누락·불필요한 답`. In the failure-kind table of the run record, the seven rows of "points taken from the overall mean" (`전체 평균에서 빠진 점수`) add up to 100 minus the overall mean.
 
 ---
 
 ## 6–9 min · Each Failure Kind Calls for Different Training Questions
 
-| `ex03` label | Meaning | Training questions to add |
+| Label | Meaning | Training questions to change |
 |---|---|---|
 | `형식 오류` | Format error | Questions shaped like the failed one |
 | `답변 불가인데 답함` | Unanswerable, answered | `unknown` questions on different topics |
@@ -153,7 +157,7 @@ If no fact is correct, all the lost points go to `사실 누락·불필요한 �
 | `출처 누락·불필요한 출처` | Missing or extra sources | `composite` questions with 2+ source documents |
 | `시간 초과`, `실행 오류` | Timeout, run error | None; an environment problem ([Troubleshooting](examples/README.md#막히는-곳)) |
 
-The table gives directions only; the effect is known only after you retrain and score with `ex03`. For format errors, first check the training example count and `EPOCHS`; for refusals, also check whether the `unknown` share is too high.
+The table gives directions only; the effect is known only after you make another run. For format errors, first check whether there are too few training examples; for refusals, also check whether the `unknown` share is too high.
 
 ---
 
@@ -181,70 +185,86 @@ The two entries are in `train_questions.json` and `train_answers.json`, one line
   경고 [train-xx] 평가 문항과 거의 같은 질문(유사도 n): …
 ```
 
-The block above shows the output format (`문항` = questions). `uv run ex01` checks the training questions against the validation questions and the 20 public questions. An identical question is an error (`오류`), and a sentence similarity (`유사도`) of 0.85 or higher is a warning (`경고`). If the training questions have an error, `ex02` does not start.
+The block above shows the output format (`문항` = questions). `uv run check` checks the training questions against the validation questions and the 20 public questions. An identical question is an error (`오류`), and a sentence similarity (`유사도`) of 0.85 or higher is a warning (`경고`). If the training questions have an error, `train` does not start.
 
 Evaluation questions are the validation questions, the 20 public questions, and the hidden questions. Scoring again on trained questions raises the score because the model memorized the questions and answers. That score does not show whether the model improved on the hidden evaluation.
 
-`ex01` cannot catch overlapping topics. For `unknown`, keep the training topics and the validation topics apart, and also avoid the topics of public questions 17 to 20. [Question writing rules](examples/data/README.md#지킬-규칙)
+`check` cannot catch overlapping topics. For `unknown`, keep the training topics and the validation topics apart, and also avoid the topics of public questions 17 to 20. [Question writing rules](examples/data/README.md#지킬-규칙)
 
 ---
 
-## 15–18 min · Demo: Fix the Excluded Question and Check with ex01
+## 15–18 min · Demo: Fix the Left-Out Question and Run check
 
-On the instructor's PC, run `uv run ex01` before and after editing the question of `train-25` and point out:
+On the instructor's PC, run `uv run check` before and after editing the question of `train-25` and point out:
 
 - Before the edit: `제외 train-25: 검색 결과에 wku-symbols 없음` (excluded: `wku-symbols` is not in the retrieval results; 39 training examples)
 - Cause: the source document `wku-symbols` did not make it into the 3 documents (`TOP_K = 3`) that share the most words and two-character pieces with the question
 - The edit: reword the question in `data/train_questions.json` so that it shares more words with the source document (leave the answer line as it is)
-- After the edit: `학습 예시 40건, 제외 0건` (40 training examples, 0 excluded), with 0 errors and 0 warnings on the set lines
+- After the edit: `학습 예시 40건, 제외 0건` (40 training examples, 0 excluded) and `학습 문항: 고침 1(train-25)` (training questions: 1 edited) under `마지막 run(run-01) 이후 바뀐 문항` (changes since the last run)
 
 ---
 
 ## 18–20 min · Lab Handoff
 
-1. Edit the question of `train-25` and confirm 0 excluded in `uv run ex01`.
-2. Choose one failure kind to target and add at least three training questions. Write down why you added them, and fix the errors and warnings with `ex01`.
-3. Change `MODEL` in the harness to `"wku-lora-02"` and run `uv run ex02`.
-4. Add `"wku-lora-01"` to `COMPARE_WITH` in `ex03`, run `uv run ex03`, and copy the comparison table to the record sheet.
+1. Edit the question of `train-25`, confirm 0 excluded in `uv run check`, and run `uv run train "fix train-25 question"` (`run-02`).
+2. While it runs, choose one failure kind to target and add at least three training questions. Fix the errors and warnings with `check`.
+3. Write the targeted kind and what you changed in the memo, then run `uv run train` (`run-03`).
+4. Read the `run-02` → `run-03` comparison and `uv run compare 1 3`.
 
-Add one line each to the question file and the answer file under the same `id`. The last question line must not end with a comma. If you do not change `MODEL`, `ex02` prints `이미 Ollama에 등록된 이름입니다: …` (this name is already registered with Ollama) and stops.
+Add one line each to the question file and the answer file under the same `id`. The last question line must not end with a comma. `train` reads the questions when it starts, so editing `data/` while it runs does not affect that run.
 
-[Block 2 lab](lab.md#2교시--실패-종류에서-학습-문항-더하기). Lab: 30 minutes; break: 10 minutes.
+[Block 2 lab](lab.md#2교시--실패-종류에서-학습-문항-바꾸기). Lab: 30 minutes; break: 10 minutes.
 
 ---
 
 <!-- _class: lead -->
 
 # Block 3 · 20 min talk
-## Retraining and Recording with the Public Questions
+## Changing Questions, Comparing Runs, and Choosing One to Submit
 
 ---
 
 ## 0–3 min · The Task
 
-Add or edit questions → `ex01` → new `MODEL` name → `ex02` → `QUESTION_SET = "public"` → `ex03` → record.
+Read the questions that went down → decide one change → `check` → `train` → choose a run from the experiment table → `verify`.
 
-Look at the Block 2 results, add or edit questions, and train the third model, `wku-lora-03`. Then score all the models so far in one run on Week 14's 20 public questions. In the public-question comparison table, compare `wku-base` with the trained models.
+Look at the questions whose score dropped in `run-03`, then edit or remove training questions to make `run-04`. Next, compare the runs so far in the experiment table, choose the run to submit, and practice the pre-submission check with `verify`.
 
-The records to keep are the public-question comparison table, the GGUF sha256, and the harness sha256. The sample training questions are only a subset. Keep adding questions after class in the same order.
+Uploading the model happens after class, following the submission guide. The final assignment is to repeat this lap as often as needed and then choose the run to submit.
 
 ---
 
-## 3–6 min · To Retrain, Edit Only the MODEL Line
+## 3–6 min · Guess the Cause from the Questions That Went Down
 
-```python
-MODEL = "wku-lora-03"  # change to a new name every time you retrain
+```text
+valid 문항별: 오름 n, 내림 n, 같음 n
+  내림 [valid-xx] fact n → n
+      질문 …
+      정답 …
+      run-02 응답 …
+      run-03 응답 …
 ```
 
-This one line at the top of the harness (`src/student_bot/__init__.py`) is the only place that sets the name. `ex02` has no name constant, and `ex02`, `ex03`, and `chat` all read this line. The name starts with a lowercase letter or a digit and uses only lowercase letters, digits, dots, underscores, and hyphens.
+The block above shows the output format (`질문` = question, `정답` = expected answer, `응답` = response). `uv run compare` compares the last two runs, and `uv run compare 2 3` compares the two runs you name. A question that went down shows the question, the expected answer, and both runs' responses.
 
-If the name is already registered, `ex02` stops without overwriting it. The earlier model stays, so add its name to `COMPARE_WITH` in `ex03` and score it alongside. When you add training questions, the number of steps grows with them according to `EPOCHS` (default 3).
-
-Each name leaves a GGUF and an adapter in `outputs/<name>/`, and Ollama keeps a copy as well. To delete a model, run `ollama rm <name>` and then delete the `outputs/<name>` folder. Keep `wku-base`.
+Compare the two responses and guess the cause. Check whether the model answered a different fact on a question similar to the added ones, learned to refuse too much and refused answerable questions, or broke the format. The next run tells you whether the guess was right.
 
 ---
 
-## 6–9 min · Break Down Why the Score Went Up
+## 6–9 min · Each Kind of Change Has Its Own Check
+
+| Change | When to choose it | What to look at in the next run |
+|---|---|---|
+| Edit | It answered a different fact on a similar question | Whether the dropped question comes back up |
+| Add | The targeted failure kind did not shrink | The points lost to that kind |
+| Remove | Added questions pulled other questions down | Whether the dropped questions recover while the targeted kind stays down |
+| Rerun as is | The difference is too small to tell from noise | How much the score moves on the same data |
+
+To remove a question, delete the line with the same `id` from both the question file and the answer file. Check that `마지막 run 이후 바뀐 문항` (changes since the last run) in `check` lists only what you changed, then run `train` and write the change and the reason in the memo.
+
+---
+
+## 9–12 min · Break Down Why the Score Went Up
 
 | Questions to look at | What they ask |
 |---|---|
@@ -254,61 +274,50 @@ Each name leaves a GGUF and an adapter in `outputs/<name>/`, and Ollama keeps a 
 
 The sample training questions also ask, in different wording, the facts that the public questions ask. So read the public-question score like the first row as well. The second row, read on its own, gives a rough idea of whether training also works on unseen facts (only four questions, so read it as a trend).
 
-Retraining with the same questions and settings can still give slightly different results. On the reference PC (Windows 11, RTX 5060 8 GB, torch 2.11.0+cu128), two training runs on the same sample questions on 2026-12-03 gave mean losses of 0.1184 and 0.1193 ([Reference PC Measurements](examples/README.md#기준-pc-실측)). Do not treat a small score difference as an improvement.
+Retraining with the same questions and settings still gives slightly different results. On the reference PC (Windows 11, RTX 5060 8 GB, torch 2.11.0+cu128), three training runs on the same sample questions gave mean losses of 0.1184, 0.1193, and 0.1192 ([Reference PC Measurements](examples/README.md#기준-pc-실측)). Do not treat a small score difference as an improvement.
 
 ---
 
-## 9–12 min · Public-Question Comparison Table and Values to Record
+## 12–15 min · Choose the Run to Submit from the Experiment Table
 
 ```text
-비교 표 (public 20문항, 100점 만점)
-| 모델 | 전체 | fact | composite | unknown | 형식 오류 문항 |
-|---|---:|---:|---:|---:|---:|
-| wku-base | n | n | n | n | n |
-| wku-lora-03 | n | n | n | n | n |
+| run | 메모 | 학습 문항 | 바뀐 학습 문항 | 학습 예시 | loss | valid | public |
+| run-00 | 학습 전 기본 모델 | - | - | - | - | n | n |
+| run-01 | sample questions as is | 40 | 없음 | 39 | n | n | n |
+| run-02 | fix train-25 question | 40 | 고침 1 | 40 | n | n | n |
+| run-03 | … | n | +n | n | n | n | n |
 ```
 
-Output labels: `비교 표` = comparison table, `20문항` = 20 questions, `100점 만점` = out of 100 points, `모델` = model, `전체` = overall, `형식 오류 문항` = questions with a format error.
+The block above shows the format of the experiment table in `runs/README.md` (`메모` = memo, `학습 문항` = training questions, `바뀐 학습 문항` = changed training questions, `학습 예시` = training examples, `없음` = none, `고침` = edited). A `*` after a score means that set's questions differ from the previous run, so the scores cannot be compared directly. Below the table, each run has a row of scores per set and category.
 
-The block above shows the output format. With `QUESTION_SET = "public"`, the models in `COMPARE_WITH` and the harness's `MODEL` are scored on Week 14's 20 public questions. Copy the overall, `fact`, `composite`, and `unknown` values of the comparison table as they are into the experiment table of the Week 14 report template.
-
-The "values to record" (`기록할 값`) list the run time, the question set, the harness sha256, each model's overall mean and Ollama ID, and the Ollama version. Copy the GGUF sha256 from the `기록할 값` of `ex02`.
+Choose a run that is high on both valid and public rather than one that is high on only one set. The final score is measured on hidden questions of the same format. Copy each run's memo, training-question count, valid and public scores, and the public fact, composite and unknown scores into the per-run table of the Week 14 report template.
 
 ---
 
-## 12–15 min · The Harness and the Model Are a Pair
+## 15–18 min · verify Matches the Uploaded Model Against the Run Record
 
-| What you changed in the harness | Input the model receives | What to do next |
-|---|---|---|
-| `TOP_K`, `SYSTEM_PROMPT` | Changes | Start again from `ex02` with a new `MODEL` name |
-| `postprocess()` | Stays the same | Score with `ex03` without retraining |
+```text
+하네스의 MODEL: hf.co/<사용자>/<저장소>
+GGUF sha256: …
+run 기록과 대조: run-03의 GGUF와 같습니다.
+| 세트 | 지금 잰 점수 | run-03 기록 | 차이 |
+| valid | n | n | +0.00 |
+| public | n | n | +0.00 |
+```
 
-Training examples are also built with the harness's `retrieve` and `messages`. So if you change `TOP_K` or `SYSTEM_PROMPT`, the model receives input that differs from what it saw in training. If a training example exceeds 1024 tokens, `ex02` prints a message and stops.
+The block above shows the output format (selected lines; `하네스의` = the harness's, `run 기록과 대조` = matched against the run records, `지금 잰 점수` = score measured now, `기록` = record, `차이` = difference). `verify` matches the file sha256 of the model pulled under the harness's `MODEL` against the run record's GGUF, then scores it again on the same questions and compares with the record. Ollama IDs change when a model is pushed and pulled, so they are not used for matching.
 
-`ex03` scores the earlier models in `COMPARE_WITH` with the current harness as well. The harness sha256 in the "values to record" (`기록할 값`) is computed from the harness file used in that run, and it changes even if you change only the `MODEL` line.
-
----
-
-## 15–18 min · Optional: Post-Processing and Quantization
-
-| Option | What to do | Then |
-|---|---|---|
-| Post-processing | Edit `postprocess()` in the harness | `uv run ex03` |
-| Quantization | `uv run ex04` | Add the new name to `COMPARE_WITH`, then `uv run ex03` |
-
-Neither option retrains the model. `postprocess()` turns the text the model wrote into the dictionary of the response contract. By default it reads the text as JSON, and if that fails, it passes the original text to the evaluator unchanged.
-
-`ex04` (`QUANTIZATION = "q8_0"`) builds a q8_0 model from the trained adapter and registers it under a name such as `wku-lora-03-q80`. On the reference PC (Windows 11, RTX 5060 8 GB, Ollama 0.40.17) on 2026-12-03, the q8_0 GGUF was 531 MB (f16 was 994 MB), and the answer to one validation question differed from f16. So score it again on the same questions.
+To submit, upload the chosen run's GGUF and model card (`runs/run-NN/README.md`) to Hugging Face or Ollama, change `MODEL` to the download name, run `verify`, then commit and push ([submission guide](examples/submission.md)).
 
 ---
 
 ## 18–20 min · Lab Handoff
 
-1. Look at the Block 2 results, add or edit training questions, and check them with `uv run ex01`.
-2. Change `MODEL` to `"wku-lora-03"` and run `uv run ex02`.
-3. Add `"wku-lora-02"` to `COMPARE_WITH`, set `QUESTION_SET = "public"`, and run `uv run ex03`.
-4. Copy the comparison table and the "values to record" (`기록할 값`) to the record sheet. If time remains, edit `postprocess()` or run `uv run ex04` (optional).
+1. Read the questions that went down in `run-03` with `uv run compare` and decide one change.
+2. Edit or remove training questions, check them with `uv run check`, and run `uv run train` (`run-04`).
+3. Compare the runs with the experiment table and `uv run compare 1 4`, then choose the run to submit.
+4. Change `MODEL` to the chosen run's name (for example `"wku-run-04"`) and run `uv run verify`.
 
-Do not edit the public questions, and keep them out of the training questions. Fine-tuning is not a requirement of the assignment, and the method is your choice. Submit the model on Hugging Face or Ollama and the harness on GitHub ([submission steps](examples/README.md#제출-준비)).
+Do not edit the public questions, and keep them out of the training questions. You may delete unused runs' models with `ollama rm`, but keep the records in `runs/`. Submit the model on Hugging Face or Ollama, and your template-made repository with the training questions, `runs/` and the `MODEL` line on GitHub ([submission guide](examples/submission.md)).
 
-[Block 3 lab](lab.md#3교시--다시-학습하고-공개-문항으로-기록하기). Lab: 30 minutes; break: 10 minutes.
+[Block 3 lab](lab.md#3교시--문항을-바꿔-견주고-낼-run-고르기). Lab: 30 minutes; break: 10 minutes.

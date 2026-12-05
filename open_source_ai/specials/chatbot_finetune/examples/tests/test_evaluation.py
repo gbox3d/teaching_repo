@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from botkit import evaluation, ollama
+from botkit import evaluation
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 
@@ -29,10 +29,7 @@ FAKE_HARNESS = textwrap.dedent('''
 ''')
 QUESTIONS = [{"id": "q-1", "category": "fact", "question": "지금 끼운 모델 이름은 무엇인가요?"},
              {"id": "q-2", "category": "unknown", "question": "자료에 없는 것을 묻는 질문"}]
-# compare가 출력할 수 있는 가장 작은 채점 결과
-REPORT = {"warmups": [], "results": [], "total": 1, "mean_score": 0.0, "loaded_models": [],
-          "categories": {name: {"count": 0, "mean_score": None} for name in ("fact", "composite", "unknown")}}
-ANSWERS = [{"id": "q-1", "expected": [["fake-model"]], "sources": ["doc-1"],
+ANSWERS =[{"id": "q-1", "expected": [["fake-model"]], "sources": ["doc-1"],
             "abstain": False, "fact_sources": ["doc-1"]},
            {"id": "q-2", "expected": [], "sources": [], "abstain": True, "fact_sources": []}]
 
@@ -105,20 +102,18 @@ class WorkerPathTests(unittest.TestCase):
         self.assertEqual(report["results"][0]["response"]["answers"], ["other-model"])
         self.assertEqual(report["results"][0]["score"], 0.0)
 
-    def test_compare_prints_failure_and_comparison_tables(self):
+    def test_measure_prints_rows_summary_and_failure_table_per_set(self):
         output = io.StringIO()
-        with mock.patch.object(evaluation, "registered_models",
-                               return_value={"fake-a:latest": "aaaaaaaaaaaa", "fake-b:latest": "bbbbbbbbbbbb"}), \
-                mock.patch.object(evaluation, "fetch", return_value={"version": "0.0.0"}), \
-                contextlib.redirect_stdout(output):
-            reports = evaluation.compare(["fake-a", "fake-b"], "valid")
+        with contextlib.redirect_stdout(output):
+            reports = evaluation.measure("fake-model", {"valid": (QUESTIONS, ANSWERS),
+                                                        "public": (QUESTIONS[:1], ANSWERS[:1])})
         text = output.getvalue()
-        self.assertEqual(list(reports), ["fake-a", "fake-b"])
-        self.assertEqual(reports["fake-a"]["total"], len(evaluation.load_set("valid")[0]))
-        for expected in ("===== fake-a =====", "실패 종류 표", "비교 표 (valid ", "| fake-b |",
-                         "- fake-a: 전체 평균", "Ollama ID aaaaaaaaaaaa", "- Ollama 버전: 0.0.0",
-                         "    정답 답변 불가", '    정답 {"answers": [',
-                         "- 하네스: src/student_bot/__init__.py (sha256 "):
+        self.assertEqual({name: report["mean_score"] for name, report in reports.items()},
+                         {"valid": 50.0, "public": 100.0})
+        for expected in ("===== fake-model · valid 2문항 =====", "===== fake-model · public 1문항 =====",
+                         "[q-2] unknown  점수 0.00  status=ok  실패: 답변 불가인데 답함 -100.00",
+                         "    정답 답변 불가", "| 답변 불가인데 답함 | 1 | q-2 | 100.00 | 50.00 |",
+                         "빠진 점수 합 50.00 + 전체 평균 50.00 = 100.00"):
             self.assertIn(expected, text)
 
 
@@ -133,15 +128,15 @@ class GradingProcessTests(unittest.TestCase):
 
     def test_models_are_unloaded_before_each_evaluation(self):
         with mock.patch.object(evaluation, "unload_models", return_value=["qwen3.5:2b"]) as unload_models, \
-                mock.patch.object(evaluation, "loaded_models", return_value=["wku-lora-01:latest"]), \
+                mock.patch.object(evaluation, "loaded_models", return_value=["wku-run-01:latest"]), \
                 mock.patch.object(evaluation, "evaluate", return_value={"ok": True}) as evaluate, \
                 contextlib.redirect_stdout(io.StringIO()) as output:
-            report = evaluation.evaluate_model("wku-lora-01", QUESTIONS, ANSWERS)
-        self.assertEqual(report, {"ok": True, "loaded_models": ["wku-lora-01:latest"]})
+            report = evaluation.evaluate_model("wku-run-01", QUESTIONS, ANSWERS)
+        self.assertEqual(report, {"ok": True, "loaded_models": ["wku-run-01:latest"]})
         unload_models.assert_called_once_with()
         self.assertIn("qwen3.5:2b", output.getvalue())
         self.assertNotIn("경고", output.getvalue())
-        self.assertEqual(evaluate.call_args.kwargs["worker_command"][-3:], ["-m", "botkit.worker", "wku-lora-01"])
+        self.assertEqual(evaluate.call_args.kwargs["worker_command"][-3:], ["-m", "botkit.worker", "wku-run-01"])
 
     def test_warns_when_the_harness_called_another_model(self):
         """MODEL 바꿔 끼우기가 먹지 않은 하네스는 다른 모델을 올린다. 평가 뒤 올라가 있는 모델로 알아챈다."""
@@ -149,56 +144,42 @@ class GradingProcessTests(unittest.TestCase):
                 mock.patch.object(evaluation, "loaded_models", return_value=["wku-base:latest"]), \
                 mock.patch.object(evaluation, "evaluate", return_value={"ok": True}), \
                 contextlib.redirect_stdout(io.StringIO()) as output:
-            report = evaluation.evaluate_model("wku-lora-01", QUESTIONS, ANSWERS)
+            report = evaluation.evaluate_model("wku-run-01", QUESTIONS, ANSWERS)
         self.assertEqual(report["loaded_models"], ["wku-base:latest"])
-        self.assertIn("지정한 모델이 없습니다: wku-lora-01 (올라가 있는 모델: wku-base:latest)", output.getvalue())
+        self.assertIn("지정한 모델이 없습니다: wku-run-01 (올라가 있는 모델: wku-base:latest)", output.getvalue())
 
     def test_evaluation_continues_when_ollama_cannot_be_asked(self):
         with mock.patch.object(evaluation, "unload_models", side_effect=OSError("연결 거부")), \
                 mock.patch.object(evaluation, "loaded_models", side_effect=OSError("연결 거부")), \
                 mock.patch.object(evaluation, "evaluate", return_value={"ok": True}):
-            self.assertEqual(evaluation.evaluate_model("wku-lora-01", QUESTIONS, ANSWERS),
+            self.assertEqual(evaluation.evaluate_model("wku-run-01", QUESTIONS, ANSWERS),
                              {"ok": True, "loaded_models": None})
 
 
-class CompareGuardTests(unittest.TestCase):
-    def test_same_model_listed_twice_is_measured_once(self):
-        with mock.patch.object(evaluation, "registered_models", return_value={"a:latest": "x" * 12}), \
-                mock.patch.object(evaluation, "check_harness"), \
-                mock.patch.object(evaluation, "evaluate_model", return_value=REPORT) as evaluate_model, \
-                mock.patch.object(evaluation, "fetch", return_value={"version": "0.0.0"}), \
-                contextlib.redirect_stdout(io.StringIO()):
-            evaluation.compare(["a", "a"], "valid")
-        self.assertEqual(evaluate_model.call_count, 1)
+class EvalSetTests(unittest.TestCase):
+    def test_both_sets_are_checked_and_loaded(self):
+        sets = evaluation.load_eval_sets()
+        self.assertEqual(list(sets), list(evaluation.EVAL_SETS))
+        for name, (questions, answers) in sets.items():
+            self.assertEqual((questions, answers), evaluation.load_set(name))
 
-    def test_unregistered_model_stops_before_evaluating(self):
-        with mock.patch.object(evaluation, "registered_models", return_value={"wku-base:latest": "x" * 12}), \
-                mock.patch.object(evaluation, "check_harness") as check_harness, \
-                mock.patch.object(evaluation, "evaluate_model") as evaluate_model, \
-                contextlib.redirect_stdout(io.StringIO()), \
-                self.assertRaisesRegex(SystemExit, "Ollama에 없는 모델입니다: wku-lora-01"):
-            evaluation.compare(["wku-base", "wku-lora-01"], "valid")
-        evaluate_model.assert_not_called()
-        check_harness.assert_not_called()
+    def test_errors_stop_before_evaluating(self):
+        with mock.patch.object(evaluation, "check", return_value=(["[valid-01] 오류"], [])), \
+                contextlib.redirect_stdout(io.StringIO()) as output, \
+                self.assertRaisesRegex(SystemExit, "valid 문항의 오류를 고친 뒤 다시 실행하세요"):
+            evaluation.load_eval_sets()
+        self.assertIn("[valid-01] 오류", output.getvalue())
 
-    def test_broken_harness_stops_before_evaluating(self):
-        with mock.patch.object(evaluation, "registered_models", return_value={"wku-base:latest": "x" * 12}), \
-                mock.patch.object(evaluation, "check_harness", side_effect=SystemExit("하네스를 불러오지 못했습니다")), \
-                mock.patch.object(evaluation, "evaluate_model") as evaluate_model, \
-                contextlib.redirect_stdout(io.StringIO()), \
-                self.assertRaisesRegex(SystemExit, "하네스를 불러오지 못했습니다"):
-            evaluation.compare(["wku-base"], "valid")
-        evaluate_model.assert_not_called()
+    def test_unreadable_set_stops_without_traceback(self):
+        with mock.patch.object(evaluation, "check", side_effect=ValueError("문항 파일이 없습니다: x.json")), \
+                self.assertRaisesRegex(SystemExit, "valid 문항 오류: 문항 파일이 없습니다"):
+            evaluation.load_eval_sets()
 
-    def test_ollama_down_stops_with_guidance(self):
-        with mock.patch.object(ollama, "fetch", side_effect=OSError("연결 거부")), \
-                contextlib.redirect_stdout(io.StringIO()), \
-                self.assertRaisesRegex(SystemExit, "Ollama에 연결하지 못했습니다"):
-            evaluation.compare(["wku-base"], "valid")
-
-    def test_unknown_set_name_stops(self):
-        with contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(SystemExit, "평가 시작 오류"):
-            evaluation.compare(["wku-base"], "mine")
+    def test_expected_text_shows_first_aliases_or_abstain(self):
+        self.assertEqual(evaluation.expected_text(ANSWERS[1]), "답변 불가")
+        self.assertEqual(evaluation.expected_text({"expected": [["익산시", "익산"]], "sources": ["wku-location"],
+                                                   "abstain": False}),
+                         '{"answers": ["익산시"], "sources": ["wku-location"]}')
 
 
 if __name__ == "__main__":
