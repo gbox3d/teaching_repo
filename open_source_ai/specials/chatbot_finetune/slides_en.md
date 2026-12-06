@@ -133,7 +133,7 @@ Replace the memo with the actual change and its reason.
 Ensure question and answer IDs match.
 
 Read the change list from `check` and fix errors before training.
-Use the same training settings and harness.
+Leave the harness as is, and change the training settings (`training.toml`) in a different run from the questions.
 
 ---
 
@@ -144,8 +144,8 @@ uv run compare 1 2
 ```
 
 Check whether the targeted failure kind lost fewer points.
-Read valid and public scores across fact, composite, and unknown questions.
-For regressions, compare the actual responses from both runs.
+`compare` shows public scores overall and by category. Read valid scores in the run table.
+For regressions, compare the actual responses from both runs in the file under `outputs/compare/`.
 
 An asterisk in the table marks a changed evaluation set.
 Use unexpected results to choose the next change.

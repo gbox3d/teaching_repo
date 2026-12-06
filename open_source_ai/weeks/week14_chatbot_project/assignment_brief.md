@@ -23,14 +23,16 @@
 쓰는 법은 [특강](../../specials/chatbot_finetune/README.md) 한 강의에서 익힌다.
 특강을 실습실 PC의 과제 틀 폴더에서 했다면 그 폴더의 `data/`와 `runs/`를 자기 저장소로 옮겨 이어 간다([제출 안내](../../specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 저장소는 하나만 만들어 그 저장소로 낸다.
 
-과제 틀의 기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`), 학습 설정, 하네스(검색·시스템 지시·후처리), 채점 도구는 모두에게 같다.
-학생이 바꾸는 것은 학습 데이터다. 학습 문항을 고치고 `uv run train "무엇을 바꿨는지"`로 학습·평가하면
+과제 틀의 기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`), 하네스(검색·시스템 지시·후처리), 채점 도구는 모두에게 같다.
+학생이 바꾸는 것은 학습 데이터이고, 필요하면 학습 설정(`training.toml`의 에폭·학습률·rank·학습 길이 한도)도 바꾼다.
+쓴 학습 설정은 run 기록에 남는다. 학습 문항을 고치고 `uv run train "무엇을 바꿨는지"`로 학습·평가하면
 run 하나가 기록된다. run을 견주고 문항을 다시 고치기를 되풀이해 점수를 올린다.
 
 | 고치는 곳 | 고치는 때 |
 |---|---|
 | `data/train_questions.json`, `data/train_answers.json`(학습 문항) | run마다 |
 | `data/valid_questions.json`, `data/valid_answers.json`(검증 문항) | 선택 |
+| `training.toml`(학습 설정) | 선택. 문항과 다른 run에서 바꾼다 |
 | `src/student_bot/__init__.py`의 `MODEL` 한 줄 | 제출할 때 한 번 |
 
 그 밖의 파일은 고치지 않는다. `runs/`의 기록은 지우거나 고치지 않고 커밋한다.

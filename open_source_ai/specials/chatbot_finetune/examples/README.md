@@ -1,6 +1,6 @@
 # 원광대학교 소개 챗봇 과제 틀
 
-챗봇 과제에서 원광대학교 소개 챗봇을 학습 데이터로 개선하는 틀이다. 학생은 `data/`의 학습 문항만 고치고 `uv run train "메모"`를 실행한다. 이 명령 하나가 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 차례로 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준 결과를 보여 준다. 문항을 고쳐 다시 학습하기를 되풀이하면 `runs/`에 실험 기록이 쌓이고, 이 기록이 보고서의 실험 표가 된다.
+챗봇 과제에서 원광대학교 소개 챗봇을 학습 데이터로 개선하는 틀이다. 학생은 `data/`의 학습 문항을 고치고(필요하면 `training.toml`의 학습 설정도) `uv run train "메모"`를 실행한다. 이 명령 하나가 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 차례로 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준 결과를 보여 준다. 문항을 고쳐 다시 학습하기를 되풀이하면 `runs/`에 실험 기록이 쌓이고, 이 기록이 보고서의 실험 표가 된다.
 
 챗봇 과제는 모두 이 틀로 한다(필수). [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 자기 저장소를 만들고, 그 저장소를 clone한 폴더에서 [설치와 준비](#설치와-준비)부터 한다. 과제 규칙의 정본은 14주차 [과제 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md)와 [평가 명세](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/evaluation_spec.md)다. 한 강의에서 첫 run 만들기 → 학습 문항 수정 → 재학습과 비교를 실습한다. 순서는 [특강 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/README.md)와 [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/lab.md)에 있다.
 
@@ -10,12 +10,12 @@
 data/의 학습 문항 고치기 → uv run check → uv run train "무엇을 바꿨는지" → 비교 읽기 → 다시 고치기
 ```
 
-1. `data/train_questions.json`과 `data/train_answers.json`에서 문항을 더하거나 고치거나 뺀다. 문항 형식과 규칙은 [문항 작성 규칙](data/README.md)에 있다.
-2. `uv run check`로 문항을 검사한다. 오류·경고 수, 학습에서 빠지는 문항, 마지막 run 이후 바뀐 문항, 다음 run의 이름이 나온다.
+1. `data/train_questions.json`과 `data/train_answers.json`에서 문항을 더하거나 고치거나 뺀다. 문항 형식과 규칙은 [문항 작성 규칙](data/README.md)에 있다. 에폭·학습률 같은 학습 설정을 바꿔 볼 때는 `training.toml`을 고친다([학습 설정](#학습-설정)).
+2. `uv run check`로 문항을 검사한다. 오류·경고 수, 학습에서 빠지는 문항, 학습 설정, 마지막 run 이후 바뀐 문항과 설정, 다음 run의 이름이 나온다.
 3. `uv run train "무엇을 바꿨는지"`로 run 하나를 만든다. 따옴표 안의 글은 메모로 기록된다(예: `uv run train "unknown 문항 6개 더함"`).
-4. 끝에 표시된 점수 변화를 읽고 상세 결과 파일을 연다. `uv run compare`로 두 run을 자세히 비교하면 점수가 내린 문항의 질문·정답·두 응답이 나온다. 이를 보고 다음에 바꿀 문항을 정한다([실패 종류에서 다음 문항 정하기](#실패-종류에서-다음-문항-정하기)).
+4. 끝에 표시된 점수 변화를 읽고 상세 결과 파일을 연다. `uv run compare`로 두 run을 비교하면 터미널에 public 점수 요약이 나오고, 점수가 내린 문항의 질문·정답·두 응답은 `outputs/compare/`의 비교 파일에 쓰인다. 이를 보고 다음에 바꿀 문항을 정한다([실패 종류에서 다음 문항 정하기](#실패-종류에서-다음-문항-정하기)).
 
-한 run에서는 한 가지만 바꾼다. 여러 방향으로 한꺼번에 바꾸면 점수 차이가 어느 변화에서 왔는지 가를 수 없다.
+한 run에서는 한 가지만 바꾼다. 문항과 학습 설정도 따로 바꾼다. 여러 방향으로 한꺼번에 바꾸면 점수 차이가 어느 변화에서 왔는지 가를 수 없다.
 
 ## 고치는 곳
 
@@ -23,9 +23,10 @@ data/의 학습 문항 고치기 → uv run check → uv run train "무엇을 �
 |---|---|
 | `data/train_questions.json`, `data/train_answers.json` | run마다. 이 과제의 주 작업이다 |
 | `data/valid_questions.json`, `data/valid_answers.json` | 선택. 바꾸면 그 뒤 run의 valid 점수는 앞 run과 바로 견줄 수 없다(실험 표에 `*`가 붙는다) |
+| `training.toml` | 선택. 에폭·학습률·rank·학습 길이 한도. 쓴 값은 run 기록에 남고, 기본값과 다른 값은 실험 표의 `학습 설정` 칸에 보인다([학습 설정](#학습-설정)) |
 | `src/student_bot/__init__.py`의 `MODEL` 한 줄 | 제출할 때 한 번. 교수자가 내려받을 이름을 적는다([제출 안내](submission.md)) |
 
-그 밖의 파일은 고치지 않는다. 학습 설정(`EPOCHS`, `LEARNING_RATE`, `RANK`, `MAX_LENGTH`)은 [botkit/training.py](src/botkit/training.py) 맨 위에 있고 run 기록에 함께 남지만, 이 과제는 데이터만 바꿔 견주므로 그대로 둔다. 하네스의 검색·시스템 지시·후처리도 그대로 둔다([하네스와 모델](#하네스와-모델)). 명령행 옵션과 `.env`는 없다. 명령 뒤에 적는 것은 `train`의 메모, `compare`·`chat`의 run 번호, `chat`에 줄 수 있는 Ollama 모델 이름뿐이다.
+그 밖의 파일은 고치지 않는다. 하네스의 검색·시스템 지시·후처리도 그대로 둔다([하네스와 모델](#하네스와-모델)). 명령행 옵션과 `.env`는 없다. 명령 뒤에 적는 것은 `train`의 메모, `compare`·`chat`의 run 번호, `chat`에 줄 수 있는 Ollama 모델 이름뿐이다.
 
 ## 설치와 준비
 
@@ -64,9 +65,9 @@ uv run python -c "import torch; print(torch.version.cuda, torch.cuda.is_availabl
 | 명령 | 하는 일 | 필요한 것 |
 |---|---|---|
 | `uv run prepare` | 처음 한 번. 기본 모델·변환기 받기, `wku-base` 등록, 기준 기록 `run-00` | 인터넷, Git, 실행 중인 Ollama |
-| `uv run check` | 세 문항 세트(`train`·`valid`·`public`) 검사, 근거 문서별 사실 수, 학습 예시 수와 제외된 문항, 첫 학습 예시, 마지막 run 이후 바뀐 문항, 다음 run 이름 | 없음(GPU와 Ollama 없이 돈다) |
+| `uv run check` | 세 문항 세트(`train`·`valid`·`public`)와 `training.toml` 검사, 근거 문서별 사실 수, 학습 예시 수와 제외된 문항, 학습 설정, 첫 학습 예시, 마지막 run 이후 바뀐 문항과 학습 설정, 다음 run 이름 | 없음(GPU와 Ollama 없이 돈다) |
 | `uv run train "메모"` | run 하나. 학습 → 병합 → GGUF 변환 → 등록 → 평가 → `runs/`에 기록 → 앞 run과 비교 | GPU(VRAM 8GB 기준), 실행 중인 Ollama |
-| `uv run compare` | 마지막 두 run을 견준다. `uv run compare 3`은 run-03과 그 앞 run을, `uv run compare 1 3`은 run-01과 run-03을 견준다 | 없음(기록 파일만 읽는다) |
+| `uv run compare` | 마지막 두 run의 public 점수를 견주고 문항별 차이를 `outputs/compare/run-AA-run-BB.md`에 쓴다. `uv run compare 3`은 run-03과 그 앞 run을, `uv run compare 1 3`은 run-01과 run-03을 견준다 | 없음(기록 파일만 읽는다) |
 | `uv run chat` | 마지막 run의 모델과 대화한다. `uv run chat 2`는 run-02의 모델과, `uv run chat <Ollama 모델 이름>`은 그 모델과 대화한다 | 실행 중인 Ollama |
 | `uv run verify` | 제출 전 확인. 하네스의 `MODEL`(내려받은 모델)로 검증 문항과 공개 20문항을 다시 재고 run 기록과 대조한다 | 실행 중인 Ollama, 내려받은 모델 |
 
@@ -89,7 +90,7 @@ uv run python -c "import torch; print(torch.version.cuda, torch.cuda.is_availabl
 [6/6] 평가와 기록: valid, public
 ```
 
-학습 중에는 step 진행 막대를 보고, 끝나면 걸린 시간과 평균 loss를 읽는다. 평가 중에는 문항이 끝날 때마다 점이 하나씩 찍히며 세트별 평균과 오류 수가 나온다. 문항 오류·제외 사유와 실행에 필요한 경고도 표시된다.
+`[1/6]`에서 이 run에 쓸 `training.toml`의 학습 설정을 한 줄로 보여 준다. 학습 중에는 step 진행 막대를 보고, 끝나면 걸린 시간과 평균 loss를 읽는다. 평가 중에는 문항이 끝날 때마다 점이 하나씩 찍히며 세트별 평균과 오류 수가 나온다. 문항 오류·제외 사유와 실행에 필요한 경고도 표시된다.
 
 마지막에는 run 이름, valid·public 점수와 이전 run 대비 변화, 상세 결과 파일, 비교·대화 명령이 나온다. 평가 문항이 달라졌으면 점수 옆에 `평가 문항 변경`을 표시한다.
 
@@ -101,7 +102,7 @@ uv run python -c "import torch; print(torch.version.cuda, torch.cuda.is_availabl
 uv run compare 1 2
 ```
 
-범주별 점수와 문항별 오름·내림이 나온다. 점수가 내린 문항에는 질문·정답과 두 run의 응답이 붙는다. 질문이나 정답이 바뀐 평가 문항은 문항별 비교에서 빼고 그 수를 알린다. 평가 중에 Ctrl+C로 멈추면 그 run은 기록되지 않으며 다시 실행한 `train`이 같은 번호로 시작한다.
+`compare`는 public(14주차 공개 20문항)만 견준다. 공개 문항은 기준 확인용이고 최종 평가는 같은 형식의 비공개 문항으로 한다. valid 점수는 `train`의 마지막 출력과 실험 표에서 본다. 터미널에는 바뀐 학습 문항, public의 전체·범주별 점수와 오름·내림 문항 수가 나온다. 두 run의 학습 설정이 다르면 `학습 설정: epochs 3 → 5`처럼 그 차이도 나온다. 문항별 내용은 마지막 줄에 표시한 `outputs/compare/run-01-run-02.md`에 마크다운으로 쓴다. 점수가 내린 문항에는 질문·정답과 두 run의 응답이 붙고, 오른 문항은 한 줄씩 적힌다. 같은 두 run을 다시 비교하면 이 파일을 덮어쓴다. 질문이나 정답이 바뀐 평가 문항은 문항별 비교에서 빼고 그 수를 알린다. 평가 중에 Ctrl+C로 멈추면 그 run은 기록되지 않으며 다시 실행한 `train`이 같은 번호로 시작한다.
 
 ## run 기록
 
@@ -122,6 +123,7 @@ runs/
 | run, 메모 | run 폴더 링크와 `train` 뒤에 적은 메모 |
 | 학습 문항, 학습 예시 | 학습 문항 수와, 제외된 문항을 빼고 학습에 쓴 예시 수 |
 | 바뀐 학습 문항 | 바로 앞 run과 견준 변화. `+n`은 더함, `-n`은 뺌, `고침 n`은 질문이나 정답을 고친 문항 수 |
+| 학습 설정 | `training.toml`의 값 가운데 과제 틀의 기본값과 다른 것(예: `epochs 5`). 모두 기본값이면 `기본값` |
 | loss | 학습의 평균 loss |
 | valid, public | 세트의 전체 평균(100점 만점). 뒤의 `*`는 앞 run과 그 세트의 문항이 달라 바로 견줄 수 없다는 표시다 |
 
@@ -129,7 +131,7 @@ runs/
 
 `runs/`는 커밋한다. 무엇을 바꿨을 때 점수가 어떻게 변했는지가 run마다 남으므로, 보고서의 실험 표와 공개 평가 결과(14주차 과제 안내의 [제출물](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md#제출물) 4번)로 쓴다. 기록 파일은 직접 고치지 않고 기록 폴더도 지우지 않는다. run 번호는 `runs/`에 있는 가장 큰 번호의 다음이라, 마지막 run 폴더를 지우면 다음 run이 그 번호를 다시 쓴다. 기록은 LF 줄바꿈으로 쓰므로 어느 PC에서 만들어도 같은 파일이 된다.
 
-학습한 모델의 파일은 `outputs/wku-run-NN/`에 있다. `train.jsonl`(학습 예시), `adapter/`(LoRA 어댑터), `wku-run-NN.gguf`, `Modelfile`이다. `.venv/`, `models/`, `tools/llama.cpp/`, `outputs/`는 실행하면 생기는 것이라 커밋하지 않으며, 이 폴더의 `.gitignore`가 막는다.
+`compare`의 비교 파일은 `outputs/compare/`에, 학습한 모델의 파일은 `outputs/wku-run-NN/`에 있다. `train.jsonl`(학습 예시), `adapter/`(LoRA 어댑터), `wku-run-NN.gguf`, `Modelfile`이다. `.venv/`, `models/`, `tools/llama.cpp/`, `outputs/`는 실행하면 생기는 것이라 커밋하지 않으며, 이 폴더의 `.gitignore`가 막는다.
 
 ## 실패 종류에서 다음 문항 정하기
 
@@ -159,7 +161,7 @@ runs/
 | `postprocess(content)` | 모델이 쓴 글을 JSON으로 읽어 응답으로 돌려준다. 읽지 못하면 원문을 그대로 돌려준다 |
 | `answer(question)` | `retrieve` → `messages` → Ollama `/api/chat` 요청 → `postprocess` 순서로 부른다 |
 
-학습 예시도 이 파일의 `retrieve`와 `messages`로 만든다. 학습 때와 평가 때 모델이 같은 모양의 입력을 받게 하려는 것이다. 그래서 하네스를 고치면 모델이 받는 입력이 달라져, 데이터만 바꿔 견주는 run 비교가 성립하지 않는다. run 기록마다 하네스 파일의 sha256 앞 12자리가 남는다. `MODEL` 줄은 값을 비우고 계산하므로 `MODEL`만 바꾼 하네스는 같은 값이 나온다.
+학습 예시도 이 파일의 `retrieve`와 `messages`로 만든다. 학습 때와 평가 때 모델이 같은 모양의 입력을 받게 하려는 것이다. 그래서 하네스를 고치면 모델이 받는 입력이 달라져, 학습 문항과 설정을 바꿔 견주는 run 비교가 성립하지 않는다. run 기록마다 하네스 파일의 sha256 앞 12자리가 남는다. `MODEL` 줄은 값을 비우고 계산하므로 `MODEL`만 바꾼 하네스는 같은 값이 나온다.
 
 `MODEL`은 교수자가 내려받아 채점할 모델의 이름이다. `train`·`chat`은 이 값을 쓰지 않고 run마다 정한 이름(`wku-run-NN`)을 하네스에 끼워 넣고, `compare`는 기록 파일만 읽는다. `MODEL`을 쓰는 것은 `verify`와 채점이다. 기본값 `"wku-base"`는 제출할 때 내려받을 이름으로 바꾼다.
 
@@ -167,17 +169,28 @@ runs/
 
 ## 학습 설정
 
-학습과 병합은 7주차 `ex03`·`ex05`와 같은 순서다. 값은 [botkit/training.py](src/botkit/training.py)에 있고 run 기록의 `training`에 함께 남는다. 7주차와 다른 값은 다음과 같다.
+학습과 병합은 7주차 `ex03`·`ex05`와 같은 순서다. 학생이 바꿀 수 있는 네 값은 루트의 `training.toml`에 있고, 나머지 값은 [botkit/training.py](src/botkit/training.py)에 있다. `check`와 `train`이 `training.toml`을 검사하고, `train`이 쓴 값은 run 기록의 `training`에 남는다.
+
+| `training.toml` | 기본값 | 뜻 |
+|---|---|---|
+| `epochs` | 3 | 학습 예시 전체를 보는 횟수. step 수는 올림(학습 예시 수 / 4) × `epochs`이고 학습 시간도 그만큼 는다 |
+| `learning_rate` | 2e-4 | 한 step에 가중치를 고치는 크기 |
+| `rank` | 16 | LoRA rank. `lora_alpha`는 그 두 배다. 크면 어댑터가 커지고 GPU 메모리가 더 든다 |
+| `max_length` | 1024 | 학습 예시 하나의 토큰 한도. 넘는 예시가 있으면 학습을 멈춘다. 올리면 GPU 메모리가 더 든다 |
+
+한 줄에 `이름 = 값` 하나씩 적고 네 값을 모두 둔다. `epochs`·`rank`·`max_length`는 1 이상의 정수, `learning_rate`는 0보다 큰 수다. [기준 PC 실측](#기준-pc-실측)은 기본값으로 잰 것이므로 값을 바꾸면 시간과 VRAM이 달라진다.
+
+7주차와 다른 값은 다음과 같다.
 
 | 값 | 7주차 | 이 틀 | 이유 |
 |---|---|---|---|
-| 학습 길이 한도 | 256 | 1024 | 검색 문서 3개가 든 학습 예시가 기준 PC에서 600~758토큰이었다 |
+| 학습 길이 한도 | 256 | 1024(`max_length`) | 검색 문서 3개가 든 학습 예시가 기준 PC에서 600~758토큰이었다 |
 | dtype | float32 | bfloat16(CUDA일 때) | 8GB GPU에서 메모리를 줄인다 |
 | gradient checkpointing | 없음 | 사용(CUDA일 때) | 중간 계산을 다시 해서 메모리를 줄인다 |
-| rank, 대상 층 | 8, q·v | 16, 7개 선형층 | 형식과 답 고르기를 함께 학습한다 |
-| 학습률 | 5e-4 | 2e-4 | LoRA에서 흔히 쓰는 값으로 정했다. 두 값을 비교해 재지는 않았다 |
+| rank, 대상 층 | 8, q·v | 16(`rank`), 7개 선형층 | 형식과 답 고르기를 함께 학습한다 |
+| 학습률 | 5e-4 | 2e-4(`learning_rate`) | LoRA에서 흔히 쓰는 값으로 정했다. 두 값을 비교해 재지는 않았다 |
 | 누적(`gradient_accumulation_steps`) | 2 | 4 | 학습 예시 4건마다 가중치를 한 번 고친다 |
-| 학습량 | step 수 고정(`STEPS = 30`) | `EPOCHS = 3` | 학습 문항을 늘리면 step 수가 함께 늘어난다 |
+| 학습량 | step 수 고정(`STEPS = 30`) | `epochs = 3` | 학습 문항을 늘리면 step 수가 함께 늘어난다 |
 | 패딩 | 없음 | 64토큰 단위(`pad_to_multiple_of=64`) | 길이가 제각각인 예시로 step을 많이 돌리면 GPU 메모리 조각이 쌓인다 |
 | 병합 | 학습과 같은 장치(CUDA면 GPU) | CPU float32 | 학습과 같은 프로세스에서 이어서 하므로 GPU 메모리와 겹치지 않게 한다 |
 
@@ -185,7 +198,7 @@ batch 1, seed 42, 정답(assistant) 토큰만 loss에 쓰는 점, 한도를 넘�
 
 ## 기준 PC 실측
 
-Windows 11, Intel Core Ultra 9 285, RTX 5060 8GB에서 Python 3.12.13과 이 폴더의 lock(torch 2.11.0+cu128, transformers 4.57.6, peft 0.18.1, accelerate 1.15.0)으로 잰 값이다. 다른 PC에서는 수업 전에 다시 잰다.
+Windows 11, Intel Core Ultra 9 285, RTX 5060 8GB에서 Python 3.12.13과 이 폴더의 lock(torch 2.11.0+cu128, transformers 4.57.6, peft 0.18.1, accelerate 1.15.0)으로, 기본 학습 설정에서 잰 값이다. 다른 PC에서는 수업 전에 다시 잰다.
 
 | 항목 | 값 | 잰 날, Ollama |
 |---|---|---|
@@ -241,7 +254,11 @@ Remove-Item -Recurse -Force outputs/wku-run-03
 | `오류를 고친 뒤 다시 실행하세요. …` | 학습 문항 검사 오류다. 위에 나온 `[문항 id]` 줄을 고치고 `uv run check`로 확인한다 |
 | `valid 문항의 오류를 고친 뒤 다시 실행하세요. …` | 검증 문항을 고치다 생긴 오류다. `uv run check`의 `[valid]` 줄 아래를 본다 |
 | `… 파일을 JSON으로 읽지 못했습니다. 쉼표·따옴표와 저장 인코딩(BOM 없는 UTF-8)을 확인하세요. …` | 문항 파일의 쉼표·따옴표가 틀렸다. 마지막 문항 줄 끝에는 쉼표가 없어야 한다. BOM을 붙여 저장했을 때도 같은 문구가 나온다 |
-| `한도보다 긴 학습 예시가 있습니다. …` | 학습 예시 하나가 1024토큰을 넘었다. 질문이나 정답이 너무 긴 학습 문항을 줄이고, 하네스를 고쳤다면 되돌린다 |
+| `학습 설정 파일 training.toml이 없습니다. …` | `training.toml`을 지웠거나 옮겼다. 과제 틀에서 다시 복사한다 |
+| `training.toml을 읽지 못했습니다. …` | 한 줄에 `이름 = 값` 하나씩 적지 않았다. 문구 끝의 `at line n`이 틀린 줄이다 |
+| `training.toml에는 epochs, learning_rate, rank, max_length 네 값을 적어야 합니다. …` | 값 이름을 잘못 적었거나(`epoch` 등) 지웠다. 뒤에 빠진 값과 모르는 값이 나온다 |
+| `training.toml의 … 여야 합니다: …` | 값이 0 이하이거나, 정수 자리에 소수나 따옴표 친 값을 적었다 |
+| `한도보다 긴 학습 예시가 있습니다. …` | 학습 예시 하나가 `max_length`(기본 1024)토큰을 넘었다. 질문이나 정답이 너무 긴 학습 문항을 줄이거나 `training.toml`의 `max_length`를 올린다(GPU 메모리가 더 든다). 하네스를 고쳤다면 되돌린다 |
 | `디스크 여유 공간이 4GB보다 적습니다. …` | 쓰지 않는 run의 모델을 지운다([디스크 정리](#디스크-정리)) |
 | `실패한 명령: …` | 외부 도구(git, ollama, 변환기)가 실패했다. 바로 위에 그 도구가 남긴 출력이 있다 |
 | `하네스에 MODEL = "이름" 줄이 없습니다. …`, `하네스에 문법 오류가 있습니다: …`, `하네스(src/student_bot/__init__.py)를 불러오지 못했습니다. …` | 하네스 파일을 고치다 생긴 오류다. 표시된 줄이나 바로 위에 나온 오류를 고친다 |
@@ -263,4 +280,4 @@ Remove-Item -Recurse -Force outputs/wku-run-03
 uv run python -B -m unittest discover -s tests
 ```
 
-GPU와 Ollama 없이 돈다. 시험은 117개다. `tests/test_official_copy.py`의 두 시험과 `tests/test_harness.py`의 한 시험은 14주차 원본과 대조하므로, 14주차 폴더가 없는 곳(이 틀로 만든 저장소)에서는 이 세 시험을 건너뛴다. `tests/test_data.py`의 `ShippedDataTests`는 `data/`의 문항을 읽어 검사를 통과하는지 보므로, 문항을 크게 바꾸면 실패할 수 있다. 문항은 `uv run check`로 확인한다.
+GPU와 Ollama 없이 돈다. 시험은 127개다. `tests/test_official_copy.py`의 두 시험과 `tests/test_harness.py`의 한 시험은 14주차 원본과 대조하므로, 14주차 폴더가 없는 곳(이 틀로 만든 저장소)에서는 이 세 시험을 건너뛴다. `tests/test_data.py`의 `ShippedDataTests`는 `data/`의 문항을 읽어 검사를 통과하는지 보므로, 문항을 크게 바꾸면 실패할 수 있다. 일부 시험은 `training.toml`을 읽으므로 이 파일이 틀려도 실패한다. 문항과 설정은 `uv run check`로 확인한다.

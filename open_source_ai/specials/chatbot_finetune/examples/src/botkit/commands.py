@@ -1,7 +1,7 @@
 """과제 틀의 명령. pyproject.toml의 [project.scripts]가 uv run <명령>을 이 함수들에 연결한다.
 
 - prepare: 수업 전 한 번. 기본 모델·변환기 받기, 학습 전 모델(wku-base) 등록, 기준 기록 run-00
-- check: 문항 검사, 학습 예시 미리 보기, 마지막 run 이후 바뀐 문항. GPU와 Ollama 없이 돈다
+- check: 문항과 학습 설정 검사, 학습 예시 미리 보기, 마지막 run 이후 바뀐 문항과 설정. GPU와 Ollama 없이 돈다
 - train: run 하나. 학습 → 등록 → valid·public 평가 → runs/ 기록 → 앞 run과 비교
 - compare: 두 run의 점수와 문항별 차이. 기록 파일만 읽는다
 - chat: run의 모델과 대화
@@ -77,6 +77,8 @@ def check() -> None:
     print(f"학습 예시 {len(rows)}건, 제외 {len(skipped)}건")
     for line in skipped:
         print("  제외", line)
+    settings = training.load_settings()
+    print(f"학습 설정({training.SETTINGS_FILE.name}): {training.settings_text(settings)}")
     if rows:
         print("\n첫 학습 예시: 모델이 받는 대화(system, user)와 그대로 출력하도록 배우는 답(assistant)")
         for message in rows[0]["messages"]:
@@ -89,6 +91,9 @@ def check() -> None:
         print(f"\n마지막 run({recorded[-1]}) 이후 바뀐 문항")
         for name, label in runs.SNAPSHOT_SETS.items():
             print(" ", runs.change_line(label, runs.run_changes(recorded[-1], None, name)))
+        line = runs.settings_line(runs.load(recorded[-1])["training"], settings)
+        if line:  # run-00은 학습하지 않은 기록이라 견줄 설정이 없다.
+            print(" ", line)
     run = runs.next_run()
     print(f"\n다음 run은 {run}({runs.model_name(run)})입니다. uv run train \"무엇을 바꿨는지\"로 학습합니다.")
 
@@ -99,14 +104,16 @@ def train() -> None:
     note = " ".join(sys.argv[1:]).strip()
     run = runs.next_run()
     name = runs.model_name(run)
+    settings = training.load_settings()  # 학습 중에 training.toml을 고쳐도 이 run에는 지금 읽은 값을 쓴다.
     training.require_ready(name)
     print(f"{run} 시작: 모델 {name}, 메모 {note or '없음'}", flush=True)
     print("[1/6] 문항 검사와 학습 예시 만들기", flush=True)
+    print(f"학습 설정({training.SETTINGS_FILE.name}): {training.settings_text(settings)}")
     snapshot = runs.read_snapshot()  # 학습 중에 data/를 고쳐도 기록에는 학습에 쓴 문항이 남는다.
     rows, skipped = training.training_rows()
     sets = load_eval_sets()
     check_harness()
-    stats = training.train(name, rows)
+    stats = training.train(name, rows, settings)
     print(f"[6/6] 평가와 기록: {', '.join(EVAL_SETS)}", flush=True)
     try:
         reports = measure(name, sets, detailed=False)

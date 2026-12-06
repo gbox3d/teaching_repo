@@ -118,19 +118,19 @@ class TrainGuardTests(unittest.TestCase):
             return gguf
 
         rows = [ROW] * 5
+        settings = {"epochs": 5, "learning_rate": 1e-4, "rank": 8, "max_length": 2048}
         with mock.patch.object(training, "ROOT", self.folder), \
                 mock.patch.object(training, "unload_models", return_value=[]), \
                 mock.patch.object(training, "fit", return_value=stats) as fit, \
                 mock.patch.object(training, "build", side_effect=fake_build), quiet():
-            result = training.train("wku-run-01", rows)
+            result = training.train("wku-run-01", rows, settings)
         run_dir = training.OUTPUTS_DIR / "wku-run-01"
-        fit.assert_called_once_with(rows, run_dir / "adapter", training.EPOCHS, training.LEARNING_RATE,
-                                    training.RANK, training.MAX_LENGTH)
+        fit.assert_called_once_with(rows, run_dir / "adapter", 5, 1e-4, 8, 2048)
         self.assertEqual(len((run_dir / "train.jsonl").read_text(encoding="utf-8").splitlines()), 5)
         self.assertEqual(result["gguf"], {"file": "outputs_dir/wku-run-01/wku-run-01.gguf", "bytes": 4,
                                           "sha256": hashlib.sha256(b"gguf").hexdigest()})
-        self.assertEqual((result["examples"], result["epochs"], result["steps"], result["loss"]),
-                         (5, training.EPOCHS, 30, 0.12))
+        self.assertEqual((result["examples"], result["steps"], result["loss"]), (5, 30, 0.12))
+        self.assertEqual({key: result[key] for key in settings}, settings)
 
     def test_data_errors_stop_before_training(self):
         with mock.patch.object(training, "check", return_value=(["[train-01] 오류"], [])), quiet(), \
@@ -173,6 +173,52 @@ class TrainGuardTests(unittest.TestCase):
         self.assertEqual(convert.call_args.args[2], "f16")
         register.assert_called_once_with("wku-run-01", gguf)
         self.assertFalse((run_dir / "merged").exists())
+
+
+class SettingsTests(unittest.TestCase):
+    """training.toml 읽기. 학생이 고치는 파일이라 틀린 값은 학습 전에 고칠 곳을 알리고 멈춘다."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.file = Path(folder.name) / "training.toml"
+        patcher = mock.patch.object(training, "SETTINGS_FILE", self.file)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def load(self, text: str) -> dict:
+        self.file.write_text(text, encoding="utf-8")
+        return training.load_settings()
+
+    def test_shipped_file_has_the_four_settings(self):
+        with mock.patch.object(training, "SETTINGS_FILE", training.ROOT / "training.toml"):
+            self.assertEqual(list(training.load_settings()), list(training.DEFAULT_SETTINGS))
+
+    def test_values_are_read_in_order(self):
+        settings = self.load("max_length = 2048\nrank = 8\nlearning_rate = 1e-4\nepochs = 5\n")
+        self.assertEqual(settings, {"epochs": 5, "learning_rate": 1e-4, "rank": 8, "max_length": 2048})
+        self.assertEqual(training.settings_text(settings), "epochs 5, learning_rate 0.0001, rank 8, max_length 2048")
+
+    def test_missing_file_stops(self):
+        with self.assertRaisesRegex(SystemExit, "학습 설정 파일 training.toml이 없습니다"):
+            training.load_settings()
+
+    def test_syntax_error_stops(self):
+        with self.assertRaisesRegex(SystemExit, "training.toml을 읽지 못했습니다"):
+            self.load("epochs: 3\n")
+
+    def test_typo_and_missing_names_stop(self):
+        with self.assertRaisesRegex(SystemExit, "빠진 값: epochs, 모르는 값: epoch"):
+            self.load("epoch = 5\nlearning_rate = 2e-4\nrank = 16\nmax_length = 1024\n")
+
+    def test_bad_values_stop(self):
+        rest = "learning_rate = 2e-4\nrank = 16\nmax_length = 1024\n"
+        for value, message in (("0", "epochs는 1 이상의 정수"), ("2.5", "epochs는 1 이상의 정수"),
+                               ("true", "epochs는 1 이상의 정수"), ('"3"', "epochs는 1 이상의 정수")):
+            with self.subTest(value=value), self.assertRaisesRegex(SystemExit, message):
+                self.load(f"epochs = {value}\n{rest}")
+        with self.assertRaisesRegex(SystemExit, "learning_rate는 0보다 큰 수"):
+            self.load("epochs = 3\nlearning_rate = -1e-4\nrank = 16\nmax_length = 1024\n")
 
 
 class PrepareTests(unittest.TestCase):

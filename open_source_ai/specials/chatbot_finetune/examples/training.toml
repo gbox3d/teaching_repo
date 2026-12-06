@@ -1,0 +1,14 @@
+# 학습 설정. uv run train이 run마다 이 파일을 읽고, 쓴 값을 run 기록(runs/run-NN/result.json)과 실험 표에 남긴다.
+# 고친 뒤 uv run check로 값과 마지막 run 이후 바뀐 설정을 확인한다. 한 run에서는 한 가지만 바꾼다.
+
+# 학습 예시 전체를 몇 번 볼지. step 수 = 올림(학습 예시 수 / 4) × epochs
+epochs = 3
+
+# 한 step에 가중치를 얼마나 고칠지
+learning_rate = 2e-4
+
+# LoRA rank. lora_alpha는 그 두 배로 정해진다. 크면 어댑터가 커지고 GPU 메모리가 더 든다.
+rank = 16
+
+# 학습 예시 하나의 토큰 한도. 넘는 예시가 있으면 자르지 않고 학습을 멈춘다. 올리면 GPU 메모리가 더 든다.
+max_length = 1024

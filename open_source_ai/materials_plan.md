@@ -250,7 +250,7 @@ Needle을 필수 실습 모델로 사용한다. Kev는 역할·입출력·사용
 원본은 [특강 `chatbot_finetune`](specials/chatbot_finetune/README.md)의 `examples/`이고,
 이 폴더를 옮긴 공개 [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)로 나눠 준다.
 학생은 Use this template으로 자기 저장소를 만든다. 쓰는 법은 한 강의의 특강에서 익힌다.
-기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`)·학습 설정·하네스·채점 도구는 모두에게 같고, 학생은 학습 데이터만 바꾼다.
+기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`)·하네스·채점 도구는 모두에게 같고, 학생은 학습 데이터와 학습 설정(`training.toml`)을 바꾼다. 학습 설정은 2026-12-05 사용자 결정으로 학생에게 열었다.
 학습 문항을 고쳐 run을 만들고 견주기를 되풀이하며, 하네스는 제출할 때 `MODEL` 한 줄만 고친다.
 같은 조건에서 질문을 얼마나 정확하게 해결했는지 평가한다.
 

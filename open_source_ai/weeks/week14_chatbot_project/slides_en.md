@@ -38,7 +38,7 @@ The assignment presentation (AI Q&A) and the final assignment (development repor
 ## 0–3 min · Two separate grade components
 
 Everyone must do the chatbot project in the same [assignment template](https://github.com/gbox3d/wku-chatbot-template).
-Change only the training data to improve the Wonkwang University chatbot. The same scorer measures it.
+Change the training data and training settings to improve the Wonkwang University chatbot. The same scorer measures it.
 
 | Grade component | Evidence |
 |---|---|
@@ -238,7 +238,7 @@ ex03  Improvement run  ─┘
 `ex03` checks the same function with repeated terminal input.
 In this week's practice, change one element: `TOP_K` or the prompt in `src/student_bot/__init__.py`.
 Improve how questions use documents rather than memorizing answers by public item ID.
-In the chatbot-project template, leave the harness (`student_bot`) as is and change only the training data.
+In the chatbot-project template, leave the harness (`student_bot`) as is and change only the training data and training settings.
 
 ---
 

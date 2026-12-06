@@ -12,16 +12,16 @@ import shutil
 import subprocess
 import sys
 import time
+import tomllib
 from pathlib import Path
 
 from botkit.data import ROOT, check, load_set, sft_rows
 from botkit.ollama import OLLAMA_HOST, require_ollama, unload_models
 
-# 학습 설정. 과제는 데이터만 바꿔 비교하므로 이 값은 그대로 둔다. 바꾸면 run 기록에 함께 남는다.
-EPOCHS = 3  # 학습 예시 전체를 몇 번 볼지
-LEARNING_RATE = 2e-4
-RANK = 16  # LoRA rank. lora_alpha는 그 두 배다.
-MAX_LENGTH = 1024  # 학습 예시 하나의 토큰 한도. 넘으면 자르지 않고 멈춘다.
+# 학습 설정은 과제 틀 루트의 training.toml에 있다. 학생이 고칠 수 있고, 쓴 값은 run 기록에 남는다.
+SETTINGS_FILE = ROOT / "training.toml"
+# 과제 틀이 배포하는 training.toml의 값. 실험 표는 이 값과 다른 설정만 적는다. training.toml과 같게 둔다.
+DEFAULT_SETTINGS = {"epochs": 3, "learning_rate": 2e-4, "rank": 16, "max_length": 1024}
 
 MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"  # 같은 파일을 받도록 Hugging Face commit을 고정한다.
@@ -38,6 +38,34 @@ NAME_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]*")
 FREE_SPACE = 4 * 10**9  # 실행 중에 병합 폴더(약 2GB)와 GGUF(약 1GB)가 함께 있다.
 # 변환기 폴더에는 읽기 전용 파일이 있어 -Force 없이 지우면 일부가 남는다.
 REMOVE_CONVERTER = "Remove-Item -Recurse -Force tools/llama.cpp 명령으로 폴더를 지우고 uv run prepare를 다시 실행하세요."
+
+
+def load_settings() -> dict:
+    """training.toml의 학습 설정을 읽고 검사한다. 틀리면 고칠 곳을 알리고 멈춘다."""
+    name = SETTINGS_FILE.name
+    try:
+        with SETTINGS_FILE.open("rb") as file:
+            settings = tomllib.load(file)
+    except FileNotFoundError:
+        raise SystemExit(f"학습 설정 파일 {name}이 없습니다. 과제 틀의 {name}을 다시 복사하세요.") from None
+    except tomllib.TOMLDecodeError as exc:
+        raise SystemExit(f"{name}을 읽지 못했습니다. 한 줄에 이름 = 값 하나씩 적었는지 확인하세요. {exc}") from None
+    missing = [key for key in DEFAULT_SETTINGS if key not in settings]
+    unknown = [key for key in settings if key not in DEFAULT_SETTINGS]
+    if missing or unknown:
+        raise SystemExit(f"{name}에는 {', '.join(DEFAULT_SETTINGS)} 네 값을 적어야 합니다. "
+                         f"빠진 값: {', '.join(missing) or '없음'}, 모르는 값: {', '.join(unknown) or '없음'}")
+    for key, value in settings.items():
+        kinds = (int, float) if key == "learning_rate" else (int,)
+        if isinstance(value, bool) or not isinstance(value, kinds) or value <= 0:
+            kind = "0보다 큰 수" if key == "learning_rate" else "1 이상의 정수"
+            raise SystemExit(f"{name}의 {key}는 {kind}여야 합니다: {value!r}")
+    return {key: settings[key] for key in DEFAULT_SETTINGS}
+
+
+def settings_text(settings: dict) -> str:
+    """예: epochs 3, learning_rate 0.0002, rank 16, max_length 1024"""
+    return ", ".join(f"{key} {value:g}" for key, value in settings.items())
 
 
 def run_tool(command: list[str], cwd: Path | None = None) -> str:
@@ -177,7 +205,8 @@ def tokenize(rows: list[dict], tokenizer, max_length: int) -> list[dict]:
     lengths = [len(example["input_ids"]) for example in examples]
     print(f"토큰 수 최소 {min(lengths)}, 최대 {max(lengths)} (한도 {max_length})")
     if max(lengths) > max_length:
-        raise SystemExit("한도보다 긴 학습 예시가 있습니다. 질문이나 정답이 너무 긴 학습 문항을 줄이고, 하네스를 고쳤다면 되돌리세요.")
+        raise SystemExit("한도보다 긴 학습 예시가 있습니다. 질문이나 정답이 너무 긴 학습 문항을 줄이거나 training.toml의 "
+                         "max_length를 올리세요(GPU 메모리가 더 듭니다). 하네스를 고쳤다면 되돌리세요.")
     return examples
 
 
@@ -309,9 +338,9 @@ def require_ready(name: str) -> None:
                          "(ollama rm wku-run-NN, Remove-Item -Recurse -Force outputs/wku-run-NN). runs/의 기록은 지우지 않습니다.")
 
 
-def train(name: str, rows: list[dict]) -> dict:
+def train(name: str, rows: list[dict], settings: dict) -> dict:
     """학습 예시로 LoRA를 학습하고 name으로 Ollama에 등록한다. run 기록에 넣을 학습 정보를 돌려준다.
-    부르기 전에 require_ready(name)로 조건을 확인한다."""
+    settings는 load_settings()의 값이다. 부르기 전에 require_ready(name)로 조건을 확인한다."""
     run_dir = OUTPUTS_DIR / name
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "train.jsonl").write_text(
@@ -321,9 +350,9 @@ def train(name: str, rows: list[dict]) -> dict:
         print(f"학습과 VRAM을 나눠 쓰지 않도록 Ollama에 올라가 있던 모델을 내렸습니다: {', '.join(loaded)}")
     print("[2/6] LoRA 학습", flush=True)
     started = time.perf_counter()
-    stats = fit(rows, run_dir / "adapter", EPOCHS, LEARNING_RATE, RANK, MAX_LENGTH)
+    stats = fit(rows, run_dir / "adapter", settings["epochs"], settings["learning_rate"], settings["rank"],
+                settings["max_length"])
     seconds = time.perf_counter() - started
     print(f"학습 {seconds:.1f}초 (모델 읽기 포함), 평균 loss {stats['loss']:.4f}", flush=True)
     gguf = build(name, run_dir / "adapter")
-    return {"examples": len(rows), "epochs": EPOCHS, "learning_rate": LEARNING_RATE, "rank": RANK,
-            "max_length": MAX_LENGTH, **stats, "seconds": round(seconds, 1), "gguf": gguf_record(gguf)}
+    return {"examples": len(rows), **settings, **stats, "seconds": round(seconds, 1), "gguf": gguf_record(gguf)}

@@ -49,7 +49,15 @@ class CheckCommandTests(RunsTestCase):
         self.assertIn("마지막 run(run-00) 이후 바뀐 문항", text)
         self.assertIn(f"학습 문항: 뺌 1({questions[-1]['id']})", text)
         self.assertIn("검증 문항: 바뀐 것 없음", text)
+        self.assertNotIn("학습 설정: ", text)  # run-00은 학습하지 않아 견줄 설정이 없다.
+        self.assertIn("학습 설정(training.toml): epochs ", text)
         self.assertIn("다음 run은 run-01(wku-run-01)입니다.", text)
+
+    def test_check_shows_settings_changed_since_the_last_trained_run(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.record("run-01", [row("valid-01", 0.0)], training={**TRAINING, "epochs": 5})
+        text = run_command(commands.check)
+        self.assertIn(f"학습 설정: epochs 5 → {training.load_settings()['epochs']}", text)
 
 
 class TrainCommandTests(RunsTestCase):
@@ -63,7 +71,8 @@ class TrainCommandTests(RunsTestCase):
             "require_ready": mock.patch.object(training, "require_ready"),
             "training_rows": mock.patch.object(training, "training_rows",
                                                return_value=(["예시"], ["train-25: 검색 결과에 wku-symbols 없음"])),
-            "train": mock.patch.object(training, "train", side_effect=lambda name, rows: {**stats, "gguf": self.gguf}),
+            "train": mock.patch.object(training, "train",
+                                       side_effect=lambda name, rows, settings: {**stats, "gguf": self.gguf}),
             "load_eval_sets": mock.patch.object(commands, "load_eval_sets", return_value=SETS),
             "check_harness": mock.patch.object(commands, "check_harness"),
             "measure": mock.patch.object(commands, "measure", return_value={
@@ -77,13 +86,14 @@ class TrainCommandTests(RunsTestCase):
     def test_train_records_the_next_run_and_compares_with_the_previous_one(self):
         text = run_command(commands.train, "unknown", "문항", "더함")
         self.mocks["require_ready"].assert_called_once_with("wku-run-01")
-        self.mocks["train"].assert_called_once_with("wku-run-01", ["예시"])
+        self.mocks["train"].assert_called_once_with("wku-run-01", ["예시"], training.load_settings())
         self.mocks["measure"].assert_called_once_with("wku-run-01", SETS, detailed=False)
         result = runs.load("run-01")
         self.assertEqual(result["note"], "unknown 문항 더함")
         self.assertEqual(result["gguf"], self.gguf)
         self.assertEqual(result["training"]["skipped"], ["train-25: 검색 결과에 wku-symbols 없음"])
         self.assertIn("run-01 시작: 모델 wku-run-01, 메모 unknown 문항 더함", text)
+        self.assertIn("학습 설정(training.toml): epochs ", text)
         self.assertIn("학습 완료: run-01 (wku-run-01)", text)
         self.assertIn("valid: 100.00/100 (run-00 대비 +100.00)", text)
         self.assertIn("상세 결과: runs/run-01/README.md", text)
@@ -105,6 +115,13 @@ class TrainCommandTests(RunsTestCase):
         self.mocks["load_eval_sets"].side_effect = SystemExit("valid 문항의 오류를 고친 뒤 다시 실행하세요.")
         with self.assertRaisesRegex(SystemExit, "valid 문항의 오류"):
             run_command(commands.train)
+        self.mocks["train"].assert_not_called()
+
+    def test_settings_errors_stop_before_training(self):
+        with mock.patch.object(training, "load_settings", side_effect=SystemExit("training.toml을 읽지 못했습니다.")), \
+                self.assertRaisesRegex(SystemExit, "training.toml"):
+            run_command(commands.train)
+        self.mocks["require_ready"].assert_not_called()
         self.mocks["train"].assert_not_called()
 
     def test_interrupted_evaluation_leaves_no_record(self):

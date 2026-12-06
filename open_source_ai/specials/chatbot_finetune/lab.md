@@ -26,7 +26,7 @@ uv run train "예시 문항 그대로"
 
 `train`은 LoRA 학습 → 병합 → GGUF 변환 → Ollama 등록 → 평가와 기록을 차례로 실행한다. 학습 중에는 [하네스](examples/src/student_bot/__init__.py)의 `retrieve()`, `messages()`, `answer()`, `postprocess()`를 읽는다. 이 실습에서 수정하는 파일은 `data/train_questions.json`과 `data/train_answers.json`이다.
 
-끝나면 `runs/README.md`의 실험 표를 열고 `uv run compare 0 1`로 학습 전후를 비교한다. `run-00`은 학습 전 기준이고 `run-01`은 제공된 문항으로 학습한 결과다.
+끝나면 `runs/README.md`의 실험 표를 열고 `uv run compare 0 1`로 학습 전후를 비교한다. 터미널에는 public 점수 요약이, `outputs/compare/run-00-run-01.md`에는 public 문항별 차이가 나온다. valid 점수는 실험 표에서 읽는다. `run-00`은 학습 전 기준이고 `run-01`은 제공된 문항으로 학습한 결과다.
 
 ## 2. 실패 원인 하나 고르기
 
@@ -58,7 +58,7 @@ uv run check
 uv run train "학습 문항 한 방향으로 수정"
 ```
 
-실제로 실행할 때는 메모를 자신이 바꾼 내용과 이유로 적는다. `check`의 마지막 run 이후 변경 내역이 의도와 같은지 확인하고 오류를 고친 뒤 학습한다. 학습 설정과 하네스는 같은 값으로 둔다.
+실제로 실행할 때는 메모를 자신이 바꾼 내용과 이유로 적는다. `check`의 마지막 run 이후 변경 내역이 의도와 같은지 확인하고 오류를 고친 뒤 학습한다. 하네스는 그대로 두고, 학습 설정(`training.toml`)은 문항과 다른 run에서 바꾼다.
 
 ## 4. 두 run의 결과 비교하기
 

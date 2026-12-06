@@ -50,6 +50,7 @@ class RunsTestCase(unittest.TestCase):
             for file, items in zip(data.SETS[name], data.load_set(name)):
                 self.write(file, items)
         for patcher in (mock.patch.object(runs, "RUNS_DIR", self.root / "runs"),
+                        mock.patch.object(runs, "COMPARE_DIR", self.root / "outputs" / "compare"),
                         mock.patch.object(runs, "DATA_DIR", self.data_dir),
                         mock.patch.object(data, "DATA_DIR", self.data_dir)):
             patcher.start()
@@ -137,13 +138,22 @@ class RecordTests(RunsTestCase):
             self.write("train_answers.json", answers[:-1])
             self.record("run-02", [row("valid-01", 100.0), row("valid-02", 50.0)], note="한 문항 뺌")
         table = (runs.RUNS_DIR / "README.md").read_text(encoding="utf-8")
-        self.assertIn("| [run-00](run-00/README.md) | 학습 전 기본 모델 | - | - | - | - | 0.00 | 50.00 |", table)
-        self.assertIn(f"| [run-01](run-01/README.md) | 같은 문항 \\| 그대로 | {len(questions)} | 없음 | 39 | 0.1184 "
-                      "| 100.00 | 50.00 |", table)
+        self.assertIn("| [run-00](run-00/README.md) | 학습 전 기본 모델 | - | - | - | - | - | 0.00 | 50.00 |", table)
+        self.assertIn(f"| [run-01](run-01/README.md) | 같은 문항 \\| 그대로 | {len(questions)} | 없음 | 39 | 기본값 "
+                      "| 0.1184 | 100.00 | 50.00 |", table)
         # 학습 문항 하나를 뺐고, valid 문항이 늘어 앞 run과 점수를 바로 비교할 수 없다.
-        self.assertIn(f"| [run-02](run-02/README.md) | 한 문항 뺌 | {len(questions) - 1} | -1 | 39 | 0.1184 "
-                      "| 75.00* | 50.00 |", table)
+        self.assertIn(f"| [run-02](run-02/README.md) | 한 문항 뺌 | {len(questions) - 1} | -1 | 39 | 기본값 "
+                      "| 0.1184 | 75.00* | 50.00 |", table)
         self.assertIn("| run-02 | 75.00 | - | - | 50.00 | - | - |", table)
+
+
+    def test_settings_cell_shows_values_that_differ_from_the_template(self):
+        with quiet():
+            self.record("run-01", [row("valid-01", 0.0)], training={**TRAINING, "epochs": 5, "learning_rate": 1e-4})
+        table = (runs.RUNS_DIR / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| 39 | epochs 5, learning_rate 0.0001 | 0.1184 |", table)
+        self.assertIn("기본값(epochs 3, learning_rate 0.0002, rank 16, max_length 1024)", table)
+        self.assertEqual(runs.settings_cell(None), "-")
 
 
 class CompareTests(RunsTestCase):
@@ -157,38 +167,53 @@ class CompareTests(RunsTestCase):
         self.assertEqual(runs.change_line("학습 문항", runs.data_changes(old, old)), "학습 문항: 바뀐 것 없음")
         self.assertEqual(runs.change_line("학습 문항", None), "학습 문항: 문항 파일을 읽지 못해 견주지 못했습니다")
 
-    def test_comparison_lists_score_changes_drops_first(self):
-        with quiet():
-            self.record("run-01", [row("valid-01", 0.0), row("valid-02", 100.0), row("valid-03", 100.0)])
-            self.record("run-02", [row("valid-01", 100.0), row("valid-02", 60.0), row("valid-03", 100.0)])
+    def compare(self, old_run: str, new_run: str) -> tuple[str, str]:
+        """(터미널 출력, 비교 파일 내용)"""
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            runs.print_comparison("run-01", "run-02")
-        text = output.getvalue()
+            runs.print_comparison(old_run, new_run)
+        return output.getvalue(), (runs.COMPARE_DIR / f"{old_run}-{new_run}.md").read_text(encoding="utf-8")
+
+    def test_comparison_shows_public_scores_and_writes_question_details(self):
+        valid = [row("valid-01", 0.0)]
+        with quiet():
+            self.record("run-01", valid, [row("public-01", 0.0), row("public-02", 100.0), row("public-03", 100.0)])
+            self.record("run-02", valid, [row("public-01", 100.0), row("public-02", 60.0), row("public-03", 100.0)])
+        text, detail = self.compare("run-01", "run-02")
         self.assertIn("===== run-01 → run-02 =====", text)
         self.assertIn("학습 문항: 바뀐 것 없음", text)
-        self.assertIn("| valid | 전체 | 66.67 | 86.67 | +20.00 |", text)
-        self.assertIn("| valid | composite | - | - | - |", text)
-        self.assertIn("valid 문항별: 오름 1, 내림 1, 같음 1", text)
-        self.assertLess(text.index("내림 [valid-02] fact 100.00 → 60.00"), text.index("오름 [valid-01] fact 0.00 → 100.00"))
-        self.assertIn("run-01 응답 {", text)
-        self.assertEqual(text.count(" 응답 "), 2)  # 내린 문항 하나만 두 run의 응답을 보인다.
+        self.assertIn("학습 설정: 바뀐 것 없음", text)
+        self.assertIn("public 66.67 → 86.67 (+20.00)  오름 1, 내림 1, 같음 1", text)
+        self.assertIn("  fact 66.67 → 86.67, composite - → -, unknown - → -", text)
+        self.assertIn("상세 비교: outputs/compare/run-01-run-02.md", text)
+        self.assertNotIn("public-02", text)  # 문항별 내용은 터미널에 보이지 않고 파일에만 쓴다.
+        self.assertNotIn("valid", text)  # valid는 train 출력과 실험 표에서 본다.
         self.assertNotIn("비교할 수 없습니다", text)
+        self.assertTrue(detail.startswith("# run-01 → run-02 비교\n\n`uv run compare 1 2`이 쓴 파일이다."))
+        self.assertIn("- public 66.67 → 86.67 (+20.00)  오름 1, 내림 1, 같음 1", detail)
+        self.assertLess(detail.index("- `public-02` fact 100.00 → 60.00"), detail.index("- `public-01` fact 0.00 → 100.00"))
+        self.assertIn("  - run-01 응답: `{", detail)
+        self.assertEqual(detail.count(" 응답: "), 2)  # 내린 문항 하나만 두 run의 응답을 적는다.
+        self.assertNotIn("valid", detail)
 
     def test_comparison_uses_only_questions_present_in_both_runs(self):
+        valid = [row("valid-01", 0.0)]
         with quiet():
-            self.record("run-01", [row("valid-01", 0.0), row("valid-02", 100.0)])
-            self.record("run-02", [row("valid-01", 100.0), row("valid-02", 100.0, question="고친 질문"),
-                                   row("valid-03", 0.0)])
-        output = io.StringIO()
-        with contextlib.redirect_stdout(output):
-            runs.print_comparison("run-01", "run-02")
-        text = output.getvalue()
-        self.assertIn("valid 문항별: 오름 1, 내림 0, 같음 0, 한쪽에만 있거나 질문·정답이 바뀌어 뺀 문항 2", text)
-        self.assertIn("valid 문항이 달라 평균을 바로 비교할 수 없습니다. 같은 문항 1개 평균: 0.00 → 100.00", text)
+            self.record("run-01", valid, [row("public-01", 0.0), row("public-02", 100.0)])
+            self.record("run-02", valid, [row("public-01", 100.0), row("public-02", 100.0, question="고친 질문"),
+                                          row("public-03", 0.0)])
+        text, detail = self.compare("run-01", "run-02")
+        self.assertIn("오름 1, 내림 0, 같음 0, 한쪽에만 있거나 질문·정답이 바뀌어 뺀 문항 2", text)
+        self.assertIn("  문항이 달라 평균을 바로 비교할 수 없습니다. 같은 문항 1개 평균: 0.00 → 100.00", text)
+        self.assertIn("\n문항이 달라 평균을 바로 비교할 수 없습니다.", detail)
 
 
 class MarkdownTests(unittest.TestCase):
+    def test_settings_line(self):
+        self.assertEqual(runs.settings_line(TRAINING, {**TRAINING, "epochs": 5, "rank": 8}),
+                         "학습 설정: epochs 3 → 5, rank 16 → 8")
+        self.assertIsNone(runs.settings_line(None, TRAINING))  # run-00은 학습하지 않은 기록이다.
+
     def test_code_survives_backticks(self):
         self.assertEqual(runs.code('{"a": 1}'), '`{"a": 1}`')
         self.assertEqual(runs.code("```json\n{}\n```"), "```` ```json {} ``` ````")

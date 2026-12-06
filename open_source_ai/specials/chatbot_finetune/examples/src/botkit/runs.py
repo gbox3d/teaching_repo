@@ -8,10 +8,13 @@ from datetime import datetime
 from pathlib import Path
 
 from botkit.data import DATA_DIR, ROOT, SETS, counts, read_json
-from botkit.evaluation import EVAL_SETS, expected_text, failure_lines, lost_points, response_text, shorten
-from botkit.training import BASE_NAME, MODEL_ID, REVISION
+from botkit.evaluation import EVAL_SETS, expected_text, failure_lines, lost_points, response_text
+from botkit.training import BASE_NAME, DEFAULT_SETTINGS, MODEL_ID, OUTPUTS_DIR, REVISION, settings_text
 
 RUNS_DIR = ROOT / "runs"
+COMPARE_DIR = OUTPUTS_DIR / "compare"  # uv run compare가 쓰는 문항별 비교 파일. outputs/라 커밋하지 않는다.
+# compare가 견주는 세트. 최종 평가는 같은 형식의 비공개 문항이고, valid는 train 출력·실험 표·verify에서 본다.
+COMPARE_SET = "public"
 RUN_NAME = re.compile(r"run-(\d{2,})")
 BASE_RUN = "run-00"
 # run마다 사본을 남기는 문항 세트와 그 이름. public은 고치지 않는 14주차 사본이라 남기지 않는다.
@@ -156,6 +159,22 @@ def change_cell(changes: dict[str, list] | None) -> str:
     return " ".join(part for part in parts if part) or "없음"
 
 
+def settings_line(old: dict | None, new: dict | None) -> str | None:
+    """두 학습 설정의 차이. 예: 학습 설정: epochs 3 → 5. 한쪽이 학습하지 않은 기록(run-00)이면 None."""
+    if old is None or new is None:
+        return None
+    parts = [f"{key} {old[key]:g} → {new[key]:g}" for key in DEFAULT_SETTINGS if old[key] != new[key]]
+    return f"학습 설정: {', '.join(parts) or '바뀐 것 없음'}"
+
+
+def settings_cell(training: dict | None) -> str:
+    """실험 표의 학습 설정 칸. 과제 틀의 기본값과 다른 값만 적는다. 예: epochs 5"""
+    if training is None:
+        return "-"
+    changed = [f"{key} {training[key]:g}" for key, value in DEFAULT_SETTINGS.items() if training[key] != value]
+    return ", ".join(changed) or "기본값"
+
+
 def signature(report: dict) -> list:
     """세트의 문항(id·질문·정답). 두 run에서 같아야 평균을 바로 비교할 수 있다."""
     return [(row["id"], row["question"], row["gold"]) for row in report["results"]]
@@ -179,44 +198,67 @@ def number(value: float | None) -> str:
 
 
 def print_comparison(old_run: str, new_run: str) -> None:
-    """두 run의 바뀐 문항, 세트·범주별 점수, 점수가 바뀐 문항을 출력한다."""
+    """두 run의 바뀐 학습 문항·설정과 public 점수(전체, 범주별, 문항별 오름·내림 수)를 출력한다.
+    문항별 차이(내린 문항의 질문·정답·두 응답, 오른 문항)는 outputs/compare/의 마크다운 파일에 쓴다."""
     old, new = load(old_run), load(new_run)
+    before, after = old["sets"][COMPARE_SET], new["sets"][COMPARE_SET]
+    head = [f"{run}: {result['model']}, {result['created']}, 메모 {result['note'] or '-'}"
+            for run, result in ((old_run, old), (new_run, new))]
+    head.append(change_line("학습 문항", run_changes(old_run, new_run, "train")))
+    line = settings_line(old["training"], new["training"])
+    if line:
+        head.append(line)
+    (total_before, *categories_before), (total_after, *categories_after) = means(before), means(after)
+    counts, notes, detail = question_changes(old_run, before, new_run, after)
+    score = (f"{COMPARE_SET} {number(total_before)} → {number(total_after)} "
+             f"({total_after - total_before:+.2f})  {counts}")
+    categories = ", ".join(f"{name} {number(b)} → {number(a)}"
+                           for name, b, a in zip(CATEGORIES, categories_before, categories_after))
+    path = COMPARE_DIR / f"{old_run}-{new_run}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join([f"# {old_run} → {new_run} 비교", "",
+                               f"`uv run compare {run_number(old_run)} {run_number(new_run)}`이 쓴 파일이다. "
+                               "다시 실행하면 덮어쓴다. 점수는 public(14주차 공개 20문항)이다.", "",
+                               *(f"- {item}" for item in (*head, score, categories)), "",
+                               *(item for note in notes for item in (note, "")), *detail]),
+                    encoding="utf-8", newline="\n")
     print(f"\n===== {old_run} → {new_run} =====")
-    for run, result in ((old_run, old), (new_run, new)):
-        print(f"{run}: {result['model']}, {result['created']}, 메모 {result['note'] or '-'}")
-    for name, label in SNAPSHOT_SETS.items():
-        print(change_line(label, run_changes(old_run, new_run, name)))
-    sets = [name for name in EVAL_SETS if name in old["sets"] and name in new["sets"]]
-    print(f"\n| 세트 | 범주 | {old_run} | {new_run} | 차이 |")
-    print("|---|---|---:|---:|---:|")
-    for name in sets:
-        for label, before, after in zip(("전체", *CATEGORIES), means(old["sets"][name]), means(new["sets"][name])):
-            change = "-" if before is None or after is None else f"{after - before:+.2f}"
-            print(f"| {name} | {label} | {number(before)} | {number(after)} | {change} |")
-    for name in sets:
-        print_question_changes(name, old_run, old["sets"][name], new_run, new["sets"][name])
+    print("\n".join(head))
+    print(f"\n{score}")
+    for item in (categories, *notes):
+        print(f"  {item}")
+    print(f"상세 비교: outputs/compare/{path.name}")
 
 
-def print_question_changes(name: str, old_run: str, old: dict, new_run: str, new: dict) -> None:
+def question_changes(old_run: str, old: dict, new_run: str, new: dict) -> tuple[str, list[str], list[str]]:
+    """한 세트의 문항별 차이. (오름·내림 수, 주의 문장, 비교 파일에 쓸 마크다운 줄)을 돌려준다."""
     pairs = paired_rows(old, new)
     deltas = [(after["score"] - before["score"], before, after) for before, after in pairs]
     down = sorted((item for item in deltas if item[0] < -0.005), key=lambda item: item[0])
     up = sorted((item for item in deltas if item[0] > 0.005), key=lambda item: -item[0])
     left_out = len({row["id"] for row in old["results"]} | {row["id"] for row in new["results"]}) - len(pairs)
-    line = f"\n{name} 문항별: 오름 {len(up)}, 내림 {len(down)}, 같음 {len(pairs) - len(up) - len(down)}"
-    print(line + (f", 한쪽에만 있거나 질문·정답이 바뀌어 뺀 문항 {left_out}" if left_out else ""))
+    counts = (f"오름 {len(up)}, 내림 {len(down)}, 같음 {len(pairs) - len(up) - len(down)}"
+              + (f", 한쪽에만 있거나 질문·정답이 바뀌어 뺀 문항 {left_out}" if left_out else ""))
+    notes = []
     if signature(old) != signature(new) and pairs:
-        print(f"  {name} 문항이 달라 평균을 바로 비교할 수 없습니다. 같은 문항 {len(pairs)}개 평균: "
-              f"{sum(b['score'] for b, _ in pairs) / len(pairs):.2f} → {sum(a['score'] for _, a in pairs) / len(pairs):.2f}")
+        notes.append(f"문항이 달라 평균을 바로 비교할 수 없습니다. 같은 문항 {len(pairs)}개 평균: "
+                     f"{sum(b['score'] for b, _ in pairs) / len(pairs):.2f} → "
+                     f"{sum(a['score'] for _, a in pairs) / len(pairs):.2f}")
+    detail = []
     # 내린 문항은 무엇이 달라졌는지 볼 수 있게 질문·정답·두 응답을 함께 적는다. 오른 문항은 한 줄만 적는다.
-    for _, before, after in down:
-        print(f"  내림 [{after['id']}] {after['category']} {before['score']:.2f} → {after['score']:.2f}")
-        print(f"      질문 {shorten(after['question'])}")
-        print(f"      정답 {shorten(expected_text(after['gold']))}")
-        print(f"      {old_run} 응답 {shorten(response_text(before))}")
-        print(f"      {new_run} 응답 {shorten(response_text(after))}")
-    for _, before, after in up:
-        print(f"  오름 [{after['id']}] {after['category']} {before['score']:.2f} → {after['score']:.2f}")
+    if down:
+        detail += ["## 내림", ""]
+        for _, before, after in down:
+            detail += [f"- `{after['id']}` {after['category']} {before['score']:.2f} → {after['score']:.2f}",
+                       f"  - 질문: {' '.join(after['question'].split())}",
+                       f"  - 정답: {code(expected_text(after['gold']))}",
+                       f"  - {old_run} 응답: {code(response_text(before))}",
+                       f"  - {new_run} 응답: {code(response_text(after))}"]
+        detail.append("")
+    if up:
+        detail += ["## 오름", "", *(f"- `{after['id']}` {after['category']} {before['score']:.2f} → {after['score']:.2f}"
+                                   for _, before, after in up), ""]
+    return counts, notes, detail
 
 
 # ---- 마크다운 ----
@@ -238,8 +280,8 @@ def code(text: str) -> str:
 
 def table_lines() -> list[str]:
     """run마다 한 줄인 실험 표. 바뀐 학습 문항과 * 표시는 바로 앞 run과 견준 것이다."""
-    lines = ["| run | 메모 | 학습 문항 | 바뀐 학습 문항 | 학습 예시 | loss | valid | public |",
-             "|---|---|---:|---|---:|---:|---:|---:|"]
+    lines = ["| run | 메모 | 학습 문항 | 바뀐 학습 문항 | 학습 예시 | 학습 설정 | loss | valid | public |",
+             "|---|---|---:|---|---:|---|---:|---:|---:|"]
     before = None
     for run in runs():
         result = load(run)
@@ -254,8 +296,8 @@ def table_lines() -> list[str]:
                 mark = "*"
             scores.append(number(report["mean_score"] if report else None) + mark)
         lines.append(f"| [{run}]({run}/README.md) | {cell(result['note'])} | "
-                     + (f"{training['questions']} | {changes} | {training['examples']} | {training['loss']:.4f}"
-                        if training else f"- | {changes} | - | -")
+                     + (f"{training['questions']} | {changes} | {training['examples']} | {settings_cell(training)} | "
+                        f"{training['loss']:.4f}" if training else f"- | {changes} | - | - | -")
                      + f" | {' | '.join(scores)} |")
         before = run
     return lines
@@ -279,8 +321,9 @@ def write_index() -> None:
              "run마다 모델 카드(`README.md`), 전체 결과(`result.json`), 그때의 학습·검증 문항 사본(`data/`)이 "
              "`run-NN/` 폴더에 있다. 두 run의 문항별 차이는 `uv run compare`로 본다.", "",
              *table_lines(), "",
-             "바뀐 학습 문항은 바로 앞 run과 견준 것이다(+ 더함, - 뺌, 고침). 점수 뒤의 `*`는 앞 run과 "
-             "그 세트의 문항이 달라 점수를 바로 비교할 수 없다는 표시다.", "",
+             "바뀐 학습 문항은 바로 앞 run과 견준 것이다(+ 더함, - 뺌, 고침). 학습 설정은 `training.toml`의 값 가운데 "
+             f"과제 틀의 기본값({settings_text(DEFAULT_SETTINGS)})과 "
+             "다른 것만 적는다. 점수 뒤의 `*`는 앞 run과 그 세트의 문항이 달라 점수를 바로 비교할 수 없다는 표시다.", "",
              "## 범주별 점수", "", *category_lines(), ""]
     RUNS_DIR.mkdir(exist_ok=True)
     (RUNS_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
