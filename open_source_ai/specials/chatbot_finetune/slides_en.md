@@ -42,7 +42,7 @@ The base model is `Qwen/Qwen2.5-0.5B-Instruct`.
 `prepare` downloads the converter, registers `wku-base`,
 and creates the baseline record in `runs/run-00/`.
 
-The reference setup is an NVIDIA GPU with 8 GB VRAM. See the [setup guide](examples/README.md#기준-pc-실측) for measurements.
+The reference setup is an NVIDIA GPU with 8 GB VRAM. See the [lecture guide](README.md#기준-pc-실측) for measurements.
 
 ---
 
@@ -177,7 +177,8 @@ The selected run has these files.
 | Experiment records and data | `runs/`, `data/` |
 
 Upload the model and model card to Hugging Face or Ollama.
-Commit data, records, and the harness to your own GitHub repository.
+Commit the data and the harness to your own GitHub repository.
+Do not commit `runs/`; summarize its records in your report.
 
 ---
 

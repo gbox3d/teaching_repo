@@ -1,12 +1,12 @@
 # 제출 안내: 모델 올리기·모델 카드·저장소 올리기
 
-챗봇 과제는 모델을 Hugging Face나 Ollama(ollama.com)에 올려 교수자가 내려받게 하고, 과제 틀로 만든 자기 저장소(고친 학습 문항, `runs/`의 기록, `MODEL` 줄)는 GitHub로 낸다. 제출 방식의 정본은 14주차 과제 안내의 [제출물](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md#제출물)이고, 마감은 강좌 공지를 따른다. 올리기와 내려받기는 기준 PC(Windows 11, Ollama 0.40.21)에서 2026-12-04에 실제로 해 본 순서다. 웹 화면의 버튼 이름은 사이트가 바뀌면 달라질 수 있다.
+챗봇 과제는 모델을 Hugging Face나 Ollama(ollama.com)에 올려 교수자가 내려받게 하고, 과제 틀로 만든 자기 저장소(고친 학습 문항과 `MODEL` 줄)는 GitHub로 낸다. `runs/`의 run 기록은 저장소에 올리지 않고 보고서에 정리해 낸다. 제출 방식의 정본은 14주차 과제 안내의 [제출물](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md#제출물)이고, 마감은 강좌 공지를 따른다. 올리기와 내려받기는 기준 PC(Windows 11, Ollama 0.40.21)에서 2026-12-04에 실제로 해 본 순서다. 웹 화면의 버튼 이름은 사이트가 바뀌면 달라질 수 있다.
 
 순서는 낼 run 고르기 → 모델 카드 준비 → 모델 올리기(Hugging Face나 Ollama 가운데 하나) → 내려받아 `uv run verify`로 확인 → 저장소를 GitHub에 올리기 → 제출할 값 모으기다.
 
 ## 1. 낼 run과 대조 값
 
-낼 run은 실험 표(`runs/README.md`)에서 고른다. 검증 문항(valid)과 공개 20문항(public)의 점수를 함께 보고, 한 세트에서만 높은 run보다 두 세트에서 고르게 높은 run을 고른다. 최종 점수는 같은 형식의 비공개 문항으로 잰다.
+낼 run은 실험 표(`runs/README.md`)에서 고른다. 검증 문항(valid)과 공개 20문항(public)의 점수를 함께 보고, 한 세트에서만 높은 run보다 두 세트에서 고르게 높은 run을 고른다. 최종 점수는 같은 형식의 비공개 문항으로 잰다([평가 방법](evaluation.md)).
 
 고른 run의 GGUF 파일은 `outputs/wku-run-NN/wku-run-NN.gguf`다. 올린 모델이 이 파일과 같은지는 GGUF sha256으로 대조한다. 그 값은 `runs/run-NN/README.md`의 GGUF 줄과 `result.json`의 `gguf`에 있다.
 
@@ -95,9 +95,9 @@ git push
 git rev-parse HEAD
 ```
 
-`git status --short`에 `.venv/`, `models/`, `outputs/`, `tools/`가 없어야 한다. 이 폴더의 `.gitignore`가 막는다. `runs/`는 올라가며, 실험 기록과 공개 평가 결과(14주차 제출물 4번)로 함께 낸다. 마지막 줄이 제출할 commit ID다.
+`git status --short`에 `.venv/`, `models/`, `outputs/`, `tools/`, `runs/`가 없어야 한다. 이 폴더의 `.gitignore`가 막는다. run 기록은 보고서에 정리해 낸다. 마지막 줄이 제출할 commit ID다.
 
-작업하던 폴더가 git 저장소가 아니면(실습실 PC에 ZIP으로 받은 폴더 등) 빈 저장소를 새로 만들지 않는다. 템플릿으로 만든 내 저장소를 다른 폴더에 clone하고, 작업하던 폴더의 `data/`와 `runs/`를 그 폴더에 복사한다. 그 폴더의 하네스 `MODEL`도 내려받을 이름으로 바꾼 뒤 위의 다섯 줄을 실행한다. 템플릿으로 만든 저장소에는 첫 commit이 있어서, 새로 `git init`한 폴더에서 push하면 거절된다.
+작업하던 폴더가 git 저장소가 아니면(실습실 PC에 ZIP으로 받은 폴더 등) 빈 저장소를 새로 만들지 않는다. 템플릿으로 만든 내 저장소를 다른 폴더에 clone하고, 작업하던 폴더의 `data/`와 `runs/`를 그 폴더에 복사한다(`runs/`는 커밋되지 않고 그 폴더에서 이어 쓴다). 그 폴더의 하네스 `MODEL`도 내려받을 이름으로 바꾼 뒤 위의 다섯 줄을 실행한다. 템플릿으로 만든 저장소에는 첫 commit이 있어서, 새로 `git init`한 폴더에서 push하면 거절된다.
 
 ```powershell
 git clone https://github.com/<사용자>/<저장소>.git
@@ -105,7 +105,7 @@ git clone https://github.com/<사용자>/<저장소>.git
 
 `gh`가 SSH 방식으로 설정되어 있으면 `gh repo create`와 `gh repo clone`이 SSH 주소를 쓴다. 기준 PC에서 SSH 키 없이 `gh repo create`로 만든 저장소는 push가 "Please make sure you have the correct access rights"로 실패했다. 위처럼 `https://` 주소로 clone하면 된다. 저장소는 교수자가 받을 수 있게 공개로 두거나 교수자 계정을 협업자로 초대한다. 어느 쪽인지는 강좌 공지를 따른다.
 
-교수자처럼 받아 보려면 다른 폴더에서 저장소를 받아 그 commit으로 설치하고 `verify`를 실행한다. `verify`는 학습하지 않으므로 `prepare` 없이 돈다.
+교수자처럼 받아 보려면 다른 폴더에서 저장소를 받아 그 commit으로 설치하고 `verify`를 실행한다. `verify`는 학습하지 않으므로 `prepare` 없이 돈다. 새로 받은 폴더에는 `runs/`가 없으므로 run 기록과의 대조는 건너뛰고, GGUF sha256과 지금 잰 점수만 나온다. 이 두 값이 작업하던 폴더의 `verify`와 같은지 본다.
 
 ```powershell
 git clone https://github.com/<사용자>/<저장소>.git check
@@ -138,5 +138,5 @@ uv run verify
 | `git push`가 "Please make sure you have the correct access rights"로 실패 | SSH 주소로 연결되어 있다. `git remote set-url origin https://github.com/<사용자>/<저장소>.git` 뒤 다시 push한다 |
 | `주의: 이 PC에만 있는 이름입니다. …` | `MODEL`이 아직 이 PC의 이름(`wku-run-NN` 등)이다. 내려받을 이름으로 바꾸고 `ollama pull`로 받은 뒤 다시 실행한다 |
 | `Ollama에 … 모델이 없습니다. ollama pull …으로 받은 뒤 다시 실행하세요.` | `MODEL`의 이름으로 받지 않았거나 철자가 다르다. `ollama list`로 이름을 본다 |
-| `경고: 어느 run의 GGUF와도 같지 않습니다. …` | 올린 파일이 고른 run의 `outputs/wku-run-NN/wku-run-NN.gguf`가 아니거나, `runs/`에 그 run의 기록이 없다 |
+| `경고: 어느 run의 GGUF와도 같지 않습니다. …` | 올린 파일이 고른 run의 `outputs/wku-run-NN/wku-run-NN.gguf`가 아니거나, `runs/`에 그 run의 기록이 없다. 학습한 폴더에서 다시 실행한다 |
 | `verify`의 차이가 `+0.00`이 아님 | GGUF가 같은데 점수가 다르면 그 run 뒤에 하네스의 `MODEL` 줄 밖을 고쳤는지 보고, 고쳤으면 되돌린다. 검증 문항을 바꿨다면 기록 칸이 `-`로 나오고 견주지 않는다 |

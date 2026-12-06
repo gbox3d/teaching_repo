@@ -42,7 +42,7 @@ uv run prepare
 `prepare`가 변환기를 받고 `wku-base`를 등록한 뒤
 학습 전 기준 기록 `runs/run-00/`을 만든다.
 
-기준 장비는 NVIDIA GPU, VRAM 8GB다. 실측은 [설치 안내](examples/README.md#기준-pc-실측)에서 확인한다.
+기준 장비는 NVIDIA GPU, VRAM 8GB다. 실측은 [특강 안내](README.md#기준-pc-실측)에서 확인한다.
 
 ---
 
@@ -177,7 +177,8 @@ uv run compare 1 2
 | 실험 기록과 데이터 | `runs/`, `data/` |
 
 모델과 모델 카드는 Hugging Face나 Ollama에 올린다.
-자기 GitHub 저장소에는 데이터·기록·하네스를 커밋한다.
+자기 GitHub 저장소에는 데이터와 하네스를 커밋한다.
+`runs/`의 기록은 커밋하지 않고 보고서에 정리한다.
 
 ---
 

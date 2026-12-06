@@ -231,6 +231,13 @@ class VerifyCommandTests(RunsTestCase):
         self.assertIn("경고: 어느 run의 GGUF와도 같지 않습니다.", text)
         self.assertIn("| valid | 100.00 | - | - |", text)
 
+    def test_folder_without_run_records_skips_the_match(self):
+        with mock.patch.object(runs, "runs", return_value=[]):
+            text = run_command(commands.verify)
+        self.assertIn("run 기록과 대조: 이 폴더에 run 기록(runs/)이 없어 건너뜁니다.", text)
+        self.assertNotIn("경고", text)
+        self.assertIn("| public | 40.00 | - | - |", text)
+
     def test_model_must_be_pulled_first(self):
         self.mocks["require_ollama"].return_value = {}
         with self.assertRaisesRegex(SystemExit, "ollama pull hf.co/someone/bot으로 받은 뒤"):

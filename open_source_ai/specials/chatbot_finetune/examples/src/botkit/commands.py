@@ -201,10 +201,13 @@ def verify() -> None:
     if tagged(name) not in registered:
         raise SystemExit(f"Ollama에 {name} 모델이 없습니다. ollama pull {name}으로 받은 뒤 다시 실행하세요.")
     digest = model_sha256(name)
-    matched = [run for run in runs.runs() if runs.load(run)["gguf"]["sha256"] == digest]
+    recorded_runs = runs.runs()
+    matched = [run for run in recorded_runs if runs.load(run)["gguf"]["sha256"] == digest]
     print(f"GGUF sha256: {digest or '읽지 못함'}")
     if matched:
         print(f"run 기록과 대조: {', '.join(matched)}의 GGUF와 같습니다.")
+    elif not recorded_runs:
+        print("run 기록과 대조: 이 폴더에 run 기록(runs/)이 없어 건너뜁니다.")
     else:
         print("경고: 어느 run의 GGUF와도 같지 않습니다. 올린 파일이 고른 run의 outputs/wku-run-NN/wku-run-NN.gguf인지 확인하세요.")
     sets = load_eval_sets()

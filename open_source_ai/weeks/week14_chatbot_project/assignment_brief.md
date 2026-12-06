@@ -21,7 +21,7 @@
 과제 틀 저장소에서 Use this template → Create a new repository로 자기 저장소를 만들고,
 [과제 틀 안내](../../specials/chatbot_finetune/examples/README.md#설치와-준비)대로 설치와 준비(`uv run prepare`)를 한다.
 쓰는 법은 [특강](../../specials/chatbot_finetune/README.md) 한 강의에서 익힌다.
-특강을 실습실 PC의 과제 틀 폴더에서 했다면 그 폴더의 `data/`와 `runs/`를 자기 저장소로 옮겨 이어 간다([제출 안내](../../specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 저장소는 하나만 만들어 그 저장소로 낸다.
+특강을 실습실 PC의 과제 틀 폴더에서 했다면 그 폴더의 `data/`와 `runs/`를 자기 저장소를 clone한 폴더로 옮겨 이어 간다([제출 안내](../../specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 저장소는 하나만 만들어 그 저장소로 낸다.
 
 과제 틀의 기본 모델(`Qwen/Qwen2.5-0.5B-Instruct`), 하네스(검색·시스템 지시·후처리), 채점 도구는 모두에게 같다.
 학생이 바꾸는 것은 학습 데이터이고, 필요하면 학습 설정(`training.toml`의 에폭·학습률·rank·학습 길이 한도)도 바꾼다.
@@ -35,7 +35,7 @@ run 하나가 기록된다. run을 견주고 문항을 다시 고치기를 되�
 | `training.toml`(학습 설정) | 선택. 문항과 다른 run에서 바꾼다 |
 | `src/student_bot/__init__.py`의 `MODEL` 한 줄 | 제출할 때 한 번 |
 
-그 밖의 파일은 고치지 않는다. `runs/`의 기록은 지우거나 고치지 않고 커밋한다.
+그 밖의 파일은 고치지 않는다. `runs/`의 기록은 지우거나 고치지 않는다. `runs/`는 저장소에 커밋하지 않고(과제 틀의 `.gitignore`가 막는다) 보고서에 정리해 낸다.
 챗봇은 `uv run chat`으로 터미널에서 대화하고, 평가 도구는 화면을 조작하지 않고 `student_bot.answer(question)`을 호출한다.
 고른 run의 모델은 교수자가 Hugging Face나 Ollama에서 내려받을 수 있게 올리고,
 과제 틀로 만든 자기 저장소는 GitHub로 낸다.
@@ -63,10 +63,10 @@ run 하나가 기록된다. run을 견주고 문항을 다시 고치기를 되�
 
 ## 제출물
 
-1. 저장소: 과제 틀로 만든 GitHub 저장소 URL과 제출 commit ID. 그 commit에 고친 학습 문항, `runs/`의 기록, 내려받을 이름으로 바꾼 `MODEL` 줄이 있어야 한다. 저장소를 공개로 둘지, 교수자를 협업자로 초대할지는 강좌 공지를 따른다.
+1. 저장소: 과제 틀로 만든 GitHub 저장소 URL과 제출 commit ID. 그 commit에 고친 학습 문항과 내려받을 이름으로 바꾼 `MODEL` 줄이 있어야 한다. 저장소를 공개로 둘지, 교수자를 협업자로 초대할지는 강좌 공지를 따른다.
 2. 모델: 낸 run의 GGUF를 내려받을 이름과 대조 값. 내려받을 이름(Hugging Face면 `hf.co/<사용자>/<저장소>`, Ollama(ollama.com)면 `<사용자>/<모델 이름>`)과 GGUF 파일의 sha256을 적는다. 두 값은 `uv run verify`의 '제출할 값'에서 옮기고, Hugging Face에 올렸으면 저장소의 revision(최근 commit)도 적는다. Ollama의 ID는 올리고 받으면 바뀌므로 대조 값으로 쓰지 않는다. Hugging Face 저장소는 공개로 두고 GGUF 파일을 하나만 둔다(비공개 저장소는 Ollama로 받을 수 없다). 올리는 순서는 [제출 안내](../../specials/chatbot_finetune/examples/submission.md)에 있다.
 3. 개발 보고서: [양식](report_template.md)에 따라 학습 문항을 만든 방법과 이유, 과제 틀의 처리 흐름, run별 실험, 실패 사례, 낸 run과 재현, 출처와 AI 도구 사용 내역을 작성한다.
-4. 공개 평가 결과: 저장소의 `runs/`(실험 표 `runs/README.md`, run마다의 모델 카드 `README.md`와 전체 결과 `result.json`). 보고서의 수치가 이 기록과 맞아야 한다.
+4. 공개 평가 결과: `runs/`의 기록(실험 표 `runs/README.md`, run마다의 모델 카드 `README.md`와 전체 결과 `result.json`)을 정리해 보고서에 싣는다. 보고서의 수치는 이 기록에서 옮긴다.
 
 한 번의 실행 화면만으로 개발 내용을 설명한 것으로 보지 않는다.
 별도 발표 영상, GitHub Release, CI 구성, PR 개수는 이번 과제의 필수 제출물이 아니다.

@@ -396,7 +396,7 @@ def run_readme(result: dict) -> str:
              f"| GGUF | {gguf_line} |",
              f"| 하네스 | `src/student_bot/__init__.py`, sha256 앞 12자리 `{result['harness_sha256']}` |",
              f"| Ollama | {result['ollama_version']} |", "",
-             f"학습·검증 문항은 run을 시작할 때의 사본이 과제 저장소의 `runs/{result['run']}/data/`에 있다. "
+             f"학습·검증 문항은 run을 시작할 때의 사본을 학습한 PC의 `runs/{result['run']}/data/`에 남겼다. "
              "검증 문항과 공개 20문항에 있는 질문은 "
              "학습 문항에 넣지 못한다(`uv run check`와 `uv run train`이 같은 질문을 오류로 막는다).", "",
              *evaluation,
