@@ -29,7 +29,7 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 
 ## 선택 특강
 
-기존 11~15주차 예제 전체와 전화번호부 접근은 [특강 목록](specials/README.md)으로 옮겼다. 연락처·ContentProvider, BLE 검색·GATT·실보드 제어, 기존 기말 연습은 정규 실습의 선수 조건이나 평가 항목이 아니다. 특강용 [bleuno 코드와 보드 자료](bleuno/README.md)도 보존한다.
+[SmartIO 특강](specials/smartio_ble_workshop/README.md)은 연락처 읽기와 BLE 입출력을 90분에 다룬다. [완성 예제](specials/smartio_ble_workshop/examples/README.md) 하나로 장치 연결부터 제어와 재연결까지 실습한다.
 
 ## 수업 운영
 

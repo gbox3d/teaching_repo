@@ -8,7 +8,7 @@
 
 | 위치 | 내용 | 따를 지침 |
 |---|---|---|
-| `android_programming/` | 모바일프로그래밍 15주, 옛 11~15주 보존 특강(`specials/legacy_week11~15_*`), 특강용 BLE 자료(`bleuno/`) | [android_programming/AGENTS.md](android_programming/AGENTS.md) |
+| `android_programming/` | 모바일프로그래밍 15주, SmartIO 특강과 옛 11~15주 보존 자료(`specials/smartio_ble_workshop/`), 특강용 BLE 자료(`bleuno/`) | [android_programming/AGENTS.md](android_programming/AGENTS.md) |
 | `web_programming/` | 웹프로그래밍 15주, 특강 7개, 공용 자산(`shared/`), 수업 도구(`tools/`), 로컬 개편 기록(`reviews/`, Git 제외) | [web_programming/AGENTS.md](web_programming/AGENTS.md) |
 | `open_source_ai/` | 오픈소스 AI 응용 15주, 특강(`specials/`) | [open_source_ai/AGENTS.md](open_source_ai/AGENTS.md) |
 | `tools/wleno/` | LAN 시뮬레이터, Python 제어 API(`control/`), Android AAR Gradle 프로젝트(`android/`). Android 11~15주와 오픈소스 AI 10~13주가 함께 쓴다 | Android 지침과 오픈소스 AI 지침 둘 다 |
@@ -50,7 +50,7 @@ git grep -nIE --untracked '[A-Za-z]:[\\/](Users|works)|/(Users|home)/[A-Za-z]' -
 - 줄바꿈은 LF, 인코딩은 BOM 없는 UTF-8이다(`.gitattributes`의 `* text=auto eol=lf`). 작업 트리의 줄바꿈은 `git ls-files --eol -- <경로>`(추적 파일)와 `git ls-files --eol -o --exclude-standard -- <경로>`(새 파일)로 본다. 바꾸거나 만든 파일에 `w/crlf`·`w/mixed`가 없어야 한다.
 - 사본이 같은지 볼 때는 `git hash-object <파일A> <파일B>`를 쓴다. 줄바꿈을 맞춘 뒤 해시를 내므로 작업 트리의 CRLF 때문에 결과가 어긋나지 않는다.
 - 측정하지 않은 결과(실기기, 다른 OS, GPU 시간, 학생 소요 시간)를 확인한 것처럼 쓰지 않는다. 확인한 수치는 장비·버전·조건과 함께 쓴다.
-- 모든 과목의 시험은 오픈북이다. 교재, 자기 프로젝트, 인터넷 검색, AI 도구(대화형 AI, IDE의 AI 도우미)를 모두 쓸 수 있다. 금지하는 것은 다른 사람과 대화하거나 화면·파일을 주고받는 일뿐이다. 채점은 정답 여부보다 답을 만든 과정(낸 코드, 시도와 오류 기록, 자기 말로 쓴 설명)을 중요하게 본다. 지금 채점표는 결과 비중이 크다(안드로이드·웹 8주와 안드로이드 15주는 동작·결과 약 60%, 웹 15주는 구현 15점). 그래서 시험 문서에는 그 시험 채점표에 있는 부분 점수와 설명·구술 점수만 적고(웹 15주는 확인 항목 일부 충족과 구술 2점뿐), 채점 비중은 지금처럼 유지한다(2026-12-04 이교수님 결정 "지금처럼 유지"). 시험 문서에 AI 허용 여부를 공지에 맡기는 문장을 쓰지 않는다. 보존 특강(`specials/legacy_*`)의 옛 시험 규칙은 기록이라 고치지 않는다(2026-12-04 이교수님 결정: "오픈북 100%, 모든 과목 AI 가능. 정답이 아니라 답을 만드는 과정을 중요시함").
+- 모든 과목의 시험은 오픈북이다. 교재, 자기 프로젝트, 인터넷 검색, AI 도구(대화형 AI, IDE의 AI 도우미)를 모두 쓸 수 있다. 금지하는 것은 다른 사람과 대화하거나 화면·파일을 주고받는 일뿐이다. 채점은 정답 여부보다 답을 만든 과정(낸 코드, 시도와 오류 기록, 자기 말로 쓴 설명)을 중요하게 본다. 지금 채점표는 결과 비중이 크다(안드로이드·웹 8주와 안드로이드 15주는 동작·결과 약 60%, 웹 15주는 구현 15점). 그래서 시험 문서에는 그 시험 채점표에 있는 부분 점수와 설명·구술 점수만 적고(웹 15주는 확인 항목 일부 충족과 구술 2점뿐), 채점 비중은 지금처럼 유지한다(2026-12-04 이교수님 결정 "지금처럼 유지"). 시험 문서에 AI 허용 여부를 공지에 맡기는 문장을 쓰지 않는다. SmartIO 특강 보존 자료(`android_programming/specials/smartio_ble_workshop/archive/`)의 옛 시험 규칙은 기록이라 고치지 않는다(2026-12-04 이교수님 결정: "오픈북 100%, 모든 과목 AI 가능. 정답이 아니라 답을 만드는 과정을 중요시함").
 
 ## 사이트 빌드와 검증
 

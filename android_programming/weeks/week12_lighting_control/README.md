@@ -2,7 +2,7 @@
 
 `RoomControl`의 연결 화면에서 [제어 시작]을 누르면 제어 화면이 열린다. 이번 주에는 책상 조명과 침대 조명을 선택하고 밝기를 바꾼다. 방의 상황에 맞게 조명을 조절하는 것이 이번 실습의 결과다.
 
-11주차부터 새로 만든 독립 앱을 사용한다. 10주차 이전 프로젝트는 필요하지 않다. 이전 자료는 [BLE 특강](../../specials/legacy_week12_ble_gatt/README.md)에 보존되어 있다.
+11주차부터 새로 만든 독립 앱을 사용한다. 10주차 이전 프로젝트는 필요하지 않다. 이전 자료는 [BLE 특강](../../specials/smartio_ble_workshop/archive/legacy_week12_ble_gatt/README.md)에 보존되어 있다.
 
 ## 학습 목표
 

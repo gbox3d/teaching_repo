@@ -2,7 +2,7 @@
 
 11~13주에 만든 `RoomControl`을 과제로 완성하는 방법을 배운다. 1일차에는 필수 기능, 시연 장면, 캡처, 실행 보고서, 시연 영상을 정하고 자기 앱을 점검한다. 2일차에는 계획안을 발표하고 15주 기말 문제 은행을 확인한다. 새 통신 기능은 배우지 않는다. 과제에는 내 방 장면 하나를 버튼 한 번으로 맞추는 나만의 장면 버튼을 더한다.
 
-이전 자료는 [BLE 특강](../../specials/legacy_week13_ble_output/README.md)에 보존되어 있다.
+이전 자료는 [BLE 특강](../../specials/smartio_ble_workshop/archive/legacy_week13_ble_output/README.md)에 보존되어 있다.
 
 ## 학습 목표
 

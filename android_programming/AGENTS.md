@@ -25,13 +25,13 @@
 
 ## 과목 구성
 
-15주, 주 2회 90분(설명·시연 30분과 실습 60분)이다. 1~3주는 `StudentCard`, 4~10주는 SmartIO(`com.example.smartio`), 11~15주는 새 앱 RoomControl(`com.example.roomcontrol`)을 만든다. 11~15주 앱은 학생이 `app/libs/`에 넣은 `wleno-android-0.1.0.aar`로 PC의 WlEno에 TCP로 연결한다. 학생은 연결 화면과 제어 화면을 작성하고, 소켓·스레드·검색은 AAR이 맡는다. 2026-11-18 이전의 11~15주(연락처·BLE)는 `specials/legacy_week11~15`에 특강 1~5로 보존했다.
+15주, 주 2회 90분(설명·시연 30분과 실습 60분)이다. 1~3주는 `StudentCard`, 4~10주는 SmartIO(`com.example.smartio`), 11~15주는 새 앱 RoomControl(`com.example.roomcontrol`)을 만든다. 11~15주 앱은 학생이 `app/libs/`에 넣은 `wleno-android-0.1.0.aar`로 PC의 WlEno에 TCP로 연결한다. 학생은 연결 화면과 제어 화면을 작성하고, 소켓·스레드·검색은 AAR이 맡는다. 기존 11~15주(연락처·BLE)는 [SmartIO 특강](specials/smartio_ble_workshop/README.md)으로 묶었다. 특강은 `examples/`의 완성 프로젝트 하나를 사용한다. `archive/`의 원본 교재는 당시 소스를 Git 이력에 연결한다.
 
 ## 폴더와 이름 규칙
 
 주차 폴더의 파일 역할은 [주차 폴더 구성 표](weeks/README.md#주차-폴더-구성)가 정본이다. 여기에는 작업할 때 놓치기 쉬운 점만 적는다.
 
-- 주차 폴더는 `weeks/weekNN_주제`(두 자리 번호), 보존 특강은 `specials/legacy_weekNN_옛주제`다. 폴더 이름이 사이트의 chapter id다. 이름을 바꾸면 `site/catalog.json`의 `id`를 고치고 옛 이름을 `formerIds`에 남긴다. 옛 주소가 새 덱으로 넘어간다.
+- 공개 주차는 `weeks/weekNN_주제`(두 자리 번호), 공개 특강은 `specials/특강_이름`에 둔다. 폴더 이름이 사이트의 chapter id다. 이름을 바꾸면 `site/catalog.json`의 `id`를 고치고 옛 이름을 `formerIds`에 남긴다. SmartIO의 `archive/legacy_weekNN_옛주제`는 원본 자료이고, 옛 덱 주소는 통합 특강으로 연결한다.
 - `slides.md`(한국어)와 `slides_en.md`(영어)는 장 구분 `---`의 수와 순서, 코드 블록 수가 같다. 코드 블록 안의 화면 그림·주석·문자열은 언어에 맞게 번역되어 있으므로 코드를 고치면 두 파일을 따로 고친다.
 - 슬라이드 구간 제목 형식이 둘로 갈려 있다. 1~10주는 `## N일차 · A–B분 — 제목`, 11~15주는 `# N일차 · A~B분: 제목`(12·14주는 `· 제목`)이다. 고치는 덱의 기존 형식을 따른다. 통일 여부는 강의자가 비공개 대본과 대조한 뒤 정한다.
 - `examples/dayN/`은 그날 수업이 끝났을 때의 완성본 전체 파일이다. 예외는 1주 문법 `.kt` 7개, 8주 `aNN_*/README.md`, 예제가 없는 14주(과제 지침과 계획안 발표), 15주 문제 은행 `bNN_*/README.md`와 TODO를 비운 `starter`다.
@@ -49,7 +49,7 @@
 | 14주 과제의 필수 기능·배점·제출물 | 14주 `project_brief.md`·`rubric.md`·README·walkthrough·lab·두 덱, 15주 README·두 덱·lab·walkthrough의 과제 제출 안내, 1·7주 슬라이드의 과제 소개. 웹 14주(`web_programming/weeks/week14_guestbook_project`)와 같은 짜임을 유지하므로 그쪽 지침도 확인한다 |
 | WlEno 동작·명령·포트·실행 명령 | `tools/wleno/README.md` 1·8·11절, `tools/wleno/tests/`, `tools/wleno/examples/`의 `.http` 파일, `tools/wleno/android/README.md`·`INSTALL.md`, 11~15주 문서, `iot_sim/lab.md`, `ta_setup_guide.md`, `bleuno/README.md` 10절, `tools/wleno/control/`의 제어 API, 오픈소스 AI 10~13주 |
 | AAR 소스(`tools/wleno/android/src`) | `gradle.properties`의 `wlenoVersion`을 올리고 AAR을 다시 만들어 GitHub Release에 올린다. 파일 이름이 나오는 문서(`git grep -l --untracked "wleno-android-0.1.0"`)도 고친다. 릴리스 없이 소스만 고치면 학생 앱은 바뀌지 않는다 |
-| 특강 공통 클래스(`bleuno/src`) | `specials/legacy_week12~15`의 사본 7곳, 그 특강 walkthrough 부록의 전문, `bleuno/README.md`의 파일 표 |
+| 특강 공통 클래스(`bleuno/src`) | `specials/smartio_ble_workshop/examples/app/src/main/java/com/example/smartio/bleuno/`의 사본, `bleuno/README.md`의 파일 표 |
 | 학생 실습 범위·채점 기준 | 비공개 짝 저장소의 해답·대본. 직접 고치지 못하면 보고에 적는다 |
 
 11~15주 예제 사본의 관계(2026-12-01 확인)는 다음과 같다.
@@ -63,7 +63,7 @@
 - 정규 11~15주에 BLE, SmartIO, 연락처, Fake 모드를 다시 넣지 않는다. 그 자료는 특강이다(커밋 `738c81f`).
 - 학생에게 통신 소스나 ZIP을 복사하게 하지 않는다. AAR 한 개를 압축을 풀지 않고 `app/libs/`에 넣는다(커밋 `df20c68`).
 - UDP 검색을 필수 단계로 만들지 않는다. 수업은 IP 직접 연결로 한다. 정규 11~15주 예제에는 `INTERNET` 외의 권한(Bluetooth·Wi-Fi·위치)을 넣지 않는다. `targetSdk`는 36이며 37부터는 로컬 네트워크 권한 처리가 필요하다.
-- `specials/legacy_*`를 새 수업에 맞춰 고치지 않는다. 본문의 주차 번호와 평가 일정은 원래 수업의 기록이다. 깨진 링크와 경로만 고친다.
+- `specials/smartio_ble_workshop/archive/`를 새 수업에 맞춰 고치지 않는다. 본문의 주차 번호와 평가 일정은 원래 수업의 기록이다. 깨진 링크와 경로만 고친다.
 - WlEno 동작을 보드나 Fake와 같다고 쓰지 않는다. WlEno의 동작은 `tools/wleno/README.md` 1·8절이 정본이고, 보드와 Fake의 규칙은 `bleuno/README.md`에 따로 있다.
 - 없어진 실행 경로를 되살리지 않는다: `uv run main`, `pygame-ce`, `sim.py`, `tools/bleuno-sim`, `iot_sim/sim.py`.
 - 10주차 권한 거절 흐름(처음 거절은 Toast, 다시 물을 수 없을 때만 설정 대화상자)을 되돌리지 않는다(2026-11-11 결정).
@@ -95,7 +95,7 @@ for f in android_programming/{weeks,specials}/*/slides.md; do
   [ "$k" = "$e" ] || echo "장 수 다름: $f $k/$e"
 done
 
-# Android 장 수 추정. check-site.mjs의 EXPECTED.android(20개 덱, 377장)와 비교하고 확정 값은 빌드 출력으로 본다
+# 공개 Android 덱의 장 수 추정. check-site.mjs의 EXPECTED.android와 비교하고 확정 값은 빌드 출력으로 본다
 for f in android_programming/{weeks,specials}/*/slides.md; do grep -cE '^---\s*$' "$f"; done \
   | awk '{s+=$1-1} END {print NR" decks", s" slides"}'
 
@@ -104,11 +104,10 @@ for n in MainActivity.kt activity_main.xml strings.xml AndroidManifest.xml; do
   echo "$n"; git hash-object android_programming/weeks/week1[1-5]*/examples/*/$n | sort | uniq -c
 done
 
-# 특강 bleuno 사본 7곳. 출력이 없으면 통과
+# SmartIO 특강의 bleuno 사본. 출력이 없으면 통과
 for f in android_programming/bleuno/src/*.kt; do
-  for c in android_programming/specials/legacy_week1*/examples/*/bleuno/$(basename "$f"); do
-    [ "$(git hash-object "$f")" = "$(git hash-object "$c")" ] || echo "다름: $c"
-  done
+  c="android_programming/specials/smartio_ble_workshop/examples/app/src/main/java/com/example/smartio/bleuno/$(basename "$f")"
+  [ "$(git hash-object "$f")" = "$(git hash-object "$c")" ] || echo "다름: $c"
 done
 
 # 바꾼 문자열이 남은 곳 찾기(커밋 전 새 파일 포함)

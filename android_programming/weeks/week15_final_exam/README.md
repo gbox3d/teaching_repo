@@ -58,7 +58,7 @@
 
 [슬라이드](slides.md) · [영문 슬라이드](slides_en.md) · [따라하기](walkthrough.md) · [실습지](lab.md) · [문제 은행](examples/README.md) · [시험 운영 안내](exam_structure.md) · [기말 채점표](rubric.md)
 
-과제 최종 제출 기준은 [14주차 과제 안내](../week14_room_control_project/project_brief.md)와 [과제 채점표](../week14_room_control_project/rubric.md)를 따른다. 이전 시험 자료는 [특강](../../specials/legacy_week15_final_exam/README.md)에 보존한다.
+과제 최종 제출 기준은 [14주차 과제 안내](../week14_room_control_project/project_brief.md)와 [과제 채점표](../week14_room_control_project/rubric.md)를 따른다. 이전 시험 자료는 [특강](../../specials/smartio_ble_workshop/archive/legacy_week15_final_exam/README.md)에 보존한다.
 
 ## 완료 기준
 

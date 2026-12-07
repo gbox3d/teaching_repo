@@ -19,7 +19,7 @@
       "description": "Kotlin과 Android 화면 구성을 배우고, 새 RoomControl 앱으로 LAN 시뮬레이터의 조명과 실내 상태를 제어하는 15주 과정입니다.",
       "status": "published",
       "accent": "#3ddc84",
-      "summary": "15개 주차 · 특강 5개",
+      "summary": "15개 주차 · 특강 1개",
       "sourceUrl": "https://github.com/gbox3d/teaching_repo/tree/main/android_programming",
       "chapters": [
         {
@@ -217,69 +217,28 @@
           }
         },
         {
-          "id": "legacy_week11_content_provider",
+          "id": "smartio_ble_workshop",
+          "formerIds": [
+            "legacy_week11_content_provider",
+            "legacy_week12_ble_gatt",
+            "legacy_week13_ble_output",
+            "legacy_week14_ble_input_project",
+            "legacy_week15_final_exam"
+          ],
           "label": "특강 1",
-          "title": "기존 목록과 저장: ListView·SharedPreferences·ContentProvider 비교 + 실기기 준비",
-          "description": "기존 11주차 자료를 보존한 선택 특강입니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
+          "title": "SmartIO 특강: 연락처 읽기와 BLE 입출력",
+          "description": "기존 11~15주차 자료를 90분으로 묶었습니다. 연락처를 읽고, Fake 모드에서 장치 연결, LED 제어, 온습도 수신, 재연결을 실습합니다.",
           "type": "special",
           "en": {
             "label": "Special 1",
-            "title": "Archived: Lists and Storage: ListView, SharedPreferences, ContentProvider Compared + Getting a Physical Device Ready",
-            "description": "Preserved Week 11 materials for an optional workshop, outside the regular assessment."
-          }
-        },
-        {
-          "id": "legacy_week12_ble_gatt",
-          "label": "특강 2",
-          "title": "기존 BLE 기초: Bleuno 클라이언트로 검색·연결",
-          "description": "기존 12주차 자료를 보존한 선택 특강입니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
-          "type": "special",
-          "en": {
-            "label": "Special 2",
-            "title": "Archived: BLE Basics: Scan and Connect with the Bleuno Client",
-            "description": "Preserved Week 12 materials for an optional workshop, outside the regular assessment."
-          }
-        },
-        {
-          "id": "legacy_week13_ble_output",
-          "label": "특강 3",
-          "title": "기존 BLE 출력 제어와 과제 계획안 발표",
-          "description": "기존 13주차 자료를 보존한 선택 특강입니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
-          "type": "special",
-          "en": {
-            "label": "Special 3",
-            "title": "Archived: BLE Output Control and the Project Plan Presentation",
-            "description": "Preserved Week 13 materials for an optional workshop, outside the regular assessment."
-          }
-        },
-        {
-          "id": "legacy_week14_ble_input_project",
-          "label": "특강 4",
-          "title": "기존 안전한 명령 전송과 입력 수신·재연결",
-          "description": "기존 14주차 자료를 보존한 선택 특강입니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
-          "type": "special",
-          "en": {
-            "label": "Special 4",
-            "title": "Archived: Safe Command Sending, Input Reception, and Reconnecting",
-            "description": "Preserved Week 14 materials for an optional workshop, outside the regular assessment."
-          }
-        },
-        {
-          "id": "legacy_week15_final_exam",
-          "label": "특강 5",
-          "title": "기존 기말고사(개인 실기)와 과제 최종 제출",
-          "description": "기존 15주차 자료를 보존한 선택 특강입니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
-          "type": "special",
-          "en": {
-            "label": "Special 5",
-            "title": "Archived: Final Exam (Individual Hands-On) and Project Submission",
-            "description": "Preserved Week 15 materials for an optional workshop, outside the regular assessment."
+            "title": "SmartIO Workshop: Reading Contacts and BLE I/O",
+            "description": "A 90-minute workshop based on the former Week 11–15 lessons. Read contacts, then use Fake mode to connect, control an LED, receive sensor readings, and reconnect."
           }
         }
       ],
       "en": {
         "title": "Mobile Programming (Android)",
-        "description": "Learn Kotlin and Android UI, then build a new RoomControl app for a LAN simulator. Includes optional archived BLE and contacts workshops."
+        "description": "Learn Kotlin and Android UI, then build a RoomControl app for a LAN simulator. An optional SmartIO workshop covers contacts and BLE I/O."
       }
     },
     {

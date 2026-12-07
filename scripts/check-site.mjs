@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { isDeepStrictEqual } from "node:util";
 
-const EXPECTED_DECKS = 61;
-const EXPECTED_SLIDES = 1216;
+const EXPECTED_DECKS = 57;
+const EXPECTED_SLIDES = 1123;
 const EXPECTED = {
-  android: { slug: "android", decks: 20, slides: 377, status: "published" },
+  android: { slug: "android", decks: 16, slides: 284, status: "published" },
   web: { slug: "webprg", decks: 22, slides: 393, status: "published" },
   "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 446, status: "published" },
 };
