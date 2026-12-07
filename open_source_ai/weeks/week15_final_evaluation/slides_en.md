@@ -9,7 +9,7 @@ footer: "Final exam (essay question bank)"
 # Week 15
 ## Final exam — essay question bank
 
-Review weeks 1–14 with a 13-question essay bank, then take a 30-minute individual exam on two of those questions.
+Review weeks 1–14 with a 13-question essay bank, then take a 30-minute individual exam on two of Q01–Q09. Q10–Q13 may appear as bonus questions.
 
 Blocks 1–2: review (not graded)
 Block 3: 30-minute exam
@@ -21,7 +21,7 @@ Block 3: 30-minute exam
 | Block | Content | What to keep |
 |---|---|---|
 | Block 1 · Review 1 | Draft answers for Q01–Q07 (weeks 1–7) | Your answer drafts |
-| Block 2 · Review 2 | Draft answers for Q08–Q13 (weeks 9–14) | Your answer drafts |
+| Block 2 · Review 2 | Draft answers for Q08–Q09 (weeks 9–10), bonus Q10–Q13 | Your answer drafts |
 | Block 3 · Final exam | 30-minute exam | Answers submitted to the LMS assignment |
 
 The chatbot assignment is graded separately, after its submission deadline.
@@ -39,9 +39,9 @@ The chatbot assignment is graded separately, after its submission deadline.
 
 | Item | Detail |
 |---|---|
-| Scope | Weeks 1–14 (week 8 was the midterm, no question) |
+| Scope | Weeks 1–10 (Q01–Q09), bonus weeks 11–14 (Q10–Q13). Week 8 was the midterm, no question |
 | Question bank | 13 public essay questions |
-| Exam | Two questions from the bank, word for word. Which ones is not announced |
+| Exam | Two of Q01–Q09, word for word. The numbers are written on the board on exam day |
 | Time and points | 30 minutes, 15 points per question, 30 in total |
 | Answers | The input box of the week 15 LMS assignment |
 
@@ -108,20 +108,20 @@ Claim → class example as evidence → one-line summary.
 <!-- _class: lead -->
 
 # Block 2 · Review 2
-## Q08–Q13 and the exam-day steps
+## Q08–Q09, bonus Q10–Q13, and the exam-day steps
 
 ---
 
-## Q08–Q13 scope
+## Q08–Q09 and bonus Q10–Q13
 
-| Question | Week | Topic |
-|---|---|---|
-| Q08 | 9 | Streamlit reruns and session_state |
-| Q09 | 10 | The model's call proposal and the program's validation |
-| Q10 | 11 | A fair comparison of two models |
-| Q11 | 12 | Tool-calling training data and LoRA |
-| Q12 | 13 | Classifying control failures and where to fix them |
-| Q13 | 14 | Scoring in the chatbot public evaluation |
+| Question | Week | Topic | Status |
+|---|---|---|---|
+| Q08 | 9 | Streamlit reruns and session_state | Exam scope |
+| Q09 | 10 | The model's call proposal and the program's validation | Exam scope |
+| Q10 | 11 | A fair comparison of two models | Bonus |
+| Q11 | 12 | Tool-calling training data and LoRA | Bonus |
+| Q12 | 13 | Classifying control failures and where to fix them | Bonus |
+| Q13 | 14 | Scoring in the chatbot public evaluation | Bonus |
 
 ---
 
@@ -138,9 +138,9 @@ When you write a difference, show both sides with class examples.
 
 ## Exam-day steps
 
-1. Open the week 15 LMS assignment (it opens at the start time)
-2. Read the two question numbers and open those questions in the bank
-3. Write ①②③ with numbers in a text editor or VS Code
+1. Read the question numbers on the board and open those questions in the bank
+2. Open the week 15 LMS assignment
+3. Write the question number (e.g. Q03) and ①②③ in a text editor or VS Code
 4. Paste into the input box and submit
 5. Check your submission in the submission list
 
@@ -148,7 +148,7 @@ When you write a difference, show both sides with class examples.
 
 ## Block 2 lab
 
-- Pick three of Q08–Q13 and write ①②③ answers in a text editor
+- Write ①②③ answers for Q08 and Q09 in a text editor; bonus Q10–Q13 only if you want
 - Grade one of your Block 1 answers yourself with the 5·3·0 rubric
 - Add a class example to every item that has no evidence
 
@@ -165,8 +165,8 @@ When you write a difference, show both sides with class examples.
 
 ## Minute 0 · Start
 
+- Read the question numbers on the board
 - Open the LMS assignment
-- Read the two question numbers
 - Open a text editor
 
 If the assignment is missing, refresh and then raise your hand.
@@ -175,7 +175,7 @@ If the assignment is missing, refresh and then raise your hand.
 
 ## Minutes 0–27 · Writing
 
-- Number each answer ①②③
+- Start each answer with the question number, then number it ①②③
 - Give one class example as evidence per item
 - If you do not know an item, write what you know and move on. Empty items get 0
 
@@ -185,7 +185,7 @@ If the assignment is missing, refresh and then raise your hand.
 
 - Paste your answers from the editor into the input box
 - Submit and check the submission list
-- After 30 minutes you can no longer submit
+- Submit within 30 minutes
 
 ---
 
@@ -234,6 +234,6 @@ Recorded technical problems are compensated.
 
 ## Summary
 
-- The exam is two of the 13 public questions, 30 minutes, 30 points
+- The exam is two of Q01–Q09, 30 minutes, 30 points. Q10–Q13 may appear as bonus questions
 - Number each answer ①②③ and ground it in class examples
 - Write in a text editor first, then paste into the LMS assignment

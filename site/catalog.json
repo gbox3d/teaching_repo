@@ -788,12 +788,12 @@
           "id": "week15_final_evaluation",
           "label": "15주차",
           "title": "기말고사 서술형 문제은행",
-          "description": "1~14주를 서술형 13문항 문제은행으로 복습하고, 그중 두 문항으로 30분 개인 시험을 봅니다.",
+          "description": "1~14주를 서술형 13문항 문제은행으로 복습하고, Q01~Q09 가운데 두 문항으로 30분 개인 시험을 봅니다. Q10~Q13은 보너스로 나올 수 있습니다.",
           "type": "week",
           "en": {
             "label": "Week 15",
             "title": "Final Exam Essay Question Bank",
-            "description": "Review weeks 1–14 with a 13-question essay bank, then take a 30-minute individual exam on two of those questions."
+            "description": "Review weeks 1–14 with a 13-question essay bank, then take a 30-minute individual exam on two of Q01–Q09. Q10–Q13 may appear as bonus questions."
           },
           "formerIds": [
             "week15_final_presentation"
