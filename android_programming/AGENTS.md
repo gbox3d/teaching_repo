@@ -34,9 +34,10 @@
 - 공개 주차는 `weeks/weekNN_주제`(두 자리 번호), 공개 특강은 `specials/특강_이름`에 둔다. 폴더 이름이 사이트의 chapter id다. 이름을 바꾸면 `site/catalog.json`의 `id`를 고치고 옛 이름을 `formerIds`에 남긴다. SmartIO의 `archive/legacy_weekNN_옛주제`는 원본 자료이고, 옛 덱 주소는 통합 특강으로 연결한다.
 - `slides.md`(한국어)와 `slides_en.md`(영어)는 장 구분 `---`의 수와 순서, 코드 블록 수가 같다. 코드 블록 안의 화면 그림·주석·문자열은 언어에 맞게 번역되어 있으므로 코드를 고치면 두 파일을 따로 고친다.
 - 슬라이드 구간 제목 형식이 둘로 갈려 있다. 1~10주는 `## N일차 · A–B분 — 제목`, 11~15주는 `# N일차 · A~B분: 제목`(12·14주는 `· 제목`)이다. 고치는 덱의 기존 형식을 따른다. 통일 여부는 강의자가 비공개 대본과 대조한 뒤 정한다.
-- `examples/dayN/`은 그날 수업이 끝났을 때의 완성본 전체 파일이다. 예외는 1주 문법 `.kt` 7개, 8주 `aNN_*/README.md`, 예제가 없는 14주(과제 지침과 계획안 발표), 15주 문제 은행 `bNN_*/README.md`와 TODO를 비운 `starter`다.
+- `examples/dayN/`은 그날 수업이 끝났을 때의 완성본 전체 파일이다. 예외는 1주 문법 `.kt` 7개, 8주 `aNN_*/README.md`, 예제가 없는 14주(과제 지침과 계획안 발표)와 15주(서술형 기말고사)다.
 - 1~10주 `walkthrough.md`의 전체 코드 블록은 예제 파일과 글자 단위로 같게 유지한다. 11~15주 walkthrough와 슬라이드는 일부 줄만 인용한다. 인용한 줄은 예제에 그대로 있어야 하며, 슬라이드는 화면 폭 때문에 줄을 나눈 곳이 있다.
 - `lab.md`에는 예상·관찰 표와 힌트만 둔다. 정답, 실측 기록, 강의 대본은 공개 폴더에 두지 않는다.
+- 15주 기말고사는 서술형이고 문제은행은 두 타입이다(2026-12-07·08 사용자 결정, 실기 문제 은행 `bNN_*`와 `starter`는 지웠다). `question_bank_W.md`는 1~7주와 LinearLayout 특강 범위를 쉽게 묻고 영문판 `question_bank_W_en.md`가 짝이다. `question_bank_J.md`는 1~13주 범위의 정석 문항이다. 공개본에는 문제와 ①②③만 둔다. 모범 답안과 채점 요소는 학생에게 비공개이며 비공개 짝 저장소에만 둔다.
 - 문서(`README.md`·`walkthrough.md`·`lab.md`)는 해라체로 쓴다. 슬라이드는 그 덱의 기존 말투를 따른다. 지금 1~10주 슬라이드는 합쇼체, 11~15주 슬라이드는 해라체이며 통일 여부는 강의자가 정한다. 앱 화면 문구(`strings.xml`, Toast, 상태 글자)는 명사형이나 합쇼체로 쓴다. 예: `응답 대기 중`, `IPv4 주소와 포트를 입력하세요.`
 
 ## 함께 고칠 곳
@@ -45,18 +46,19 @@
 |---|---|
 | 슬라이드 | 같은 주차의 다른 언어 슬라이드. 장 수가 바뀌면 `scripts/check-site.mjs`의 `EXPECTED.android`와 두 스크립트(`render-site.mjs`, `check-site.mjs`)의 `EXPECTED_DECKS`·`EXPECTED_SLIDES`. 구간 제목과 분 범위는 비공개 강의 대본과 같아야 한다 |
 | 주차 제목·산출물·순서 | `site/catalog.json`의 한·영 `title`·`description`, `weeks/README.md` 주차 목록, 과목 README 학습 흐름 표, `iot_sim/lab.md` 주차별 추가 기능 표, 1주 슬라이드의 15주 흐름·평가 표, 그 주를 번호나 내용으로 가리키는 다른 주차 문장(앞 주 슬라이드의 다음 수업 장, 4·7·8·9·12주의 과제·명령 안내). 번호는 아래 '바꾼 문자열이 남은 곳 찾기' 명령에 `-i`를 붙여 `N주`·`week N`을, 내용은 옛 제목을 찾는다 |
-| 11~15주 예제 파일 | 아래 사본 관계의 다른 주차, 그 줄을 인용한 walkthrough·slides·lab·`examples/README.md`, 다음 주차 README의 시작점. 13주 `day2`의 id·화면 문구·함수 이름이나 15주 `starter`의 TODO 번호를 바꾸면 15주 문제 은행(`examples/README.md`의 TODO 표, `bNN_*/README.md`의 할 일·힌트·이 문제의 값), `rubric.md`, `exam_structure.md`, 15주 slides·walkthrough·lab도 고친다 |
+| 11~15주 예제 파일 | 아래 사본 관계의 다른 주차, 그 줄을 인용한 walkthrough·slides·lab·`examples/README.md`, 다음 주차 README의 시작점 |
 | 14주 과제의 필수 기능·배점·제출물 | 14주 `project_brief.md`·`rubric.md`·README·walkthrough·lab·두 덱, 15주 README·두 덱·lab·walkthrough의 과제 제출 안내, 1·7주 슬라이드의 과제 소개. 웹 14주(`web_programming/weeks/week14_guestbook_project`)와 같은 짜임을 유지하므로 그쪽 지침도 확인한다 |
 | WlEno 동작·명령·포트·실행 명령 | `tools/wleno/README.md` 1·8·11절, `tools/wleno/tests/`, `tools/wleno/examples/`의 `.http` 파일, `tools/wleno/android/README.md`·`INSTALL.md`, 11~15주 문서, `iot_sim/lab.md`, `ta_setup_guide.md`, `bleuno/README.md` 10절, `tools/wleno/control/`의 제어 API, 오픈소스 AI 10~13주 |
 | AAR 소스(`tools/wleno/android/src`) | `gradle.properties`의 `wlenoVersion`을 올리고 AAR을 다시 만들어 GitHub Release에 올린다. 파일 이름이 나오는 문서(`git grep -l --untracked "wleno-android-0.1.0"`)도 고친다. 릴리스 없이 소스만 고치면 학생 앱은 바뀌지 않는다 |
 | 특강 공통 클래스(`bleuno/src`) | `specials/smartio_ble_workshop/examples/app/src/main/java/com/example/smartio/bleuno/`의 사본, `bleuno/README.md`의 파일 표 |
 | 학생 실습 범위·채점 기준 | 비공개 짝 저장소의 해답·대본. 직접 고치지 못하면 보고에 적는다 |
+| 1~13주 예제의 이름·명령·화면 문구, LinearLayout 특강 블록 | 15주 서술형 문제은행(`question_bank_W.md`·`question_bank_W_en.md`·`question_bank_J.md`)의 문항 문장. 비공개 채점 요소도 맞춰야 하므로 보고에 적는다 |
 
 11~15주 예제 사본의 관계(2026-12-01 확인)는 다음과 같다.
 
-- `MainActivity.kt`는 11주 `day2`부터 15주 `starter`까지 6곳이 같고 11주 `day1`만 다르다.
-- `activity_main.xml`, `strings.xml`, `res/values/themes.xml`은 7곳이 모두 같다. `AndroidManifest.xml`은 11주 `day1`만 다르다.
-- `ControlActivity.kt`는 사본이 없다. 15주 `starter`는 13주 `day2`에서 문제 은행 다섯 곳을 TODO로 비운 판이다. `activity_control.xml`은 13주 `day2`와 15주 `starter`가 같다.
+- `MainActivity.kt`는 11주 `day2`부터 13주 `day2`까지 5곳이 같고 11주 `day1`만 다르다.
+- `activity_main.xml`, `strings.xml`, `res/values/themes.xml`은 6곳이 모두 같다. `AndroidManifest.xml`은 11주 `day1`만 다르다.
+- `ControlActivity.kt`와 `activity_control.xml`은 사본이 없다.
 
 ## 하지 말 것
 
@@ -99,7 +101,7 @@ done
 for f in android_programming/{weeks,specials}/*/slides.md; do grep -cE '^---\s*$' "$f"; done \
   | awk '{s+=$1-1} END {print NR" decks", s" slides"}'
 
-# 11~15주 예제 사본. 같은 해시 묶음이 위 사본 관계와 맞아야 한다(MainActivity.kt·AndroidManifest.xml 6곳+1곳, activity_main.xml·strings.xml 7곳)
+# 11~15주 예제 사본. 같은 해시 묶음이 위 사본 관계와 맞아야 한다(MainActivity.kt·AndroidManifest.xml 5곳+1곳, activity_main.xml·strings.xml 6곳)
 for n in MainActivity.kt activity_main.xml strings.xml AndroidManifest.xml; do
   echo "$n"; git hash-object android_programming/weeks/week1[1-5]*/examples/*/$n | sort | uniq -c
 done

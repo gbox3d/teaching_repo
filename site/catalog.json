@@ -19,7 +19,7 @@
       "description": "Kotlin과 Android 화면 구성을 배우고, 새 RoomControl 앱으로 LAN 시뮬레이터의 조명과 실내 상태를 제어하는 15주 과정입니다.",
       "status": "published",
       "accent": "#3ddc84",
-      "summary": "15개 주차 · 특강 1개",
+      "summary": "15개 주차 · 특강 2개",
       "sourceUrl": "https://github.com/gbox3d/teaching_repo/tree/main/android_programming",
       "chapters": [
         {
@@ -192,12 +192,12 @@
           "id": "week14_room_control_project",
           "label": "14주차",
           "title": "내 방 제어 과제 지침과 계획안 발표",
-          "description": "11~13주에 만든 앱에 나만의 장면 버튼을 더해 과제로 완성하는 방법을 배우고 계획안을 발표합니다. 15주 기말 문제 은행을 공개합니다.",
+          "description": "11~13주에 만든 앱에 나만의 장면 버튼을 더해 과제로 완성하는 방법을 배우고 계획안을 발표합니다. 15주 서술형 기말고사를 안내합니다.",
           "type": "week",
           "en": {
             "label": "Week 14",
             "title": "Room Control Project Guidelines and Plan Presentation",
-            "description": "Learn how to finish the Week 11–13 app as a project with a scene button of your own, and present a plan. The Week 15 problem bank is released."
+            "description": "Learn how to finish the Week 11–13 app as a project with a scene button of your own, and present a plan. The Week 15 essay exam is introduced."
           },
           "formerIds": [
             "week14_ble_input_project",
@@ -207,13 +207,13 @@
         {
           "id": "week15_final_exam",
           "label": "15주차",
-          "title": "내 방 제어 기말 실기",
-          "description": "11~13주 실습으로 만든 문제 은행으로 연습하고, 값만 바꾼 문제로 개인 실기를 본 뒤 과제를 제출합니다.",
+          "title": "서술형 기말고사와 과제 제출",
+          "description": "공개한 서술형 문제은행(W·J)으로 복습하고, 문제은행에서 낸 문항으로 기말고사를 본 뒤 과제를 제출합니다.",
           "type": "week",
           "en": {
             "label": "Week 15",
-            "title": "Room Control Final Exam",
-            "description": "Practice with a problem bank from the Week 11–13 labs, take an individual exam with changed values, and submit the project."
+            "title": "Essay Final Exam and Project Submission",
+            "description": "Review with the published essay question banks (W and J), take a final exam drawn from them, and submit the project."
           }
         },
         {
@@ -234,11 +234,23 @@
             "title": "SmartIO Workshop: Reading Contacts and BLE I/O",
             "description": "A 90-minute workshop based on the former Week 11–15 lessons. Read contacts, then use Fake mode to connect, control an LED, receive sensor readings, and reconnect."
           }
+        },
+        {
+          "id": "ui_linear_layout",
+          "label": "특강 2",
+          "title": "UI 특강: LinearLayout 블록 10개와 응용 예제 3개",
+          "description": "Android Studio와 에뮬레이터만으로 하는 3시간 선택 특강입니다. 스크롤 화면 하나에 LinearLayout 속성 블록 10개를 소스와 함께 쌓고, 부마다 로그인 화면·계산기 숫자판·프로필 카드 목록을 만듭니다. 현재 정규 과정의 필수 평가에는 포함하지 않습니다.",
+          "type": "special",
+          "en": {
+            "label": "Special 2",
+            "title": "UI Workshop: LinearLayout in 10 Blocks and 3 Examples",
+            "description": "A 3-hour optional workshop that needs only Android Studio and the emulator. Stack 10 LinearLayout attribute blocks with their source on one scrolling screen, then build a login screen, a calculator keypad, and a profile card list, one per part. Outside the regular assessment."
+          }
         }
       ],
       "en": {
         "title": "Mobile Programming (Android)",
-        "description": "Learn Kotlin and Android UI, then build a RoomControl app for a LAN simulator. An optional SmartIO workshop covers contacts and BLE I/O."
+        "description": "Learn Kotlin and Android UI, then build a RoomControl app for a LAN simulator. Optional workshops cover SmartIO contacts and BLE I/O, and LinearLayout."
       }
     },
     {

@@ -12,7 +12,7 @@ Week 14
 
 Day 1: project guidelines and required-feature check
 
-Day 2: plan presentations and the Week 15 problem bank release
+Day 2: plan presentations and the Week 15 essay exam
 
 Finish the Week 11–13 app as a project and add one scene button of your own.
 
@@ -165,15 +165,15 @@ Submit on Week 15 Day 2. The source alone must rebuild the app.
 
 ---
 
-# Day 2 · 20–25 min · Week 15 problem bank released
+# Day 2 · 20–25 min · Week 15 essay exam
 
-Five problems come from the Week 11–13 labs.
+The final exam is an essay exam. Questions come from the published question bank.
 
-Connection state and buttons, lamp on/off, brightness and all off, room climate, call history.
+Each question asks for ① ② concept explanations and ③ an example. Each item is worth 5 points.
 
-The exam uses the same problems with changed values.
+Open book. AI tools are allowed.
 
-See the Week 15 [problem bank](../week15_final_exam/examples/README.md).
+See the Week 15 [essay exam guide](../week15_final_exam/README.md).
 
 ---
 
@@ -189,7 +189,7 @@ Submit the plan as the class announcement says.
 
 # Next class · Final exam and project submission
 
-Week 15 Day 1: problem-bank practice
+Week 15 Day 1: question bank review
 
 Week 15 Day 2: final exam and final project submission (with the demo video)
 

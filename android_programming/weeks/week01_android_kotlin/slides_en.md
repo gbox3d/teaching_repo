@@ -43,7 +43,7 @@ The ID and name above are examples for practice.
 | 10 | Battery display, permission requests |
 | 11–13 | New app `RoomControl` — connect to a PC simulator over LAN: lights, brightness, temperature/humidity, calls |
 | 14 | Project guidelines and plan presentation |
-| 15 | Final exam (hands-on) and project submission |
+| 15 | Final exam (essay) and project submission |
 
 Every week ends with a **screenshot of a screen you built**.
 
@@ -73,7 +73,7 @@ Sent: on 0 -> request complete
 | Weekly labs | The **screenshot** you submit at the end of each lab (weeks 1–7, 9–13) |
 | Midterm | Week 8, hands-on at the computer |
 | Project | Week 14 plan presentation + week 15 finished submission (app connected to the PC simulator) |
-| Final exam | Week 15 hands-on (bank problems with changed values) |
+| Final exam | Week 15 essay (questions from the published bank, open book) |
 
 Grading weights follow the syllabus.
 Each week's screenshot counts directly, so **submit each week's work in that week.**

@@ -3,159 +3,152 @@ marp: true
 theme: default
 paginate: true
 header: Android Programming · 15
-footer: RoomControl · LAN/TCP
+footer: Essay final exam
 ---
 
-# RoomControl final exam
+# Essay final exam
 
-Week 15 · RoomControl
+Week 15 · Question banks W and J
 
-Day 1: problem bank practice
+Day 1: question bank review
 
-Day 2: final hands-on exam and final project submission
+Day 2: final exam and final project submission
 
 No new features this week.
 
 ---
 
-# Day 1 · 0–5 min: Problem bank and exam
+# Day 1 · 0–5 min: two question banks
 
-Five problems cover the Week 11–13 control screen.
+| Type | Range | Questions |
+|---|---|---|
+| W | Weeks 1–7 and the LinearLayout UI workshop | W01–W13 |
+| J | Weeks 1–13 | J01–J15 |
 
-It is the same bank released on Week 14 Day 2.
+The class notice says which type you take.
 
-Exam: 2–4 bank problems with changed values, 20 points
-
-Exam answers are not published. A problem is done when every check passes.
+[Bank W (Korean)](question_bank_W.md) · [Bank W (English)](question_bank_W_en.md) · [Bank J (Korean)](question_bank_J.md)
 
 ---
 
-# Day 1 · 5–10 min: Reading one problem
+# Day 1 · 5–10 min: how the exam works
 
-| Part | How to read it |
+| Item | Rule |
 |---|---|
-| Tasks | Which TODO to fill and which command to send |
-| Checks | Results to match in the app and WlEno |
-| Hints | Help when stuck, and answers to the explanation questions |
-| Values of this problem | Text, ids, and numbers that change in the exam |
-| Explanation questions | 1–2 sentences in the exam |
+| Questions | Taken from your question bank |
+| Numbers | Announced when the exam starts |
+| Points | 5 per item, 15 per question |
+| Count, time, submission | As announced |
 
-Example: [b02_lamp_buttons](examples/b02_lamp_buttons/README.md)
-
----
-
-# Day 1 · 10–15 min: Starter code and TODOs
-
-Copy `examples/starter` into a practice copy of RoomControl. Keep the original project for the project submission.
-
-| TODO | Problem |
-|---|---|
-| 1 | b01 Connection state and control buttons |
-| 2a–2c | b02 Turn the selected lamp on and off |
-| 3a·3b | b03 Apply brightness and turn all lamps off |
-| 4a·4b | b04 Room temperature and humidity |
-| 5 | b05 Call history |
-
-Every TODO is in `ControlActivity.kt`.
+There is no hands-on part. You submit written answers.
 
 ---
 
-# Day 1 · 15–20 min: Start with TODO 1
+# Day 1 · 10–15 min: reading a question
+
+Every question has the same shape.
+
+1. What to explain: "Explain Fragment and build an example to explain it"
+2. ① ②: the concept. What it is and why
+3. ③: an example. Code and what each line does
+
+① ② ③ are scored separately. Number them in your answer.
+
+---
+
+# Day 1 · 15–20 min: answer shape (not in the bank)
+
+"Explain Toast" ② the three arguments of `makeText` and `show()`
 
 ```kotlin
-client.connectionState.collect { state ->
-    // TODO 1: show the state and enable the five control buttons only when ready.
-}
+Toast.makeText(this, "Hi, $name", Toast.LENGTH_SHORT)  // screen, text, duration
+    .show()                                           // needed to appear
 ```
 
-The control buttons start disabled in the XML.
+Claim → reason → point to the line in the example
 
-Fill TODO 1 before you can press the other buttons.
-
-Do not edit the connection screen or the communication code.
+Remove `.show()` and nothing appears. Running it checks your explanation.
 
 ---
 
-# Day 1 · 20–25 min: How to check
+# Day 1 · 20–25 min: scoring
 
-Save → run → connect → checks → screenshot
+| Points | Standard |
+|---:|---|
+| 5 | Correct, and explains why. In ③ the example shows the explanation |
+| 3 | Partly right, or terms only. In ③ code with no explanation |
+| 0 | Wrong, a different item, or empty |
 
-Capture the app and the WlEno window together.
-
-Example: `보냄: on 1` with LED 1 turned on
-
-Cover the hints and answer each explanation question in one sentence.
+Small syntax slips are not penalized. Model answers and scoring points stay private.
 
 ---
 
-# Day 1 · 25–30 min: Rubric
+# Day 1 · 25–30 min: exam rules
 
-| What we check | Share |
+Open book. Use the course materials, your own projects, web search, and AI tools.
+
+Not allowed: talking with others, sharing screens or files
+
+You may use AI, but write the answer in your own words.
+
+Questions are answered only about wording and submission problems.
+
+---
+
+# Question bank review · 60 min
+
+0–5 min check your type, open the bank and a text editor
+
+5–25 min ① ② of one question
+
+25–40 min write and run the ③ example
+
+40–45 min score yourself with 5·3·0
+
+45–60 min a second question
+
+---
+
+# Day 2 · 0–10 min: questions and submission check
+
+Ask about the questions and weeks you got stuck on.
+
+Open the announced submission box.
+
+If it does not open, raise your hand. The proctor records the problem.
+
+---
+
+# Day 2 · 10–20 min: exam-day steps
+
+1. Check the announced numbers and open them in your bank
+2. Write the number (e.g. W05) and ① ② ③ in a text editor
+3. If you miss an item, write what you know and move on
+4. Five minutes before the end, paste and submit
+5. Check your answer in the submission list
+
+---
+
+# Day 2 · 20–30 min: if you get stuck
+
+| Problem | What to do |
 |---|---|
-| Behavior (checks) | about 60% |
-| Code | about 20% |
-| Explanation | about 20% |
+| No submission box | Refresh, then raise your hand |
+| Logged out | Log in again and paste from your text editor |
+| You cannot answer an item | Write what you know and move on. Blank is 0 |
 
-One cause is deducted only once.
-
-If a line does not build, comment it out with `//` and capture the running state.
-
----
-
-# 60-minute problem bank practice
-
-0–10 min: starter code, WlEno, connection
-
-10–18 min b01 · 18–28 min b02 · 28–36 min b03
-
-36–48 min b04 · 48–60 min b05
-
-Finish the remaining problems before Day 2.
-
----
-
-# Day 2 · 0–10 min: Questions and environment check
-
-Ask about problems that blocked you in practice.
-
-Start WlEno. An emulator on the same PC uses `10.0.2.2:8266`.
-
-Connect with your own RoomControl.
-
-If it does not connect, raise your hand. The proctor records the problem.
-
----
-
-# Day 2 · 10–20 min: Exam rules
-
-You receive the exam starter code. Only the selected TODOs are empty.
-
-Read the problems and mark the values that differ from the bank.
-
-If a value is in the XML, edit the XML first.
-
-Open book: materials, search and AI tools are allowed. Time follows the announcement. No implementation hints are given.
-
----
-
-# Day 2 · 20–30 min: Answers and submission
-
-Three items per problem:
-
-1. Your `ControlActivity.kt` (and the XML if you changed it)
-2. A screenshot showing the app and the WlEno window together
-3. A 1–2 sentence answer to the explanation question
-
-Save and run once more right before submitting.
+The proctor records outages and extends your time.
 
 ---
 
 # Final project submission
 
-The exam and the project are graded separately.
+Classes that did the Week 14 project submit it this week.
 
-Project: source, three feature screenshots, run report, demo video (2–3 minutes)
+The final exam and the project are scored separately.
 
-Requirements: [Week 14 project brief](../week14_room_control_project/project_brief.md)
+Project: source, 3 feature captures, run report, demo video (2–3 min)
 
-The final demo is scored from the video. The deadline and submission location follow the announcement.
+Rules: [Week 14 project brief](../week14_room_control_project/project_brief.md)
+
+The final demo score comes from the demo video. Follow the class notice for the deadline and where to submit.

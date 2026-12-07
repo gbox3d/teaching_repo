@@ -11,8 +11,8 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 | 11 | 주소 입력 → 연결 성공 → 제어 화면 → 책상 조명 켜기·끄기 |
 | 12 | 조명 선택, 밝기 조절, 처리 결과 표시 |
 | 13 | 실내 온습도 읽기, 호출 버튼 입력 표시 |
-| 14 | 과제 지침과 계획안 발표, 15주 문제 은행 공개 |
-| 15 | 문제 은행으로 연습한 뒤 개인 실기, 과제 최종 제출 |
+| 14 | 과제 지침과 계획안 발표 |
+| 15 | 서술형 문제은행으로 복습한 뒤 기말고사, 과제 최종 제출 |
 
 통신은 LAN 위의 TCP·UDP를 사용한다. Wi-Fi는 LAN 접속 방법 중 하나이며 PC의 유선 LAN도 사용할 수 있다. 기본 실습은 같은 PC의 Android 에뮬레이터와 시뮬레이터로 진행한다. TCP 직접 연결이 필수이고 UDP 자동 검색은 보충이다. WlEno와 같은 PC의 에뮬레이터는 `10.0.2.2:8266`, 다른 PC의 에뮬레이터와 실기기는 `WlEno 실행 PC의 LAN IPv4:8266`을 사용한다. [주소와 방화벽 조건](iot_sim/lab.md#2-앱에-넣을-주소-결정)을 확인한다.
 
@@ -25,14 +25,14 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 - [수업 전 연결 점검](iot_sim/lab.md)
 - [조교 설치 안내](ta_setup_guide.md)
 
-각 주차는 README, 한국어·영어 슬라이드, 따라하기, 실습지, 예제로 구성한다. 예제의 형태(날짜별 완성본, 1주 문법 예제, 8·15주 문제 은행, 14주는 없음)는 [주차 폴더 구성](weeks/README.md#주차-폴더-구성)을 따른다. 11~15주차의 패키지는 `com.example.roomcontrol`이다.
+각 주차는 README, 한국어·영어 슬라이드, 따라하기, 실습지, 예제로 구성한다. 예제의 형태(날짜별 완성본, 1주 문법 예제, 8주 문제 은행, 14·15주는 없음)는 [주차 폴더 구성](weeks/README.md#주차-폴더-구성)을 따른다. 11~15주차의 패키지는 `com.example.roomcontrol`이다.
 
 ## 선택 특강
 
-[SmartIO 특강](specials/smartio_ble_workshop/README.md)은 연락처 읽기와 BLE 입출력을 90분에 다룬다. [완성 예제](specials/smartio_ble_workshop/examples/README.md) 하나로 장치 연결부터 제어와 재연결까지 실습한다.
+[SmartIO 특강](specials/smartio_ble_workshop/README.md)은 연락처 읽기와 BLE 입출력을 90분에 다룬다. [완성 예제](specials/smartio_ble_workshop/examples/README.md) 하나로 장치 연결부터 제어와 재연결까지 실습한다. [LinearLayout UI 특강](specials/ui_linear_layout/README.md)은 Android Studio와 에뮬레이터로 화면을 구성하는 별도의 선택 수업이다.
 
 ## 수업 운영
 
-15주, 주 2회 90분을 기준으로 한다. 일반 수업은 설명·시연 30분과 실습 60분으로 구성한다. 8주 중간고사, 14주 2일차 계획안 발표, 15주 기말 실기·과제 제출은 유지한다.
+15주, 주 2회 90분을 기준으로 한다. 일반 수업은 설명·시연 30분과 실습 60분으로 구성한다. 8주 중간고사, 14주 2일차 계획안 발표, 15주 서술형 기말고사·과제 제출은 유지한다.
 
 학교명·분반·시험 일시·마감·LMS 정보는 학교별 자료에서 관리한다. 정규 11~15주차는 `targetSdk 36`을 기준으로 하며 빌드 설정은 [공통 코드 안내](../tools/wleno/android/README.md)를 따른다. 그 밖의 학기별 환경은 [기준표](../environment_baseline_template.md)에 기록한다.

@@ -23,7 +23,7 @@
 | `walkthrough.md` | 모든 주차. 처음부터 그대로 따라 하는 단계(할 일 → 예상 결과). 전체 코드 블록은 `examples/` 파일과 글자 단위로 같다 |
 | `lab.md` | 일차별 60분 시간표, 단계별 문제와 힌트, 막혔을 때 표(실제 오류 메시지), 제출물, 먼저 끝났다면 |
 | `examples/README.md` | 예제 파일 ↔ 프로젝트 위치 표, 개념별 최소 코드와 실행 결과 |
-| `examples/dayN/` | 그날 수업이 끝났을 때의 **완성본 전체 파일**(2~7주·9~13주는 `day1`·`day2`). 1주차는 프로젝트에 넣어 하나씩 실행하는 문법 예제 `.kt` 파일 7개, 8주는 문제 은행 `aNN_*/README.md`(시작 코드 없음), 14주는 과제 지침 주라 예제가 없고, 15주는 문제 은행 `bNN_*/README.md`와 TODO를 비운 `starter`, 9주는 SmartIO 곁가지라 `day1`에 Service를 넣고 `day2`에서 그 값을 화면으로 받는다 |
+| `examples/dayN/` | 그날 수업이 끝났을 때의 **완성본 전체 파일**(2~7주·9~13주는 `day1`·`day2`). 1주차는 프로젝트에 넣어 하나씩 실행하는 문법 예제 `.kt` 파일 7개, 8주는 문제 은행 `aNN_*/README.md`(시작 코드 없음), 14주는 과제 지침 주, 15주는 서술형 기말고사 주라 예제가 없고, 9주는 SmartIO 곁가지라 `day1`에 Service를 넣고 `day2`에서 그 값을 화면으로 받는다 |
 | `exam_structure.md`·`project_brief.md`·`rubric.md` | 시험·과제 주차만. 8주 시험 구조·채점표, 14주 과제 안내·채점표(계획안 10 + 최종 제출 20), 15주 시험 구조·기말 채점표 |
 
 `examples/dayN/`의 파일은 Android Studio의 **Empty Views Activity** 템플릿 프로젝트에 다음 규칙으로 넣으면 그대로 빌드된다.
@@ -61,8 +61,8 @@ PT 원고는 Markdown으로 관리한다. 필요할 때 Marp CLI 또는 VS Code 
 | 11 | LAN 연결과 새 제어 화면 | RoomControl: 주소 입력 → TCP 연결 → 제어 화면 → 책상 조명 켜기·끄기 | [`week11_lan_connection`](week11_lan_connection/) |
 | 12 | 조명 선택과 밝기 조절 | 책상·침대 조명 선택, 밝기 막대, 응답 표시 | [`week12_lighting_control`](week12_lighting_control/) |
 | 13 | 실내 온습도와 호출 버튼 | 센서 값 한 번 읽기, 시뮬레이터 입력 표시 | [`week13_sensors_events`](week13_sensors_events/) |
-| 14 | 과제 지침과 계획안 발표 | 필수 기능 점검표, 나만의 장면 버튼 계획, 개인 계획안, 15주 문제 은행 공개 | [`week14_room_control_project`](week14_room_control_project/) |
-| 15 | 기말 실기와 과제 제출 | 11~13주 문제 은행으로 연습, 값만 바꾼 문제로 시험, 과제 최종 제출 | [`week15_final_exam`](week15_final_exam/) |
+| 14 | 과제 지침과 계획안 발표 | 필수 기능 점검표, 나만의 장면 버튼 계획, 개인 계획안 | [`week14_room_control_project`](week14_room_control_project/) |
+| 15 | 서술형 기말고사와 과제 제출 | 서술형 문제은행(W·J)으로 복습, 문제은행에서 낸 문항으로 시험, 과제 최종 제출 | [`week15_final_exam`](week15_final_exam/) |
 
 ## 자료 작성 원칙
 
