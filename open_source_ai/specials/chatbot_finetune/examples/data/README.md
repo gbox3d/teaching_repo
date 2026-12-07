@@ -1,6 +1,6 @@
 # 학습 문항과 검증 문항
 
-이 폴더의 네 파일이 학생이 고치는 데이터다. 학습 문항을 늘리고 다듬어 점수를 올리고, 검증 문항으로 그 효과를 잰다. 예시는 [참고 자료 corpus.json](../src/shared/data/corpus.json)의 문서 5개만 근거로 쓴다. `uv run train`은 run을 시작할 때 이 폴더의 학습·검증 문항을 `runs/run-NN/data/`에 복사해 두고, 바로 앞 run과 견줘 더하거나 빼거나 고친 문항을 알린다.
+이 폴더의 네 파일이 학생이 고치는 데이터다. 학습 문항을 늘리고 다듬어 점수를 올리고, 검증 문항으로 그 효과를 잰다. 예시는 [참고 자료 corpus.json](../src/shared/data/corpus.json)의 문서 5개만 근거로 쓴다. `uv run train`은 run을 시작할 때 이 폴더의 학습·검증 문항을 `runs/run-NN/data/`에 복사해 두고, 바로 앞 run과 견줘 더하거나 빼거나 고친 문항 수를 실험 표에 남긴다. 어느 문항이 바뀌었는지는 학습 전에 `uv run check`로 본다.
 
 | 파일 | 역할 | 예시 문항 수 |
 |---|---|---|
@@ -29,13 +29,37 @@
 - `unknown` 문항은 `expected`, `sources`, `fact_sources`가 모두 빈 배열이고 `abstain`이 `true`다.
 - 학습에서는 그룹의 첫 별칭이 모델이 그대로 출력하도록 배우는 답이다.
 
+## 문항을 더하는 예
+
+새 문항은 아직 쓰지 않은 id로 질문 파일과 정답 파일에 한 줄씩 넣는다. 두 파일 모두 마지막 `]` 바로 위에 넣고, 바로 위 줄 끝에 쉼표를 붙인다. 새 마지막 줄 끝에는 쉼표를 두지 않는다. 아래는 예시 문항 뒤에 `composite` 하나와 `unknown` 하나를 더한 두 파일의 끝이다.
+
+`train_questions.json`:
+
+```json
+{"id": "train-40", "category": "unknown", "question": "원광대학교 웹정보서비스 정기 점검 시간을 알려 주세요."},
+{"id": "train-41", "category": "composite", "question": "원광대학교 교목과 대학원 석사과정이 설치된 연도를 함께 알려 주세요."},
+{"id": "train-42", "category": "unknown", "question": "원광대학교 기숙사 입사 신청 마감일은 언제인가요?"}
+]
+```
+
+`train_answers.json`:
+
+```json
+{"id": "train-40", "expected": [], "sources": [], "abstain": true, "fact_sources": []},
+{"id": "train-41", "expected": [["은행나무"], ["1967", "1967년"]], "sources": ["wku-symbols", "wku-history"], "abstain": false, "fact_sources": ["wku-symbols", "wku-history"]},
+{"id": "train-42", "expected": [], "sources": [], "abstain": true, "fact_sources": []}
+]
+```
+
+넣은 뒤 `uv run check`에서 `[train] 42문항 … 오류 0건, 경고 0건`이 나오고, 새 문항이 `제외` 줄에 없으면 된다.
+
 ## 문항을 더하는 순서
 
 1. 사실 고르기. `corpus.json` 본문을 끝까지 읽고 답 한 칸에 들어갈 값을 문서별로 적는다. `uv run check`가 보여 주는 '학습 문항이 묻는 사실 수(근거 문서별)'에서 수가 적은 문서부터 채운다.
 2. 질문 쓰기. 학생이 실제로 물을 법한 문장으로 쓰고 '연도만', '각각' 같은 답 모양 지시를 섞는다. 같은 사실을 여러 문장으로 묻고, 잘못된 전제를 바로잡는 질문도 `fact`에 넣는다. `unknown`은 실시간·개인 정보처럼 참고 자료 밖의 질문과, 익숙한 주제지만 참고 자료에 없는 세부를 묻는 질문을 섞는다.
 3. 별칭 적기. 첫 별칭은 문서 본문에 그대로 나오는 짧은 값이고, 흔한 다른 표기를 뒤에 둔다. 연도는 숫자만 쓴 값을 앞에, '년'을 붙인 값을 뒤에 둔다(`["1951", "1951년"]`). 채점기가 단어 사이 공백을 무시하므로 공백만 다른 별칭은 넣지 않는다.
 4. 근거 문서 적기. 사실마다 `fact_sources`에 문서 id를 같은 순서로 적고 `sources`를 맞춘다.
-5. 검사하기. 과제 틀의 루트(`pyproject.toml`이 있는 폴더)에서 `uv run check`를 실행해 오류와 경고가 0건인지 확인한다.
+5. 검사하기. 과제 틀의 루트(`pyproject.toml`이 있는 폴더)에서 `uv run check`를 실행해 오류와 경고가 0건이고 새 문항이 `제외` 줄에 없는지 확인한다.
 
 ## 지킬 규칙
 
@@ -57,6 +81,7 @@
 | 오류 | `fact_sources` 없음, 참고 자료에 없는 문서 id, 사실의 별칭이 근거 문서 본문에 하나도 없음 |
 | 오류(학습) · 경고(검증) | 첫 별칭이 근거 문서 본문에 없음 |
 | 경고 | 평가 문항과 문장 유사도 0.85 이상, `composite`인데 사실이 하나 |
+| 제외(학습을 막지 않음) | 하네스의 검색 결과(문서 3개)에 근거 문서가 없는 학습 문항. 학습 예시에서 빠진다. 고치는 법은 [과제 틀 안내의 막히는 곳](../README.md#막히는-곳)에 있다 |
 
 같은 질문인지는 14주차 채점기의 `normalize`(NFKC, casefold, 공백 무시)로 판정한다. 문장 유사도는 그 값을 `difflib.SequenceMatcher`의 `ratio()`로 잰다. 기준은 [botkit/data.py](../src/botkit/data.py)의 `SIMILARITY_LIMIT`이다.
 

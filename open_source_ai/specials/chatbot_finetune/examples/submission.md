@@ -85,7 +85,13 @@ run 기록과 대조: run-03의 GGUF와 같습니다.
 
 ## 5. 저장소를 GitHub에 올리기
 
-`MODEL`이 내려받을 이름인 상태로 올린다. [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 만든 내 저장소를 clone해 썼다면 다음을 실행한다.
+`MODEL`이 내려받을 이름인 상태로 올린다. 저장소의 문항과 설정은 낸 모델을 만든 것이어야 한다. 낸 run이 마지막 run이 아니면 먼저 문항을 그 run을 시작할 때의 사본으로 되돌리고, `training.toml`의 네 값을 `runs/run-NN/result.json`의 `training`에 적힌 값과 같게 고친다.
+
+```powershell
+Copy-Item runs/run-03/data/*.json data/
+```
+
+[템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 만든 내 저장소를 clone해 썼다면 다음을 실행한다.
 
 ```powershell
 git add .
@@ -97,7 +103,7 @@ git rev-parse HEAD
 
 `git status --short`에 `.venv/`, `models/`, `outputs/`, `tools/`, `runs/`가 없어야 한다. 이 폴더의 `.gitignore`가 막는다. run 기록은 보고서에 정리해 낸다. 마지막 줄이 제출할 commit ID다.
 
-작업하던 폴더가 git 저장소가 아니면(실습실 PC에 ZIP으로 받은 폴더 등) 빈 저장소를 새로 만들지 않는다. 템플릿으로 만든 내 저장소를 다른 폴더에 clone하고, 작업하던 폴더의 `data/`와 `runs/`를 그 폴더에 복사한다(`runs/`는 커밋되지 않고 그 폴더에서 이어 쓴다). 그 폴더의 하네스 `MODEL`도 내려받을 이름으로 바꾼 뒤 위의 다섯 줄을 실행한다. 템플릿으로 만든 저장소에는 첫 commit이 있어서, 새로 `git init`한 폴더에서 push하면 거절된다.
+작업하던 폴더가 git 저장소가 아니면(실습실 PC에 ZIP으로 받은 폴더 등) 빈 저장소를 새로 만들지 않는다. 템플릿으로 만든 내 저장소를 다른 폴더에 clone하고, 작업하던 폴더의 `data/`와 `runs/`(`training.toml`을 바꿨다면 그것도)를 그 폴더에 복사한다(`runs/`는 커밋되지 않고 그 폴더에서 이어 쓴다). 그 폴더의 하네스 `MODEL`도 내려받을 이름으로 바꾼 뒤 위의 다섯 줄을 실행한다. 템플릿으로 만든 저장소에는 첫 commit이 있어서, 새로 `git init`한 폴더에서 push하면 거절된다.
 
 ```powershell
 git clone https://github.com/<사용자>/<저장소>.git
@@ -107,7 +113,10 @@ git clone https://github.com/<사용자>/<저장소>.git
 
 교수자처럼 받아 보려면 다른 폴더에서 저장소를 받아 그 commit으로 설치하고 `verify`를 실행한다. `verify`는 학습하지 않으므로 `prepare` 없이 돈다. 새로 받은 폴더에는 `runs/`가 없으므로 run 기록과의 대조는 건너뛰고, GGUF sha256과 지금 잰 점수만 나온다. 이 두 값이 작업하던 폴더의 `verify`와 같은지 본다.
 
+작업 저장소 안에 받으면 다음 `git add .`에 함께 올라가므로, 한 단계 위 폴더에서 받는다.
+
 ```powershell
+cd ..
 git clone https://github.com/<사용자>/<저장소>.git check
 cd check
 git checkout <commit ID>

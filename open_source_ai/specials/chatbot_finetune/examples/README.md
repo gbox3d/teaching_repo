@@ -2,7 +2,17 @@
 
 챗봇 과제를 하는 저장소다. `data/`의 학습 문항을 고치고(필요하면 `training.toml`의 학습 설정도) `uv run train "메모"`를 실행하면, LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 차례로 하고 결과를 `runs/`에 run 하나로 기록한다. 문항을 고쳐 다시 학습하기를 되풀이하며 점수를 올리고, 쌓인 run 기록을 정리해 보고서를 쓴다.
 
-챗봇 과제는 모두 이 틀로 한다(필수). [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 자기 저장소를 만들고, 그 저장소를 clone한 폴더에서 [설치와 준비](#설치와-준비)부터 한다. 과제 규칙의 정본은 14주차 [과제 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md)이고, 교수자가 챗봇과 보고서를 평가하는 방법은 [평가 방법](evaluation.md)에 있다. 첫 run 만들기 → 학습 문항 수정 → 재학습과 비교는 특강 한 강의에서 실습한다([특강 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/README.md), [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/lab.md)).
+챗봇 과제는 모두 이 틀로 한다(필수). 시작 순서는 [처음 할 일](#처음-할-일)에 있다. 과제 규칙의 정본은 14주차 [과제 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/weeks/week14_chatbot_project/assignment_brief.md)이고, 교수자가 챗봇과 보고서를 평가하는 방법은 [평가 방법](evaluation.md)에 있다. 첫 run 만들기 → 학습 문항 수정 → 재학습과 비교는 특강 한 강의에서 실습한다([특강 안내](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/README.md), [실습지](https://github.com/gbox3d/teaching_repo/blob/main/open_source_ai/specials/chatbot_finetune/lab.md)).
+
+## 처음 할 일
+
+1. [템플릿 저장소](https://github.com/gbox3d/wku-chatbot-template)에서 Use this template → Create a new repository로 내 저장소를 만든다.
+2. [설치와 준비](#설치와-준비)대로 도구를 설치하고, 내 저장소를 clone한 폴더에서 `uv sync --locked`와 `uv run prepare`를 실행한다.
+3. 문항을 고치지 않은 채 `uv run check`, `uv run train "예시 문항 그대로"`로 첫 run(`run-01`)을 만든다.
+4. `uv run compare 0 1`로 학습 전 기준(`run-00`)과 견준다.
+5. 그다음부터 [한 바퀴](#한-바퀴)를 되풀이한다.
+
+첫 run을 예시 문항 그대로 만들어 두어야 내가 바꾼 것의 효과를 그 run과 견줄 수 있다.
 
 ## 한 바퀴
 
@@ -11,7 +21,7 @@ data/의 학습 문항 고치기 → uv run check → uv run train "무엇을 �
 ```
 
 1. `data/train_questions.json`과 `data/train_answers.json`에서 문항을 더하거나 고치거나 뺀다. 문항 형식과 규칙은 [문항 작성 규칙](data/README.md)에 있다. 에폭·학습률 같은 학습 설정을 바꿔 볼 때는 `training.toml`을 고친다([학습 설정](#학습-설정)).
-2. `uv run check`로 문항을 검사한다. 오류·경고 수, 학습에서 빠지는 문항, 학습 설정, 마지막 run 이후 바뀐 문항과 설정, 다음 run의 이름이 나온다.
+2. `uv run check`로 문항을 검사한다. 오류·경고 수, 학습에서 빠지는 문항, 학습 설정, 마지막 run 이후 바뀐 문항과 설정, 다음 run의 이름이 나온다. `제외 train-NN: 검색 결과에 … 없음`은 오류가 아니지만 그 문항은 학습되지 않는다. 고치는 법은 [막히는 곳](#막히는-곳)에 있다.
 3. `uv run train "무엇을 바꿨는지"`로 run 하나를 만든다. 따옴표 안의 글은 메모로 기록된다(예: `uv run train "unknown 문항 6개 더함"`).
 4. 끝에 표시된 점수 변화를 읽고 상세 결과 파일을 연다. `uv run compare`로 두 run을 비교하면 터미널에 public 점수 요약이 나오고, 점수가 내린 문항의 질문·정답·두 응답은 `outputs/compare/`의 비교 파일에 쓰인다. 이를 보고 다음에 바꿀 문항을 정한다([실패 종류에서 다음 문항 정하기](#실패-종류에서-다음-문항-정하기)).
 
@@ -30,7 +40,22 @@ data/의 학습 문항 고치기 → uv run check → uv run train "무엇을 �
 
 ## 설치와 준비
 
-uv, Git(2.37 이상, `git --version`으로 확인), Ollama를 먼저 설치한다. 그다음 이 폴더(이 틀로 만든 내 저장소의 루트)에서 다음을 한 번 실행한다.
+uv, Git(2.37 이상), Ollama를 먼저 설치한다. PowerShell에서 다음을 실행한다. winget이 없으면 [uv](https://docs.astral.sh/uv/getting-started/installation/), [Git](https://git-scm.com/downloads), [Ollama](https://ollama.com/download)의 설치 파일을 쓴다.
+
+```powershell
+winget install --id astral-sh.uv -e
+winget install --id Git.Git -e
+winget install --id Ollama.Ollama -e
+```
+
+터미널을 새로 열고 `uv --version`, `git --version`, `ollama --version`이 각각 버전을 출력하는지 본다. 그다음 내 저장소를 받아 그 폴더로 들어간다. OneDrive 밖의 짧은 경로(예: `C:\work`)에 받는다. OneDrive 폴더에 두면 4GB가 넘는 `.venv/`와 모델 파일까지 동기화한다.
+
+```powershell
+git clone https://github.com/<사용자>/<저장소>.git
+cd <저장소>
+```
+
+이 폴더(`pyproject.toml`이 있는 내 저장소의 루트)에서 다음을 한 번 실행한다.
 
 ```powershell
 uv sync --locked
@@ -56,7 +81,7 @@ uv run prepare
 uv run python -c "import torch; print(torch.version.cuda, torch.cuda.is_available())"
 ```
 
-`12.8 True`가 나와야 한다. GPU가 있는 PC에서 `12.8 False`가 나오면 `nvidia-smi`로 GPU와 드라이버를 확인한다. GPU를 찾지 못해도 `train`은 멈추지 않고 CPU에서 float32로 훨씬 느리게 학습한다.
+`12.8 True`가 나와야 한다. GPU가 있는 PC에서 `12.8 False`가 나오면 `nvidia-smi`로 GPU와 드라이버를 확인한다. GPU를 찾지 못해도 `train`은 멈추지 않고 float32로 훨씬 느리게 학습한다. 장치는 Apple Silicon Mac이면 MPS, 그 밖에는 CPU다(Mac은 기준 PC에서 확인하지 않았다).
 
 ## 명령
 
@@ -92,13 +117,13 @@ uv run python -c "import torch; print(torch.version.cuda, torch.cuda.is_availabl
 
 기준 PC(RTX 5060 8GB)에서 예시 문항 40개로 `train` 전체가 약 1분 30초 걸렸다. GPU 없이 CPU로 학습하면 학습 단계만 약 4분 40초 걸렸다. 자기 PC의 시간과 GPU 메모리는 `train`이 찍는 `학습 n초 (모델 읽기 포함)`, `병합 n초`, `GPU 최대 할당 메모리: n MiB` 같은 줄에서 읽는다.
 
-두 run을 자세히 비교하려면 다음 명령을 실행한다.
+첫 run은 학습 전 기준(`run-00`)과 견준다. 그 뒤에는 `uv run compare`(마지막 두 run)나 `uv run compare 1 2`처럼 번호를 준다.
 
 ```powershell
-uv run compare 1 2
+uv run compare 0 1
 ```
 
-`compare`는 public(14주차 공개 20문항)만 견준다. 공개 문항은 기준 확인용이고, AI 질의응답 평가는 같은 형식의 비공개 문항으로 한다([평가 방법](evaluation.md)). valid 점수는 `train`의 마지막 출력과 실험 표에서 본다. 터미널에는 바뀐 학습 문항, public의 전체·범주별 점수와 오름·내림 문항 수가 나온다. 두 run의 학습 설정이 다르면 `학습 설정: epochs 3 → 5`처럼 그 차이도 나온다. 문항별 내용은 마지막 줄에 표시한 `outputs/compare/run-01-run-02.md`에 마크다운으로 쓴다. 점수가 내린 문항에는 질문·정답과 두 run의 응답이 붙고, 오른 문항은 한 줄씩 적힌다. 같은 두 run을 다시 비교하면 이 파일을 덮어쓴다. 질문이나 정답이 바뀐 평가 문항은 문항별 비교에서 빼고 그 수를 알린다.
+`compare`는 public(14주차 공개 20문항)만 견준다. 공개 문항은 기준 확인용이고, AI 질의응답 평가는 같은 형식의 비공개 문항으로 한다([평가 방법](evaluation.md)). valid 점수는 `train`의 마지막 출력과 실험 표에서 본다. 터미널에는 바뀐 학습 문항, public의 전체·범주별 점수와 오름·내림 문항 수가 나온다. 두 run의 학습 설정이 다르면 `학습 설정: epochs 3 → 5`처럼 그 차이도 나온다. 문항별 내용은 마지막 줄에 표시한 `outputs/compare/run-00-run-01.md`에 마크다운으로 쓴다. 점수가 내린 문항에는 질문·정답과 두 run의 응답이 붙고, 오른 문항은 한 줄씩 적힌다. 같은 두 run을 다시 비교하면 이 파일을 덮어쓴다. 질문이나 정답이 바뀐 평가 문항은 문항별 비교에서 빼고 그 수를 알린다.
 
 ## run 기록
 
@@ -133,7 +158,9 @@ runs/
 | 5. 실패와 해결 과정 | run마다의 `README.md`(실패 종류 표, 실패한 문항의 질문·정답·응답), `outputs/compare/`의 비교 파일 |
 | 6. 낸 run과 재현, 한계 | 낸 run의 모델 카드, `uv run verify`의 출력 |
 
-기록 파일은 직접 고치지 않고 기록 폴더도 지우지 않는다. run 번호는 `runs/`에 있는 가장 큰 번호의 다음이라, 마지막 run 폴더를 지우면 다음 run이 그 번호를 다시 쓴다. 저장소에 없으므로 다른 PC로 옮겨 이어 갈 때는 `runs/`를 직접 복사해 간다.
+기록 파일은 직접 고치지 않고 기록 폴더도 지우지 않는다. run 번호는 `runs/`에 있는 가장 큰 번호의 다음이라, 마지막 run 폴더를 지우면 다음 run이 그 번호를 다시 쓴다.
+
+`runs/`는 보고서의 유일한 근거인데 이 PC에만 있다. run을 만들 때마다 USB나 클라우드 드라이브에 복사해 둔다. 다른 PC(실습실 PC 등)에서 이어 갈 때는 그 PC에서 내 저장소를 clone하고 `runs/`와 `data/`(바꿨다면 `training.toml`도)를 같은 자리에 복사한 뒤 `uv sync --locked`, `uv run prepare`를 실행한다. `runs/run-00/`이 있으면 기준 기록은 다시 재지 않는다. 옮기기 전 PC에서 학습한 run의 모델을 쓰거나 낼 생각이면 `outputs/wku-run-NN/`도 복사하고, 그 폴더에서 `ollama create wku-run-NN -f Modelfile`로 다시 등록한다.
 
 `compare`의 비교 파일은 `outputs/compare/`에, 학습한 모델의 파일은 `outputs/wku-run-NN/`에 있다. `train.jsonl`(학습 예시), `adapter/`(LoRA 어댑터), `wku-run-NN.gguf`, `Modelfile`이다. `.venv/`, `models/`, `tools/llama.cpp/`, `outputs/`도 실행하면 생기는 것이라 커밋하지 않는다.
 
@@ -200,7 +227,7 @@ Remove-Item -Recurse -Force outputs/wku-run-03
 1. 낼 run을 고른다. GGUF 파일은 `outputs/wku-run-NN/wku-run-NN.gguf`이고, 대조 값(GGUF sha256)과 모델 카드는 `runs/run-NN/`에 있다.
 2. GGUF와 모델 카드를 Hugging Face나 Ollama에 올린다.
 3. 하네스의 `MODEL`을 내려받을 이름으로 바꾸고 `ollama pull`로 받은 뒤 `uv run verify`로 같은 파일, 같은 점수인지 확인한다.
-4. 이 상태로 commit·push하고 commit ID를 적는다. 올라가는 것은 고친 학습 문항과 `MODEL` 줄이고, `runs/`는 올라가지 않는다.
+4. 낸 run이 마지막 run이 아니면 `data/`와 `training.toml`을 그 run 때로 되돌린다([제출 안내](submission.md#5-저장소를-github에-올리기)). 그다음 commit·push하고 commit ID를 적는다. 올라가는 것은 낸 run의 학습 문항(바꿨다면 `training.toml`)과 `MODEL` 줄이고, `runs/`는 올라가지 않는다.
 5. run 기록을 정리해 보고서를 쓴다([run 기록](#run-기록)).
 
 ## 막히는 곳
@@ -215,9 +242,10 @@ Remove-Item -Recurse -Force outputs/wku-run-03
 | `기본 모델이나 GGUF 변환기가 없습니다. 먼저 uv run prepare를 실행하세요.` | 준비가 끝나지 않았다. `uv run prepare`는 끊긴 곳부터 이어서 한다 |
 | `기본 모델을 다 받지 못했습니다. 인터넷 연결을 확인하고 uv run prepare를 다시 실행하세요.` | `[1/4]` 기본 모델 받기가 끊겼다. 인터넷 연결을 확인하고 다시 실행한다 |
 | `… 폴더가 있지만 받다 만 상태입니다. …` 또는 `변환기를 ccd360f로 맞추지 못했습니다. …` | 변환기 받기가 끊겼다. 안내 문장대로 `Remove-Item -Recurse -Force tools/llama.cpp`로 폴더를 지우고 `uv run prepare`를 다시 실행한다. 지우고 다시 해도 같으면 Git이 2.37보다 오래된 것이므로 Git을 새로 설치한다 |
-| `오류를 고친 뒤 다시 실행하세요. …` | 학습 문항 검사 오류다. 위에 나온 `[문항 id]` 줄을 고치고 `uv run check`로 확인한다 |
+| `오류를 고친 뒤 다시 실행하세요. …` | 문항 검사 오류다. 위에 나온 `[문항 id]` 줄이나 `형식 오류:` 줄을 고치고 `uv run check`로 확인한다. 형식 오류는 한 번에 하나씩 나온다 |
+| `제외 train-NN: 검색 결과에 wku-… 없음` | 오류는 아니지만 그 문항은 학습되지 않는다. 하네스가 질문과 낱말이 많이 겹치는 문서 3개만 모델에 보내는데, 근거 문서가 그 3개에 들지 못했다. 근거 문서의 제목이나 본문 낱말을 질문에 넣고 `uv run check`로 제외가 사라졌는지 본다. 예시 문항 train-25는 처음부터 제외되며, 질문에 '상징물인'을 넣으면 `wku-symbols`가 검색된다 |
 | `valid 문항의 오류를 고친 뒤 다시 실행하세요. …` | 검증 문항을 고치다 생긴 오류다. `uv run check`의 `[valid]` 줄 아래를 본다 |
-| `… 파일을 JSON으로 읽지 못했습니다. 쉼표·따옴표와 저장 인코딩(BOM 없는 UTF-8)을 확인하세요. …` | 문항 파일의 쉼표·따옴표가 틀렸다. 마지막 문항 줄 끝에는 쉼표가 없어야 한다. BOM을 붙여 저장했을 때도 같은 문구가 나온다 |
+| `… 파일을 JSON으로 읽지 못했습니다. 쉼표·따옴표와 저장 인코딩(BOM 없는 UTF-8)을 확인하세요. …` | 문항 파일의 쉼표·따옴표가 틀렸다. 문구 끝의 `line n`은 틀린 곳의 다음 줄을 가리키는 때가 많으니 그 줄과 바로 위 줄 끝을 본다. 마지막 문항 줄 끝에는 쉼표가 없어야 한다. BOM을 붙여 저장했을 때도 같은 문구가 나온다 |
 | `학습 설정 파일 training.toml이 없습니다. …` | `training.toml`을 지웠거나 옮겼다. 과제 틀에서 다시 복사한다 |
 | `training.toml을 읽지 못했습니다. …` | 한 줄에 `이름 = 값` 하나씩 적지 않았다. 문구 끝의 `at line n`이 틀린 줄이다 |
 | `training.toml에는 epochs, learning_rate, rank, max_length 네 값을 적어야 합니다. …` | 값 이름을 잘못 적었거나(`epoch` 등) 지웠다. 뒤에 빠진 값과 모르는 값이 나온다 |
