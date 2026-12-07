@@ -787,13 +787,13 @@
         {
           "id": "week15_final_evaluation",
           "label": "15주차",
-          "title": "기말고사 문제은행",
-          "description": "1~14주 실습을 문제은행으로 연습하고, 같은 문제를 값만 바꿔 개인 시험으로 봅니다.",
+          "title": "기말고사 서술형 문제은행",
+          "description": "1~14주를 서술형 13문항 문제은행으로 복습하고, 그중 두 문항으로 30분 개인 시험을 봅니다.",
           "type": "week",
           "en": {
             "label": "Week 15",
-            "title": "Final Exam Problem Bank",
-            "description": "Practice the weeks 1–14 lab problems in the bank, then take an individual exam with the same problems and changed values."
+            "title": "Final Exam Essay Question Bank",
+            "description": "Review weeks 1–14 with a 13-question essay bank, then take a 30-minute individual exam on two of those questions."
           },
           "formerIds": [
             "week15_final_presentation"

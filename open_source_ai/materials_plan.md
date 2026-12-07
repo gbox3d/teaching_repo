@@ -132,7 +132,7 @@ open_source_ai/
 | 8주 | 라이선스 분석·RAG 미니프로젝트 | [`weeks/week08_midterm/assignment_brief.md`](weeks/week08_midterm/assignment_brief.md), 실기평가 구조·루브릭 |
 | 12주 | 초소형 제어 모델의 LoRA 학습·복원·전후 비교 | [`weeks/week12_control_lora/assignment_brief.md`](weeks/week12_control_lora/assignment_brief.md)와 루브릭 |
 | 14주 | 챗봇 과제(과제 발표·기말과제): 대학 소개 챗봇과 개발 보고서 | [14주차 공개 안내·평가](weeks/week14_chatbot_project/README.md), [과제 틀](https://github.com/gbox3d/wku-chatbot-template)과 [특강](specials/chatbot_finetune/README.md), [과제 발표 평가 기준](weeks/week15_final_evaluation/presentation_rubric.md)·[기말과제 평가 기준](weeks/week15_final_evaluation/assignment_rubric.md) |
-| 15주 | 기말고사(1~14주 문제은행): 연습 1, 연습 2·제출 리허설, 시험 | [15주차 기말고사 문제은행](weeks/week15_final_evaluation/README.md) |
+| 15주 | 기말고사(1~14주 서술형 문제은행): 복습 1, 복습 2, 시험 30분 | [15주차 기말고사 문제은행](weeks/week15_final_evaluation/README.md) |
 
 각 루브릭은 100점 상대 배점이다. 실제 성적 비율과 마감은 학교 운영 문서가 정한다.
 
@@ -194,7 +194,7 @@ open_source_ai/
 | 12 | 명령과 정답 호출로 학습 데이터 구성 | 짧은 파인튜닝·저장 | 복원 후 학습 전후 비교 | 보지 않은 표현에서 호출과 인자가 맞는지 확인 |
 | 13 | 제어 성공률을 계산하는 평가 | 오호출·인자 오류를 찾아 개선 | Streamlit에서 제어·결과 확인 | 개선 전후 수치와 시뮬레이터 상태를 함께 설명 |
 | 14 | 대학 소개 챗봇 과제·보고서 규칙 | 공개 평가 실행과 실패 분석 | RAG·프롬프트 등 한 요소 개선 | 같은 평가로 변경 효과 확인 |
-| 15 | 기말고사 연습 1: 문제은행 구조와 문항 읽기 | 연습 2: 제출 리허설 | 기말고사(1~14주 문제은행 개인 시험) | 같은 문제를 값만 바꿔 풀고 저장소로 제출 |
+| 15 | 복습 1: 시험 방식, Q01~Q07 답안 쓰기 | 복습 2: Q08~Q13 답안 쓰기 | 기말고사(서술형 두 문항, 30분) | 은행 문항 그대로 내고 LMS 과제에 답안 입력 |
 
 교시마다 설명·시연 20분, 실습 30분, 휴식 10분을 유지한다.
 모델 설치와 다운로드는 수업 전에 끝내고, 필수 실습에서는 한 모델만 학습한다.
