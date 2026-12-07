@@ -42,7 +42,7 @@ The chatbot assignment is graded separately, after its submission deadline.
 | Scope | Weeks 1–10 (Q01–Q09), bonus weeks 11–14 (Q10–Q13). Week 8 was the midterm, no question |
 | Question bank | 13 public essay questions |
 | Exam | Two of Q01–Q09, word for word. The numbers are written on the board on exam day |
-| Time and points | 30 minutes, 15 points per question, 30 in total |
+| Time and points | 30 minutes, 15 points per question, 30 in total. Optional bonus: 10 points per question, 30 at most combined |
 | Answers | The input box of the week 15 LMS assignment |
 
 [Essay question bank](question_bank.md)
@@ -204,6 +204,7 @@ Recorded technical problems are compensated.
 ## After the exam · Grading
 
 - 5, 3, or 0 points per item, 15 per question, 30 in total
+- Optional bonus: 10 points per question, 30 at most combined with the exam questions
 - Only answers in the input box are graded
 - Model answers and grading points are not published
 
