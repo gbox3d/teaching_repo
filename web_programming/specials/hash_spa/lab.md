@@ -16,7 +16,7 @@
 
 ## 04 REST 통합
 
-[04](examples/04_rest_guestbook/README.md)의 요청을 about→help→GET 순서로 실행한다. 브라우저는 `config.example.js`의 `BOOK_ID`를 배정받은 번호로 바꾸고, 처음 열 때 묻는 창에 배부받은 공개 키를 넣어 준비한다. REST Client는 `.env`를 따로 읽으므로 `.env`도 준비한다. 학생은 03의 section과 서버 방명록을 합치는 위치 및 홈 `home-count`와 방명록 `count`의 구별을 확인한다. REST 함수와 `config.example.js`는 04 폴더의 제공본을 사용한다.
+[04](examples/04_rest_guestbook/README.md)의 요청을 about→help→GET 순서로 실행한다. 브라우저는 `config.example.js`의 `BOOK_ID`를 조회할 태그로 바꾸고, 처음 열 때 묻는 창에 배부받은 공개 키를 넣어 준비한다. REST Client는 `.env`를 따로 읽으므로 `.env`도 준비한다. 학생은 03의 section과 서버 방명록을 합치는 위치 및 홈 `home-count`와 방명록 `count`의 구별을 확인한다. REST 함수와 `config.example.js`는 04 폴더의 제공본을 사용한다.
 
 세 글을 추가하고 가운데 글 하나를 선택하여 PATCH한 뒤 같은 ID의 메시지를 확인한다. 그 글을 DELETE하고 같은 ID의 GET 결과가 빈 배열인지 확인한다. 없는 글 번호, 통신 실패, 복구 후 재조회를 시험한다. 저장 결과가 불명확할 때 POST부터 다시 보내지 않는다.
 

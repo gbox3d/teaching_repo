@@ -12,9 +12,11 @@ node web_programming/tools/static-server/server.mjs web_programming/weeks/week13
 
 ## 2. REST Client와 브라우저 설정
 
-1. [설정 견본](examples/day1/ex01_create/config.example.json)을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 주소, `API_PUBLIC_KEY`에는 배부받은 공개 키, `BOOK_ID`에는 내 방명록 태그를 넣는다.
+1. [설정 견본](examples/day1/ex01_create/config.example.json)을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 주소, `API_PUBLIC_KEY`에는 배부받은 공개 키, `BOOK_ID`에는 직접 정한 태그(예: `달빛반`)를 넣는다. 한글과 영문을 쓸 수 있고 길이는 1~40자다. 새 태그는 첫 글부터 바로 쓴다.
 2. VS Code에 REST Client(`humao.rest-client`)를 설치한다. `requests.http` 옆의 `.env.example`을 `.env`로 복사하고 같은 세 값을 넣는다. 두 설정 파일을 나머지 예제 폴더에도 복사한다.
 3. [첫 요청 파일](examples/day1/ex01_create/requests.http)에서 `GET /rest/v1/about`, `GET /rest/v1/help` 위의 **Send Request**를 차례로 누른다. 각각 `200 OK`와 서버 소개, 사용 가능한 요청 목록을 확인하면 준비가 끝난다.
+
+REST Client에서 태그가 `봄&여름`이면 요청 주소의 `{{bookId}}` 자리에 `봄%26여름`을 적는다. POST의 JSON 본문에는 원래 태그를 쓴다. 브라우저 예제는 주소를 자동으로 인코딩한다. 태그에 큰따옴표나 역슬래시가 있으면 POST 본문의 `book_id`에 JSON 표기(`\"`, `\\`)로 직접 적는다.
 
 실제 `config.json`과 `.env`는 Git에서 제외한다. [학생용 API 안내](../../tools/guestbook-api/student-guide.md#1-접속-주소와-설정)
 
@@ -22,9 +24,9 @@ node web_programming/tools/static-server/server.mjs web_programming/weeks/week13
 
 [생성 화면](examples/day1/ex01_create/index.html)에 별칭과 ‘토요일 모임’을 입력하고 **저장**을 한 번 누른다. 응답은 `201 Created`이며 서버가 발급한 글 번호가 화면에 나온다. 이 번호를 적어 둔다. REST Client로 실습한다면 [생성 요청](examples/day1/ex01_create/requests.http)의 POST를 한 번 실행하고 응답 배열 첫 행의 `id`를 기록한다.
 
-## 4. Read · 내 글 조회
+## 4. Read · 같은 태그의 글 조회
 
-[조회 화면](examples/day1/ex02_read/index.html)에서 **목록 보기**를 누른다. 기록한 번호와 ‘토요일 모임’이 같은 줄에 있는지 본다. [조회 요청](examples/day1/ex02_read/requests.http)의 `book_id=eq.` 뒤에는 내 방명록 태그가 들어간다. 서버가 돌려준 `200 OK` 응답에서도 같은 글을 찾는다.
+[조회 화면](examples/day1/ex02_read/index.html)에서 **목록 보기**를 누른다. 기록한 번호와 ‘토요일 모임’이 같은 줄에 있는지 본다. [조회 요청](examples/day1/ex02_read/requests.http)의 `book_id=eq.` 뒤에는 내 방명록 태그가 들어간다. 같은 태그로 ‘준비물 안내’도 저장하고 목록을 다시 조회한다. 두 글이 서로 다른 번호로 보인다. 다른 사람이 같은 태그로 글을 쓰면 그 글도 이 목록에 보인다.
 
 ## 5. Update · 메시지 수정
 

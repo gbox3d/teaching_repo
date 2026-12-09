@@ -19,7 +19,7 @@
         <fieldset id="entry-fields">
           <legend>방명록 입력값</legend>
           <label for="book">방명록 태그</label>
-          <input class="w3-input w3-border" id="book" required pattern="[a-z0-9_-]{1,40}" maxlength="40">
+          <input class="w3-input w3-border" id="book" required pattern="(?=.*\S).{1,40}" title="공백만으로 된 태그는 사용할 수 없습니다. 1~40자로 입력하세요.">
           <label for="name">별칭</label>
           <input class="w3-input w3-border" id="name" required maxlength="30" autocomplete="off">
           <label for="message">메시지</label>

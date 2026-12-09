@@ -19,7 +19,7 @@ Prefer: return=representation
 
 { "book_id": "{{bookId}}", "name": "연습생", "message": "토요일 모임" }
 
-### 2. Read · 목록 보기 · 200, 내 태그의 글
+### 2. Read · 목록 보기 · 200, 같은 태그의 글 배열
 GET {{baseUrl}}/rest/v1/guestbook?book_id=eq.{{bookId}}&select=id,name,message&order=id.desc&limit=50
 apikey: {{apiKey}}
 

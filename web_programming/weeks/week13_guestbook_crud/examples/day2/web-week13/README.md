@@ -4,7 +4,7 @@
 
 ## 브라우저 실습
 
-[config.example.json](config.example.json)을 같은 폴더에 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 API 주소, `API_PUBLIC_KEY`에는 배부받은 공개 키, `BOOK_ID`에는 내 방명록 태그를 넣는다. 정적 서버에서 [방명록](guestbook.html)을 연다.
+[config.example.json](config.example.json)을 같은 폴더에 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 API 주소, `API_PUBLIC_KEY`에는 배부받은 공개 키, `BOOK_ID`에는 직접 정한 태그(예: `달빛반`)를 넣는다. 같은 태그를 쓰는 사람은 같은 글 목록을 본다. 정적 서버에서 [방명록](guestbook.html)을 연다.
 
 | 순서 | 조작 | 확인할 결과 |
 |---|---|---|

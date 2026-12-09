@@ -16,7 +16,7 @@ node web_programming/tools/static-server/server.mjs web_programming 8111
 node web_programming/tools/guestbook-api/server.mjs
 ```
 
-주소는 `http://localhost:8111/specials/hash_spa/examples/04_rest_guestbook/index.html#guestbook`이다. API 주소와 방명록 번호는 `config.example.js`가 정한다. `API_BASE_URL`은 수업용 서버 주소다. 학생은 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다.
+주소는 `http://localhost:8111/specials/hash_spa/examples/04_rest_guestbook/index.html#guestbook`이다. API 주소와 방명록 태그는 `config.example.js`가 정한다. `API_BASE_URL`은 수업용 서버 주소다. 학생은 `BOOK_ID`를 직접 정한 태그로 바꾼다.
 
 ```js
 const BOOK_ID = 'student01';
@@ -26,13 +26,13 @@ const BOOK_ID = 'student01';
 
 키를 잘못 넣었거나 강의자가 새 키를 배부하면 방명록 화면 제목 아래의 [공개 키 지우기]를 누른다. 저장한 키를 지우고 새로고침하므로 다시 묻는 창에 새 키를 넣는다. localStorage는 주소(출처)마다 따로다. 다른 브라우저, 포트가 다른 localhost, GitHub Pages 주소, 휴대폰에서는 처음 한 번 다시 묻는다.
 
-화면에 조회 실패나 저장 거절과 함께 HTTP 401이 보이면 공개 키를 저장하지 않았거나 저장한 값이 틀렸다. 저장하지 않았으면 새로고침하고, 틀린 값을 저장했으면 [공개 키 지우기]를 누른다. `BOOK_ID`를 바꾸지 않으면 글이 `student01` 방명록에 저장된다. 저장 전에 배정받은 번호로 바꾸고 새로고침한다.
+화면에 조회 실패나 저장 거절과 함께 HTTP 401이 보이면 공개 키를 저장하지 않았거나 저장한 값이 틀렸다. 저장하지 않았으면 새로고침하고, 틀린 값을 저장했으면 [공개 키 지우기]를 누른다. `BOOK_ID`를 바꾸지 않으면 글이 `student01` 방명록에 저장된다. 새 태그에 쓰려면 설정을 바꾸고 새로고침한다.
 
 모의 API 리허설에서는 `config.example.js`의 주소를 `http://127.0.0.1:8787`로 바꾸고 공개 키를 묻는 창에 `classroom-local`을 넣는다. 이 브라우저에 다른 키가 저장되어 있으면 먼저 [공개 키 지우기]를 누른다.
 
 ## REST Client 준비
 
-VS Code 확장 `humao.rest-client`를 설치한다. 별도 Git 저장소에서 실습할 때는 먼저 저장소 최상위의 `.gitignore`에 `.env` 한 줄을 추가한다. `.env.example`을 같은 폴더의 `.env`로 복사하고 `API_BASE_URL`, `API_PUBLIC_KEY`, `BOOK_ID`를 배부값으로 설정한다. REST Client는 브라우저에 저장한 공개 키를 쓰지 않고 이 `.env`를 따로 읽는다.
+VS Code 확장 `humao.rest-client`를 설치한다. 별도 Git 저장소에서 실습할 때는 먼저 저장소 최상위의 `.gitignore`에 `.env` 한 줄을 추가한다. `.env.example`을 같은 폴더의 `.env`로 복사하고 `API_BASE_URL`과 `API_PUBLIC_KEY`에 수업용 주소와 공개 키를 넣고, `BOOK_ID`에는 브라우저에서 쓴 태그를 적는다. REST Client는 브라우저에 저장한 공개 키를 쓰지 않고 이 `.env`를 따로 읽는다. 태그에 `&` 같은 기호를 쓰면 [13주 요청 설정](../../../../weeks/week13_guestbook_crud/walkthrough.md)에 따라 요청 주소의 태그를 URL 인코딩한다.
 
 [requests.http](requests.http)를 열고 각 요청 위 **Send Request**를 누른다. 접속 확인→도움말→GET을 먼저 보낸다. POST가 반환한 ID를 `.env`의 `MESSAGE_ID`에 적은 뒤 해당 ID 조회·수정·재조회·삭제·재조회 순으로 진행한다.
 

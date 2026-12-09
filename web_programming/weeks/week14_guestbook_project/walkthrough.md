@@ -8,7 +8,7 @@
 
 GitHub에서 새 저장소 `web-week14`를 만들고(Public, README 추가하지 않음) PC에 같은 이름의 폴더를 VS Code로 연다. 교재 13주 [완성 방명록](../week13_guestbook_crud/examples/day2/web-week13/README.md) 폴더의 파일을 복사하되 예제 안내인 `README.md`와 `.git`은 뺀다. 홈(`index.html`)과 내 정보(`about.html`)의 소개 글과 그림은 자기 9·10주 저장소(`web-week09`·`web-week10`)의 내용으로 바꾼다. 두 페이지의 제목·소개 문장·그림 설명(`alt`)·바닥글·아이디·이메일과 `app.js` 첫 줄의 `name` 값(`'student01'`)에 남은 교재 예시는 9·10주에 그대로 썼더라도 자기 수업용 별칭과 `<별칭>@example.com`으로 바꾼다. 실명·학번·전화번호·실제 이메일·실제 사진은 넣지 않는다. 9주에 만든 `README.md`·`screenshots/`·`images/site-map.svg`도 옮긴다. 13주까지 자기 사이트를 따로 만들어 왔다면 그 폴더의 파일을 `.git` 없이 복사해도 된다.
 
-`config.example.json`을 같은 폴더에 `config.json`으로 복사하고 수업 API 주소·공개 키·내 방명록 태그를 넣는다. 저장소 최상위에 `.gitignore` 파일을 만들고 [학생 저장소의 제외 규칙](../../tools/guestbook-api/student-guide.md#1-접속-주소와-설정)의 네 줄(`config.json`, `.env`, `.env.*`, `!.env.example`)을 넣는다. [정적 서버](../../tools/static-server/README.md)의 `server.mjs`도 폴더에 둔다.
+`config.example.json`을 같은 폴더에 `config.json`으로 복사하고 수업 API 주소·공개 키·직접 정한 방명록 태그를 넣는다. 저장소 최상위에 `.gitignore` 파일을 만들고 [학생 저장소의 제외 규칙](../../tools/guestbook-api/student-guide.md#1-접속-주소와-설정)의 네 줄(`config.json`, `.env`, `.env.*`, `!.env.example`)을 넣는다. [정적 서버](../../tools/static-server/README.md)의 `server.mjs`도 폴더에 둔다.
 
 현재 폴더: `web-week14`
 
@@ -16,7 +16,7 @@ GitHub에서 새 저장소 `web-week14`를 만들고(Public, README 추가하지
 node server.mjs
 ```
 
-**예상 결과**: `http://localhost:8000/`에서 홈이 열린다. 방명록 제목 아래에 `내 방명록 · student01`처럼 내 방명록 태그가 보인다. Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server responded with a status of 404 (Not Found)`) 하나가 보일 수 있는데 괜찮다([서버 사용 안내](../../tools/static-server/README.md#터미널에-찍히는-줄-읽기)).
+**예상 결과**: `http://localhost:8000/`에서 홈이 열린다. 방명록 제목 아래에 `방명록 태그 · 달빛반`처럼 설정한 태그가 보인다. Console에 `favicon.ico`의 404 빨간 줄(`Failed to load resource: the server responded with a status of 404 (Not Found)`) 하나가 보일 수 있는데 괜찮다([서버 사용 안내](../../tools/static-server/README.md#터미널에-찍히는-줄-읽기)).
 
 ## 2. 1일차 · 필수 기능 점검
 

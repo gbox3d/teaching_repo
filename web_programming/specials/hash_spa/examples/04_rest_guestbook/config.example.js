@@ -1,4 +1,4 @@
-// 수업용 방명록 API 설정. BOOK_ID는 배정받은 방명록 번호로 바꾼다.
+// 수업용 방명록 API 설정. BOOK_ID에 조회할 글의 태그를 적는다.
 // 공개 키는 파일에 적지 않는다. 처음 한 번 입력받아 이 브라우저의 localStorage에 저장한다.
 if (localStorage.getItem('API_PUBLIC_KEY') === null) {
   const key = (prompt('배부받은 공개 키를 입력하세요.') || '').trim();

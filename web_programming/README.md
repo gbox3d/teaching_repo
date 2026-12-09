@@ -66,5 +66,5 @@
 - 정규 주차의 JavaScript는 클래식 `<script src="…" defer>`와 브라우저 기본 API를 사용한다. SPA·Todo·React 특강의 React 예제는 React·ReactDOM·Babel을 cdnjs CDN에서 읽는다([특강 예제 색인](specials/spa_todo_react/examples/README.md#외부-파일)). 11주차 저장 예제와 배열 심화 특강은 cdnjs CDN에서 W3.CSS를 불러와 화면을 구성한다. 연구 특강의 서버·제어 코드는 해당 자료의 구성을 따른다.
 - 공개 저장소·캡처·예제에 실명·학번·전화번호·실제 이메일을 넣지 않는다. 예시는 `student01`·`student01@example.com`이다.
 - GitHub 화면과 무료 정책은 개강 전에 공식 문서와 새 실습 계정으로 다시 확인한다.
-- 12주 필수 예제는 키 없이 JSONPlaceholder, Frankfurter, Tarot API, Nager.Date를 호출한다. 13주 방명록과 15주 REST 문항은 강의자가 배부한 공개 키와 방명록 번호로 수업용 Supabase에 접속한다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](tools/guestbook-api/README.md#공개-키-확인)에 있다. [학생용 API 안내](tools/guestbook-api/student-guide.md)에서 주소와 요청 형식을 확인한다.
+- 12주 필수 예제는 키 없이 JSONPlaceholder, Frankfurter, Tarot API, Nager.Date를 호출한다. 13주 방명록과 15주 REST 문항은 강의자가 배부한 공개 키로 수업용 Supabase에 접속한다. 학생이 정한 태그로 글을 저장하고 조회한다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](tools/guestbook-api/README.md#공개-키-확인)에 있다. [학생용 API 안내](tools/guestbook-api/student-guide.md)에서 주소와 요청 형식을 확인한다.
 - 홈 IoT 특강은 학생 PC에서 Node.js 서버를 실행한다. 완료 확인은 `http://localhost:8014/`이며 GitHub Pages에서는 서버가 실행되지 않는다.

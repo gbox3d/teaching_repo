@@ -1,21 +1,10 @@
 -- 정규 공용 API는 강의자가, 연구 특강은 프로젝트 담당자가 새 Supabase 프로젝트에서 실행한다.
--- 기존 방명록은 enable-public-crud.sql로 전환한다.
+-- 기존 방명록에서 태그 등록을 없앨 때는 allow-free-tags.sql을 실행한다.
 begin;
-create schema if not exists private;
-revoke all on schema private from public, anon, authenticated;
-
-create table private.classroom_books (
-  book_id text primary key check (book_id ~ '^[a-z0-9_-]{1,40}$')
-);
-alter table private.classroom_books enable row level security;
-revoke all on private.classroom_books from public, anon, authenticated;
-
-insert into private.classroom_books (book_id)
-select 'student' || lpad(n::text, 2, '0') from generate_series(1, 30) as students(n);
 
 create table public.guestbook (
   id bigint generated always as identity primary key,
-  book_id text not null references private.classroom_books(book_id),
+  book_id text not null check (char_length(book_id) <= 40 and book_id ~ '[^[:space:]]'),
   name text not null check (char_length(name) <= 30 and name ~ '[^[:space:]]'),
   message text not null check (char_length(message) <= 500 and message ~ '[^[:space:]]'),
   created_at timestamptz not null default now()

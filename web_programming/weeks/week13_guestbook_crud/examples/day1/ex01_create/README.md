@@ -1,6 +1,6 @@
 # 1. Create · 글 저장 (POST)
 
-이 폴더의 `config.example.json`을 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 주소가 들어 있다. `API_PUBLIC_KEY`에 배부받은 공개 키, `BOOK_ID`에 자기 방명록 태그를 적는다. 정적 서버에서 [실습 화면](index.html)을 연다.
+이 폴더의 `config.example.json`을 `config.json`으로 복사한다. `API_BASE_URL`에는 수업 주소가 들어 있다. `API_PUBLIC_KEY`에 배부받은 공개 키, `BOOK_ID`에 직접 정한 태그(예: `달빛반`)를 적는다. 태그는 첫 글부터 바로 쓴다. 정적 서버에서 [실습 화면](index.html)을 연다.
 
 별칭과 메시지를 입력하고 **저장**을 누른다. 서버가 발급한 글 번호(`id`)를 적어 둔다. 다음 [조회 단계](../ex02_read/README.md)에서 같은 번호를 찾는다.
 

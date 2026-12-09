@@ -22,8 +22,8 @@
 
 - VS Code·Chrome·Git·Node.js 24와 [정적 서버](../../tools/static-server/README.md)를 준비한다.
 - 새 저장소 `web-week15`·Pages·문항 폴더·서버는 수업 전에 준비한다. REST 문항의 `.env`를 만들기 전에 [학생 저장소의 제외 규칙](../../tools/guestbook-api/student-guide.md#1-접속-주소와-설정)을 적용한다. 1일차 업로드는 수업 뒤 진행한다.
-- REST 문항은 폴더의 `config.example.js`에 적힌 수업용 HTTPS 서버를 사용한다. `BOOK_ID`를 배정받은 방명록 번호로 바꾸고, 문항을 처음 열 때 묻는 창에 배부받은 공개 키를 입력한다([공용 설정 안내](../../shared/README.md)). 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../tools/guestbook-api/README.md#공개-키-확인)에 있다. 로컬 서버 리허설은 [공용 API 안내](../../tools/guestbook-api/README.md)를 따른다.
-- 시험 시작 전에 개인별 시험 방명록 번호와 초기 데이터를 확인한다.
+- REST 문항은 폴더의 `config.example.js`에 적힌 수업용 HTTPS 서버를 사용한다. `BOOK_ID`에 연습용으로 정한 태그를 넣고, 문항을 처음 열 때 묻는 창에 배부받은 공개 키를 입력한다([공용 설정 안내](../../shared/README.md)). 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../tools/guestbook-api/README.md#공개-키-확인)에 있다. 로컬 서버 리허설은 [공용 API 안내](../../tools/guestbook-api/README.md)를 따른다.
+- 시험 시작 전에 시험 안내에 적힌 태그와 초기 데이터를 확인한다.
 - 시험 PC에서 인터넷 검색과 AI 도구를 열 수 있는지 확인한다.
 - 시험은 오픈북이다. 교재·본인 파일·인터넷 검색·AI 도구를 모두 쓸 수 있고, 다른 사람과 대화하거나 화면·파일을 주고받는 것만 금지한다. AI가 만든 코드를 써도 되지만 구술에서는 본인 코드가 하는 일을 자기 말로 설명한다.
 - 실제 배점과 제출 경로는 강의자 공지를 따른다.

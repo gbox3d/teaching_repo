@@ -17,18 +17,18 @@ async function loadConfig() {
     const config = await response.json();
     const url = new URL(config.API_BASE_URL);
     const key = config.API_PUBLIC_KEY.trim();
-    const bookId = config.BOOK_ID.trim();
-    if ((url.protocol !== 'https:' && url.protocol !== 'http:') || !key || !bookId) {
+    const bookId = config.BOOK_ID;
+    if ((url.protocol !== 'https:' && url.protocol !== 'http:') || !key || !bookId.trim() || [...bookId].length > 40) {
       throw new Error();
     }
 
     API_BASE_URL = url.href.replace(/\/+$/, '');
     API_PUBLIC_KEY = key;
     BOOK_ID = bookId;
-    status.textContent = `내 방명록 · ${BOOK_ID}`;
+    status.textContent = `방명록 태그 · ${BOOK_ID}`;
     return true;
   } catch {
-    status.textContent = 'config.json의 JSON 문법, API 주소, 공개 키와 방명록 번호를 확인하세요.';
+    status.textContent = 'config.json의 JSON 문법, API 주소, 공개 키와 방명록 태그를 확인하세요.';
     return false;
   }
 }

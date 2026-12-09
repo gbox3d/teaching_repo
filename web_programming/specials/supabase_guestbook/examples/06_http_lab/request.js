@@ -1,5 +1,5 @@
 function buildRequest(method, book, id, bodyText) {
-  if (!/^[a-z0-9_-]{1,40}$/.test(book)) throw new Error('방명록 번호를 확인하세요.');
+  if (!book.trim() || [...book].length > 40) throw new Error('방명록 태그를 1~40자로 입력하세요.');
   if (id !== '' && !/^[1-9][0-9]*$/.test(id)) throw new Error('글 ID는 양의 정수로 입력하세요.');
   if (method === 'PATCH' || method === 'DELETE') {
     if (id === '') throw new Error('수정·삭제할 글 ID를 입력하세요.');

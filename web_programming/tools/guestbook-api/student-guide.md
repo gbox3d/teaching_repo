@@ -15,9 +15,9 @@
 https://esoqbcwgzjtwcqszwvin.supabase.co
 ```
 
-13주 [글 생성 예제](../../weeks/week13_guestbook_crud/examples/day1/ex01_create/README.md)는 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 위 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 배정받은 번호를 넣는다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../tools/guestbook-api/README.md#공개-키-확인)에 있다. 브라우저에서 읽는 JSON에는 공개 키만 사용한다. 로컬 정적 서버에서 예제를 연다.
+13주 [글 생성 예제](../../weeks/week13_guestbook_crud/examples/day1/ex01_create/README.md)는 `config.example.json`을 같은 폴더의 `config.json`으로 복사한다. `API_BASE_URL`에 위 주소, `API_PUBLIC_KEY`에 배부받은 publishable key, `BOOK_ID`에 직접 정한 태그를 넣는다. 강의자가 공개 키를 확인하는 위치는 [공개 키 확인](../../tools/guestbook-api/README.md#공개-키-확인)에 있다. 브라우저에서 읽는 JSON에는 공개 키만 사용한다. 로컬 정적 서버에서 예제를 연다.
 
-12주 [선택 방명록](../../weeks/week12_fetch_json/examples/day2/web-week12/README.md)과 15주 REST 문항에서는 `config.example.js`의 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다. 같은 파일에 수업 API 주소가 들어 있다.
+12주 [선택 방명록](../../weeks/week12_fetch_json/examples/day2/web-week12/README.md)과 15주 REST 문항에서는 `config.example.js`의 `BOOK_ID`를 직접 정한 태그로 바꾼다. 같은 파일에 수업 API 주소가 들어 있다.
 
 ```js
 const BOOK_ID = 'student01';
@@ -30,9 +30,14 @@ localStorage는 화면 주소(출처)마다 따로 저장된다. 같은 주소�
 Supabase 구축 특강의 01~07은 폴더마다 자체 `config.example.js`를 두며, 공개 키는 같은 이름(`API_PUBLIC_KEY`)으로 localStorage에서 읽는다. 정규 예제의 사본과 파일 내용이 다르므로 실행하는 폴더의 README를 따른다.
 `API_BASE_URL`에는 `/rest/v1/about` 같은 경로를 붙이지 않는다. 요청 코드가 뒤에 붙인다.
 
-`BOOK_ID`는 글을 묶는 태그다. 강의자가 지정한 값을 사용한다.
-2026-11-13에 등록을 확인한 태그는 `student01`, `student02`다. 등록되지 않은 태그로는 글을 저장할 수 없다.
-생성·조회·수정·삭제 모두 같은 공개 키를 쓴다.
+`BOOK_ID`는 글 목록을 찾는 키다. `독서모임`처럼 원하는 태그(1~40자)를 정한다. 처음 쓰는 태그도 POST 본문의 `book_id`에 그대로 넣는다.
+
+| 키 | GET으로 읽는 값 |
+|---|---|
+| `독서모임` | `독서모임`으로 쓴 글들의 배열 |
+| `여행메모` | `여행메모`로 쓴 글들의 배열. 글이 없으면 `[]` |
+
+같은 키에 두 번 POST하면 두 글이 쌓인다. 각 글에는 서로 다른 `id`가 붙는다. `API_PUBLIC_KEY`는 요청 헤더에 넣는 수업 공용 접속 키다.
 
 예제를 새 Git 저장소로 복사할 때는 그 저장소 루트의 `.gitignore`에 아래 규칙을 추가한다.
 
@@ -210,9 +215,9 @@ async function writeGuestbook(name, message) {
 두 번째 화면의 JavaScript가 GET을 보내면 같은 글을 확인할 수 있다. 다른 기기에서도 그 브라우저에 공개 키를 한 번 저장하면 같은 방식으로 동작한다.
 서버 저장만으로 다른 화면이 자동 갱신되지는 않는다. 이 예제는 버튼을 누르거나 저장한 뒤 GET을 다시 보낸다.
 
-태그는 조회 필터이며 접근 권한을 나누지 않는다. 공용 키를 가진 사람은 다른 등록 태그의 글도 읽고 수정·삭제할 수 있다.
+태그는 조회 필터이며 접근 권한을 나누지 않는다. 공용 키를 가진 사람은 다른 태그의 글도 읽고 수정·삭제할 수 있다.
 수업용 공개 데이터이므로 이름에는 별칭을 쓰고 메시지에 개인정보를 넣지 않는다.
-오류가 나면 개발자 도구의 Network에서 요청 주소·상태 번호·응답을 확인한다. 공개 키, 등록된 태그, 입력 길이를 먼저 점검한다.
+오류가 나면 개발자 도구의 Network에서 요청 주소·상태 번호·응답을 확인한다. 공개 키, 저장할 때와 조회할 때의 태그 표기, 입력 길이를 먼저 점검한다.
 
 ## 7. 수정·삭제와 API 문법 자료
 

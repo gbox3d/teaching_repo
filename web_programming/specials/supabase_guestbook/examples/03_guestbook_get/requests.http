@@ -4,6 +4,6 @@
 @apiKey = {{$dotenv API_PUBLIC_KEY}}
 @bookId = {{$dotenv BOOK_ID}}
 
-### 태그별 조회: 예상 200 + 글 배열. []도 정상 응답입니다.
+### .env에서 정한 BOOK_ID로 글 목록을 읽습니다. 글이 없으면 200과 []입니다.
 GET {{baseUrl}}/rest/v1/guestbook?book_id=eq.{{bookId}}&order=id.desc&limit=50
 apikey: {{apiKey}}

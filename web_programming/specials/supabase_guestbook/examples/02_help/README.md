@@ -4,7 +4,7 @@
 
 ## 설정과 실행
 
-브라우저는 이 폴더의 `config.example.js`에서 `API_BASE_URL`과 `BOOK_ID`를 읽는다. 자기 프로젝트를 사용하면 프로젝트 URL과 등록된 태그를 넣는다.
+브라우저는 이 폴더의 `config.example.js`에서 프로젝트 주소(`API_BASE_URL`)를 읽는다. 이 요청에는 태그가 필요 없다.
 
 화면을 처음 열면 공개 키를 묻는 창에 배부받은 키를 넣는다. 키를 잘못 넣었거나 새 프로젝트의 publishable key로 바꿀 때는 제목 아래 **공개 키 지우기**를 누르고 새 키를 넣는다. 자세한 내용은 [공개 키 입력과 지우기](../README.md#공개-키-입력과-지우기)에 있다.
 
@@ -18,7 +18,7 @@ node web_programming/tools/static-server/server.mjs web_programming/specials/sup
 
 ## REST Client
 
-VS Code REST Client (humao.rest-client)를 설치한다. 같은 폴더의 .env.example을 .env로 복사하고 API_BASE_URL·API_PUBLIC_KEY·BOOK_ID를 설정한다. 브라우저는 .env를 읽지 않는다. [requests.http](requests.http)의 **Send Request**를 누르고 주석의 상태 번호·응답을 확인한다. 처음에는 [01 접속](../01_about/README.md)과 [02 도움말](../02_help/README.md)을 먼저 수행한다.
+VS Code REST Client (humao.rest-client)를 설치한다. 같은 폴더의 .env.example을 .env로 복사하고 API_BASE_URL과 API_PUBLIC_KEY를 설정한다. 브라우저는 .env를 읽지 않는다. [requests.http](requests.http)의 **Send Request**를 누르고 주석의 상태 번호·응답을 확인한다. 처음에는 [01 접속](../01_about/README.md)과 [02 도움말](../02_help/README.md)을 먼저 수행한다.
 
 공개 키는 `apikey` 헤더로 보낸다. GET 응답의 상태 번호와 JSON 배열을 확인한다.
 

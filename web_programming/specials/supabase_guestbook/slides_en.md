@@ -12,7 +12,7 @@ Post an entry in one browser. Find it in another, then track the same entry thro
 
 | Instructor | Students |
 |---|---|
-| Set up the guestbook and distribute its URL, publishable key and assigned tags. | Write under your tag and record the entry ID returned by the server. |
+| Set up the guestbook and share its URL and publishable key. | Choose a tag, post an entry and record the entry ID returned by the server. |
 
 01 Connect → 02 Help → 03 Read → 04 Post → 05 Edit/delete → 06 HTTP console → 07 Guestbook
 
@@ -36,10 +36,10 @@ The instructor's optional rehearsal API runs at `http://127.0.0.1:8787`.
 
 | Project | Files to run in the Supabase SQL Editor |
 |---|---|
-| New project | Run [schema.sql](../../tools/guestbook-api/schema.sql), then [about-help.sql](../../tools/guestbook-api/about-help.sql). The schema registers tags `student01` through `student30`. |
-| Earlier course guestbook | Run [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql) once. It preserves entries and tags and updates the edit/delete policies and the help view. |
+| New project | Run [schema.sql](../../tools/guestbook-api/schema.sql), then [about-help.sql](../../tools/guestbook-api/about-help.sql). |
+| Earlier course guestbook | Run [allow-free-tags.sql](../../tools/guestbook-api/allow-free-tags.sql) to accept new tags and keep existing entries. |
 
-Students share one **publishable key** and can use it to edit or delete entries under any tag. Each student uses an alias and practice text under their assigned tag. No student account is required.
+Students share one **publishable key** and can use it to edit or delete entries under any tag. The `book_id` tag is the key for a list of entries. Post twice under one tag and read both entries with that key.
 
 ---
 

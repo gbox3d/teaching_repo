@@ -7,8 +7,8 @@ examples 루트에는 이 README만 두고 실행 예제는 01~07 폴더 안에 
 
 ## 시작 전 강의자 준비
 
-- 새 프로젝트에서는 [schema.sql](../../../tools/guestbook-api/schema.sql)을 실행한다. 테이블과 `student01`~`student30` 태그 30개가 생긴다. 이어서 [about-help.sql](../../../tools/guestbook-api/about-help.sql)을 실행해 접속 확인과 도움말 경로를 추가한다.
-- 기존 수업 프로젝트에서는 [enable-public-crud.sql](../../../tools/guestbook-api/enable-public-crud.sql)을 SQL Editor에서 한 번 실행한다. 기존 글과 태그를 유지하면서 공개 수정·삭제 정책과 도움말을 갱신한다.
+- 새 프로젝트에서는 [schema.sql](../../../tools/guestbook-api/schema.sql)로 방명록 테이블을 만들고 [about-help.sql](../../../tools/guestbook-api/about-help.sql)로 접속 확인과 도움말 경로를 추가한다.
+- 태그를 사전 등록하던 프로젝트에는 [allow-free-tags.sql](../../../tools/guestbook-api/allow-free-tags.sql)을 적용한다. 별도 편집 키를 쓰던 프로젝트는 [공개 CRUD 전환 절차](../../../tools/guestbook-api/README.md#supabase-공용-서버-준비)도 따른다.
 
 공용 서버의 방명록 GET·POST를 확인했으며, 2026-11-14에 `/rest/v1/about`·`/rest/v1/help` 설치와 GET 200도 확인했다.
 about은 v1 안내 한 행, help는 단계 1~6의 여섯 행을 반환한다.
@@ -18,7 +18,7 @@ about은 v1 안내 한 행, help는 단계 1~6의 여섯 행을 반환한다.
 
 1. VS Code의 **REST Client** 확장을 설치하고 `01_about` 폴더를 연다.
 2. 그 폴더의 `.env.example`을 `.env`로 복사한다. 기존 `.env`가 있으면 덮어쓰지 않고 설정을 확인한다.
-3. `.env`의 API 주소와 강의자가 배부한 공개 키를 설정한다. 03 이후에는 배부받은 `BOOK_ID`도 확인한다.
+3. `.env`의 API 주소와 강의자가 배부한 공개 키를 설정한다. 03 이후에는 직접 정한 태그를 `BOOK_ID`에 넣는다.
 4. `requests.http`를 열고 요청 위의 **Send Request**를 누른다.
 5. 응답 창에서 상태 번호와 JSON을 읽는다. 이 단계의 예상 응답과 일치하면 `index.html`·`app.js`로 이동한다.
 6. 다음 폴더에서도 `.env`를 준비하고 같은 순서로 진행한다.
@@ -26,6 +26,8 @@ about은 v1 안내 한 행, help는 단계 1~6의 여섯 행을 반환한다.
 `{{$dotenv ...}}`는 `.http` 파일과 같은 폴더의 `.env`를 읽는다. examples 루트에 하나만 두면 각 단계의 설정을 대신하지 못한다.
 `.http` 요청에는 Node 정적 서버가 필요 없다. 브라우저 화면을 열 때만 아래 미리보기 서버나 GitHub Pages를 사용한다.
 REST Client의 성공은 브라우저 CORS 검증 결과와 별개다.
+
+`독서모임`처럼 글자로 된 태그는 `.env`의 `BOOK_ID`에 적는다. 태그에 `&`처럼 주소에서 구분자로 쓰는 기호가 있다면 REST Client의 요청 URL에서만 `{{bookId}}`를 인코딩한 값으로 바꾼다. 예를 들어 `봄&여름`을 POST했다면 조회 주소에는 `book_id=eq.봄%26여름`을 쓴다. 브라우저 예제에서는 `URLSearchParams`가 이 변환을 맡는다.
 
 05~07에서 수정·삭제 요청을 보낼 때 `entryId` 입력 창에 실험용 글의 서버 ID를 넣는다. 후속 GET도 같은 태그와 ID로 보낸다.
 `.env`는 Git 제외 대상이며 Pages 게시 파일에도 포함하지 않는다. 브라우저는 `.env` 대신 같은 폴더의 `config.example.js`와 localStorage의 공개 키를 읽는다.
@@ -118,11 +120,11 @@ localStorage는 화면 주소의 출처(프로토콜·호스트·포트)마다 �
 
 1. **01_about**: 접속 확인 버튼으로 `GET /rest/v1/about`을 보낸다. 200과 객체 한 개를 담은 배열을 확인한다.
 2. **02_help**: 사용법 조회 버튼으로 `GET /rest/v1/help?order=step.asc`를 보낸다. 여섯 행에서 다음 요청의 method와 path를 찾는다.
-3. **03_guestbook_get**: 배부받은 방명록 태그로 목록을 읽는다. `book_id=eq.student01`은 같은 태그의 글을 고르는 조건이다. 글이 없으면 `[]`이 정상이다.
+3. **03_guestbook_get**: 직접 정한 태그로 목록을 읽는다. `book_id=eq.student01`은 같은 태그의 글을 고르는 조건이다. 글이 없으면 `[]`이 정상이다.
 4. **04_guestbook_post**: 별칭·메시지를 입력해 저장한다. 201 응답의 새 id를 기록하고 GET으로 같은 글을 확인한다.
 5. **05_guestbook_edit**에서 글 ID를 선택해 이름·메시지를 수정한다. 삭제할 때는 목록 행의 **삭제**와 확인창을 차례로 누른다.
 6. **06_http_lab** HTTP 콘솔에서 메서드·태그·글 번호·본문을 바꾼다. POST·PATCH는 **본문 예시 넣기**를 누른 뒤 한 조건만 바꿔 본다.
-7. **07_guestbook_complete**에서 글을 등록한다. 글이 보이면 그 행의 **수정** 또는 **삭제**를 누른다. 수정은 **수정 저장**, 삭제는 글 번호 확인을 거친다.
+7. **07_guestbook_complete**에서 직접 정한 태그로 글을 남긴다. 목록의 해당 행에서 글을 수정하거나 삭제하고, 같은 태그를 다시 조회한다.
 
 about·help는 이 교재가 추가한 GET 전용 안내 API이며 두 요청에도 `apikey` 헤더가 필요하다.
 POST는 book_id·name·message만 보낸다. id와 created_at은 서버가 만든다. 같은 POST를 반복하면 새 글이 더 생긴다.
@@ -130,7 +132,7 @@ PATCH 200의 배열이 비어 있거나 DELETE가 204여도 변경된 행이 없
 DELETE 204에는 JSON 본문이 없다.
 05~07의 `.http` 후속 GET은 방금 수정·삭제한 글 ID를 다시 입력해 같은 대상을 조회한다.
 
-공개 키로 모든 태그의 글을 조회·저장·수정·삭제할 수 있다. 태그는 학생별 글을 묶는 값이며, 수정·삭제 예제에서는 글 번호를 함께 지정한다. [학생용 API 안내](../../../tools/guestbook-api/student-guide.md)
+공개 키로 모든 태그의 글을 조회·저장·수정·삭제할 수 있다. 같은 태그는 한 글 목록을 가리키며, 수정·삭제 예제에서는 글 번호를 함께 지정한다. [학생용 API 안내](../../../tools/guestbook-api/student-guide.md)
 
 ## GitHub Pages에서 사용하기
 

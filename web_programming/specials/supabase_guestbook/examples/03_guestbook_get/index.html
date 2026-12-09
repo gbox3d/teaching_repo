@@ -17,7 +17,7 @@
       <h2>조회 조건과 목록</h2>
       <form id="read-form">
         <label for="book">방명록 태그</label>
-        <input class="w3-input w3-border" id="book" required pattern="[a-z0-9_-]{1,40}" maxlength="40">
+        <input class="w3-input w3-border" id="book" required pattern="(?=.*\S).{1,40}" title="공백만으로 된 태그는 사용할 수 없습니다. 1~40자로 입력하세요.">
         <div class="w3-section"><button class="w3-button w3-teal" id="load" type="submit">목록 조회</button></div>
       </form>
       <p id="notice" role="status">요청 대기</p>

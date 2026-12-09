@@ -7,7 +7,7 @@
 - [2. 화면 실행과 로컬 리허설](#2-화면-실행과-로컬-리허설)
 - [3. 새 Supabase 프로젝트](#3-새-supabase-프로젝트)
 - [4. 정본 SQL 읽기와 적용](#4-정본-sql-읽기와-적용)
-- [5. 수업용 방명록 태그 확인](#5-수업용-방명록-태그-확인)
+- [5. 실습에 쓸 태그 정하기](#5-실습에-쓸-태그-정하기)
 - [6. 프로젝트 URL과 공개 키](#6-프로젝트-url과-공개-키)
 - [7. 실험 화면의 클라우드 설정](#7-실험-화면의-클라우드-설정)
 - [8. 접속 확인부터 방명록 저장까지](#8-접속-확인부터-방명록-저장까지)
@@ -25,10 +25,10 @@
 
 01·02 예제는 `/rest/v1/about`·`/rest/v1/help`를 읽는다. 2026-11-14에 공용 프로젝트 설치와 두 GET의 200 응답을 확인했다.
 about은 version이 v1인 한 행, help는 단계 1~6의 여섯 행을 반환한다. 로컬 01·02 브라우저 화면에서도 같은 응답을 확인했다.
-- 새 프로젝트에서는 [schema.sql](../../tools/guestbook-api/schema.sql)을 실행한다. 테이블과 `student01`~`student30` 태그 30개가 생긴다. 이어서 [about-help.sql](../../tools/guestbook-api/about-help.sql)을 실행해 접속 확인과 도움말 경로를 추가한다.
-- 기존 수업 프로젝트에서는 [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql)을 SQL Editor에서 한 번 실행한다. 기존 글과 태그를 유지하면서 공개 수정·삭제 정책과 도움말을 갱신한다.
+- 새 프로젝트에서는 [schema.sql](../../tools/guestbook-api/schema.sql)로 방명록 테이블을 만들고 [about-help.sql](../../tools/guestbook-api/about-help.sql)로 접속 확인과 도움말 경로를 추가한다.
+- 태그를 사전 등록하던 프로젝트에는 [allow-free-tags.sql](../../tools/guestbook-api/allow-free-tags.sql)을 적용한다. 별도 편집 키를 쓰던 프로젝트는 [공개 CRUD 전환 절차](../../tools/guestbook-api/README.md#supabase-공용-서버-준비)도 따른다.
 
-공용 API를 사용하는 학생에게는 프로젝트 URL·공개 키·실습 태그만 배부한다.
+공용 API를 사용하는 학생에게는 프로젝트 URL과 공개 키를 배부한다. 각자 실습에 쓸 태그를 고른다.
 안내 API도 `apikey` 헤더가 필요하며 GET 전용이다. URL 주소창만 열어서는 이 헤더가 전달되지 않는다.
 
 ## 1. 작업 환경과 담당자
@@ -90,7 +90,7 @@ node web_programming/tools/guestbook-api/server.mjs
 
 - API는 `http://127.0.0.1:8787`, 페이지는 `http://localhost:8000/`에서 실행된다.
 - 01·02는 같은 `/rest/v1/about`·`/rest/v1/help` 경로에서 안내 배열을 읽는다. 로컬에는 SQL 실행이 필요 없다.
-- GET 200에 JSON 배열이 온다. 로컬 첫 실행에는 student01~student30에 안내 글이 준비된다.
+- GET 200에 JSON 배열이 온다. 첫 글을 쓰기 전에는 `[]`이다.
 - POST가 성공하면 서버 id가 붙는다. GET으로 같은 글을 다시 찾는다.
 - `127.0.0.1`은 각 기기 자신이다. 이 결과로 다른 PC·휴대폰 연결을 확인한 것은 아니다.
 
@@ -120,9 +120,8 @@ VS Code에서 [tools/guestbook-api/schema.sql](../../tools/guestbook-api/schema.
 
 | 블록 | 확인할 내용 |
 |---|---|
-| private.classroom_books | 기본 태그 `student01`~`student30` 보관 |
 | public.guestbook | 공개 글의 열과 이름·메시지 길이 제한 |
-| guestbook.book_id 외래 키 | 등록된 태그로만 글 저장 |
+| guestbook.book_id | 글을 쓸 때 정하는 1~40자 태그. 같은 태그로 여러 글을 저장할 수 있다. |
 | grant·revoke | 조회·추가·수정·삭제 명령과 수정 가능한 열 범위 |
 | RLS 정책 | 수업 프로젝트의 공용 `anon` 역할에 조회·추가·수정·삭제 허용 |
 
@@ -134,24 +133,14 @@ VS Code에서 [tools/guestbook-api/schema.sql](../../tools/guestbook-api/schema.
 확인할 결과:
 
 - `public.guestbook`에 id·book_id·name·message·created_at 열이 있다.
-- `private.classroom_books`에 30개의 `book_id`가 있고 RLS가 켜져 있다.
 - `guestbook`에 RLS가 켜져 있고 조회·추가·수정·삭제 정책이 있다.
-- Data API의 Exposed schemas에 `private`를 추가하지 않았다.
 
 Table Editor나 SQL Editor의 관리자 화면은 브라우저의 공개 API와 권한이 다르다.
 관리자 화면에서 행이 수정된 사실만으로 학생 API 권한이 올바르다고 판단하지 않는다.
 
-## 5. 수업용 방명록 태그 확인
+## 5. 실습에 쓸 태그 정하기
 
-SQL Editor에서 다음 쿼리를 실행한다.
-
-```sql
-select book_id
-from private.classroom_books
-order by book_id;
-```
-
-새 프로젝트에서 `student01`부터 `student30`까지 30행이 나오면 학생에게 하나씩 배정한다. 기존 프로젝트에서는 조회된 태그 중 하나를 사용한다. 태그는 글을 묶는 값이다. 아직 쓴 글이 없으면 해당 태그의 방명록 GET 결과는 `[]`이다.
+`BOOK_ID`에 `독서모임`처럼 글을 모을 태그를 정한다. 같은 태그를 쓰는 사람은 같은 글 목록을 본다. 첫 글을 쓰기 전에는 GET 결과가 `[]`이다. 첫 POST의 JSON 본문에 이 태그를 넣으면 글과 태그가 함께 저장된다.
 
 ## 6. 프로젝트 URL과 공개 키
 
@@ -173,9 +162,9 @@ publishable key는 파일에 적지 않는다. 7단계에서 화면이 묻는 �
 
 ## 7. 실험 화면의 클라우드 설정
 
-사용할 폴더의 `config.example.js`에 6단계의 프로젝트 URL과 5단계에서 확인한 `BOOK_ID`를 넣는다. [01의 설정](examples/01_about/config.example.js)
-01~07은 각자 설정을 가진 독립 폴더다. 여러 폴더를 같은 서버로 연결할 때는 사용할 폴더마다 주소와 번호를 맞춘다.
-강의자 공용 API를 그대로 사용하면 현재 설정을 유지한다.
+사용할 폴더의 `config.example.js`에 6단계의 프로젝트 URL과 5단계에서 정한 `BOOK_ID`를 넣는다. [01의 설정](examples/01_about/config.example.js)
+01~07은 각자 설정을 가진 독립 폴더다. 여러 폴더를 같은 서버로 연결할 때는 사용할 폴더마다 주소와 태그를 맞춘다.
+강의자 공용 API를 사용할 때도 태그는 직접 정한다.
 파일 이름은 그대로 두며 `config.js`로 이름을 바꾸지 않는다.
 
 자기 프로젝트의 publishable key는 파일에 적지 않는다. 화면 제목 아래 **공개 키 지우기**를 누르고, 묻는 창에 6단계에서 확인한 자기 프로젝트의 키(`sb_publishable_...`)를 넣는다.
@@ -210,7 +199,7 @@ about과 help는 이 교재가 추가하는 안내 API이며 GET 전용이다. �
 
 ### 03_guestbook_get · 방명록 읽기
 
-[03_guestbook_get/index.html](examples/03_guestbook_get/index.html)에서 준비한 방명록 번호를 조회한다.
+[03_guestbook_get/index.html](examples/03_guestbook_get/index.html)에서 직접 정한 태그를 조회한다.
 먼저 [03 requests.http](examples/03_guestbook_get/requests.http)의 조회 요청을 실행한다.
 요청 경로는 `/rest/v1/guestbook?book_id=eq.student01`이며 예제는 정렬·조회 수 조건도 붙인다.
 `eq.`가 같은 값을 고르는 조건이라는 점과 글 객체가 배열에 담긴다는 점을 확인한다.
@@ -233,7 +222,7 @@ POST의 본문에는 다음 필드만 사용한다. 실명 대신 별칭을 쓴�
 다시 GET해 같은 id·메시지를 찾는다. 화면에 로컬로 덧붙인 글과 서버 저장을 구별하는 단계다.
 
 POST를 student02로 보내고 GET의 방명록 조건도 student02로 바꾸어 본다.
-공개 키를 가진 사람은 다른 등록 태그의 글도 조회·저장·수정·삭제할 수 있다. 실습에서는 배정받은 태그와 직접 만든 글을 사용한다.
+공개 키를 가진 사람은 다른 태그의 글도 조회·저장·수정·삭제할 수 있다. 실습에서는 직접 정한 태그와 직접 만든 글을 사용한다.
 
 ## 9. 수정·삭제와 통합 실험
 
@@ -261,7 +250,7 @@ POST를 student02로 보내고 GET의 방명록 조건도 student02로 바꾸어
 
 [07_guestbook_complete](examples/07_guestbook_complete/index.html)는 목록·등록 폼·수정·삭제를 한 화면에 모은 완성 방명록이다.
 [07 requests.http](examples/07_guestbook_complete/requests.http)로 요청을 확인하고 `http://localhost:8000/07_guestbook_complete/`을 연다.
-태그를 정해 글을 등록한다. 행의 **수정**을 누르고 별칭·메시지를 바꿔 **수정 저장**을 누른다. 삭제할 때는 해당 행의 **삭제**를 누르고 확인창에서 글 번호를 확인한다. 같은 ID의 GET과 새 목록에서 결과를 확인한다.
+직접 정한 태그로 글을 등록한다. 목록에서 수정할 행을 고르고 별칭·메시지를 바꿔 **수정 저장**을 누른다. 삭제할 때는 해당 행의 삭제 버튼을 누르고 확인창에서 글 번호를 읽는다. 같은 ID로 GET을 보내 결과를 확인한다.
 07은 방명록 사용 흐름을 확인하는 화면이다. HTTP 메서드·JSON 본문을 직접 바꾸는 실험은 06을 사용한다.
 
 실험 화면에서 API가 동작하면 정규 교재의 UI를 자신의 서버에 연결한다.

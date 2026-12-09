@@ -33,6 +33,18 @@ test('PATCH와 DELETE는 글 ID 없이는 보내지 않는다', () => {
   assert.equal(req.options.body, undefined);
 });
 
+test('자유 태그는 하나의 조회 조건으로 전송한다', () => {
+  const ctx = context();
+  const tag = '봄노트 A&B+#1';
+  const get = ctx.buildRequest('GET', tag, '', '');
+  const url = new URL(get.url);
+  assert.equal(url.searchParams.get('book_id'), `eq.${tag}`);
+  assert.equal(url.hash, '');
+  assert.doesNotThrow(() => ctx.buildRequest('GET', '📖'.repeat(40), '', ''));
+  assert.throws(() => ctx.buildRequest('GET', '📖'.repeat(41), '', ''));
+  assert.throws(() => ctx.buildRequest('GET', '   ', '', ''));
+});
+
 test('POST와 PATCH는 JSON 객체, GET은 읽기 필터를 사용한다', () => {
   const ctx = context();
   assert.throws(() => ctx.buildRequest('POST', 'student01', '', '[]'));

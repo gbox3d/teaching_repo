@@ -8,7 +8,7 @@
 
 | 시간 | 할 일 | 결과 |
 |---|---|---|
-| 0–10분 | 정적 서버를 켜고 세 페이지와 방명록 열기, `config.json` 확인 | 방명록 제목 아래 `내 방명록 · student01`처럼 내 태그 |
+| 0–10분 | 정적 서버를 켜고 세 페이지와 방명록 열기, `config.json` 확인 | 방명록 제목 아래 `방명록 태그 · 달빛반`처럼 설정한 태그 |
 | 10–25분 | 필수 기능 여섯 가지 점검 | 아래 점검표 |
 | 25–40분 | 안 되는 기능을 그 주 예제와 비교해 고치기 | 고친 파일과 남은 문제 |
 | 40–50분 | 시연 장면과 버튼·요청 대응표 | 조작 순서표 |
@@ -39,10 +39,10 @@
 |---|---|
 | 수업 뒤 Pages 주소에 바뀐 화면이 아직 없다 | 배포가 끝난 뒤 반영된다. localhost 화면과 GitHub **Commits** 탭을 남기고 다음 수업 준비 시간에 Pages를 확인한다 |
 | 방명록 제목 아래 "같은 폴더의 config.example.json을 config.json으로 복사하고 설정값을 입력하세요." | `config.json`이 없다. localhost에서는 `config.example.json`을 복사해 값을 넣는다. Pages 주소에서는 원래 이렇게 보이며 감점하지 않는다 |
-| "config.json의 JSON 문법, API 주소, 공개 키와 방명록 번호를 확인하세요." | `config.json`의 따옴표·쉼표와 세 값을 13주 [설정과 실행](../week13_guestbook_crud/walkthrough.md#2-rest-client와-브라우저-설정)과 비교한다 |
+| "config.json의 JSON 문법, API 주소, 공개 키와 방명록 태그를 확인하세요." | `config.json`의 따옴표·쉼표와 세 값을 13주 [설정과 실행](../week13_guestbook_crud/walkthrough.md#2-rest-client와-브라우저-설정)과 비교한다 |
 | "글을 저장하지 못했습니다 (HTTP 401)." 또는 "목록을 불러오지 못했습니다 (HTTP 401). 목록 보기를 다시 누르세요." | 공개 키가 틀렸다. `config.json`의 `API_PUBLIC_KEY`를 이번에 배부받은 공개 키와 비교해 고치고 새로고침한다 |
 | 수정했는데 "수정된 글이 없습니다. 방명록 태그와 글 번호를 확인하세요." | PATCH가 `200 []`를 돌려줬다. 내 태그에 그 번호의 글이 있는지 **목록 보기**로 확인한다 |
-| 다른 학생의 글이 목록에 보인다 | `config.json`의 `BOOK_ID`가 내 태그인지 확인한다 |
+| 다른 학생의 글이 목록에 보인다 | 같은 태그를 쓰면 목록을 공유한다. 따로 쓰려면 `config.json`의 `BOOK_ID`를 바꾸고 새로고침한다 |
 | 375px에서 메뉴가 접히지 않는다 | W3.CSS 페이지는 메뉴 링크마다 `w3-mobile` 클래스가 있는지 13주 [완성본 홈](../week13_guestbook_crud/examples/day2/web-week13/index.html)과 비교한다. `styles.css`를 쓰는 페이지는 `@media (max-width: 600px)` 안의 `nav { flex-direction: column; }`을 확인한다 |
 | README의 캡처가 깨져 보인다 | `screenshots/` 폴더 이름과 파일 이름의 대소문자, README의 상대 경로를 확인한다 |
 

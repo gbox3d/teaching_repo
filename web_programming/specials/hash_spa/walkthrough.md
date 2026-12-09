@@ -28,7 +28,7 @@ showRoute();
 
 [04 index.html](examples/04_rest_guestbook/index.html)의 방명록 section은 예전 14주 완성본에서 옮긴 폼·목록·편집 구역이다. `guestbook-form`, `name`, `message`, `notice`, `list`, `count` ID는 유지한다. 홈의 카운터는 `home-count`, `home-count-button`, `homeCount`, `homeCountBox`로 구별한다.
 
-[04 app.js](examples/04_rest_guestbook/app.js)는 홈·라우팅과 서버 방명록의 GET·POST·PATCH·DELETE를 한 동작 파일에 둔다. `config.example.js`만 별도 설정 파일이다. 이 파일이 수업용 서버 주소와 `BOOK_ID`를 정하고 공개 키는 이 브라우저의 localStorage에서 읽는다. 저장한 키가 없으면 처음 열 때 묻는 창을 띄우고 입력한 키를 localStorage에 저장한다. 방명록 제목 아래의 [공개 키 지우기] 버튼(`key-clear-button`)은 저장한 키를 지우고 새로고침해 다시 묻게 한다. 이 버튼의 동작도 `config.example.js`가 붙인다. 학생은 `BOOK_ID`를 배정받은 방명록 번호로 바꾼다. 초기 순서는 설정 스크립트 로딩→동작 DOM·함수·이벤트 준비→화면 선택→최초 `loadMessages()`다.
+[04 app.js](examples/04_rest_guestbook/app.js)는 홈·라우팅과 서버 방명록의 GET·POST·PATCH·DELETE를 한 동작 파일에 둔다. `config.example.js`만 별도 설정 파일이다. 이 파일이 수업용 서버 주소와 `BOOK_ID`를 정하고 공개 키는 이 브라우저의 localStorage에서 읽는다. 저장한 키가 없으면 처음 열 때 묻는 창을 띄우고 입력한 키를 localStorage에 저장한다. 방명록 제목 아래의 [공개 키 지우기] 버튼(`key-clear-button`)은 저장한 키를 지우고 새로고침해 다시 묻게 한다. 이 버튼의 동작도 `config.example.js`가 붙인다. 학생은 `BOOK_ID`를 직접 정한 태그로 바꾼다. 초기 순서는 설정 스크립트 로딩→동작 DOM·함수·이벤트 준비→화면 선택→최초 `loadMessages()`다.
 
 화면 전환은 서버 목록을 새로 읽지 않는다. 최초 실행, 새로 불러오기, 쓰기 뒤 확인이 GET을 실행한다. 다른 사람이 쓴 글은 새로 불러오기로 확인한다. 새로고침하면 초안과 편집 폼은 초기화되지만 서버에 저장한 글과 localStorage의 공개 키는 남아 최초 GET이 목록을 다시 보여 준다. 이는 단순 화면 전환과 다른 동작이다.
 

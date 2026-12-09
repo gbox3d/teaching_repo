@@ -15,7 +15,7 @@ footer: "CRUD · POST · GET · PATCH · DELETE"
 | Update | Change the message to “일요일 모임” (Sunday meeting) | PATCH |
 | Delete | Click **삭제** beside that entry | DELETE |
 
-The shared classroom key can update and delete entries under any tag. Work with an entry you wrote under your assigned tag.
+The shared classroom key can update and delete entries under any tag. Work with an entry you wrote under the tag you chose.
 
 Send each write once, from either the browser or REST Client. Both tools can read the same entry.
 
@@ -25,7 +25,7 @@ Send each write once, from either the browser or REST Client. Both tools can rea
 
 ## Day 1 · 0–5 min · Connect to the class API
 
-Download the example folder and serve it locally. Set the class URL (`API_BASE_URL`), publishable key (`API_PUBLIC_KEY`) and assigned tag (`BOOK_ID`) in both files.
+Download the example folder and serve it locally. Set the class URL (`API_BASE_URL`), publishable key (`API_PUBLIC_KEY`) and a tag of your choice (`BOOK_ID`, e.g. `달빛반`) in both files.
 
 The class URL is `https://esoqbcwgzjtwcqszwvin.supabase.co`.
 
@@ -66,7 +66,7 @@ With `Prefer: return=representation`, the `201 Created` response contains the sa
 
 | `book_id` | `id` | `name` | `message` |
 |---|---:|---|---|
-| student01 | 42 | 연습생 | 토요일 모임 |
+| 달빛반 | 42 | 연습생 | 토요일 모임 |
 
 ```js
 const rows = await response.json();
@@ -79,7 +79,7 @@ The create page shows a message like **저장 완료 · 글 번호 42 · HTTP 20
 
 ## Day 1 · 30–45 min · Read the list for one tag
 
-Click **목록 보기** (View list) on the [read page](examples/day1/ex02_read/index.html). In the [GET request](examples/day1/ex02_read/requests.http), `bookId` comes from `BOOK_ID` in `.env`.
+Click **목록 보기** (View list) on the [read page](examples/day1/ex02_read/index.html). In the [GET request](examples/day1/ex02_read/requests.http), `bookId` uses the tag from `.env`.
 
 ```http
 GET {{baseUrl}}/rest/v1/guestbook?book_id=eq.{{bookId}}&select=id,name,message&order=id.desc
@@ -88,7 +88,7 @@ apikey: {{apiKey}}
 
 | Query parameter | What the page receives |
 |---|---|
-| `book_id=eq.student01` | Entries tagged student01 |
+| `book_id=eq.달빛반` | Entries tagged 달빛반 |
 | `select=id,name,message` | The ID, alias and message |
 | `order=id.desc` | Highest ID first |
 
@@ -106,7 +106,7 @@ for (const row of rows) {
 }
 ```
 
-Refresh and click **목록 보기** again. Look for the same line, such as `#42 연습생 · 토요일 모임`. If the entry is missing, compare `BOOK_ID` in the create and read folders.
+With `달빛반` as the lookup key, the value is a list of entries under that tag. Save “준비물 안내” (Supplies list) under the same tag as “토요일 모임.” Click **목록 보기** and find both entries by their distinct IDs.
 
 ---
 
@@ -118,7 +118,7 @@ Refresh and click **목록 보기** again. Look for the same line, such as `#42 
 | 5–15 min | Save “토요일 모임” on the create page | The ID assigned by POST |
 | 15–30 min | Refresh the read page and click **목록 보기** | The alias and original message beside that ID |
 
-Keep the entry for the next session.
+Record the ID of “토요일 모임” for the next session.
 
 [Day 1 lab](lab.md#1일차-실습) · [Browser and REST Client setup](walkthrough.md#2-rest-client와-브라우저-설정)
 
@@ -130,8 +130,8 @@ On the [update page](examples/day2/ex03_update/index.html), select the ID you re
 
 | Example filter | Rows selected |
 |---|---|
-| `book_id=eq.student01` | Entries in the student01 book |
-| `book_id=eq.student01&id=eq.42` | Entry 42 in that book |
+| `book_id=eq.달빛반` | Entries in the 달빛반 book |
+| `book_id=eq.달빛반&id=eq.42` | Entry 42 in that book |
 
 Put the selected ID in the URL. Put the new message in the body.
 

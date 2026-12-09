@@ -1,12 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createGuestbookServer } from './server.mjs';
 
-async function fixture(t) {
+async function fixture(t, initialData) {
   const directory = mkdtempSync(path.join(tmpdir(), 'classroom-rest-test-'));
+  if (initialData) writeFileSync(path.join(directory, 'local-data.json'), JSON.stringify(initialData));
   let server;
   let base;
   async function start() {
@@ -55,14 +56,17 @@ test('소개·도움말은 공개 키로 조회하고 쓰기 요청은 거부한
   assert.deepEqual(await (await request()).json(), before);
 });
 
-test('공용 키로 글 한 건 생성·조회·수정·삭제, 서버 재시작 후 내용 유지', async t => {
+test('새 태그로 글 생성·조회·수정·삭제, 서버 재시작 후 내용 유지', async t => {
   const { request, restart } = await fixture(t);
-  const query = '?book_id=eq.student01&order=id.desc&select=id,name,message,created_at&limit=50';
+  const tag = '웹 A조 & B조 #1';
+  const filter = '?book_id=eq.' + encodeURIComponent(tag);
+  const query = filter + '&order=id.desc&select=id,name,message,created_at&limit=50';
   assert.equal((await request('OPTIONS')).status, 204);
-  const posted = await request('POST', '', { book_id: 'student01', name: '연습', message: '<b>안녕하세요</b>' });
+  assert.deepEqual(await (await request('GET', query)).json(), []);
+  const posted = await request('POST', '', { book_id: tag, name: '연습', message: '<b>안녕하세요</b>' });
   assert.equal(posted.status, 201);
   const [row] = await posted.json();
-  const byId = `?book_id=eq.student01&id=eq.${row.id}`;
+  const byId = `${filter}&id=eq.${row.id}`;
   assert.equal((await (await request('GET', query)).json())[0].message, '<b>안녕하세요</b>');
   assert.equal((await (await request('GET', query)).json())[0].book_id, undefined);
   const patched = await request('PATCH', byId, { message: '수정 완료' });
@@ -76,6 +80,19 @@ test('공용 키로 글 한 건 생성·조회·수정·삭제, 서버 재시작
   assert.deepEqual(await (await request('GET', byId)).json(), []);
 });
 
+test('예전 저장 파일의 글과 다음 번호를 보존하고 한 태그에 여러 글을 저장한다', async t => {
+  const old = { id: 5, book_id: 'student01', name: '별칭', message: '이전 글', created_at: '2026-01-01T00:00:00Z' };
+  const { request, restart } = await fixture(t, { messages: [old], books: { student01: true }, nextId: 9 });
+  const tag = '🌱'.repeat(40);
+  for (const message of ['첫 글', '둘째 글']) {
+    assert.equal((await request('POST', '', { book_id: tag, name: '연습', message })).status, 201);
+  }
+  await restart();
+  const result = await request('GET', '?book_id=eq.' + encodeURIComponent(tag) + '&order=id.asc&select=id,message');
+  assert.deepEqual(await result.json(), [{ id: 9, message: '첫 글' }, { id: 10, message: '둘째 글' }]);
+  assert.deepEqual(await (await request('GET', '?book_id=eq.student01')).json(), [old]);
+});
+
 test('입력 제한, 잘못된 JSON, 보호된 필드, CORS', async t => {
   const { request } = await fixture(t);
   const cases = [
@@ -85,7 +102,9 @@ test('입력 제한, 잘못된 JSON, 보호된 필드, CORS', async t => {
     ['POST', '', { book_id: 'student01', name: ' '.repeat(30) + 'x', message: 'x' }],
     ['POST', '', { book_id: 'student01', name: 'x', message: 'x'.repeat(501) }],
     ['POST', '', { book_id: 'student01', name: 'x', message: 'x' + ' '.repeat(500) }],
-    ['POST', '', { book_id: '__proto__', name: 'x', message: 'x' }],
+    ['POST', '', { book_id: '', name: 'x', message: 'x' }],
+    ['POST', '', { book_id: ' \t\n', name: 'x', message: 'x' }],
+    ['POST', '', { book_id: '🌱'.repeat(41), name: 'x', message: 'x' }],
     ['POST', '', { book_id: 'student01', name: 'x', message: 'x', id: 3 }],
     ['PATCH', '?book_id=eq.student01&id=eq.1', { book_id: 'student02' }],
     ['DELETE', '?book_id=eq.student01'],
@@ -107,9 +126,11 @@ test('입력 제한, 잘못된 JSON, 보호된 필드, CORS', async t => {
 
 test('태그와 글 번호가 모두 일치해야 한 건만 변경되고 보호 열은 유지된다', async t => {
   const { request } = await fixture(t);
-  const target = '?book_id=eq.student02&id=eq.2';
-  const wrongTag = '?book_id=eq.student01&id=eq.2';
-  const neighbor = '?book_id=eq.student01&id=eq.1';
+  const [first] = await (await request('POST', '', { book_id: 'team', name: '별칭', message: '첫째' })).json();
+  const [second] = await (await request('POST', '', { book_id: 'Team', name: '별칭', message: '둘째' })).json();
+  const target = `?book_id=eq.Team&id=eq.${second.id}`;
+  const wrongTag = `?book_id=eq.team&id=eq.${second.id}`;
+  const neighbor = `?book_id=eq.team&id=eq.${first.id}`;
   const original = await (await request('GET', target)).json();
   const untouched = await (await request('GET', neighbor)).json();
 

@@ -20,7 +20,7 @@
       <p id="api-address" class="w3-responsive"></p>
       <form id="request-form">
         <label>메서드<select class="w3-input w3-border" id="method"><option>GET</option><option>POST</option><option>PATCH</option><option>DELETE</option></select></label>
-        <label>방명록 번호<input class="w3-input w3-border" id="book" required pattern="[a-z0-9_-]{1,40}" maxlength="40"></label>
+        <label>방명록 태그<input class="w3-input w3-border" id="book" required pattern="(?=.*\S).{1,40}" title="공백만으로 된 태그는 사용할 수 없습니다. 1~40자로 입력하세요."></label>
         <label>글 ID<input class="w3-input w3-border" id="id" type="number" min="1" step="1" placeholder="GET 전체 목록은 비워 두세요."></label>
 
         <label for="body">JSON 본문 (POST·PATCH에 사용)</label>

@@ -5,19 +5,6 @@ begin;
 alter policy classroom_patch on public.guestbook to anon using (true) with check (true);
 alter policy classroom_delete on public.guestbook to anon using (true);
 
--- 구버전의 기존 키 해시를 보존하고 새 태그는 book_id만으로 등록한다.
-do $migration$
-begin
-  if exists (
-    select 1 from information_schema.columns
-    where table_schema = 'private' and table_name = 'classroom_books'
-      and column_name = 'edit_key_hash' and is_nullable = 'NO'
-  ) then
-    alter table private.classroom_books alter column edit_key_hash drop not null;
-  end if;
-end
-$migration$;
-
 create or replace view public.help with (security_invoker = true) as
 select * from (values
   (1, 'GET', '/rest/v1/about', '서버 소개와 API 버전을 확인합니다.'),

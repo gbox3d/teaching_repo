@@ -32,10 +32,10 @@ Supabase SDK를 설치하지 않고 브라우저의 `fetch`로 GET·POST·PATCH�
 
 ## 시작 전 서버 준비
 
-- 새 프로젝트에서는 [schema.sql](../../tools/guestbook-api/schema.sql)을 실행한다. 테이블과 `student01`~`student30` 태그 30개가 생긴다. 이어서 [about-help.sql](../../tools/guestbook-api/about-help.sql)을 실행해 접속 확인과 도움말 경로를 추가한다.
-- 기존 수업 프로젝트에서는 [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql)을 SQL Editor에서 한 번 실행한다. 기존 글과 태그를 유지하면서 공개 수정·삭제 정책과 도움말을 갱신한다.
+- 새 프로젝트에서는 [schema.sql](../../tools/guestbook-api/schema.sql)로 방명록 테이블을 만들고 [about-help.sql](../../tools/guestbook-api/about-help.sql)로 접속 확인과 도움말 경로를 추가한다.
+- 태그를 사전 등록하던 프로젝트에는 [allow-free-tags.sql](../../tools/guestbook-api/allow-free-tags.sql)을 적용한다. 별도 편집 키를 쓰던 프로젝트는 [공개 CRUD 전환 절차](../../tools/guestbook-api/README.md#supabase-공용-서버-준비)도 따른다.
 
-학생에게는 API 주소·publishable key·실습 태그를 배부한다.
+학생에게는 API 주소와 publishable key를 배부한다. 실습 태그는 학생이 직접 정한다.
 
 실제 경로는 `GET /rest/v1/about`과 `GET /rest/v1/help`다. 둘 다 `apikey` 헤더가 필요하며 GET만 사용한다.
 이 수업이 추가하는 안내 API이므로 Supabase의 모든 프로젝트에 기본으로 존재하지는 않는다.
@@ -45,8 +45,8 @@ Supabase SDK를 설치하지 않고 브라우저의 `fetch`로 GET·POST·PATCH�
 
 | 방식 | 준비 | 수행 범위 |
 |---|---|---|
-| 개인·소그룹 구축 | 실습 전용 새 Supabase 프로젝트 | SQL 적용·태그 확인·API 요청 검증 |
-| 강의자 시연과 공용 실습 | API 주소·공개 키·실습 태그 | 계정 없이 준비된 API로 요청·응답 실험 |
+| 개인·소그룹 구축 | 실습 전용 새 Supabase 프로젝트 | SQL 적용·API 요청 검증 |
+| 강의자 시연과 공용 실습 | API 주소·공개 키 | 계정 없이 준비된 API로 요청·응답 실험 |
 | 로컬 선행 연습 | Node.js와 교재 파일 | 요청 문법과 화면 실행 확인. 클라우드 구축·기기 간 공유 검증은 미완료로 기록 |
 
 권장 선수 내용은 정규 12·13주의 `fetch`, JSON, 폼, 서버 `id`, PATCH·DELETE다.
@@ -83,8 +83,8 @@ GitHub Pages가 화면 파일을 제공하고 브라우저의 `fetch`가 Supabas
 
 1. 브라우저, REST API, 테이블, RLS 정책이 맡은 일을 요청 하나에 연결해 설명한다.
 2. 정본 SQL을 읽고 새 연습 프로젝트에 테이블·정책·열 권한을 적용한다.
-3. 기본 태그 30개를 확인하고 배정받은 하나를 `BOOK_ID`로 사용한다.
-4. 프로젝트 URL·publishable key·방명록 번호로 기존 `fetch` 예제를 연결한다.
+3. `BOOK_ID`를 글 목록의 키로 정하고 같은 태그로 두 글을 저장해 조회한다.
+4. 프로젝트 URL·publishable key·방명록 태그로 기존 `fetch` 예제를 연결한다.
 5. GET·POST·PATCH·DELETE의 상태 코드·응답 본문·후속 GET 결과를 각각 확인한다.
 6. 태그와 글 번호가 일치할 때와 일치하지 않을 때의 결과를 비교한다.
 7. 로컬 재현 결과와 실제 클라우드·다른 기기 검증 결과를 구분해 기록한다.
@@ -102,7 +102,7 @@ GitHub Pages가 화면 파일을 제공하고 브라우저의 `fetch`가 Supabas
 | [07_guestbook_complete](examples/07_guestbook_complete/index.html) | 완성 방명록 사용 | 폼·목록·선택한 글의 수정·삭제를 한 화면에서 확인 |
 
 일정은 단계별 진행 상태로 정한다. 단계마다 화면을 캡처할 수 있지만 캡처 한 장을 전체 완료 조건으로 삼지 않는다.
-자체 프로젝트를 구축하는 조는 [따라하기](walkthrough.md)에서 SQL 실행과 기본 태그 확인 절차를 따른다.
+자체 프로젝트를 구축하는 조는 [따라하기](walkthrough.md)에서 SQL 실행과 태그별 글 조회 절차를 따른다.
 각 폴더는 `requests.http`의 요청부터 확인한 뒤 `index.html`과 `app.js`를 읽는다.
 VS Code REST Client에서 같은 폴더의 `.env.example`을 `.env`로 복사하고 공개 키를 넣은 뒤 **Send Request**를 누른다.
 처음에는 01·02만 열고 접속과 응답을 확인한 뒤 다음 폴더로 이동한다. 자세한 설정은 [예제 안내](examples/README.md)를 따른다.
@@ -114,15 +114,13 @@ VS Code REST Client에서 같은 폴더의 `.env.example`을 `.env`로 복사하
 | 대상 | 역할과 허용 범위 |
 |---|---|
 | public.guestbook | id·book_id·name·message·created_at을 저장하는 공개 글 테이블 |
-| private.classroom_books | 등록된 방명록 태그 목록. 신규 설치 시 `student01`~`student30` 포함 |
 | publishable key | 같은 수업 프로젝트에 접속할 때 쓰는 공용 `apikey` 헤더 값 |
-| book_id | 글을 모아 볼 때 사용하는 태그 |
+| book_id | 학생이 고른 태그. 같은 태그로 쓴 글은 한 목록에 모인다. |
 | GET·POST | 글 목록 조회와 새 글 저장 |
 | PATCH·DELETE | 공개 키로 모든 태그의 글을 수정·삭제할 수 있다. 예제는 `book_id`와 `id`로 대상 한 건을 지정한다. |
 | 보호된 열 | id·book_id·created_at은 학생 클라이언트가 수정할 수 없음 |
 
-`private` 스키마는 Data API의 Exposed schemas에 추가하지 않는다.
-`config.example.js`에는 API 주소와 방명록 번호만 넣고, publishable key는 브라우저 localStorage에 저장한다. secret key·service_role key·DB 비밀번호를 사용하지 않는다.
+`config.example.js`에는 API 주소와 방명록 태그만 넣고, publishable key는 브라우저 localStorage에 저장한다. secret key·service_role key·DB 비밀번호를 사용하지 않는다.
 실험의 이름·메시지는 별칭과 연습 문장만 사용한다.
 
 브라우저는 저장한 publishable key를 요청마다 `apikey` 헤더에 넣는다. **공개 키 지우기**를 누르면 다음 실행에서 새 값을 입력할 수 있다.
@@ -147,14 +145,14 @@ VS Code REST Client에서 같은 폴더의 `.env.example`을 `.env`로 복사하
 | 비교 실험·연구 기록 | [lab.md](lab.md) |
 | 한·영 슬라이드 | [slides.md](slides.md) · [slides_en.md](slides_en.md) |
 | 단계별 실습 목차 | [examples/README.md](examples/README.md) · [01 접속 확인](examples/01_about/index.html) |
-| 폴더별 주소·방명록 번호 설정 | [01의 config.example.js](examples/01_about/config.example.js). 다른 폴더도 각자 같은 이름의 파일 사용. 공개 키는 브라우저 localStorage에서 읽음 |
+| 폴더별 주소·방명록 태그 설정 | [01의 config.example.js](examples/01_about/config.example.js). 다른 폴더도 각자 같은 이름의 파일 사용. 공개 키는 브라우저 localStorage에서 읽음 |
 | 통합 요청·실행 코드 | [request.js](examples/06_http_lab/request.js) · [app.js](examples/06_http_lab/app.js) |
 | 학생 확장 코드 | [exercise.js](examples/06_http_lab/exercise.js) |
 | 완성 방명록 | [07 화면](examples/07_guestbook_complete/index.html) · [앱 코드](examples/07_guestbook_complete/app.js) · [요청 파일](examples/07_guestbook_complete/requests.http) |
 | 서버 준비와 운영 기준 | [tools/guestbook-api/README.md](../../tools/guestbook-api/README.md) |
 | 테이블·정책 정본 | [schema.sql](../../tools/guestbook-api/schema.sql) |
 | 안내 API 추가 SQL | [about-help.sql](../../tools/guestbook-api/about-help.sql) |
-| 기존 수업 프로젝트 갱신 | [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql) |
+| 기존 수업 프로젝트의 자유 태그 전환 | [allow-free-tags.sql](../../tools/guestbook-api/allow-free-tags.sql) |
 | 방명록 CRUD 완성본 | [13주 예제](../../weeks/week13_guestbook_crud/examples/day2/web-week13/guestbook.html) |
 
 연구 결과에는 실행한 SQL의 교재 커밋과 날짜를 기록한다.
@@ -163,7 +161,7 @@ VS Code REST Client에서 같은 폴더의 `.env.example`을 `.env`로 복사하
 ## 기록과 완료 기준
 
 - [ ] 어떤 환경에서 실행했는지 로컬·공용 서버·자체 클라우드로 구분했다.
-- [ ] 직접 구축한 프로젝트에서 기본 태그 30개를 확인했다.
+- [ ] 새 태그로 글 두 개를 쓰고 같은 태그로 조회해 두 글을 찾았다.
 - [ ] 요청별 상태 코드·본문·후속 GET 결과를 기록했다.
 - [ ] 같은 글 번호로 태그를 바꾸어 조회 결과를 비교했다.
 - [ ] 보호된 열이 바뀌지 않는지 확인했다.

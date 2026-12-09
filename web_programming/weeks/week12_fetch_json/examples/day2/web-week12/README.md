@@ -10,7 +10,7 @@ VS Code REST Client(`humao.rest-client`)에서 [weather.http](weather.http)를 �
 
 ## 선택 실습 서버 글 조회
 
-1. [config.example.js](config.example.js)에서 `BOOK_ID`의 `student01`을 배정받은 방명록 번호로 바꾼다. 주소는 수업용 Supabase 서버로 채워져 있다.
+1. [config.example.js](config.example.js)에서 `BOOK_ID`의 `student01`을 조회할 글의 태그로 바꾼다. 새 태그를 조회하면 첫 글을 쓸 때까지 빈 배열이 돌아온다. 주소는 수업용 Supabase 서버로 채워져 있다.
 
    ```js
    const BOOK_ID = 'student01';
@@ -27,13 +27,13 @@ localStorage는 화면 주소(출처)마다 따로 저장된다. 다른 브라�
 ### REST Client로 Supabase GET 실행
 
 1. VS Code에 REST Client(`humao.rest-client`)를 설치한다. 이 폴더의 `.env.example`을 `.env`로 복사한다.
-2. `API_BASE_URL`에 수업 주소가 있는지 확인하고, `API_PUBLIC_KEY`에 배부받은 공개 키, `BOOK_ID`에 내 방명록 번호를 입력한다.
+2. `API_BASE_URL`에 수업 주소가 있는지 확인하고, `API_PUBLIC_KEY`에 배부받은 공개 키, `BOOK_ID`에 조회할 태그를 입력한다.
 3. [requests.http](requests.http)의 **Send Request**를 접속 확인 → 도움말 → 자기 목록 순서로 누른다. 앞의 두 응답은 API 정보와 사용법을 담은 JSON 배열이다. 목록 요청은 `200 OK`와 방명록 글 배열을 반환한다.
 
 모든 요청의 `apikey` 헤더는 REST Client가 `.env`에서 읽는다. 401이면 키를, 404이면 기본 URL과 경로를 확인한다. 브라우저는 `.env`를 읽지 않고 `config.example.js`와 localStorage에 저장한 공개 키를 사용한다. 실제 `.env`는 Git과 제출 파일에서 제외한다.
 
 ## 파일
 
-[config.example.js](config.example.js)는 주소와 방명록 번호를 정하고, 공개 키를 묻거나 저장된 키를 읽으며, **공개 키 지우기** 버튼의 동작을 붙인다. 이 파일은 `guestbook.js`보다 먼저 읽힌다. 13주는 예제 옆의 `config.json`을 읽는다. 15주 REST 문항은 이 JavaScript 설정을 다시 쓴다. [공용 설정 안내](../../../../../shared/README.md)
+[config.example.js](config.example.js)는 주소와 태그를 정하고, 공개 키를 묻거나 저장된 키를 읽으며, **공개 키 지우기** 버튼의 동작을 붙인다. 이 파일은 `guestbook.js`보다 먼저 읽힌다. 13주는 예제 옆의 `config.json`을 읽는다. 15주 REST 문항은 이 JavaScript 설정을 다시 쓴다. [공용 설정 안내](../../../../../shared/README.md)
 
 `guestbook.js`의 `loadMessages()`가 서버 목록을 읽고 `showList(items)`가 글을 화면에 표시한다. [서버 글 조회 코드](guestbook.js)

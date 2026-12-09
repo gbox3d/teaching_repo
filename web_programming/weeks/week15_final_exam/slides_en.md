@@ -39,7 +39,7 @@ The page and support code are supplied. Complete the request TODO.
 
 w11 saves one form object; w14 implements PATCH or DELETE, not both.
 The instructor prepares the API and individual test guestbooks.
-Set `BOOK_ID` in `config.example.js` to your own guestbook ID.
+Set `BOOK_ID` in `config.example.js` to a tag of your choice for practice.
 Enter the public key when the page first asks; it survives a refresh.
 Cancel gives 401; for a wrong key, press [공개 키 지우기] (clear key) and re-enter.
 Include your book tag and the server ID in the request.
@@ -85,7 +85,7 @@ Prepare files before class; upload after Day 1.
 # Day 2 · 0–5 min — Check the packet
 
 web-week15/exam/ contains an index and A–E folders.
-Check your assigned test guestbook and initial records.
+Check the tag in the exam instructions and the entries prepared under it.
 
 Do not use practice data or another student’s test data.
 Read the same tag and entry ID to verify the result.

@@ -15,7 +15,7 @@ footer: "CRUD · POST · GET · PATCH · DELETE"
 | Update | 같은 글의 내용을 ‘일요일 모임’으로 고친다 | PATCH |
 | Delete | 그 글 옆의 **삭제**를 누른다 | DELETE |
 
-수업용 공용 키로 모든 태그의 글을 수정·삭제할 수 있다. 실습에는 자기 태그에 직접 쓴 글을 사용한다.
+수업용 공용 키로 모든 태그의 글을 수정·삭제할 수 있다. 실습에는 직접 쓴 글을 사용한다.
 
 글을 쓸 때는 브라우저와 REST Client 중 한쪽에서만 전송한다. 두 도구에서 같은 번호를 조회할 수 있다.
 
@@ -25,7 +25,7 @@ footer: "CRUD · POST · GET · PATCH · DELETE"
 
 ## 1일차 · 0–5분 · 수업 API에 접속
 
-예제 폴더를 내려받아 로컬 정적 서버에서 연다. 두 설정 파일에 수업 주소(`API_BASE_URL`), 공개 키(`API_PUBLIC_KEY`), 배정 태그(`BOOK_ID`)를 넣는다.
+예제 폴더를 내려받아 로컬 정적 서버에서 연다. 두 설정 파일에 수업 주소(`API_BASE_URL`), 공개 키(`API_PUBLIC_KEY`), 직접 정한 태그(`BOOK_ID`, 예: `달빛반`)를 넣는다.
 
 수업 주소는 `https://esoqbcwgzjtwcqszwvin.supabase.co`다.
 
@@ -66,7 +66,7 @@ const response = await fetch(`${API_BASE_URL}/rest/v1/guestbook`, {
 
 | `book_id` | `id` | `name` | `message` |
 |---|---:|---|---|
-| student01 | 42 | 연습생 | 토요일 모임 |
+| 달빛반 | 42 | 연습생 | 토요일 모임 |
 
 ```js
 const rows = await response.json();
@@ -79,7 +79,7 @@ const id = rows[0].id;
 
 ## 1일차 · 30–45분 · Read · 태그로 목록 조회
 
-[조회 화면](examples/day1/ex02_read/index.html)에서 **목록 보기**를 누른다. [조회 요청](examples/day1/ex02_read/requests.http)에서 `bookId`는 `.env`의 `BOOK_ID`다.
+[조회 화면](examples/day1/ex02_read/index.html)에서 **목록 보기**를 누른다. [조회 요청](examples/day1/ex02_read/requests.http)에서 `bookId`는 `.env`에서 읽은 태그다.
 
 ```http
 GET {{baseUrl}}/rest/v1/guestbook?book_id=eq.{{bookId}}&select=id,name,message&order=id.desc
@@ -88,7 +88,7 @@ apikey: {{apiKey}}
 
 | 조회 조건 | 화면에 미치는 효과 |
 |---|---|
-| `book_id=eq.student01` | student01 태그의 글만 보인다 |
+| `book_id=eq.달빛반` | 달빛반 태그의 글만 보인다 |
 | `select=id,name,message` | 번호·별칭·메시지를 받는다 |
 | `order=id.desc` | 큰 번호부터 보인다 |
 
@@ -106,7 +106,7 @@ for (const row of rows) {
 }
 ```
 
-조회 화면을 새로고침하고 **목록 보기**를 다시 누른다. `#42 연습생 · 토요일 모임`처럼 같은 줄이 돌아온다. 글이 보이지 않으면 생성·조회 폴더의 `BOOK_ID`를 대조한다.
+조회 키가 `달빛반`이면 값은 그 태그의 글 목록이다. ‘토요일 모임’에 이어 ‘준비물 안내’를 같은 태그로 저장하고 **목록 보기**를 누른다. 서로 다른 글 번호 두 개를 찾는다.
 
 ---
 
@@ -118,7 +118,7 @@ for (const row of rows) {
 | 5–15분 | 생성 화면에서 ‘토요일 모임’ 저장 | POST가 발급한 내 글 번호 |
 | 15–30분 | 조회 화면을 새로고침하고 **목록 보기** | 그 번호 옆의 별칭과 원문 |
 
-2일차에 이 글을 고친다. 오늘은 조회한 상태로 둔다.
+2일차에 ‘토요일 모임’을 고친다. 이 글의 번호를 적어 둔다.
 
 [1일차 실습지](lab.md#1일차-실습) · [브라우저와 REST Client 설정](walkthrough.md#2-rest-client와-브라우저-설정)
 
@@ -130,8 +130,8 @@ for (const row of rows) {
 
 | 주소의 조건 예시 | 선택되는 대상 |
 |---|---|
-| `book_id=eq.student01` | student01 방명록의 글 |
-| `book_id=eq.student01&id=eq.42` | 그 방명록에서 번호가 42인 글 |
+| `book_id=eq.달빛반` | 달빛반 방명록의 글 |
+| `book_id=eq.달빛반&id=eq.42` | 그 방명록에서 번호가 42인 글 |
 
 목록에서 선택한 번호는 주소에 넣는다. 새 문장은 요청 본문에 넣는다.
 

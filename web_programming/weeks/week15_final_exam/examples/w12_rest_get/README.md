@@ -19,7 +19,7 @@ app.js의 requestList() 안의 TODO와 임시 throw를 교체한다. apiTarget()
 
 화면과 W3.CSS는 제공 코드다. 화면 스타일은 W3.CSS 4.1.0 CDN에서 읽는다. 동작 코드는 app.js 하나이고 config.example.js는 별도 제공 설정이다. 폴더를 통째로 복사하고 Node.js 24 정적 서버로 연다.
 
-config.example.js가 수업용 서버 주소 API_BASE_URL과 방명록 번호 BOOK_ID를 정하고, 공개 키 API_PUBLIC_KEY는 이 브라우저의 localStorage에서 읽는다. `const BOOK_ID = 'student01';`의 student01을 배정받은 자기 방명록 번호로 바꾼다. 바꾸지 않으면 student01 방명록을 읽는다. 처음 열면 공개 키를 묻는 창이 뜬다. 강의자가 배부한 공개 키를 입력하면 이 브라우저의 localStorage에 저장되고, 같은 주소에서 연 다른 문항도 그 키를 함께 쓴다.
+config.example.js가 수업용 서버 주소 API_BASE_URL과 방명록 태그 BOOK_ID를 정하고, 공개 키 API_PUBLIC_KEY는 이 브라우저의 localStorage에서 읽는다. `const BOOK_ID = 'student01';`의 student01을 연습할 때 쓸 태그로 바꾼다. 다른 문제에서도 같은 태그를 쓰면 같은 글 목록을 본다. 바꾸지 않으면 student01 방명록을 읽는다. 처음 열면 공개 키를 묻는 창이 뜬다. 강의자가 배부한 공개 키를 입력하면 이 브라우저의 localStorage에 저장되고, 같은 주소에서 연 다른 문항도 그 키를 함께 쓴다.
 
 localStorage는 주소(출처)마다 따로다. 다른 브라우저, 포트가 다른 localhost, GitHub Pages 주소에서는 처음 열 때 다시 묻는다. 창을 취소하거나 빈 칸으로 두면 키가 저장되지 않는다. 키가 없거나 틀리면 서버가 HTTP 401을 돌려주고 목록 확인 실패가 보인다. 키 없이 새로고침하면 다시 묻는다. 잘못 넣었거나 학기마다 키가 바뀌면 화면 제목 아래의 [공개 키 지우기]를 누르고 새 키를 입력한다. 로컬 모의 API 리허설은 [공용 설정 안내](../../../../shared/README.md)를 따른다. 실제 키를 파일에 넣지 않는다.
 

@@ -12,7 +12,7 @@ footer: "Supabase 공용 방명록 API 구축"
 
 | 강의자 | 학생 |
 |---|---|
-| 방명록과 태그를 준비하고 URL·공개 키·태그를 배부한다. | 자기 태그로 글을 남기고 서버가 돌려준 글 번호를 추적한다. |
+| 방명록을 준비하고 URL과 공개 키를 배부한다. | 직접 정한 태그로 글을 남기고 서버가 돌려준 글 번호를 추적한다. |
 
 01 접속 → 02 도움말 → 03 조회 → 04 저장 → 05 수정·삭제 → 06 HTTP 콘솔 → 07 완성 방명록
 
@@ -36,10 +36,10 @@ footer: "Supabase 공용 방명록 API 구축"
 
 | 프로젝트 | Supabase SQL Editor에서 실행할 파일 |
 |---|---|
-| 새 프로젝트 | [schema.sql](../../tools/guestbook-api/schema.sql) → [about-help.sql](../../tools/guestbook-api/about-help.sql). 첫 파일이 `student01`부터 `student30`까지 등록한다. |
-| 이전 수업 방명록이 있는 프로젝트 | [enable-public-crud.sql](../../tools/guestbook-api/enable-public-crud.sql) 한 번. 기존 글과 태그를 유지하고 수정·삭제 정책과 도움말을 갱신한다. |
+| 새 프로젝트 | [schema.sql](../../tools/guestbook-api/schema.sql) → [about-help.sql](../../tools/guestbook-api/about-help.sql) |
+| 이전 수업 방명록이 있는 프로젝트 | [allow-free-tags.sql](../../tools/guestbook-api/allow-free-tags.sql)로 기존 글을 보존하고 새 태그를 허용한다. |
 
-학생들은 Supabase 계정 없이 같은 **publishable key**를 쓴다. 이 키로 모든 태그의 글을 수정·삭제할 수 있다. 학생은 자기 태그에 별칭과 연습 문장을 쓴다.
+학생들은 Supabase 계정 없이 같은 **publishable key**를 쓴다. 이 키로 모든 태그의 글을 수정·삭제할 수 있다. `book_id`는 글 목록을 찾는 키다. 같은 태그로 두 번 쓰면 그 키로 두 글을 읽는다.
 
 ---
 

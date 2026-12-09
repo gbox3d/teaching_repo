@@ -27,16 +27,10 @@ export function createGuestbookServer({ directory = fileURLToPath(new URL('./.lo
     renameSync(filename + '.tmp', filename);
   };
   if (existsSync(filename)) {
-    state = JSON.parse(readFileSync(filename, 'utf8'));
+    const { nextId, messages } = JSON.parse(readFileSync(filename, 'utf8'));
+    state = { nextId, messages };
   } else {
-    const books = {};
-    const messages = [];
-    for (let number = 1; number <= 30; number++) {
-      const id = `student${String(number).padStart(2, '0')}`;
-      books[id] = true;
-      messages.push({ id: number, book_id: id, name: '안내', message: '온라인 방명록에 오신 것을 환영합니다.', created_at: new Date().toISOString() });
-    }
-    state = { nextId: 31, books, messages };
+    state = { nextId: 1, messages: [] };
     save();
   }
 
@@ -79,7 +73,6 @@ export function createGuestbookServer({ directory = fileURLToPath(new URL('./.lo
       };
       const bookId = equality('book_id');
       const rowId = equality('id');
-      if (bookId !== null && !/^[a-z0-9_-]{1,40}$/.test(bookId)) throw error(400, '방명록 번호 형식을 확인하세요.');
       if (rowId !== null && !/^[1-9][0-9]*$/.test(rowId)) throw error(400, '글 번호 형식을 확인하세요.');
       const matches = row => (bookId === null || row.book_id === bookId) && (rowId === null || row.id === Number(rowId));
       if (req.method === 'GET') {
@@ -111,13 +104,13 @@ export function createGuestbookServer({ directory = fileURLToPath(new URL('./.lo
         if ((req.method === 'POST' || 'message' in body) && !validText(body.message, 500)) throw error(400, '메시지는 1~500글자로 입력하세요.');
       }
       if (req.method === 'POST') {
-        if (typeof body.book_id !== 'string' || !Object.hasOwn(state.books, body.book_id)) throw error(400, '등록된 방명록 번호를 사용하세요.');
+        if (!validText(body.book_id, 40)) throw error(400, '태그는 공백을 제외한 문자를 포함해 1~40자로 입력하세요.');
         const row = { id: state.nextId++, book_id: body.book_id, name: body.name, message: body.message, created_at: new Date().toISOString() };
         state.messages.push(row);
         save();
         return send(201, req.headers.prefer === 'return=representation' ? [row] : undefined);
       }
-      if (bookId === null || rowId === null) throw error(400, '수정·삭제에는 방명록 번호와 글 번호를 함께 지정하세요.');
+      if (bookId === null || rowId === null) throw error(400, '수정·삭제에는 태그와 글 번호를 함께 지정하세요.');
       const affected = state.messages.filter(matches);
       if (req.method === 'PATCH') {
         for (const row of affected) Object.assign(row, body);

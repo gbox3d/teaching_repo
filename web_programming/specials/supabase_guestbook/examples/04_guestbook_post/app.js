@@ -13,7 +13,7 @@ bookInput.value = BOOK_ID;
 document.querySelector('#api-address').textContent = endpoint;
 
 async function readMessages(book) {
-  if (!/^[a-z0-9_-]{1,40}$/.test(book)) throw new Error('방명록 태그를 확인하세요.');
+  if (!book.trim() || [...book].length > 40) throw new Error('방명록 태그를 확인하세요.');
   const url = new URL(endpoint);
   url.searchParams.set('book_id', `eq.${book}`);
   url.searchParams.set('order', 'id.desc');
@@ -58,7 +58,7 @@ form.addEventListener('submit', async function (event) {
   responseStatus.textContent = '응답 대기';
   responseBody.textContent = '응답 없음';
   try {
-    if (!/^[a-z0-9_-]{1,40}$/.test(book)) throw new Error('방명록 태그를 확인하세요.');
+    if (!book.trim() || [...book].length > 40) throw new Error('방명록 태그를 확인하세요.');
     if (!nameInput.value.trim() || !messageInput.value.trim()) throw new Error('별칭과 메시지를 입력하세요.');
     const response = await fetch(endpoint, {
       method: 'POST',
