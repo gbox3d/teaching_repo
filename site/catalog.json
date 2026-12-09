@@ -569,7 +569,7 @@
       "description": "Ollama·LangChain·RAG·LoRA·Streamlit에서 초소형 모델의 시뮬레이터 제어와 챗봇 성능 평가로 이어지는 15주 과정입니다.",
       "status": "published",
       "accent": "#bc8cff",
-      "summary": "15개 주차 · 특강 3개 · 복습 자료 1개 · 446장",
+      "summary": "15개 주차 · 특강 4개 · 복습 자료 1개 · 473장",
       "sourceUrl": "https://github.com/gbox3d/teaching_repo/tree/main/open_source_ai",
       "chapters": [
         {
@@ -769,6 +769,18 @@
           "formerIds": [
             "week15_final_presentation"
           ]
+        },
+        {
+          "id": "oss_communities",
+          "label": "특강",
+          "title": "오픈소스 커뮤니티 활용: GitHub·Hugging Face·Ollama·PyPI",
+          "description": "GitHub·Hugging Face·Ollama·PyPI에서 코드·모델·패키지를 찾고, 믿을 근거를 확인하고, 예의 있게 참여하는 법을 다루는 선택 특강입니다.",
+          "type": "special",
+          "en": {
+            "label": "Special",
+            "title": "Using Open Source Communities: GitHub, Hugging Face, Ollama, PyPI",
+            "description": "An optional special on finding code, models, and packages on GitHub, Hugging Face, Ollama, and PyPI, checking the evidence for trusting them, and contributing with good etiquette."
+          }
         },
         {
           "id": "huggingface_hub",

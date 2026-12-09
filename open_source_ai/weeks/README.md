@@ -71,7 +71,7 @@ PT 원고는 내용 변경 이력을 추적하기 위해 Markdown으로 관리�
 
 ## 선택 자료
 
-선택 특강으로 [Hugging Face Hub 분석](../specials/huggingface_hub/README.md)과 [PyTorch 텐서·회귀 모델](../specials/pytorch_basics/README.md)이 있다. 앱 완성 후 남는 시간의 얼굴·이미지 유사도, 음성 인식·출력, 소형 모델 비교는 [9주차 선택 확장](week09_streamlit_apps/README.md#남는-시간의-선택-확장)을 참고한다.
+선택 특강으로 [오픈소스 커뮤니티 활용](../specials/oss_communities/README.md), [Hugging Face Hub 분석](../specials/huggingface_hub/README.md), [PyTorch 텐서·회귀 모델](../specials/pytorch_basics/README.md)이 있다. 앱 완성 후 남는 시간의 얼굴·이미지 유사도, 음성 인식·출력, 소형 모델 비교는 [9주차 선택 확장](week09_streamlit_apps/README.md#남는-시간의-선택-확장)을 참고한다.
 
 임베딩 RAG와 추론 진단을 다룬 [이전 특강](../specials/chatbot_rag_finetune/README.md)은 사이트에서 내리고 보존 자료로 둔다.
 

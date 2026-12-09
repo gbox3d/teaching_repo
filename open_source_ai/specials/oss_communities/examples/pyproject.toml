@@ -1,0 +1,31 @@
+[project]
+name = "osa-special-oss-communities"
+version = "0.1.0"
+description = "오픈소스 커뮤니티의 저장소·모델·패키지 정보를 읽는 예제"
+requires-python = ">=3.12"
+dependencies = ["huggingface_hub>=0.34", "ollama>=0.6"]
+
+[project.scripts]
+ex01 = "ex01_community_files:main"
+ex02 = "ex02_issue_env:main"
+ex03 = "ex03_ollama_origin:main"
+ex04 = "ex04_hub_metadata:main"
+ex05 = "ex05_pypi_card:main"
+ex06 = "ex06_lock_entry:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.9"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = [
+    "ex01_community_files",
+    "ex02_issue_env",
+    "ex03_ollama_origin",
+    "ex04_hub_metadata",
+    "ex05_pypi_card",
+    "ex06_lock_entry",
+]
+
+[tool.uv]
+exclude-newer = "7 days"

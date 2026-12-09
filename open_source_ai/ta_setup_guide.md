@@ -174,6 +174,8 @@ ollama list
 
 기말 챗봇 파인튜닝 특강을 진행하는 실습실은 PC마다 과제 틀 폴더를 두고, 그 폴더에서 `uv sync --locked`와 `uv run prepare`를 수업 전에 끝낸다. 과제 틀은 템플릿 저장소 <https://github.com/gbox3d/wku-chatbot-template>를 ZIP으로 받아 풀거나 교재 저장소의 특강 `examples/`를 복사해 둔다. 템플릿 저장소를 clone한 폴더는 origin이 템플릿 저장소를 가리켜 학생이 그대로 push할 수 없다. 학생은 수업이 끝나면 그 폴더의 `data/`와 `runs/`를 복사해 가서, 과제 틀로 만든 자기 저장소를 clone한 폴더에 넣어 이어 간다. 저장소에 올라가는 것은 `data/`이고 `runs/`는 보고서에 정리한다([제출 안내](specials/chatbot_finetune/examples/submission.md#5-저장소를-github에-올리기)). 실습실에서 학습한 run의 모델을 낼 학생은 커밋되지 않는 `outputs/wku-run-NN/`도 복사해 간다. 실습실 PC에는 학생의 GitHub 로그인을 남기지 않는다. `prepare`는 학습 전 모델 `wku-base`를 Ollama에 등록하고 기준 기록 `runs/run-00/`을 만든다. 기준 PC(2026-12-03)에서 가상 환경은 4.4GB, 기본 모델은 약 1GB였고, `train`으로 run을 하나 만들 때마다 `outputs/`와 Ollama 저장소에 약 1GB씩 든다. 기준 장비는 VRAM 8GB GPU다. 절차와 실측은 [과제 틀 안내](specials/chatbot_finetune/examples/README.md#설치와-준비)에 있다.
 
+오픈소스 커뮤니티 특강을 진행하는 실습실은 PC마다 교재의 특강 `examples` 폴더를 `$HOME\osa-practice\community-special\examples`로 복사하고 그 폴더에서 `uv sync`를 수업 전에 끝낸다. 복사 명령은 [실습지 공통 규칙](specials/oss_communities/lab.md#공통-규칙)에 있다. uv는 0.9.17 이상이어야 한다. 예제 `pyproject.toml`의 `exclude-newer = "7 days"`를 그보다 오래된 uv는 읽지 못하고 lock을 다시 만든다. `ollama list`에 `qwen3.5:2b`가 있어야 하고, 실습실 네트워크에서 github.com·huggingface.co·pypi.org·ollama.com·choosealicense.com·spdx.org가 열려야 한다. 작업 폴더에 앞 분반이 남긴 연습 저장소 `osa-community-student01`이 없어야 한다. 예제는 토큰 없이 공개 정보만 읽고 모델을 내려받지 않는다. 수업을 마칠 때는 `tools/github-classroom-pc-reset`으로 Git·GitHub 흔적을 지우고, 리셋 도구가 다루지 않는 Hugging Face·ollama.com 로그인은 학생이 직접 로그아웃한다. 수업 전날 확인할 목록은 [커뮤니티 지도](specials/oss_communities/community_map.md#수업-전날-다시-확인할-것) 끝에 있다.
+
 ## 10~13주차 제어 실습 준비
 
 2026-11-13 개편 예제는 주차별 `examples/` 하나에서 실행한다. Python 3.12와 `uv.lock`을 제공한다.

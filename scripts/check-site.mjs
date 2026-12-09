@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { isDeepStrictEqual } from "node:util";
 
-const EXPECTED_DECKS = 58;
-const EXPECTED_SLIDES = 1187;
+const EXPECTED_DECKS = 59;
+const EXPECTED_SLIDES = 1214;
 const EXPECTED = {
   android: { slug: "android", decks: 17, slides: 348, status: "published" },
   web: { slug: "webprg", decks: 22, slides: 393, status: "published" },
-  "open-source-ai": { slug: "open_source_ai", decks: 19, slides: 446, status: "published" },
+  "open-source-ai": { slug: "open_source_ai", decks: 20, slides: 473, status: "published" },
 };
 const BLOB = "https://github.com/gbox3d/teaching_repo/blob/main";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
