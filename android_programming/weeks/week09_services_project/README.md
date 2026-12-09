@@ -1,5 +1,12 @@
 # 9주차 — 화면 없이 일하는 Service
 
+## 강의 영상 바로가기
+
+더빙 없이 한국어·영어·중국어(간체) 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1일차 — 앱 컴포넌트 비교와 LogService (YouTube)](https://youtu.be/PzAAdEvy1nQ)
+- [2일차 — Service가 센 숫자를 화면에 보여 주기 (YouTube)](https://youtu.be/MPrgs5xOWlE)
+
 ## 이번 주 질문
 
 > 지금까지 만든 화면은 모두 Activity였다. 화면이 없는 컴포넌트(Service)는 어느 스레드에서 돌고, 화면을 떠나 있는 동안에도 Service가 센 값을 화면에 다시 보여 주려면 그 값을 어디에 둬야 할까?
@@ -91,6 +98,7 @@ bound Service, foreground Service 코드, 알림 권한 요청 코드, Service �
 
 ## 수업 자료
 
+- 강의 영상: [1일차 (YouTube)](https://youtu.be/PzAAdEvy1nQ) · [2일차 (YouTube)](https://youtu.be/MPrgs5xOWlE)
 - [슬라이드](slides.md)
 - [순서대로 따라하기](walkthrough.md)
 - [실습과 제출 안내](lab.md)

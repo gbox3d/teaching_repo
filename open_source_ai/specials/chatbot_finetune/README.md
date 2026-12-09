@@ -2,6 +2,12 @@
 
 14주차 원광대학교 소개 챗봇을 학습 데이터로 개선하는 과제 틀(`examples/`)의 사용법을 한 강의에서 익히는 특강이다. 챗봇 과제는 모두 이 과제 틀로 한다(필수). 7주차 LoRA와 14주차 채점기를 배운 뒤에 듣는다. 학생은 `examples/data/`의 학습 문항을 고치고(필요하면 `examples/training.toml`의 학습 설정도) `uv run train "메모"`를 실행한다. 이 명령이 LoRA 학습, GGUF 변환, Ollama 등록, 검증 문항과 공개 20문항 평가를 하고, 결과를 `runs/`에 run 하나로 기록한 뒤 바로 앞 run과 견준다. 학습·변환·등록·채점은 과제 틀의 라이브러리 `botkit`이 맡고, 채점에는 14주차 채점기를 그대로 쓴다.
 
+## 강의 영상 바로가기
+
+더빙 없이 한국어·영어·중국어(간체) 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — 기말 챗봇 파인튜닝: 데이터로 점수 올리기 (YouTube)](https://youtu.be/kLlR9KbAx4M)
+
 ## 목표
 
 - 예시 데이터로 첫 run을 만들고 학습 전 기준 기록과 비교한다.
@@ -144,4 +150,4 @@ Windows 11, Intel Core Ultra 9 285, RTX 5060 8GB에서 Python 3.12.13과 `exampl
 - 다음 실험에서 바꿀 것과 모델 업로드·`verify`·저장소 제출의 순서를 설명할 수 있다.
 - 평가 문항(검증 문항, 공개 20문항)을 학습 문항에 넣지 않았다.
 
-자료: [실습지](lab.md) · [과제 틀 안내](examples/README.md) · [평가 방법](examples/evaluation.md) · [제출 안내](examples/submission.md) · [문항 작성 규칙](examples/data/README.md) · [슬라이드](slides.md) · [영문 슬라이드](slides_en.md)
+자료: [강의 영상 (YouTube)](https://youtu.be/kLlR9KbAx4M) · [실습지](lab.md) · [과제 틀 안내](examples/README.md) · [평가 방법](examples/evaluation.md) · [제출 안내](examples/submission.md) · [문항 작성 규칙](examples/data/README.md) · [슬라이드](slides.md) · [영문 슬라이드](slides_en.md)
