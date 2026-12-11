@@ -1,5 +1,12 @@
 # 7주차 — ViewModel과 StateFlow: 회전해도 살아 있는 상태
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [7주차 — ViewModel과 StateFlow로 회전 상태 유지 (YouTube)](https://youtu.be/TEyVOqSKEns)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 카운트다운 중에 화면을 돌려도 `연결 중… 3`이 이어지고 버튼도 그 상태에 맞게 켜져 있으려면, 상태를 어디에 두고 화면은 그 상태를 어떻게 받아야 할까?

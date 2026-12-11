@@ -1,5 +1,12 @@
 # 특강 — 오픈소스 커뮤니티 활용: GitHub·Hugging Face·Ollama·PyPI
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — 오픈소스 커뮤니티 활용 — GitHub · HF · Ollama · PyPI (YouTube)](https://youtu.be/kp90lI6TCtQ)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 이 특강 질문
 
 > 오픈소스 커뮤니티에서 코드·모델·패키지를 어디서 찾고, 무엇을 근거로 믿고, 어떻게 예의 있게 참여하는가?

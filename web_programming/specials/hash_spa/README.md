@@ -2,6 +2,13 @@
 
 정규 13주를 마친 뒤 듣는 선택 특강이다. [SPA·Todo·React 특강](../spa_todo_react/README.md)의 hash 보기 전환을 먼저 들으면 03이 쉽다. 정규 방명록 사이트는 14주 2차 과제까지 세 HTML 페이지(MPA)로 두며 이 자료는 정규 시험에 출제하지 않는다. 페이지 이동과 화면 전환을 비교한 뒤 기존 CRUD를 한 HTML에 합친다. 특강 전체 차시 수와 실험 시간을 제한하지 않는다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — Hash SPA · 한 문서 화면 전환과 REST 방명록 통합 (YouTube)](https://youtu.be/XpbIUVmhTnc)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 실제 HTML 링크와 hash 링크의 요청 차이를 관찰한다. `hidden`, `location.hash`, `hashchange`로 화면을 선택하고 주소·포커스·입력을 함께 확인한다. 화면 전환, 새로고침, 서버 저장의 수명을 구별한다.

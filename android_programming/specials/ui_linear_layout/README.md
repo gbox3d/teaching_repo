@@ -4,6 +4,13 @@
 스크롤되는 화면 하나에 LinearLayout 속성을 하나씩 보여 주는 블록 10개를 차례로 쌓고, 부가 끝날 때마다 그 부의 블록을 모아 응용 예제를 하나씩 만든다.
 고치는 파일은 `activity_main.xml` 하나다. `MainActivity.kt`는 템플릿 그대로 둔다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — LinearLayout 블록 10개와 응용 예제 3개 (YouTube)](https://youtu.be/CHkbkyBNlVs)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 결과물
 
 ```text

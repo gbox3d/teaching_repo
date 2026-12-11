@@ -2,6 +2,14 @@
 
 `RoomControl` 앱에서 방의 상태를 확인한다. 연결 화면에서 WlEno에 연결한 뒤 제어 화면에서 책상 조명을 조작하고, 실내 온습도를 읽으며, 시뮬레이터의 호출 버튼 입력을 확인한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1일차 — 실내 온습도 요청(dht11)과 JSONArray 파싱 (YouTube)](https://youtu.be/-E7lgaXoPB0)
+- [2일차 — 외부 호출 이벤트(event=input)와 호출 이력 (YouTube)](https://youtu.be/NYsTS2n2P8E)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 학습 목표
 
 - [온습도 확인] 버튼을 누르면 시뮬레이터의 온도와 습도를 화면에 표시한다.

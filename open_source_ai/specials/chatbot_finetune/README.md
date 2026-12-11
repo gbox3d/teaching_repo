@@ -4,9 +4,10 @@
 
 ## 강의 영상 바로가기
 
-더빙 없이 한국어·영어·중국어(간체) 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
 
 - [특강 — 기말 챗봇 파인튜닝: 데이터로 점수 올리기 (YouTube)](https://youtu.be/kLlR9KbAx4M)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
 
 ## 목표
 

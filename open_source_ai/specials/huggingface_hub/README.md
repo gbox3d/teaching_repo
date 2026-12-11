@@ -1,5 +1,12 @@
 # 특강 — Hugging Face Hub와 공개 자원 분석
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — Hugging Face Hub — 모델 카드 · Pipeline · Datasets (YouTube)](https://youtu.be/KUISBoHaV18)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 이 특강 질문
 
 > 공개된 모델과 데이터가 정말 내 프로젝트에 쓸 수 있는 것인지 어떤 문서와 정보로 판단하는가?

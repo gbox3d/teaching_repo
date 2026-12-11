@@ -2,6 +2,7 @@
 
 ## 목차
 
+- [강의 영상 바로가기](#강의-영상-바로가기)
 - [수업의 목적](#수업의-목적)
 - [시작 전 서버 준비](#시작-전-서버-준비)
 - [참여 방식과 준비](#참여-방식과-준비)
@@ -16,6 +17,13 @@
 - [공식 참고 자료](#공식-참고-자료)
 
 교재 소스: https://github.com/gbox3d/teaching_repo/tree/main/web_programming/specials/supabase_guestbook
+
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — Supabase 공용 방명록 API 구축과 HTTP 실험 (YouTube)](https://youtu.be/LMaoAt-MYY0)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
 
 ## 수업의 목적
 

@@ -19,6 +19,7 @@ Kotlin과 Android 화면 구성을 배우고, 11주차부터 새 앱 **RoomContr
 ## 수업 자료
 
 - [전체 주차 색인](weeks/README.md)
+- [강의 영상 재생목록 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
 - [11주차: LAN 연결과 제어 화면](weeks/week11_lan_connection/README.md)
 - [공통 라이브러리 AAR 설치와 새 프로젝트 설정](../tools/wleno/android/README.md)
 - [WlEno 설치·실행](../tools/wleno/README.md)

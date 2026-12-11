@@ -7,6 +7,13 @@ Kakao 지도 Web API로 주소·GPS 위치의 <code>SKYVIEW</code>·<code>HYBRID
 
 특강의 중심 주제는 **“사람과 AI가 같이 쓰는 페이지 — AI와 인간의 공감”**이다. 사람과 AI가 같은 명시적 상태·명령·이미지 리소스를 보되, GPS 권한·로컬 파일 선택·최종 다운로드는 사람에게만 남긴다. 공동 작업은 누가 무엇을 했는지 기록하고, 명령별 가역성 metadata를 공개한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — 사람·AI 공용 Kakao 항공 지도와 Canvas 편집 (YouTube)](https://youtu.be/2ocpn76sWcc)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 1. JavaScript 키, 허용 도메인, 런타임 설정의 역할을 구분한다.

@@ -6,6 +6,13 @@
 
 방명록의 JavaScript는 제공한다. 글을 등록한 뒤 작성자와 시각이 본문과 구분되는지, 여러 줄로 쓴 글과 긴 단어가 좁은 화면에서도 읽히는지 확인한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [7주차 — W3.CSS CDN·반응형 카드와 방명록 최신순 피드 (YouTube)](https://youtu.be/25SarQaAsXs)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 예제 바로 실행
 
 Node.js가 설치된 PC에서 교재 저장소의 맨 위 폴더(`web_programming`이 보이는 위치)를 터미널로 연다. Windows PowerShell과 macOS 터미널에서 같은 명령을 쓴다.

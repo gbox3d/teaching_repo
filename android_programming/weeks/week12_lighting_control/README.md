@@ -4,6 +4,14 @@
 
 11주차부터 새로 만든 독립 앱을 사용한다. 10주차 이전 프로젝트는 필요하지 않다. 이전 자료는 [BLE 특강](../../specials/smartio_ble_workshop/archive/legacy_week12_ble_gatt/README.md)에 보존되어 있다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1일차 — 책상·침대 조명 선택과 응답 결과 표시 (YouTube)](https://youtu.be/05UpEd0XD5E)
+- [2일차 — 밝기 슬라이더(pwm)와 방 조명 모두 끄기 (YouTube)](https://youtu.be/4-p3bpL0N_8)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 학습 목표
 
 - 선택한 조명을 명령의 LED 번호에 대응시킨다.

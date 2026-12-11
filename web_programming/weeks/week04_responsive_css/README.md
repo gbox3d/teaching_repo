@@ -4,6 +4,13 @@
 
 3주차의 세 페이지에 자체 CSS를 연결한다. 비교 예제 13개와 선택 부록 ex14는 그대로 제공한다. 강의자가 비교와 조립을 시연하고 학생은 제공 파일의 지정된 값만 바꾼다. W3.CSS는 7주차에 도입한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [4주차 — CSS 박스모델·Flexbox와 반응형 @media (YouTube)](https://youtu.be/zfgUlRNRBBs)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 선택자와 박스모델을 읽고 색·여백·최대 폭을 바꾼다. flex의 부모·주축·교차축을 구분하고, 600px 이하에서 메뉴를 세로로 배치한다. `max-width`와 `margin: 0 auto`의 역할을 화면에서 확인한다.

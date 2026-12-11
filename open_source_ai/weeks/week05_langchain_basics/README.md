@@ -2,6 +2,13 @@
 
 4주차의 Ollama 모델을 그대로 사용해 프롬프트와 모델 호출을 연결한다. 이번 주 결과물은 터미널에서 질문하고, 대화를 기억하며, 답을 조금씩 출력하는 프로그램이다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [5주차 — LangChain 기초·프롬프트 체인·대화 기억 (YouTube)](https://youtu.be/lq4nOcTGXic)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 목표와 교시별 결과
 
 | 교시 | 설명·시연 20분 | 실습 30분 | 실행 |

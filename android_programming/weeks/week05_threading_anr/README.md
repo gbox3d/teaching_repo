@@ -1,5 +1,12 @@
 # 5주차 — 메인 스레드와 백그라운드: Thread·Handler
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [5주차 — 메인 스레드와 백그라운드 (Thread·Handler) (YouTube)](https://youtu.be/fuF1mbbNTAg)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 5초 걸리는 검색을 시작해도 화면이 멈추지 않고, 버튼을 다시 누를 수 있게 하려면 어떻게 해야 할까?

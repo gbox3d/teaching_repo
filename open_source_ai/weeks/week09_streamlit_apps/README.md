@@ -2,6 +2,13 @@
 
 4주차 Ollama → 5주차 LangChain → 6주차 RAG → 7주차 LoRA에서 확인한 기능을 사용자가 입력할 수 있는 앱 화면으로 연결한다. 8주차 평가는 기존 일정대로 운영한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [9주차 — Streamlit 위젯 · 채팅 세션 · RAG 문서 검색 앱 (YouTube)](https://youtu.be/6TgIOLOGJew)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 교시별 결과
 
 | 교시 | 설명·시연 20분 | 실습 30분 | 실행 |

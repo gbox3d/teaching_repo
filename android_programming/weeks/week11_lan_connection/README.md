@@ -4,6 +4,14 @@
 
 이전 주차 프로젝트와 연결하지 않는다. 전화번호부·ContentProvider와 기존 BLE 예제는 [선택 특강](../../specials/README.md)에 보존했다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1일차 — LAN 연결과 WlEno 시뮬레이터 준비 (YouTube)](https://youtu.be/nJDQc9hNaoU)
+- [2일차 — 제어 화면 전환과 책상 조명(LED 0) (YouTube)](https://youtu.be/zSKZNc2bidE)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 학습 목표
 
 - 주소와 포트로 시뮬레이터에 연결한다.

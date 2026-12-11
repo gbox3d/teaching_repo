@@ -1,5 +1,12 @@
 # 6주차 — 코루틴: delay·취소·오류 처리
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [6주차 — 코루틴 delay·Job 취소·IO·오류 처리 (YouTube)](https://youtu.be/XXjJUepvUto)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 5초를 기다리는 동안 화면을 멈추지 않고 숫자를 하나씩 줄이려면, 그리고 도중에 멈추거나 실패했을 때 앱이 꺼지지 않게 하려면 어떻게 써야 할까?

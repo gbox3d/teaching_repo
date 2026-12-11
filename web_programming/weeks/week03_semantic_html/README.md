@@ -6,6 +6,13 @@
 
 이번 주에는 HTML만 수정한다. `styles.css`와 `app.js`는 보존하며 홈의 연결을 해제한다. 1차시 `about.html`에는 지난주 CSS가 남아 있고, 2차시 끝에는 세 페이지 모두 CSS·JavaScript를 연결하지 않는다. CSS는 4주차, JavaScript 문법은 5주차, 방명록 글 추가는 7주차에 다룬다. W3.CSS도 7주차에 도입한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [3주차 — 시맨틱 HTML 구조와 정적 방명록 form (YouTube)](https://youtu.be/fJxXHNkr4aA)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 1. 제공 문서의 `header`·`nav`·`main`·`footer`와 제목 단계를 구별한다.

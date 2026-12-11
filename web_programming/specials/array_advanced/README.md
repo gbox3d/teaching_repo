@@ -2,6 +2,13 @@
 
 배열의 삽입·삭제·순회와 `filter`, `map`, `reduce`를 비교하는 보강수업 자료다. 기존 예제 5개로 원본 변화, 반환값, 콜백 인수, 빈 배열, 객체 참조를 확인한다. 정규 11주차 과제에는 포함하지 않는다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — 배열 심화 · filter · map · reduce와 원본·반환값 (YouTube)](https://youtu.be/vIvUBQ1ulfE)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 - 원본을 바꾸는 메서드와 새 결과를 만드는 메서드를 구분한다.

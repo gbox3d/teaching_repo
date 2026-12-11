@@ -1,5 +1,12 @@
 # 4주차 — SmartIO 시작: ViewBinding·입력 위젯·두 번째 화면
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [4주차 — SmartIO: ViewBinding·입력 위젯·Intent (YouTube)](https://youtu.be/NYjhlp9Ehig)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 사용자가 입력한 장치 이름을 받아 두 번째 화면으로 넘기고, 그 화면에서 LED 명령을 쌓아 보여 줄 수 있을까?

@@ -4,6 +4,13 @@
 
 1~14주 문제은행으로 연습하고 같은 문제를 다른 값으로 푼다. 12~14주의 범위는 서버 방명록 GET·POST·PATCH·DELETE다. 2일차에는 14주 [2차 과제](../week14_guestbook_project/project_brief.md)도 최종 제출한다(저장소·공개 주소·README 2차판·2~3분 시연 영상). 2차 과제는 기말 실기와 따로 [과제 채점표](../week14_guestbook_project/rubric.md)로 평가한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [15주차 — 기말 개인 실기 · REST 검증 · 오픈북 안내 (YouTube)](https://youtu.be/UbstI6ZmSIc)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 1. 요구 화면과 HTTP 요청을 읽고 필요한 코드를 스스로 작성한다.

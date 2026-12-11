@@ -4,6 +4,13 @@
 
 [한국어 팁 카드](slides.md) · [영어 팁 카드](slides_en.md)
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 복습 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [복습 — 팁엔트릭엔 추론 — 추론 관찰 · 반복 중단 · 답변 이어쓰기 (YouTube)](https://youtu.be/TxCsnBL7ZQQ)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 실행
 
 Python 3.12와 [uv](../../uv_guide.md)를 준비한다. Ollama를 실행하고 `ollama list`에서 `qwen3.5:2b`를 확인한다. 목록에 없으면 `ollama pull qwen3.5:2b`로 내려받는다. 저장소 루트에서 실행한다.

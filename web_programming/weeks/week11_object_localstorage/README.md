@@ -6,6 +6,13 @@
 
 1일차 실습은 객체 예제 ex01~ex03, 2일차 실습은 문자열·JSON·폼 저장 예제 ex04~ex06으로 한정한다. 방명록 완성본은 강의자 시연과 12주 선택 방명록의 시작 자료다. 수업 중 새 저장소 생성이나 방명록 전체 구현을 요구하지 않는다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [11주차 — 객체 점 표기와 JSON · localStorage 폼 저장·복원 (YouTube)](https://youtu.be/82PsDqDkkq4)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 1. 객체의 속성을 `item.name`, `items[i].name`으로 읽는다.

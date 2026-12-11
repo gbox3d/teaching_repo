@@ -1,5 +1,12 @@
 # 2주차 — Git/GitHub 협업과 라이선스
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [2주차 — Git·GitHub 협업과 오픈소스 라이선스 (YouTube)](https://youtu.be/_WK2j8nT1xs)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 교시별 실습 예제
 
 | 시간 | 먼저 열 예제 | 연결 |

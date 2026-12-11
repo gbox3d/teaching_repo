@@ -2,6 +2,13 @@
 
 이 특강은 모델 내부 계산과 학습을 직접 살펴보고 싶을 때 진행한다. 정규 수업은 4주차 Ollama → 5주차 LangChain → 6주차 RAG → 7주차 LoRA → 9주차 Streamlit 앱 순서로 이어지며, 이 특강을 선행 조건으로 두지 않는다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — PyTorch 텐서와 작은 회귀 모델 — 연산 · 학습 · 복원 (YouTube)](https://youtu.be/Y1wBl4ivCjU)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 세 교시의 결과
 
 | 교시 | 설명·시연 20분 | 실습 30분 | 명령 |

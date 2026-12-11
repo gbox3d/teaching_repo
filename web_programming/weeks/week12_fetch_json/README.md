@@ -4,6 +4,13 @@
 
 첫날에는 타이머의 출력 순서를 예측하고, 1초 타이머를 `.then()`과 `await`로 기다린 뒤 `async` 함수가 돌려주는 값을 확인한다. 이어서 JSONPlaceholder의 같은 응답을 `.then()`과 `async/await` 두 방식으로 읽는다. 둘째 날에는 환율 응답에서 필요한 값을 읽고, 타로 카드 조회로 `200`과 `404`를 비교한 뒤, 공휴일 배열을 목록으로 표시한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [12주차 — Promise와 async/await로 배우는 공개 API fetch (YouTube)](https://youtu.be/OMIZ0kHQ8BE)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 - 대기 중인 Promise와 결과가 나온 Promise를 구분하고, 동기 코드와 `.then()` 콜백의 실행 순서를 설명한다.

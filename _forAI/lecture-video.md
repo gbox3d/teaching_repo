@@ -6,6 +6,7 @@
 - [작업을 이어받는 순서](#작업을-이어받는-순서)
 - [저장 위치와 공유 범위](#저장-위치와-공유-범위)
 - [교재와 수업의 대응](#교재와-수업의-대응)
+- [게시한 영상을 교재에 잇는 방식](#게시한-영상을-교재에-잇는-방식)
 - [완료를 확인하는 근거](#완료를-확인하는-근거)
 - [문서와 지침의 독립 검토](#문서와-지침의-독립-검토)
 
@@ -41,9 +42,25 @@
 
 ## 교재와 수업의 대응
 
-수업 주차는 사용자와 실제 강좌 일정이 정한다. 교재는 번호만 맞추지 말고 녹화에 나온 코드·주제로 찾는다. 이번 Android 수업의 ListView·ArrayAdapter·항목 선택 내용은 [교재 예제 안내](../android_programming/weeks/week11_content_provider/examples/README.md)의 `day1/`에 대응한다. 수업 표시 주차가 다르다고 BLE/GATT 폴더로 바꾸지 않는다.
+수업 주차는 사용자와 실제 강좌 일정이 정한다. 교재는 번호만 맞추지 말고 녹화에 나온 코드·주제로 찾는다. 2026-11 Android 수업의 ListView·ArrayAdapter·항목 선택 내용은 그때의 11주차 교재 `day1/`에 대응했다. 11주차가 RoomControl로 바뀐 뒤(`738c81f`) 그 교재는 [보관 예제 안내](../android_programming/specials/smartio_ble_workshop/archive/legacy_week11_content_provider/examples/README.md)로 옮겨졌다. 수업 표시 주차가 다르다고 BLE/GATT 폴더로 바꾸지 않는다.
 
 영상에서 생략한 확장 사항을 필수 제출 조건으로 추가하지 않는다. 과제는 강의에서 요구한 실행 결과와 본인의 설명을 중심으로 만들고, 이전 **같은 과목·대응 차시**의 실제 설정을 확인한다.
+
+## 게시한 영상을 교재에 잇는 방식
+
+2026-12-11 세 과목의 주차·특강 README에 게시한 영상을 연결했다. 새 영상을 올리면 같은 형식으로 더한다.
+
+- 주차·특강 `README.md`의 제목(과 도입 문단) 바로 뒤에 `## 강의 영상 바로가기` 절을 둔다. 첫 문장은 「더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.」이고, 특강은 「특강 영상」, 복습 자료는 「복습 영상」으로 쓴다.
+- 목록은 영상마다 한 줄(`[N주차 — 제목 (YouTube)](https://youtu.be/<ID>)`, 2일 수업은 `N일차 — 제목`)이고 마지막 줄은 과목 전체 재생목록이다. 링크 글자는 YouTube 제목에서 과목 이름 머리말을 뺀 것과 같게 한다.
+- 과목 `README.md`의 진입점(Android는 수업 자료) 목록에 재생목록을 한 줄 둔다.
+
+| 과목 | 재생목록 |
+|---|---|
+| 모바일프로그래밍(Android) | <https://www.youtube.com/playlist?list=PLVDfbBTqjGLs> |
+| 오픈소스 AI 응용 | <https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ> |
+| 웹프로그래밍 | <https://www.youtube.com/playlist?list=PLD6QugJ6h5MU> |
+
+확인 방법: 링크마다 `https://www.youtube.com/oembed?format=json&url=<영상 주소>`로 공개 상태와 제목을 받아 링크 글자와 비교한다. 비공개·삭제된 영상은 오류가 돌아온다.
 
 ## 완료를 확인하는 근거
 

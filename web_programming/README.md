@@ -29,6 +29,7 @@
 ## 진입점
 
 - 15주 교재 색인: [`weeks/README.md`](weeks/README.md)
+- 강의 영상 재생목록(YouTube): [웹프로그래밍 (Web Programming) 강의](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
 - 선택 특강: [`specials/README.md`](specials/README.md)
 - 배열 심화 보강 특강: [`specials/array_advanced/`](specials/array_advanced/README.md)
 - SPA 특강: [`specials/spa_todo_react/`](specials/spa_todo_react/README.md)(할 일 목록·React), [`specials/hash_spa/`](specials/hash_spa/README.md)(여러 화면 전환)

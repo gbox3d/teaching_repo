@@ -2,6 +2,13 @@
 
 실습 페이지: https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week01_web_git
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1주차 — 웹 실행 구조(URL·HTML/CSS/JS)와 Git 상태 (YouTube)](https://youtu.be/R0iVOHbtC5Y)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 세 파일의 역할과 Git 기록
 
 이번 주에는 `index.html`·`styles.css`·`app.js` 세 파일로 작은 페이지를 만들어 브라우저로 열고,

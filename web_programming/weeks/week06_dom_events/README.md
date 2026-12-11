@@ -4,6 +4,13 @@
 
 5주차의 `greet`·`hello`·`#greeting`을 이어 쓴다. 이번 주에는 click 리스너가 화면을 바꾸고, 함수 밖 변수가 클릭 횟수를 기억하며, classList가 다크 모드를 전환한다. 1~6주에는 직접 작성한 CSS를 사용한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [6주차 — DOM·클릭 이벤트·함수 밖 카운터와 다크 모드 (YouTube)](https://youtu.be/J8rYW0lFaL0)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 - 페이지 소스의 HTML과 Elements의 현재 DOM을 구분한다.

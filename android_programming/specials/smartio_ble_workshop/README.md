@@ -4,6 +4,13 @@ SmartIO 앱 하나로 연락처를 읽고, BLE 장치를 선택하고, LED 명�
 
 [한국어 슬라이드](slides.md) · [영어 슬라이드](slides_en.md)
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — SmartIO 연락처 읽기와 BLE 입출력 (YouTube)](https://youtu.be/FeVKSFVJh-8)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 학습 목표
 
 - 앱 설정에 쓰는 `SharedPreferences`와 연락처를 조회하는 `ContentResolver`의 역할을 구분한다.

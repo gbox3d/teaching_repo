@@ -2,6 +2,13 @@
 
 브라우저에서 소리를 합성하고, 배열과 JSON으로 연주 순서를 만듭니다. 정규 **12주차의 fetch·JSON 이후**에 선택하는 방학 연구·보강 특강입니다. 정규 시험 범위에 포함하지 않으며 진행 시간에 상한을 두지 않습니다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 특강 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [특강 — Web Audio API로 만드는 웹 신시사이저 연주기 (YouTube)](https://youtu.be/kLV98ovxa_A)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 - Oscillator → Filter → Gain → 출력 노드의 연결을 설명합니다.

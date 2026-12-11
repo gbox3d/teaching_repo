@@ -1,5 +1,13 @@
 # 10주차 — BroadcastReceiver와 런타임 권한
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1일차 — BroadcastReceiver로 배터리 방송 받기 (YouTube)](https://youtu.be/MhPz08-D1DY)
+- [2일차 — 런타임 권한 요청과 거절 대처하기 (YouTube)](https://youtu.be/70onIV_5oPU)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 배터리가 바뀌었다는 시스템의 알림을 앱이 받아 화면에 보여 주려면, 그리고 BLE 장치를 찾기 전에 사용자에게 허락을 받으려면 어떻게 써야 할까?

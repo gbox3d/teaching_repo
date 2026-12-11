@@ -2,6 +2,13 @@
 
 실습 페이지: https://github.com/gbox3d/teaching_repo/tree/main/web_programming/weeks/week02_github_pages
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [2주차 — GitHub push·Pages 공개 배포와 브랜치 merge (YouTube)](https://youtu.be/pS1fTYCZpFA)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 이번 주 작업
 
 내 컴퓨터의 commit을 GitHub에 올리고 공개 주소를 만든다. 소개 페이지는 about 브랜치에서 작업한 뒤 main에 합친다.

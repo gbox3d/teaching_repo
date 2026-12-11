@@ -1,5 +1,12 @@
 # 15주차 — 기말고사(서술형 문제은행)
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [15주차 — 기말고사 서술형 문제은행과 채점 기준 (YouTube)](https://youtu.be/UIs2mqArIyU)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 이번 주 질문
 
 > 1~14주에 실습한 것을 수업 예제를 근거로 자기 말로 설명할 수 있는가?

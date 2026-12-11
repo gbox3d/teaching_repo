@@ -1,5 +1,12 @@
 # 1주차 — Kotlin 첫걸음: 학번과 이름 출력하기
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [1주차 — Kotlin 첫걸음: 학번·이름·합격 여부 출력 (YouTube)](https://youtu.be/UEFTPgeb2C8)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 코드를 조금 바꿔서 내 학번과 이름을 출력할 수 있을까?

@@ -2,10 +2,11 @@
 
 ## 강의 영상 바로가기
 
-더빙 없이 한국어·영어·중국어(간체) 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
 
 - [1일차 — 앱 컴포넌트 비교와 LogService (YouTube)](https://youtu.be/PzAAdEvy1nQ)
 - [2일차 — Service가 센 숫자를 화면에 보여 주기 (YouTube)](https://youtu.be/MPrgs5xOWlE)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
 
 ## 이번 주 질문
 

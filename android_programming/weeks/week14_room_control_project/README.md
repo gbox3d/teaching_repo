@@ -4,6 +4,13 @@
 
 이전 자료는 [BLE 특강](../../specials/smartio_ble_workshop/archive/legacy_week13_ble_output/README.md)에 보존되어 있다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [14주차 — 내 방 제어 과제 지침과 계획안 발표 (YouTube)](https://youtu.be/uiPZ2qvZ5Cw)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 학습 목표
 
 - 과제의 필수 기능 여섯 가지를 자기 앱에서 하나씩 확인한다.

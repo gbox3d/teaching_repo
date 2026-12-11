@@ -1,5 +1,12 @@
 # 3주차 — Activity 생명주기와 상태 보존
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [3주차 — Activity 생명주기와 회전 상태 보존 (YouTube)](https://youtu.be/NHSaoIXVhTs)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > 화면을 돌리면 숫자가 `0`으로 돌아간다. 화면에는 무슨 일이 생기는 걸까, 숫자를 남기려면 어디에 저장해야 할까?

@@ -2,6 +2,13 @@
 
 7·9주 방명록은 작성자·시각·본문을 표시하고 `prepend`로 새 글을 맨 위에 놓았다. 10주 실습용 방명록은 `이름: 메시지` 문자열 하나를 한 줄로 표시한다. `push`로 추가한 순서대로 그리므로 첫 줄은 `items[0]`이다. 가운데 글을 삭제하며 배열 인덱스와 화면의 줄을 비교한다.
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [10주차 — 배열 데이터를 목록으로 그리기 (push·for·showList·splice) (YouTube)](https://youtu.be/5qKkprLY5hY)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 학습 목표
 
 - `push`, `length`, 0부터 시작하는 인덱스로 문자열 배열을 다룬다.

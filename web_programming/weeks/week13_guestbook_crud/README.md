@@ -11,6 +11,13 @@
 | 3. Update · 수정 | [메시지 수정](examples/day2/ex03_update/README.md) | PATCH | 글 번호는 그대로이고 문장이 바뀐다 |
 | 4. Delete · 삭제 | [글 삭제](examples/day2/ex04_delete/README.md) | DELETE | 같은 번호로 조회하면 빈 배열 `[]`이 돌아온다 |
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [13주차 — REST 방명록 CRUD — POST · GET · PATCH · DELETE (YouTube)](https://youtu.be/uexpGBuyY4Q)
+- [전체 재생목록 — 웹프로그래밍 (Web Programming) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLD6QugJ6h5MU)
+
 ## 두 차시 수업
 
 | 차시 | 강의·시연 60분 | 실습 30분 |

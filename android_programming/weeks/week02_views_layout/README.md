@@ -1,5 +1,12 @@
 # 2주차 — 첫 Android 앱: 내 정보 화면과 카운터
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [2주차 — 첫 Android 앱: LinearLayout과 버튼 카운터 (YouTube)](https://youtu.be/i-4IjNPqvVg)
+- [전체 재생목록 — 모바일프로그래밍 (Android) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLVDfbBTqjGLs)
+
 ## 이번 주 질문
 
 > XML로 그린 앱 화면에 내 정보를 띄우고, Kotlin 코드로 그 화면을 바꿀 수 있을까?

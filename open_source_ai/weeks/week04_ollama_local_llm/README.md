@@ -1,5 +1,12 @@
 # 4주차 — Ollama와 로컬 LLM
 
+## 강의 영상 바로가기
+
+더빙 없이 영어·중국어(간체)·한국어 자막과 배경음악으로 만든 강의 영상이다. 재생 설정(CC)에서 자막 언어를 바꿀 수 있다.
+
+- [4주차 — Ollama 로컬 LLM · VLM · 툴 콜링 (YouTube)](https://youtu.be/sWFv0UjNtD4)
+- [전체 재생목록 — 오픈소스 AI 응용 (Open Source AI) 강의 (YouTube)](https://www.youtube.com/playlist?list=PLTTGRK2gBKCQ)
+
 ## 처음 시작하는 순서
 
 1. [Windows 설치와 첫 채팅](windows_setup.md): 설치 파일 다운로드부터 모델 준비, PowerShell에서 직접 대화하기까지 수업 전에 진행한다.
